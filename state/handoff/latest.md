@@ -48,8 +48,7 @@ contract; ADR-0014 Decision 5 is amended for the narrative-only JS-off shipped p
 
 ## Next — H5 (one session)
 
-Full gate (fmt/clippy/test/deny/semantic), story gate (`bash sim/gate.sh` after the commit makes the
-tree clean), golden regen, docs (README/output-contract/specs/CHANGELOG — merge the duplicate
+Full gate (fmt/clippy/test/deny/semantic — green at H4 close), golden regen, docs (README/output-contract/specs/CHANGELOG — merge the duplicate
 `[Unreleased]` blocks, add `[0.5.0]`, refresh `metrics-json-v1.md` to 1.9, fold the stale 'Fix before
 the next publish' drift list), state/handoff/EOL, ADR index. V7 map/ranking is a later track. No
 push/tag.
@@ -64,11 +63,10 @@ push/tag.
 | Format/lint/tests/deny/semantic | `cargo fmt --check` · `cargo clippy … -D warnings` · `cargo test --locked --offline` · `cargo deny check licenses` · semantic clippy/tests | all exit 0 |
 | Story gate / 3k scale | `bash sim/gate.sh` (full transcript) | **PASS** — story 304/304 · scale 44/44 · worktree clean |
 | Goldens + byte-determinism | `PERFPAL_REGEN_GOLDEN=1 cargo test --test p6_hardening regenerate_goldens`; suite green | regenerated, comparator green |
-| No push/tag | `git log -1` = `ce743ac`; tags unchanged | confirmed |
+| No push/tag | `git log origin/main..main` = 6 commits (2 pre-existing roadmap/state + 4 H4); no push performed; no new tags | confirmed |
 | Review panel | Round 1: R1 APPROVED (+ story-panel type gap), R2 CHANGES_REQUESTED, Q1/Q2 BLOCKED (doc-contract drift + missing evidence); fixes; fresh R3/Q3 confirmation | R3 APPROVED; Q3 APPROVED after re-check; vision PASS-WITH-NITS; zero blocking findings |
 
 ## Uncommitted files / state
 
-Committed in `3785815` + `c0d4749`; only the new `docs/evidence/atlas-sim/GATE.txt` transcript is
-pending commit with this handoff. No schema/dependency change; no push/tag/release mutation.
-Hot state 6,875 B.
+All work is committed (H4 code/docs + sim-data fingerprint refresh + gate transcript/handoff).
+No schema/dependency change; no push/tag/release mutation. Hot state 6,875 B; tree clean.
