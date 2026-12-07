@@ -1,37 +1,33 @@
 # Active Context
 
 ## Current Task
-**report.html showcase review complete (2026-12-08).** The founder reviewed every block of the full
-H3 composition and the shipped sim-only page item by item in a local browser gallery. Result: most
-blocks are passable (header, nav, answer, canvas/rail, four charts, file cards, story player,
-component index, file drill-down, findings, Appendix A, footer); **Explorer is the outlier**
-(outdated, design-mismatched, likely redundant); **key metrics are cluttered**; **weight, blast,
-ranked actions and drills type is too small**; **noise/confidence is unformatted text**. The bigger
-problem is **coherence/data density** — the report is a heap of data and needs curation, not more
-blocks. **H4 implementation is deferred** to the revised project roadmap.
-Evidence: `docs/evidence/polish-report/H4/SHOWCASE-REVIEW.md`; gallery (local, not committed):
-`/var/tmp/opencode/perfpal-report-showcase/index.html`.
+**Revised roadmap agreed (2026-12-08).** The post-v0.5.1 queue is **H4 → H5 → V7 → launch**
+(`docs/roadmap.md` → "Revised roadmap — post-v0.5.1"; D-pf-283). H4 is redefined as **Atlas surface
+coherence + type scale** (one session): answer strip + Perfpal Atlas rename; `report.md` §5 reframed
+as "Visual evidence (static charts)" with the eight charts, component pages and `graph.dot` kept;
+`#explorer` removed from the library-only composition (stale `explorer.html` spec requirement retired);
+13 px UI / 12 px SVG type floor on the shipped drill pages; `report.md` §2 gains the
+files-without-functions / partial-parse disclosure; D1
+closed as narrative-only JS-off with the ADR-0014 Decision 5 / `report-format` §5/§7 amendment (A12
+unchanged); no action teaser. H5 finalizes the polish program; V7 (map/ranking) is a separate later
+track; launch assets last. No code changed; no push/tag.
 
 ## Recent Decisions
-- **D-pf-282 (live, 2026-12-08):** showcase review recorded; H4 deferred to the revised roadmap.
-- **Decision A (locked):** shipped `report.html` stays **sim-only**; the full composition
-  (`render_html_with_story_at_width`) remains **library/audit-only**.
-- **D2 (approved):** add the one-line answer strip and rename the page to **Perfpal Atlas**.
-- **D1 (open):** JS-off static Atlas canvas + narrative vs narrative-only.
-- Earlier: D-pf-280 (H3 closed), D-pf-281 (v0.5.1 public release), D-pf-279 (H2), D-pf-278 (H1).
-- Archived decisions live in `state/archive/ledger.jsonl` (D-pf-251/276 compacted out of hot state).
+- **D-pf-283 (live, 2026-12-08):** revised roadmap; H4 redefined; D1 closed; Explorer reframed;
+  v0.5.1 stays Pre-release (`v0.1.0` keeps Latest — GitHub forbids Latest on a prerelease).
+- **Decision A (locked):** shipped `report.html` stays sim-only; full composition library/audit-only.
+- **D2 (approved):** one-line answer strip + rename to Perfpal Atlas.
+- **D1 (closed):** JS-off = narrative + drill links; contract amendment lands in H4.
+- Earlier: D-pf-282 (showcase review), D-pf-281 (v0.5.1 public release), D-pf-280 (H3), D-pf-279 (H2).
+- Archived decisions live in `state/archive/ledger.jsonl` (D-pf-277…282 compacted out of hot).
 
 ## In Progress
-- Nothing in flight. The showcase was a working artifact under `/var/tmp`; the review file is the
-  durable record. **No push, no tag.**
+- Nothing in flight. Roadmap, plan and state docs are updated for the revised queue.
 
 ## Next
-1. **Revised project roadmap session:** use the showcase review to decide report IA/coherence, the
-   design system/typography, Explorer disposition (drop vs redesign), D1, and H4/H5 sequencing.
-2. **Then H4** (as redefined by the roadmap), then **H5** finalize.
-3. **Map/ranking backlog:** A-pf-098/099/100/108; R-pf-105/106/108; F treemap, memchr fold.
-4. **Release follow-ups:** founder brag/launch video in README; consider marking `v0.5.1` as
-   “Latest” instead of `v0.1.0`.
+1. **H4 — Atlas surface coherence + type scale** (one session), per the redefined plan text.
+2. **H5 — Finalize** the polish program (gate, docs, goldens, vision).
+3. **V7 — Map/ranking quality** (A-pf-108) as a separate track; then launch/release follow-ups.
 
 ## Blockers
-- None for the roadmap. D1 remains an open decision; the report’s coherence/IA is the main work.
+- None. R-pf-063/R-pf-067 closed at v0.5.1 (unsigned checksum-only shipped; EULA/PRIVACY contact real).

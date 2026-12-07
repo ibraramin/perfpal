@@ -1,5 +1,10 @@
 # report.html showcase review — 2026-12-08
 
+> **Status 2026-12-08 (D-pf-283):** this review is the input to the revised roadmap
+> (`docs/roadmap.md` → "Revised roadmap — post-v0.5.1"). H4 is **redefined** (not deferred), D1 is
+> **closed** (narrative-only + contract amendment), and Explorer is **reframed** (`report.md` §5
+> "Visual evidence (static charts)"; `#explorer` removed from the library-only composition).
+
 **Source:** local interactive gallery (working artifact, not committed):
 `/var/tmp/opencode/perfpal-report-showcase/index.html`
 — the H3 **full composition** (schema 1.8, library-only) and the current **sim-only** page

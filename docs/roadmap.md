@@ -1,4 +1,4 @@
-# Perfpal — Roadmap (post-v0.1.0)
+# Perfpal — Roadmap (post-v0.5.1)
 
 > Authoritative post-MVP roadmap. Supersedes the "Post-MVP Roadmap (direction only)"
 > section of `docs/specs/perfpal-core-spec.md` (which listed C++/Python next) and the
@@ -57,23 +57,114 @@ listed country; Individual Public Trust is US/Canada only), signing does **not**
 SmartScreen (reputation accrues over weeks), and macOS notarization needs $99/yr + a
 `.pkg`/`.dmg`.
 
-## Status snapshot (session 45)
+## Revised roadmap — post-v0.5.1 (2026-12-08)
+
+> Founder session 2026-12-08 (D-pf-283). Supersedes the "next" queue after `v0.5.1`; the M1–M6
+> sections below remain as the evidence-beta record. Inputs: the item-by-item showcase review
+> (`docs/evidence/polish-report/H4/SHOWCASE-REVIEW.md`) and the decisions taken on it.
+
+**Locked decisions.**
+
+- **Decision A** — the shipped `report.html` stays **sim-only** (`render_sim_report_at_width`); the
+  full composition (`render_html_with_story_at_width`) stays **library/audit-only**.
+- **D2** — add the one-line answer strip and rename the page **Perfpal Atlas**.
+- **D1 (closed)** — JS-off on the shipped page is **narrative + drill links** (no flag, no second
+  SVG, no raster); the "complete static canvas + `<noscript>` narrative" fallback stays scoped to the
+  full composition. H4 amends **ADR-0014 Decision 5** (the fallback clause — A12's three-script
+  budget is unchanged) and `report-format` §5 + §7 to say exactly that.
+- **Explorer (closed)** — reframe, do not delete: `report.md` §5 becomes **"Visual evidence (static
+  charts)"** with a one-line intro, keeping the eight chart SVGs, the component ranking table, the
+  component detail pages and `graph.dot` linked; the `#explorer` section is removed from the
+  library-only composition. Charts stay on disk. H4 also retires the stale `explorer.html`
+  requirement in `report-format` §5 + §8 (no `explorer.html` was ever emitted).
+- **No action teaser** on the Atlas page — answer strip + story + nav only (founder, 2026-12-08).
+- **Latest marker** — `v0.5.1` stays a GitHub **Pre-release** (GitHub forbids Latest on a prerelease,
+  and the notes say "Pre-release evaluation build"); `v0.1.0` keeps the Latest badge until a
+  non-prerelease ships. Do not rewrite the notes to game the badge.
+- **Typography is a shipped defect**, not an audit-page nicety: the 9–10 px drill type is fixed in H4.
+
+**Sequence — one session per step: H4 → H5 → V7 → launch.**
+
+### H4 — Atlas surface coherence + type scale (one session; redefined)
+
+The old H4 scope ("move `#explorer` into `explorer.html`") is **superseded**; no `explorer.html` was
+ever emitted. Scope:
+
+- **Shipped IA:** D2 answer strip (one sentence: where to look first + "static, profile to confirm");
+  h1 → "Perfpal Atlas"; nav: Atlas (current-page marker, no self-link) → full report → findings detail
+  → weight drill → blast-radius drill → profile queue → agent report → metrics.json.
+- **Static visual evidence:** `report.md` §5 retitled ("Visual evidence (static charts)") with a
+  one-line intro; keep the eight chart links, component ranking table, component detail pages and
+  `graph.dot`; shorten the long caveat. Remove the `#explorer` section from `html_architecture`
+  (`src/reporter/mod.rs:1811`) plus its nav/jump links (`html_nav`, `atlas_brief.rs:643`,
+  `atlas_render.rs:1557`); charts stay on disk. Retire the stale `explorer.html` requirement in
+  `report-format` §5 + §8 acceptance test 3, reconcile the remaining "Explorer" wording across
+  `docs/report/output-contract.md` (the `report.html` row, §4, §5) and `report-format` §6, plus
+  `docs/specs/agent-report.md:235`, and update the wording/tests that name the old Explorer section (`src/reporter/mod.rs:1084`,
+  `agent_report.rs:933`, `tests/style_contract.rs`, `tests/reporter_render.rs`, `tests/pipeline_e2e.rs`,
+  `tests/i4_annotations.rs`, `tests/atlas_rail.rs`, `tests/atlas_parity.rs`, `tests/atlas_story.rs`,
+  `tests/key_views.rs`, `tests/report_html.rs`); drop the dead `.atlas-explorer` CSS
+  (`atlas_render.rs:97`).
+- **Type scale:** one contract — body 16 px, UI/table floor 13 px, SVG label floor 12 px, tabular
+  numerics, one table/spacing block — applied to the shipped drill pages (`atlas-weight.html` 9–10 px,
+  `findings-detail.html` .72–.8 rem, `atlas-q2.html`, `profile-queue.html`), the story player where
+  under floor, and the shared shell (which covers the audit page for free).
+- **Noise/confidence:** `report.md` §2 gains the `files_without_functions` / partial-parse disclosure
+  as a table row (the data is already derived for the Atlas coverage view); the audit-only noise block
+  stays frozen with the full composition.
+- **D1 implementation:** amend **ADR-0014 Decision 5** (the fallback clause; A12's three-script
+  budget is unchanged) + `report-format` §5 and §7 (static canvas scoped to the full composition;
+  shipped page = narrative + drill links). No flag, no second SVG, no raster. Also fix
+  `report-format` §7's stale "schema 1.8" line.
+- **Evidence:** full gate + story gate + goldens + byte-determinism; `@vision` at 1280/1440/3072;
+  full-composition 3k ≤ 524,288 B (R-pf-110); no push/tag.
+
+### H5 — Finalize (one session)
+
+Full gate (fmt/clippy/test/deny/semantic), story gate, golden regen, docs (README/output-contract/
+specs/CHANGELOG), state/handoff/EOL, ADR index. DoD: every command exits 0; artifacts unique per the
+H3 matrix; `@vision` APPROVED. No push/tag. This closes the polish program; V7 is a later track.
+
+### V7 — Map/ranking quality (1–2 sessions; new track)
+
+A-pf-108 (V7): re-triage the shipped ranking keys — KV1 rank key (R-pf-105), call-weighted/per-iteration
+Q3 ranking (R-pf-106); fix or explicitly accept A-pf-098/099/100 (R-pf-098/099/100); resolve R-pf-108
+(structural LOW/MEDIUM edges on the hero canvas) with a fix or a written accepted limitation. Re-golden
+and record evidence; keep precision/benchmark baselines unchanged. DoD: gate green; ranked-order
+changes documented; no silent recall loss.
+
+### Launch / release follow-ups (founder-driven, last)
+
+Brag video/GIF in the README after H4 + V7 (the demo shows the final surface and ranking); release
+asset verification; keep R-pf-063/R-pf-067 closed (unsigned checksum-only shipped at v0.5.1;
+EULA/PRIVACY contact real) and re-open only if signing returns; run the periodic
+`docs/cross-platform-verification.md` runbook.
+
+**Out of scope:** new languages (C++ deferred), cross-language linking, T1 signing, the website repo,
+new features. The full composition is frozen except the shared-CSS pass and the `#explorer` removal.
+
+**Why this order:** the Atlas is the product's face and the review is fresh; H5 closes the polish
+program; V7 changes ranking content, not composition, so it re-goldens independently; launch assets
+come last so the demo shows the final surface and ranking.
+
+## Status snapshot (2026-12-08, post-v0.5.1)
 
 | Item | Value |
 |---|---|
-| Published | **`v0.1.0`** (tag `v0.1.0`, commit `f368133`) — the only published release |
-| Parked by founder | **`v0.2.0-beta.1`** — code complete (`beta-release` B0–B6, commit `b3a1105`); **publishing is held** until the benchmark is run + the AI-code showcase is verified (see Direction). Still needs the EULA/privacy **contact address** + **`MINISIGN_SECRET_KEY`**/**`MINISIGN_PASSWORD`** secrets at tag time |
-| `Cargo.toml` version | `0.4.0` (unreleased; JS/TS + Atlas Story line, schema 1.8) |
-| `metrics.json` schema | **1.8** |
+| Published | **`v0.5.1`** (tag `v0.5.1`, 2026-11-27) — sim-only Atlas report, schema 1.9, unsigned checksum-only assets; GitHub **Pre-release** by decision (`v0.1.0` keeps Latest until a non-prerelease ships). `v0.5.0` = frozen structural research instrument |
+| `Cargo.toml` version | `0.5.1` |
+| `metrics.json` schema | **1.9** |
 | Languages supported | **C** + **Rust** + **Python** + **JavaScript** + **TypeScript/TSX** (`.c`/`.h`/`.rs`/`.py`/`.pyi`/`.js`/`.jsx`/`.mjs`/`.cjs`/`.ts`/`.mts`/`.cts`/`.tsx`; `.ipynb` and declaration-only `.d.*` excluded) |
-| Specs | `perfpal-core-spec` (core product) · **`evidence-beta-spec`** (direction; post-MVP roadmap) |
-| ADRs | `0001` parser · `0002` visualization · **`0003` language order** · **`0004` cross-language deferral** · **`0005` evidence/publish gate** · **`0006` shipping scope** |
-| Plans | `mvp-implementation` ✅ · `housekeeping-batch` ✅ · `semantic-resolver` ✅ · `guarded-scan-fix` ✅ · `rust-backend` ✅ · `beta-release` ✅ code (B0–B6; publish PARKED) · **`evidence-beta`** (active — M1 ✅ · M2 ✅ · M3 ✅ · **M4 ✅ record**) · **`python-backend`** ✅ COMPLETE (W0–W4) · **`js-ts`** (active — B2 ✅ · B3 ✅ · B4 docs/canary; merge pending founder approval) |
+| Specs | `perfpal-core-spec` · `evidence-beta-spec` · `report-format` · `maintainer-map` · `atlas-{feature,layout,metrics,story}` · `map-*` · `divergence-study` · `merge-train` |
+| ADRs | `0001`–`0015` (parser · visualization · language order · cross-language deferral · evidence gate · shipping scope · python · map idiom · atlas core · animation · js-ts · story companion · branch reconciliation · in-report story · artifact consolidation) |
+| Plans | `evidence-beta` ✅ M1–M4 · `python-backend` ✅ · `js-ts` ✅ merged · `polish-report` H1–H3 ✅, **H4 redefined / H5 pending** · `map-build` I1–I5 (I5 open) · `map-intelligibility` successor |
 
 ## Milestone sequence
 
 Ordered. One milestone = one or more focused sessions; one task per session. The milestone
-steps are owned by plan `evidence-beta` (`docs/plans/evidence-beta.md`).
+steps are owned by plan `evidence-beta` (`docs/plans/evidence-beta.md`). **Historical:** M1–M4 are
+complete; M5's `v0.2.0-beta.1` publish was superseded by the v0.5.x public line — the current queue
+is the revised roadmap above.
 
 ### M1 — Precision Gate (C+Rust) *(dispositions + KPI harness landed)*
 The existential milestone. The self-scan is ~89% noise (`docs/evidence/dogfood-rust-backend.md`:
@@ -153,12 +244,11 @@ candidate itself is already built by plan `beta-release`:
   license-key/activation (deferred to paid GA).
 - Plan: `docs/plans/beta-release.md` (linked `perfpal-core-spec`).
 
-### M6+ — Fast-follow reach *(JS/TS started; C++ deferred)*
+### M6+ — Fast-follow reach *(JS/TS merged; C++ deferred)*
 **JS → TS → C++** backends as separate milestones (ADR-0003), then **cross-language linking** as
-its own milestone **after** the language sequence (ADR-0004). Status: **JS + TS/TSX are implemented**
-on branch `feat/js-ts` (plan `js-ts` B2–B4: 11 shared `PERF-JS-*` rules, six language tokens,
-schema v1.8, `examples-js`/`examples-ts` + `report-js`/`report-ts` goldens); the merge is a later
-release, non-blocking for the beta and gated on founder approval. **C++ remains deferred.** Each
+its own milestone **after** the language sequence (ADR-0004). Status: **JS + TS/TSX are merged into
+main and shipped in the v0.5.x line** (plan `js-ts` ✅: 11 shared `PERF-JS-*` rules, six language
+tokens, `examples-js`/`examples-ts` + `report-js`/`report-ts` goldens). **C++ remains deferred.** Each
 remaining language becomes its own plan/session family when reached; recorded here so scope cannot
 creep into M1–M5.
 
@@ -182,6 +272,8 @@ the successor plan/spec `map-intelligibility`:
 
 This track runs **before** the JS/TS backends and the paper queue (a core feature nobody can
 read is not shippable). M5 remains gated by B-pf-001/B-pf-002 and is otherwise unaffected.
+**Status (2026-12-08):** the track ran and the Atlas shipped; JS/TS is merged. Its remaining
+ranking-quality items are **V7** in the revised roadmap above.
 
 ## Sequencing rationale
 - **Precision before exposure** (M1) — a noisy first impression on a famous repo is
@@ -193,8 +285,8 @@ read is not shippable). M5 remains gated by B-pf-001/B-pf-002 and is otherwise u
 - **Website is orthogonal** — its own repo, parallelizable without touching the product.
 
 ## Deferred (unchanged priority, not cancelled)
-- **C++ / JS / TS backends** — sequenced M6+ (ADR-0003).
-- **Cross-language linking** — its own milestone after the language sequence (ADR-0004).
+- **C++ backend** — sequenced M6+ (ADR-0003); **JS + TS are shipped/merged**, so the remaining
+  backend work is C++. Cross-language linking stays its own milestone (ADR-0004).
 - **T1 code signing / notarization** — deferred to GA (ADR-0006).
 - **LOOP-004 resolver-constness** follow-up (semantic tier).
 - **Runtime-profile ingestion** (CONFIRMED-1).
@@ -207,8 +299,10 @@ read is not shippable). M5 remains gated by B-pf-001/B-pf-002 and is otherwise u
 - Optional: `examples/README.md`; corpus extension to fire the ARCH-001 hub-fanout sub-case.
 
 ## Versioning
-- `0.1.0` released → `0.2.0` (Rust backend, unreleased; the beta is its prerelease) →
-  **`0.2.0-beta.1`** (official beta, prerelease, publish parked) → later betas/GA as scoped.
-- `metrics.json` schema follows its own `MAJOR.MINOR` (currently **1.8** — the Python backend
-  landed the 1.2 → 1.3 MINOR that admits the `"python"` token, and the JS/TS track landed the additive
-  1.7 → 1.8 MINOR that admits `"js"`/`"ts"`/`"tsx"`; see `docs/schema/metrics-json-v1.md` §5).
+- `0.1.0` (initial) → … → **`0.5.1`** (current, 2026-11-27: sim-only Atlas report, schema 1.9,
+  unsigned pre-release) → **H4/H5** (report surface finalize) → **V7** (map/ranking) → later
+  betas/GA as scoped.
+- `metrics.json` schema follows its own `MAJOR.MINOR` (currently **1.9** — the JS/TS track landed the
+  additive 1.7 → 1.8 MINOR admitting `"js"`/`"ts"`/`"tsx"`, and the Atlas story/structural line landed
+  1.9; contract: `docs/schema/metrics.schema.v1.9.json`. `docs/schema/metrics-json-v1.md` still says
+  1.8 and is refreshed in H5.)

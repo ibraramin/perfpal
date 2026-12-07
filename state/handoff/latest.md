@@ -1,62 +1,59 @@
-# Handoff — report.html showcase review done; H4 deferred to the revised roadmap (2026-12-08)
+# Handoff — revised post-v0.5.1 roadmap agreed; H4 redefined (2026-12-08)
 
-**Objective:** review every block that has appeared in `report.html`, item by item, in a browser, and
-decide what the final page should include.
+**Objective:** turn the report.html showcase review into the revised project roadmap and re-baseline
+H4/H5.
 
-**Status:** **review complete; no product code changed.** The local showcase (full H3 composition +
-v0.5.1 sim-only + JS-off view) was built and browser-verified; the founder reviewed all 20 items.
-**H4 implementation is deferred** — the revised project roadmap redefines it. Decision A stands:
-the shipped CLI page is **sim-only**; the full composition remains **library/audit-only**.
-Evidence: `docs/evidence/polish-report/H4/SHOWCASE-REVIEW.md`.
-**No push, no tag.**
+**Status:** **roadmap agreed and written; no product code changed.** D-pf-283: **H4 → H5 → V7 →
+launch**. H4 is redefined as **Atlas surface coherence + type scale** (one session). D1 closed
+(narrative-only JS-off; **ADR-0014 Decision 5** + `report-format` §5/§7 amendment — A12's script budget
+is unchanged); Explorer reframed (`report.md` §5 "Visual evidence (static charts)", `#explorer` dropped
+from the audit composition, stale `explorer.html` spec requirement retired); no action teaser;
+`v0.5.1` stays **Pre-release** (`v0.1.0` keeps Latest — GitHub forbids Latest on a prerelease).
+**No push/tag.**
 
-## What the showcase showed
+## What changed
 
-- **Passable:** header, artifact nav, answer line, Atlas canvas + rail, four charts, file cards,
-  Atlas story player, component index, file drill-down, findings, Appendix A, footer.
-- **Design gaps:** weight/blast/ranked-actions/drills type is too small; key metrics are cluttered;
-  noise/confidence is raw text instead of a designed block.
-- **Outlier:** Explorer — outdated graphs, inconsistent with the rest, and likely redundant with the
-  Atlas map/charts; decide drop vs redesign (if the data is not covered elsewhere, make a digestible
-  aligned view).
-- **The real problem:** coherence and data density. The report is a heap of data; even well formatted
-  it would drown developers. The final page needs curation, progressive disclosure, and one narrative
-  (answer → map → action → drill), not every block restored.
+- `docs/roadmap.md` — new **"Revised roadmap — post-v0.5.1 (2026-12-08)"** section; refreshed status
+  snapshot (v0.5.1, schema 1.9, Cargo 0.5.1), milestone historical note, map-first status note,
+  C++/JS-TS deferred line, versioning.
+- `docs/plans/polish-report.md` — **H4 redefined** (old "move Explorer to explorer.html" scope
+  superseded; no `explorer.html` exists), H5 scoped to finalize the polish program.
+- `state/session-state.json` — D-pf-283 added; D-pf-277/278/279/280/281/282 moved to the cold ledger
+  (settled); R-pf-063/067 resolved and moved; A-pf-136 removed (v0.5.1 assets verified); A-pf-134
+  rewritten; hot state **5,231 B**.
+- `docs/activeContext.md` — current task / next updated.
 
-## Decisions
+## Next — H4 (one session)
 
-- **Decision A (locked):** shipped `report.html` stays **sim-only**; the full composition
-  (`render_html_with_story_at_width`) stays library/audit-only.
-- **D2 (approved):** add the one-line answer strip and rename the page to **Perfpal Atlas**.
-- **D1 (open):** JS-off static Atlas canvas + narrative vs narrative-only. The showcase compares the
-  full composition’s static canvas with the sim page’s current narrative-only fallback.
-- **D-pf-282:** showcase review recorded; H4 deferred to the roadmap.
-
-## Next — revised project roadmap session
-
-1. Read `docs/evidence/polish-report/H4/SHOWCASE-REVIEW.md`, `docs/plans/polish-report.md` (H4 status),
-   `state/session-state.json`, `docs/activeContext.md`.
-2. Build the revised roadmap around the review inputs:
-   - report information architecture / coherence (what ships, what is progressive disclosure);
-   - design system / typography (readable minimums, key-metrics simplification, noise/confidence block,
-     weight/blast/actions/drills alignment);
-   - Explorer disposition (drop vs redesign; confirm redundancy);
-   - D1 JS-off fallback;
-   - H4/H5 sequencing;
-   - map/ranking backlog (A-pf-098/099/100/108, R-pf-105/106/108);
-   - release follow-ups (founder brag video/README, “Latest” marker).
-3. Then execute the revised H4, then H5; one session per plan step.
+1. Read `docs/plans/polish-report.md` H4 + `docs/roadmap.md` → revised section; read the review.
+2. Implement: answer strip + Perfpal Atlas rename; `report.md` §5 reframe; remove `#explorer` from
+   `html_architecture` (+ nav/jump links, dead `.atlas-explorer` CSS); type contract (body 16 px,
+   UI/table 13 px, SVG label 12 px) on `atlas-weight.html` (9–10 px today), `findings-detail.html`
+   (.72–.8 rem today), `atlas-q2.html`, `profile-queue.html`, story, shared shell; `report.md` §2
+   files-without-functions / partial-parse disclosure; amend **ADR-0014 Decision 5** + `report-format`
+   §5/§7 (A12 unchanged); retire the `explorer.html` requirement in `report-format` §5/§8; reconcile
+   `output-contract.md` §5 + `agent-report.md` Explorer wording; fix the stale schema 1.8 line.
+3. Evidence: full gate + story gate + goldens + byte-determinism; `@vision` at 1280/1440/3072; 3k
+   full composition ≤ 524,288 B. No push/tag.
 
 ## Verification
 
 | Claim | Evidence | Result |
 |---|---|---|
-| Showcase built from the real artifacts | H3 full composition (`git archive fbda69b tests/golden/report`) + current sim golden | 20-item gallery |
-| Gallery works | headless Chromium: index 20 rows; solo mode; hide/reopen; JS-off narrative | no console errors |
-| Review recorded | `docs/evidence/polish-report/H4/SHOWCASE-REVIEW.md` | committed |
-| Hot state ≤ 8 KB | `state/session-state.json` | 8,015 B after compacting D-pf-251/276 (already in the cold ledger) |
-| Clean tree / no tag | final check | clean; tag empty; no push |
+| Revised roadmap written | `grep -n "Revised roadmap — post-v0.5.1" docs/roadmap.md` | found |
+| H4 redefined in the plan | `grep -n "REDEFINED 2026-12-08" docs/plans/polish-report.md` | found |
+| Hot state valid, ≤ 8 KB | `jq -e . state/session-state.json`; `wc -c` | valid; 5,231 B |
+| Cold ledger appended | `tail -8 state/archive/ledger.jsonl` | 5 settled decisions (277–282) + 2 resolved risks |
+| v0.5.1 release untouched | `gh release edit v0.5.1 --latest` → HTTP 422; decision recorded | no mutation |
+| v0.5.1 assets real | `gh release view v0.5.1 --json assets` | 6 binaries + `.sha256` + legal + SBOM |
+| No code changed | `git status --short` | docs/state only |
+| Review panel | R1 (correctness) CHANGES_REQUESTED → fixes → APPROVE; fresh R2 confirmation APPROVE; Q1 (requirements) CHANGES_REQUESTED → fix → APPROVED | 3 lanes green |
+
+Panel scope: lightest workflow per the session instruction — two `@reviewer` lanes (original + fresh
+confirmation) and one `@requirements-reviewer` lane (two passes); no second requirements lane.
 
 ## Uncommitted files / state
 
-None after the close commit; **no push/tag**.
+`docs/roadmap.md`, `docs/plans/polish-report.md`, `docs/activeContext.md`, `CHANGELOG.md`,
+`state/session-state.json`, `state/archive/ledger.jsonl`, `state/handoff/latest.md`.
+No code, no push/tag, no release mutation.

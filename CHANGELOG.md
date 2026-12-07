@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- **Docs: revised post-v0.5.1 roadmap (D-pf-283).** H4 is redefined as Atlas surface coherence +
+  type scale (answer strip + Perfpal Atlas rename, `report.md` §5 "Visual evidence (static charts)",
+  `#explorer` removed from the library-only composition with the stale `explorer.html` spec requirement
+  retired, a readable type floor on the shipped drill pages, narrative-only JS-off with the ADR-0014
+  Decision 5 / `report-format` §5/§7 amendment), then H5 finalize, then V7 map/ranking, then launch. No
+  product code changed.
+
 ## [0.5.1] - 2026-11-27
 
 ### Changed
