@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Task
-**H4 shipped (2026-12-08, D-pf-284).** The polished Atlas surface with one type contract is in the
+**H4 shipped and committed (2026-12-08, D-pf-284; commits 3785815, c0d4749).** The polished Atlas surface with one type contract is in the
 worktree: the CLI `report.html` is **Perfpal Atlas** with a one-line answer strip and a current-page
 nav marker; the legacy `#explorer` section is removed from the full composition while the eight
 chart files stay on disk and `report.md` §5 is **"Visual evidence (static charts)"**; the shipped
@@ -19,7 +19,7 @@ Evidence: `docs/evidence/polish-report/H4/`. No push/tag.
 - Archived decisions live in `state/archive/ledger.jsonl`.
 
 ## In Progress
-- Nothing in flight. H4 changes are uncommitted until the review panel + commit step.
+- Nothing in flight. H4 is committed; the full `sim/gate.sh` transcript is the last evidence update.
 
 ## Next
 1. **H5 — Finalize** the polish program (gate, docs, goldens, ADR index, EOL) — one session.

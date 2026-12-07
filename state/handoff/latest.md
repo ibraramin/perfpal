@@ -3,7 +3,8 @@
 **Objective:** implement the redefined H4 (`polish-report`) — the final shipped Atlas surface and one
 typographic contract — then hand off to H5 finalize.
 
-**Status:** **H4 implemented in the worktree; review panel closed; commit next; no push/tag.** Shipped `report.html` is
+**Status:** **H4 implemented and committed; review panel closed; full `sim/gate.sh` PASS; no push/tag.**
+Code/docs commit `3785815`; story-data fingerprint refresh `c0d4749`; gate transcript `docs/evidence/atlas-sim/GATE.txt`. Shipped `report.html` is
 **Perfpal Atlas** (D2 one-line answer strip, current-page nav marker, no action teaser); the legacy
 `#explorer` section is removed from the full composition while the eight chart files stay on disk and
 `report.md` §5 is **"Visual evidence (static charts)"**; §2 carries the coverage disclosure; the
@@ -39,6 +40,12 @@ contract; ADR-0014 Decision 5 is amended for the narrative-only JS-off shipped p
   hostile answer-strip test; hardened story-script banned list; `tests/full_composition_budget.rs`
   (ignored, 3k ceiling); six golden trees regenerated.
 
+## Commits
+
+- `3785815` — `feat(report): H4 Atlas surface coherence + type scale` (78 files).
+- `c0d4749` — `chore(sim): refresh story data metrics fingerprints for schema 1.9` (2 lines;
+  pre-existing v0.5.1 drift caught by the gate, story content unchanged).
+
 ## Next — H5 (one session)
 
 Full gate (fmt/clippy/test/deny/semantic), story gate (`bash sim/gate.sh` after the commit makes the
@@ -55,16 +62,13 @@ push/tag.
 | Vision at 1280/1440/3072 | `docs/evidence/polish-report/H4/VISION.md` | PASS-WITH-NITS, no blocking defect |
 | Full-composition 3k ≤ 524,288 B | `cargo test --locked --offline --test full_composition_budget -- --ignored --nocapture`; `H4/budget.txt` | **508,540 B**, headroom 15,748 B |
 | Format/lint/tests/deny/semantic | `cargo fmt --check` · `cargo clippy … -D warnings` · `cargo test --locked --offline` · `cargo deny check licenses` · semantic clippy/tests | all exit 0 |
-| Story gate / 3k scale | `python3 sim/verify.py` · `bash sim/scale.sh` | 304/304 · 44/44 |
+| Story gate / 3k scale | `bash sim/gate.sh` (full transcript) | **PASS** — story 304/304 · scale 44/44 · worktree clean |
 | Goldens + byte-determinism | `PERFPAL_REGEN_GOLDEN=1 cargo test --test p6_hardening regenerate_goldens`; suite green | regenerated, comparator green |
 | No push/tag | `git log -1` = `ce743ac`; tags unchanged | confirmed |
 | Review panel | Round 1: R1 APPROVED (+ story-panel type gap), R2 CHANGES_REQUESTED, Q1/Q2 BLOCKED (doc-contract drift + missing evidence); fixes; fresh R3/Q3 confirmation | R3 APPROVED; Q3 APPROVED after re-check; vision PASS-WITH-NITS; zero blocking findings |
 
 ## Uncommitted files / state
 
-Source (`src/reporter/{mod,format,atlas_render,atlas_brief,atlas_story_render,agent_report}.rs`,
-`src/cli/mod.rs`), tests (incl. new `tests/full_composition_budget.rs`), six golden trees, docs
-(ADR-0014, report-format, output-contract, agent-report, roadmap, plan, README, CHANGELOG,
-activeContext, H4 `{GATE,VISION,budget.txt,capture.py,panels.py}`), state (`session-state.json`
-D-pf-284/R-pf-110/A-pf-134-135). No schema/dependency change; no push/tag/release mutation.
+Committed in `3785815` + `c0d4749`; only the new `docs/evidence/atlas-sim/GATE.txt` transcript is
+pending commit with this handoff. No schema/dependency change; no push/tag/release mutation.
 Hot state 6,875 B.
