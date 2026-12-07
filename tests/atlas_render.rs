@@ -8,7 +8,7 @@ use perfpal::reporter::{render_html, report_script};
 fn map_body(html: &str) -> &str {
     let start = html.find("<section id=\"map\">").expect("#map");
     // The story is a sibling immediately after `#map` (ADR-0014), so the map
-    // fragment ends there — not at the later Explorer section.
+    // fragment ends there — not at a later chart section.
     let end = html
         .find("<section id=\"atlas-story\"")
         .expect("#atlas-story after map");

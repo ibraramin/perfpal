@@ -20,7 +20,7 @@ use perfpal::ir::{IncludeCounts, LocCounts, ParseStatus, ResolverTier, Span};
 use perfpal::reporter::{
     ReportWidth, atlas_story, escape_html, render_atlas_q2_html, render_atlas_weight_html,
     render_findings_detail_html, render_html, render_html_with_story_at_width,
-    render_profile_queue_html, report_script,
+    render_profile_queue_html, render_sim_report_at_width, report_script,
 };
 use perfpal::schema::{
     ComponentEntry, ComponentMetrics, FileEntry, FindingEntry, FunctionStats, MetricsDocument,
@@ -231,6 +231,64 @@ fn hostile_path_and_message_are_fully_escaped() {
 }
 
 // ---------------------------------------------------------------------------
+// 2b. Hostile path/title on the shipped sim page's D2 answer strip
+// ---------------------------------------------------------------------------
+
+#[test]
+fn sim_answer_strip_escapes_hostile_document_data() {
+    let hostile_path = "a\"><img src=x onerror=alert(1)>.c";
+    let mut doc = base_doc();
+    doc.files = vec![file_entry(hostile_path, 10)];
+    doc.scan.file_count = 1;
+    let mut f = finding_at(
+        "PERF-C-STR-003",
+        Severity::Hot,
+        Confidence::High,
+        hostile_path,
+    );
+    f.title = "<script>alert('xss')</script>".to_string();
+    f.finding_id = format!("PERF-C-STR-003:{hostile_path}:7:9");
+    doc.findings = vec![f];
+
+    let story = atlas_story::build(&doc, None);
+    let html = render_sim_report_at_width(&doc, &story, ReportWidth::Auto);
+    let strip = html
+        .split("data-atlas-answer=\"sim\"")
+        .nth(1)
+        .expect("answer strip present");
+    let strip = &strip[..strip.find("</p>").expect("answer strip close")];
+    assert!(!strip.contains("<img"), "hostile path broke out as a tag");
+    assert!(!strip.contains("<script"), "script element breakout");
+    assert!(!strip.contains("<script>alert"), "script breakout");
+    assert!(
+        strip.contains("&lt;img src=x onerror=alert(1)&gt;"),
+        "hostile path is not escaped in the shipped answer strip"
+    );
+}
+
+// ---------------------------------------------------------------------------
+// 2c. Empty scan: the shipped answer strip falls back to the profile queue
+// ---------------------------------------------------------------------------
+
+#[test]
+fn sim_answer_strip_falls_back_without_ranked_actions() {
+    let mut doc = base_doc();
+    doc.findings.clear();
+    doc.stats.functions.clear();
+    let story = atlas_story::build(&doc, None);
+    let html = render_sim_report_at_width(&doc, &story, ReportWidth::Auto);
+    assert!(
+        html.contains("No function-granularity actions in this scan"),
+        "empty-scan fallback missing"
+    );
+    assert!(
+        html.contains("href=\"profile-queue.html\""),
+        "empty-scan fallback must link the profile queue"
+    );
+    assert!(html.contains("Static inference, profile to confirm."));
+}
+
+// ---------------------------------------------------------------------------
 // 3. Fixed enhancement script + LINKED (not inline) charts (slice 2)
 // ---------------------------------------------------------------------------
 
@@ -381,13 +439,15 @@ fn fixed_script_and_linked_chart_references() {
         .expect("metricsContentFingerprint string");
     assert_eq!(metrics_fingerprint.len(), 16);
     assert!(metrics_fingerprint.chars().all(|c| c.is_ascii_hexdigit()));
-    // Story placement: after #map, before #explorer.
+    // Story placement: after #map, before the component index (H4).
     let map = html.find("<section id=\"map\">").expect("#map");
     let story = html
         .find("<section id=\"atlas-story\" class=\"atlas-story\" data-atlas-block=\"story\"")
         .expect("#atlas-story");
-    let explorer = html.find("<section id=\"explorer\">").expect("#explorer");
-    assert!(map < story && story < explorer, "story placement wrong");
+    let components = html
+        .find("<section id=\"components\">")
+        .expect("#components");
+    assert!(map < story && story < components, "story placement wrong");
     // No libraries, no vendoring, no external references.
     assert!(!html.contains("http://"));
     assert!(!html.contains("https://"));
@@ -398,10 +458,12 @@ fn fixed_script_and_linked_chart_references() {
     assert!(!html.contains("onerror"));
     assert!(!html.contains("onload"));
     assert!(!html.contains("javascript:"));
-    // LINKED variant for chart stems: relative links, no inlined chart SVG.
+    // H4 removed the linked-figure Explorer section: no chart `<img>`/`<a>`
+    // pairs and no `figure.pz` enhancement hooks remain in the composition.
     // The one inline SVG is the ratified Atlas canvas (ADR-0009/0010).
-    assert!(html.contains("<img src=\"charts/include-graph.svg\""));
-    assert!(html.contains("<a href=\"charts/include-graph.svg\""));
+    assert!(!html.contains("<img src=\"charts/"));
+    assert!(!html.contains("<figure class=\"pz\""));
+    assert!(!html.contains("href=\"charts/include-graph.svg\""));
     assert_eq!(
         html.matches("<svg").count(),
         1,
@@ -411,13 +473,7 @@ fn fixed_script_and_linked_chart_references() {
     let inline = html.find("<svg").expect("inline canvas svg");
     let brief = html.find("id=\"atlas-brief\"").expect("atlas brief");
     assert!(canvas < inline && inline < brief);
-    // Pan/zoom figures carry the enhancement hook (buttons are added by the
-    // script at runtime, so no-JS output stays fully usable static).
-    assert!(html.contains("<figure class=\"pz\" data-chart=\"layer-workspace\">"));
-    assert!(html.contains("<figure class=\"pz\" data-chart=\"layer-file\">"));
-    assert!(html.contains("<figure class=\"pz\" data-chart=\"layer-entry\">"));
-    assert!(html.contains("<figure class=\"pz\" data-chart=\"layer-bands\">"));
-    // Component detail page linked by pinned filename.
+    // Emitted component detail pages stay linked from the #map links block.
     assert!(html.contains("charts/component-01-src.svg"));
     // Still offline/self-contained: no external references.
     assert!(!html.contains("http://"));
@@ -935,11 +991,11 @@ fn hostile_chart_stem_never_becomes_a_link() {
         "hostile stem content reached the emitted HTML"
     );
     assert!(!html.contains("onerror"), "event-handler breakout in HTML");
-    // Unknown stems must not become links at all.
+    // No emitted stem becomes a linked figure after H4 (the legacy Explorer
+    // section is gone); the allowlisted stem must not sneak back in either.
     assert!(!html.contains("charts/\"><img"));
-    // The allowlisted chart still links normally.
-    assert!(html.contains("<img src=\"charts/include-graph.svg\""));
-    assert!(html.contains("<a href=\"charts/include-graph.svg\""));
+    assert!(!html.contains("<img src=\"charts/"));
+    assert!(!html.contains("<a href=\"charts/include-graph.svg\""));
 }
 
 // ---------------------------------------------------------------------------
@@ -1264,7 +1320,8 @@ fn double_scan_report_html_byte_identical_unmasked() {
     let text = String::from_utf8(first).expect("report.html is UTF-8");
     // v0.5.1: the CLI report.html is the sim-only page — exactly the inline
     // story data block and the fixed story script. REPORT_SCRIPT (pan/zoom)
-    // belongs only to the full composition, which has a static map figure.
+    // is retained by the amended A12 contract in the full composition even
+    // though H4 removed its linked `figure.pz` targets.
     let blocks = scripts(&text);
     assert_eq!(
         blocks.len(),
@@ -1555,9 +1612,11 @@ fn all_content_present_without_javascript() {
     }
     let files = section(&html, "<section id=\"files\">", "</section>");
     assert_eq!(files.matches("<tr id=\"file-").count(), 2);
-    // Figures + captions render without JS.
-    assert!(html.contains("<figure class=\"pz\""));
-    assert!(html.contains("<figcaption>"));
+    // The static Atlas canvas and the story's JS-off narrative stay present
+    // without JavaScript (H4 removed the linked-figure Explorer section).
+    assert!(html.contains("id=\"atlas-canvas\""));
+    assert!(html.contains("<noscript>"));
+    assert!(html.contains("The interactive run story needs JavaScript."));
     // Grouped order (severity-rank → count-desc → rule_id-asc): the hot
     // ALLOC group folds first, then warn STR, then info LOOP — in both pages.
     for (page_section, name) in [(&report_findings, "report"), (&table, "detail")] {

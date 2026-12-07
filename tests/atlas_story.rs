@@ -52,9 +52,9 @@ fn report_carries_one_complete_story_embed() {
     );
     let story_start = html.find("<section id=\"atlas-story\"").expect("story");
     let story_end = html[story_start..]
-        .find("</section>\n<section id=\"explorer\"")
+        .find("</section>\n<section id=\"components\"")
         .map(|offset| story_start + offset)
-        .expect("story closes before #explorer");
+        .expect("story closes before #components");
     let story = &html[story_start..story_end];
 
     // Exactly three script elements overall; two inside the story section.

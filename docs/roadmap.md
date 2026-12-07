@@ -85,7 +85,7 @@ SmartScreen (reputation accrues over weeks), and macOS notarization needs $99/yr
 
 **Sequence — one session per step: H4 → H5 → V7 → launch.**
 
-### H4 — Atlas surface coherence + type scale (one session; redefined)
+### H4 — Atlas surface coherence + type scale (implemented 2026-12-08, D-pf-284)
 
 The old H4 scope ("move `#explorer` into `explorer.html`") is **superseded**; no `explorer.html` was
 ever emitted. Scope:
@@ -157,7 +157,7 @@ come last so the demo shows the final surface and ranking.
 | Languages supported | **C** + **Rust** + **Python** + **JavaScript** + **TypeScript/TSX** (`.c`/`.h`/`.rs`/`.py`/`.pyi`/`.js`/`.jsx`/`.mjs`/`.cjs`/`.ts`/`.mts`/`.cts`/`.tsx`; `.ipynb` and declaration-only `.d.*` excluded) |
 | Specs | `perfpal-core-spec` · `evidence-beta-spec` · `report-format` · `maintainer-map` · `atlas-{feature,layout,metrics,story}` · `map-*` · `divergence-study` · `merge-train` |
 | ADRs | `0001`–`0015` (parser · visualization · language order · cross-language deferral · evidence gate · shipping scope · python · map idiom · atlas core · animation · js-ts · story companion · branch reconciliation · in-report story · artifact consolidation) |
-| Plans | `evidence-beta` ✅ M1–M4 · `python-backend` ✅ · `js-ts` ✅ merged · `polish-report` H1–H3 ✅, **H4 redefined / H5 pending** · `map-build` I1–I5 (I5 open) · `map-intelligibility` successor |
+| Plans | `evidence-beta` ✅ M1–M4 · `python-backend` ✅ · `js-ts` ✅ merged · `polish-report` H1–H4 ✅ (H4 2026-12-08, D-pf-284), **H5 pending** · `map-build` I1–I5 (I5 open) · `map-intelligibility` successor |
 
 ## Milestone sequence
 

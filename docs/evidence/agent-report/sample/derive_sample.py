@@ -435,7 +435,7 @@ def md_report(env, doc):
         f"- resolver tier(s): {md_code(tiers)}",
         f"- functions with unknown trip counts: {dq['unknown_trip_functions']} — their cost estimate is incomplete",
         f"- component-level findings excluded from actions: {dq['component_findings_excluded']} "
-        "(see the human Explorer)",
+        "(see `report.md` §5, visual evidence)",
         f"- caps: top {dq['caps']['actions_detail']} actions and {profile_md_cap} profile rows here; "
         f"all actions + top {machine_cap} profile rows in `agent-actions.json`",
         "",

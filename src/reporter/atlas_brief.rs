@@ -598,7 +598,7 @@ pub fn render_noise(view: &AtlasView) -> String {
 }
 
 /// Render the restored `links` block last: the complete lists, the two
-/// standalone drill pages, the emitted component pages and the Explorer.
+/// standalone drill pages and the emitted component pages.
 #[must_use]
 pub fn render_links(view: &AtlasView, doc: &MetricsDocument, emitted_charts: &[String]) -> String {
     let components = component_pages(doc, emitted_charts);
@@ -640,7 +640,6 @@ pub fn render_links(view: &AtlasView, doc: &MetricsDocument, emitted_charts: &[S
         }
         out.push_str("</li>\n");
     }
-    out.push_str("<li><a href=\"#explorer\">Explorer</a> — legacy static chart stems</li>\n");
     out.push_str("</ul>\n</div>\n");
     out
 }
@@ -1426,9 +1425,9 @@ fn drill_page(title: &str, crumb: &str, body: &str) -> String {
 fn drill_page_css() -> String {
     format!(
         "*{{box-sizing:border-box}}\
-body{{margin:0;background:{paper};color:{ink};font-family:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;font-size:10px;line-height:1.45}}\
+body{{margin:0;background:{paper};color:{ink};font-family:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5}}\
 a{{color:{accent}}}\
-.atlas-breadcrumb{{padding:10px 16px;border-bottom:1px solid {rule};font-size:9px;font-weight:650;color:{muted}}}\
+.atlas-breadcrumb{{padding:10px max(16px,calc((100% - 72rem)/2 + 16px));border-bottom:1px solid {rule};font-size:13px;font-weight:650;color:{muted}}}\
 .atlas-breadcrumb a{{color:{ink};text-decoration:none}}\
 .atlas-breadcrumb a:hover{{text-decoration:underline}}\
 .atlas-drill-header{{max-width:72rem;margin:0 auto;padding:10px 16px 0}}\
@@ -1437,15 +1436,15 @@ a{{color:{accent}}}\
 .atlas-drill-page{{max-width:72rem;margin:0 auto;padding:12px 16px 28px}}\
 .atlas-drill{{border-top:1px solid {rule};padding:10px 0 4px}}\
 .atlas-drill h3{{font-size:14px;font-weight:800;margin:0 0 6px}}\
-.atlas-drill h4{{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:{muted};margin:12px 0 4px}}\
+.atlas-drill h4{{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:{muted};margin:12px 0 4px}}\
 .atlas-mono,.atlas-path,.atlas-drill code{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}}\
-.atlas-caption{{color:{muted};font-size:9px}}\
+.atlas-caption{{color:{muted};font-size:13px}}\
 .atlas-table-scroll{{overflow-x:auto;max-width:100%}}\
-.atlas-drill table{{border-collapse:collapse;width:100%;margin:6px 0;font-size:9px}}\
-.atlas-drill th,.atlas-drill td{{border:1px solid {rule};padding:3px 6px;text-align:left;vertical-align:top}}\
-.atlas-drill th{{background:{head};font-size:9px;font-weight:800}}\
+.atlas-drill table{{border-collapse:collapse;width:100%;margin:6px 0;font-size:13px;font-variant-numeric:tabular-nums}}\
+.atlas-drill th,.atlas-drill td{{border:1px solid {rule};padding:4px 8px;text-align:left;vertical-align:top}}\
+.atlas-drill th{{background:{head};font-size:13px;font-weight:800}}\
 .atlas-drill tbody tr:nth-child(even){{background:{zebra}}}\
-.atlas-drill p{{margin:4px 0}}\
+.atlas-drill p{{margin:8px 0}}\
 ",
         paper = PAPER,
         ink = INK,

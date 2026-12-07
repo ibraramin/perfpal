@@ -600,12 +600,11 @@ pub fn render_html(doc: &MetricsDocument, emitted_charts: &[String]) -> String {
 /// Contents: header, the Perfpal Atlas `#map` page (chrome + fluid full-width
 /// canvas + rail + four progressive charts, ADR-0009; the seven branch brief
 /// blocks are restored around main's rail and charts by plan `polish-report`
-/// H1), the always-on `#atlas-story` section, the Explorer chart links,
-/// component index (top-10 rank, prefix, metrics + detail-page links, with an
-/// honest `showing top … of M` note), file drill-down (top files by
-/// degree/cost + their top-10 finding_id lists linking into
-/// `findings-detail.html`), findings section (C-split: per-rule
-/// `<details><summary>` groups ONLY, each linking to the detail page
+/// H1), the always-on `#atlas-story` section, component index (top-10 rank,
+/// prefix, metrics + detail-page links, with an honest `showing top … of M`
+/// note), file drill-down (top files by degree/cost + their top-10 finding_id
+/// lists linking into `findings-detail.html`), findings section (C-split:
+/// per-rule `<details><summary>` groups ONLY, each linking to the detail page
 /// anchors — zero per-finding rows here). Drill-down anchors link
 /// component → file → finding via deterministic `id` anchors derived from
 /// `(rank, slug)`, file slugs, and sanitized finding ids (finding-row ids
@@ -625,11 +624,14 @@ pub fn render_html_with_story(
 /// metrics/story data, scripts, chart links, and every other artifact stay
 /// byte-identical across widths.
 ///
-/// This is the FULL audit composition (header → map → story → Explorer →
+/// This is the FULL audit composition (header → map → story →
 /// components/files/findings → heuristic reference). It is retained as the
 /// library entry point for the audit contract, the golden matrix and the
-/// later `polish-report` H4/H5 finalization. The v0.5.1 CLI emits the
+/// later `polish-report` H5 finalization. The v0.5.1 CLI emits the
 /// deliberately narrower [`render_sim_report_at_width`] page instead.
+/// `polish-report` H4 removed the legacy `#explorer` section from this
+/// composition: the static chart evidence lives in `report.md` §5, while
+/// every chart file stays on disk.
 #[must_use]
 pub fn render_html_with_story_at_width(
     doc: &MetricsDocument,
@@ -646,9 +648,8 @@ pub fn render_html_with_story_at_width(
     html_nav(&mut out);
     html_map(&mut out, doc, emitted_charts);
     // ADR-0014: the story is always present, immediately after `#map` and
-    // before `#explorer` (H4 moves Explorer out of the main flow later).
+    // before the component index (H4 removed the legacy `#explorer` section).
     out.push_str(&atlas_story_render::render_story_section(doc, story));
-    html_architecture(&mut out, doc, emitted_charts);
     html_components(&mut out, doc, emitted_charts);
     html_files(&mut out, doc, emitted_charts);
     html_findings(&mut out, doc);
@@ -666,12 +667,14 @@ pub fn render_html_with_story_at_width(
 /// Render the v0.5.1 main `report.html`: the Atlas sim, and only the Atlas sim.
 ///
 /// The previous page mixed a key-metrics strip, a static canvas, four charts,
-/// the story, the Explorer, three indexes and a heuristic table into one
-/// document. That composition is preserved verbatim in
+/// the story, the legacy chart section, three indexes and a heuristic table
+/// into one document. That composition is preserved verbatim in
 /// [`render_html_with_story_at_width`] (and the golden matrix); this function
 /// is the deliberately small public surface: a warm-paper shell, one line of
-/// provenance-free scan context, links to the remaining artifacts, and the
-/// always-on self-contained Atlas sim player.
+/// provenance-free scan context, the D2 answer strip (where to look first,
+/// explicitly static), the artifact nav (Atlas is the current page, not a
+/// self-link) and the always-on self-contained Atlas sim player. No action
+/// teaser block: the ranked actions live in `findings-detail.html`.
 ///
 /// The player is byte-identical to the one embedded by the full composition
 /// (same `STORY_SCRIPT`, same inline payload, same scoped stylesheet). There
@@ -686,13 +689,17 @@ pub fn render_sim_report_at_width(
     width: ReportWidth,
 ) -> String {
     let mut out = String::new();
-    let title = format!("Perfpal — Atlas sim · schema {}", doc.schema_version);
+    let title = format!("Perfpal Atlas — schema {}", doc.schema_version);
     let page_css = format!(
         ":root{{--report-max:{}}}\n\
          body{{max-width:min(100%,var(--report-max));box-sizing:border-box;margin:1.5rem auto;padding:0 clamp(1rem,calc(var(--report-max)*0.016),2.5rem)}}\n\
          header{{margin:0 0 1.25rem}}\n\
          nav{{margin:0 0 1.25rem}}\n\
          nav ul{{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;list-style:none;margin:0;padding:0}}\n\
+         nav .nav-current{{font-weight:800;color:var(--ink)}}\n\
+         .answer-strip{{margin:0 0 1.25rem;padding:.65rem .9rem;border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:.25rem;background:var(--card);font-size:1rem;line-height:1.45}}\n\
+         .answer-strip code{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9375rem}}\n\
+         .answer-caveat{{color:var(--muted)}}\n\
          footer{{margin:1.5rem 0 .5rem}}",
         width.css_max_width(),
     );
@@ -702,9 +709,10 @@ pub fn render_sim_report_at_width(
         &page_css,
         &format!(" data-report-width=\"{}\"", width.body_marker()),
     );
-    html_header(&mut out, doc, false, "Perfpal — Atlas sim");
+    html_header(&mut out, doc, false, "Perfpal Atlas");
     out.push_str(
-        "<nav>\n<ul>\n\
+        "<nav aria-label=\"Artifacts\">\n<ul>\n\
+         <li><span class=\"nav-current\" aria-current=\"page\">Atlas</span></li>\n\
          <li><a href=\"report.md\">Full report</a></li>\n\
          <li><a href=\"findings-detail.html\">Findings detail</a></li>\n\
          <li><a href=\"atlas-weight.html\">Weight drill</a></li>\n\
@@ -714,6 +722,7 @@ pub fn render_sim_report_at_width(
          <li><a href=\"metrics.json\">metrics.json</a></li>\n\
          </ul>\n</nav>\n",
     );
+    out.push_str(&sim_answer_strip(doc));
     out.push_str(&atlas_story_render::render_story_section(doc, story));
     out.push_str(
         "<footer>\n<p>Generated offline — no network access; the player runs locally on inline data.\n\
@@ -724,6 +733,33 @@ pub fn render_sim_report_at_width(
         out.pop();
     }
     out.push('\n');
+    out
+}
+
+/// D2 one-line answer strip for the shipped Atlas page: the single first
+/// ranked action (where to look first) plus the explicit static-inference
+/// caveat. Reuses the shipped KV1 order and the detail-page anchors; pure
+/// function of `doc`, no Atlas view build, no clock.
+fn sim_answer_strip(doc: &MetricsDocument) -> String {
+    let mut out = String::new();
+    out.push_str("<p class=\"answer-strip\" data-atlas-answer=\"sim\">");
+    if let Some(action) = atlas_brief::start_actions(doc).first() {
+        out.push_str(&format!(
+            "Open first: <a href=\"{href}\"><code>{location}</code></a> — {rule} ({severity}). \
+             <span class=\"answer-caveat\">Static inference, profile to confirm.</span>",
+            href = escape_html(&action.href),
+            location = escape_html(&action.location),
+            rule = escape_html(&action.rule),
+            severity = escape_html(&action.severity_confidence),
+        ));
+    } else {
+        out.push_str(
+            "No function-granularity actions in this scan — start from the \
+             <a href=\"profile-queue.html\">profile queue</a>. \
+             <span class=\"answer-caveat\">Static inference, profile to confirm.</span>",
+        );
+    }
+    out.push_str("</p>\n");
     out
 }
 
@@ -1081,9 +1117,14 @@ fn render_executive_summary(out: &mut String, doc: &MetricsDocument) {
             doc.findings.len(),
         ));
         out.push_str(&format!(
-            "{} demoted · {} in Explorer.\n\n",
+            "{} demoted · {} {} not ranked.\n\n",
             views::plural(kv1.nonprod_file_count, "non-production file"),
-            views::plural(kv1.component_findings, "component-level finding"),
+            kv1.component_findings,
+            views::plural_word(
+                kv1.component_findings,
+                "component-level finding",
+                "component-level findings"
+            ),
         ));
     }
 
@@ -1216,6 +1257,30 @@ fn render_provenance_section(out: &mut String, doc: &MetricsDocument) {
              (`error_node_overlap`) and confidence-capped — never silently dropped.\n",
         );
     }
+
+    // Coverage disclosure (H4): the same counts the Atlas coverage view
+    // derives (`source_paths` = files with extracted functions), rendered as
+    // table rows so a reader cannot miss what the charts do not cover.
+    let files_without_functions = doc.files.iter().filter(|f| f.function_count == 0).count();
+    let partial_parse_files = doc
+        .files
+        .iter()
+        .filter(|f| {
+            f.function_count > 0
+                && matches!(
+                    f.parse_health.status,
+                    crate::ir::ParseStatus::Partial | crate::ir::ParseStatus::Failed
+                )
+        })
+        .count();
+    out.push_str("\n### Coverage disclosure\n\n");
+    out.push_str("| coverage | files |\n|---|---:|\n");
+    out.push_str(&format!(
+        "| files without functions | {files_without_functions} |\n",
+    ));
+    out.push_str(&format!(
+        "| partially parsed source files | {partial_parse_files} |\n",
+    ));
     out.push('\n');
 }
 
@@ -1346,7 +1411,11 @@ fn render_findings(out: &mut String, doc: &MetricsDocument) {
 }
 
 fn render_architecture(out: &mut String, doc: &MetricsDocument, emitted_charts: &[String]) {
-    out.push_str("## 5. Explorer\n");
+    out.push_str("## 5. Visual evidence (static charts)\n");
+    out.push_str(
+        "Static charts of the same `metrics.json` source — open any figure at full size; \
+         each stays a pure function of the scan.\n\n",
+    );
     // Emitted stems (`.svg`-suffixed or bare — both forms accepted, mirroring
     // the pipe contract in `crate::cli`); per-component detail pages are
     // indexed under the component table below, not in the overview link list.
@@ -1489,11 +1558,10 @@ fn render_architecture(out: &mut String, doc: &MetricsDocument, emitted_charts: 
 
     out.push_str(&dependency_paragraph(&doc.scan.languages, escape_md));
     out.push_str(
-        "Coupling heat blends edge counts with per-function cost \
-         (cost = cyclomatic + cognitive + 2·max_loop_depth + 3·alloc_site_count \
-         + call fanout/fanin/depth, +2 if recursive, +1 each for error_path / \
-         alloc_family; each edge weighs 1 + mean endpoint cost normalized by \
-         the scan maximum) — charts remain pure functions of metrics.json.\n",
+        "Coupling heat weighs each edge at 1 + mean endpoint cost ÷ scan max, with \
+         function cost = cyclomatic + cognitive + 2·loop_depth + 3·alloc_sites + call \
+         fanout/fanin/depth (+2 recursive, +1 per error_path/alloc_family) — charts \
+         remain pure functions of metrics.json.\n",
     );
     out.push_str(
         "Machine-readable graph: [graph.dot](charts/graph.dot) — deterministic \
@@ -1596,8 +1664,6 @@ const FINDINGS_TABLE_CSS: &str = "\
 /// Report-only page CSS (findings table sizing comes from
 /// [`FINDINGS_TABLE_CSS`]).
 const REPORT_PAGE_CSS: &str = "\
-figure img{display:block;margin:0 auto}\n\
-figure.pz img{max-width:100%;touch-action:none}\n\
 #findings summary{cursor:pointer;list-style:none}\n\
 #findings summary::-webkit-details-marker{display:none}\n\
 #findings summary::before{content:\"▸\";display:inline-block;margin-right:.35em}\n\
@@ -1685,7 +1751,6 @@ fn html_nav(out: &mut String) {
     out.push_str(
         "<nav>\n<ul>\n\
          <li><a href=\"#map\">Atlas</a></li>\n\
-         <li><a href=\"#explorer\">Explorer</a></li>\n\
          <li><a href=\"#components\">Components</a></li>\n\
          <li><a href=\"#files\">Files</a></li>\n\
          <li><a href=\"#findings\">Findings</a></li>\n\
@@ -1744,135 +1809,6 @@ pub fn report_script() -> &'static str {
     REPORT_SCRIPT
 }
 
-/// Known overview chart stems (ADR-0002 chart-set-v1 + Option A slice 2
-/// layers). Overview links are allowlisted to this set: an emitted stem that
-/// is neither a known overview nor in the exact per-component detail registry
-/// is NEVER turned into an `<a href>`/`<img src>` link (unknown stems must
-/// not become links — a hostile `emitted_charts` entry cannot break out of
-/// an attribute it never enters). Every stem that DOES link is still passed
-/// through [`escape_html`] at the interpolation site.
-const KNOWN_OVERVIEW_STEMS: &[&str] = &[
-    "include-graph",
-    "component-coupling",
-    "hot-components",
-    "layer-workspace",
-    "layer-file",
-    "layer-entry",
-    "layer-bands",
-    "layer-findings",
-];
-
-/// Split `emitted_charts` into overview stems (emission order, linked as
-/// figures) versus per-component detail stems (exact registry, like §5).
-/// Returns `(overviews, details)`; both derived from document content +
-/// emission order only.
-///
-/// Allowlist gate (FIX 2): overviews keep ONLY [`KNOWN_OVERVIEW_STEMS`]
-/// entries — unknown stems (including hostile `"><img …>` payloads) are
-/// dropped before they can reach any `href`/`src` interpolation. Detail
-/// stems still route by the exact registry.
-fn html_chart_split(
-    doc: &MetricsDocument,
-    emitted_charts: &[String],
-) -> (Vec<String>, Vec<String>) {
-    let detail_stems: BTreeSet<String> = doc
-        .components
-        .iter()
-        .flatten()
-        .map(|c| {
-            let filename = crate::charts::component::component_filename(c.rank, &c.path_prefix);
-            filename
-                .strip_suffix(".svg")
-                .unwrap_or(&filename)
-                .to_string()
-        })
-        .collect();
-    let mut overviews: Vec<String> = Vec::new();
-    let mut details: Vec<String> = Vec::new();
-    for name in emitted_charts {
-        let stem = name.strip_suffix(".svg").unwrap_or(name).to_string();
-        if detail_stems.contains(&stem) {
-            if !details.iter().any(|s| s == &stem) {
-                details.push(stem);
-            }
-        } else if KNOWN_OVERVIEW_STEMS.contains(&stem.as_str())
-            && !overviews.iter().any(|s| s == &stem)
-        {
-            overviews.push(stem);
-        }
-    }
-    (overviews, details)
-}
-
-/// Explorer section: the §5 chart links mirrored as LINKED figures
-/// (`<a href>` + `<img src>`, relative, offline) plus the standing caveat
-/// notes (static text) and the DOT export link.
-fn html_architecture(out: &mut String, doc: &MetricsDocument, emitted_charts: &[String]) {
-    out.push_str("<section id=\"explorer\">\n<h2>Explorer</h2>\n");
-    let (overviews, details) = html_chart_split(doc, emitted_charts);
-    if overviews.is_empty() && details.is_empty() {
-        out.push_str("<p>No charts were emitted for this scan.</p>\n");
-    } else {
-        for stem in &overviews {
-            // Stems reaching this point are allowlisted (known overviews)
-            // yet still escaped at the interpolation site — belt and
-            // suspenders. Captions are reporter-owned static text, except the
-            // include-graph arm which reflects the scanned languages.
-            let caption = chart_caption(stem, &doc.scan.languages);
-            push_chart_figure(out, stem, &caption);
-        }
-        if !details.is_empty() {
-            out.push_str("<p>Component detail pages (one per component below):</p>\n<ul>\n");
-            for stem in &details {
-                // Registry-derived (charts-owned filenames), escaped anyway.
-                let safe_stem = escape_html(stem);
-                out.push_str(&format!(
-                    "<li><a href=\"charts/{stem}.svg\">{caption}</a></li>\n",
-                    stem = safe_stem,
-                    caption = escape_html(&detail_caption()),
-                ));
-            }
-            out.push_str("</ul>\n");
-        }
-    }
-    // Known-language fragments are pinned static text (safe verbatim in
-    // HTML); unknown language names are escaped inside `dependency_clause`.
-    out.push_str(&format!(
-        "<p>{}</p>\n",
-        dependency_paragraph(&doc.scan.languages, escape_html)
-    ));
-    out.push_str(
-        "<p>Machine-readable graph: <a href=\"charts/graph.dot\">graph.dot</a> — deterministic \
-         DOT export of the include/call/component graphs (same source data as \
-         the figures above).</p>\n",
-    );
-    if semantic_tier_active(doc) {
-        out.push_str(
-            "<p>Semantic resolver tier active for C — resolved cross-file call \
-             edges are MEDIUM confidence; name-based edges the semantic tier \
-             could not resolve remain LOW (ADR-0001).</p>\n",
-        );
-    } else {
-        out.push_str(
-            "<p>Standing caveat: cross-file call edges are LOW confidence until a \
-             semantic resolver tier exists (ADR-0001).</p>\n",
-        );
-    }
-    out.push_str("</section>\n");
-}
-
-/// Shared linked-chart figure (used by the Explorer section): one
-/// `figure.pz` hooking the fixed pan/zoom enhancement,
-/// a relative `<a href>`/`<img src>` pair, and an escaped caption.
-fn push_chart_figure(out: &mut String, stem: &str, caption: &str) {
-    let safe_stem = escape_html(stem);
-    out.push_str(&format!(
-        "<figure class=\"pz\" data-chart=\"{stem}\">\n<a href=\"charts/{stem}.svg\"><img src=\"charts/{stem}.svg\" alt=\"{caption}\"></a>\n<figcaption>{caption}</figcaption>\n</figure>\n",
-        stem = safe_stem,
-        caption = escape_html(caption),
-    ));
-}
-
 /// `#map` — the Perfpal Atlas page (ADR-0009; `map-intelligibility` A8
 /// amended by plan `polish-report` H1).
 ///
@@ -1906,6 +1842,17 @@ fn html_map(out: &mut String, doc: &MetricsDocument, emitted_charts: &[String]) 
     out.push_str(&atlas_brief::render_noise(&view));
     out.push_str(&atlas_brief::render_links(&view, doc, emitted_charts));
     out.push_str("</section>\n");
+    // H4: the former Explorer section carried the resolver-tier standing
+    // caveat. It stays on the Atlas page (one line, tier-aware) so the
+    // structural-edge honesty claim survives the Explorer removal.
+    out.push_str(&format!(
+        "<p class=\"atlas-caveat\" data-atlas-caveat=\"resolver\">{}</p>\n",
+        escape_html(if semantic_tier_active(doc) {
+            "Semantic resolver tier active for C — resolved cross-file call edges are MEDIUM confidence; name-based edges the semantic tier could not resolve remain LOW (ADR-0001)."
+        } else {
+            "Standing caveat: cross-file call edges are LOW confidence until a semantic resolver tier exists (ADR-0001)."
+        }),
+    ));
     // JS-off static fallback: the reveal animations start columns at
     // `opacity:0` with a 1.2s+ delay (`atlas-column-reveal ... both`), so a
     // scripting-disabled browser would show an empty scaffold until the
@@ -2247,7 +2194,6 @@ fn html_detail_findings(out: &mut String, doc: &MetricsDocument) {
 /// width (the report page is fluid and may be pinned by `--report-width`,
 /// while this page and the profile-queue page stay dense at 72rem).
 const DETAIL_PAGE_CSS: &str = "\
-figure.pz img{max-width:none;touch-action:none}\n\
 #findings summary{cursor:pointer;list-style:none}\n\
 #findings summary::-webkit-details-marker{display:none}\n\
 #findings summary::before{content:\"▸\";display:inline-block;margin-right:.35em}\n\
@@ -2388,16 +2334,14 @@ fn html_appendix_a(out: &mut String, doc: &MetricsDocument) {
 
 fn html_footer(out: &mut String, with_script: bool) {
     out.push_str("<footer>\n<p>Generated offline — no network access.");
-    if with_script {
-        out.push_str(" Interactive enhancements (pan/zoom) run locally with no network.");
-    }
     out.push_str(
         " Where this page and `metrics.json` ever disagree, `metrics.json` wins.</p>\n</footer>\n",
     );
     // Slice-2 enhancement script: fixed source (REPORT_SCRIPT), exactly one
     // block, bound via addEventListener only. Content is static text — no
-    // document data is interpolated into the script. Only report.html carries
-    // it now (dead findings-filter UI was removed with the C-split); detail,
+    // document data is interpolated into the script. It is retained for the
+    // amended A12 contract (three elements in the full composition) even
+    // though H4 removed the linked `figure.pz` figures it enhances; detail,
     // profile-queue, and drill pages are script-free.
     if with_script {
         out.push_str("<script>\n");

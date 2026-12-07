@@ -75,7 +75,9 @@ fn rail_sits_between_canvas_and_brief_in_every_state() {
             "{name}: exactly one rail"
         );
         let map_start = html.find("<section id=\"map\">").expect("#map");
-        let map_end = html.find("<section id=\"explorer\">").expect("#explorer");
+        let map_end = html
+            .find("<section id=\"atlas-story\"")
+            .expect("#atlas-story after map");
         assert!(
             map_start < html.find("<aside id=\"atlas-rail\"").expect("rail")
                 && html.find("<aside id=\"atlas-rail\"").expect("rail") < map_end,

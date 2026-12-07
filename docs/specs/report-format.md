@@ -8,7 +8,7 @@ Scope: feature
 **Owns:** the contract for every human/agent-facing artifact Perfpal emits into `perfpal-report/` —
 roles, rank keys, formatting, Atlas composition, display scaling, and the in-report Atlas story
 (ADR-0014).
-**Does not own:** the metrics schema (`docs/schema/metrics.schema.v1.8.json`), the analyzer, or the
+**Does not own:** the metrics schema (`docs/schema/metrics.schema.v1.9.json`), the analyzer, or the
 standalone prototype player in `sim/` (evidence/reference only).
 
 ## 1. Principles
@@ -35,10 +35,10 @@ and `docs/evidence/polish-report/H3/ARTIFACTS.md` are the executable mirror of t
 
 | Artifact | Audience | Consumer | Action | Unique role | Cap | Canonical |
 |---|---|---|---|---|---|---|
-| `metrics.json` | tools / LLM / downstream | downstream tools / LLM planners | parse and validate; treat as the source of truth | canonical scan record (schema 1.8) | none | **yes** |
-| `metrics.schema.v1.8.json` | tooling | JSON-schema validators | validate `metrics.json` offline without the repo | bundled schema mirror, discovered by `schema_version` → filename | n/a | mirror |
+| `metrics.json` | tools / LLM / downstream | downstream tools / LLM planners | parse and validate; treat as the source of truth | canonical scan record (schema 1.9) | none | **yes** |
+| `metrics.schema.v1.9.json` | tooling | JSON-schema validators | validate `metrics.json` offline without the repo | bundled schema mirror, discovered by `schema_version` → filename | n/a | mirror |
 | `report.md` | human | terminal / Markdown reader | read the narrative and follow links to the detail | bounded narrative + Atlas summary; no full findings appendix | summary caps named | no |
-| `report.html` | human | browser | browse the Atlas map; pan/zoom the legacy figures; follow drills | designed Atlas-first page + always-on story | summary caps named | no |
+| `report.html` | human | browser | read the shipped answer strip + the always-on story; open the drills (the full Atlas map is the library/audit composition) | designed Atlas-first page + always-on story | summary caps named | no |
 | `findings-detail.html` | human | browser, opened from `report.md` §4 / `#ranked-actions` | read the complete ranked list and every finding row (static; no filter) | canonical complete human detail | none | human detail |
 | `profile-queue.md` | human | terminal / diffing | read or diff the complete KV3 list | complete KV3 function list (Markdown) | none | KV3 detail (md) |
 | `profile-queue.html` | human | browser | scan the complete KV3 list | complete KV3 function list (HTML) | none | KV3 detail (html) |
@@ -60,7 +60,7 @@ Rules:
   canonical complete human detail; the fixed artifact set is **9 files** (output-contract §2).
 - The schema copy is **kept** (decided H3): contractually required — an offline consumer validates
   `metrics.json` without the Perfpal repo, and discovery maps `schema_version` to the filename
-  (`"1.8"` ⇒ `metrics.schema.v1.8.json`).
+  (`"1.9"` ⇒ `metrics.schema.v1.9.json`).
 - The 25-action / 25-profile caps are unchanged (ratified D1, `docs/specs/agent-report.md:27`); every
   capped view prints `N of M` and names the cap in `data_quality.caps`. `agent-actions.json` remains
   the complete machine contract.
@@ -145,9 +145,12 @@ Answer-first order, top to bottom:
 6. Footer: noise/confidence detail restored (`files_without_functions`, `partial_parse_files`, plus
    the existing seven phrases), caveats.
 
-`#explorer` is **removed from the report's main flow**. The eight legacy chart stems move to a
-separate `explorer.html` (breadcrumb back to `report.html#map`), linked once from the footer or the
-coverage line. No chart is deleted from `charts/`.
+**H4 (2026-12-08): the legacy `#explorer` section is removed from `report.html`.** No
+`explorer.html` is emitted — that draft requirement is retired. The eight chart stems stay on disk
+and remain linked from `report.md` §5 ("Visual evidence (static charts)") with the component
+ranking table, the component detail pages and `graph.dot`; the answer-first Atlas page stays the
+first-page answer. The full-composition order is therefore header → `#map` → `#atlas-story` →
+components → files → findings → Appendix A.
 
 **Branch parity (binding).** The pre-merge `feat/atlas-sim` report (schema 1.7) exposed seven
 `data-atlas-block` surfaces — `answer`, `actions`, `weight`, `blast`, `cards`, `noise`, `links` —
@@ -174,8 +177,9 @@ exactly three elements: the unchanged fixed `REPORT_SCRIPT`, one fixed `STORY_SC
 inline `<script type="application/json">` data block. The player is self-contained (no fetch/HTTP,
 no eval/`Function`, no `setTimeout`/`setInterval`, no randomness, no `innerHTML`), scoped under `#atlas-story`, starts at
 the final frame under reduced motion, prints the final frame, and works from `file://`. The JS-off
-fallback is the complete static Atlas canvas (canonical final frame) plus a `<noscript>` beat
-narrative and drill links — no second SVG, no raster. The story payload is projected once in Rust
+fallback is scoped by composition: the full/audit page keeps the complete static Atlas canvas
+(canonical final frame) plus a `<noscript>` beat narrative and drill links; the shipped sim-only
+page falls back to the narrative plus drill links (no static canvas, no second SVG, no raster). The story payload is projected once in Rust
 from the typed document/Atlas blocks; `sim/` remains the evidence prototype. `--story` no longer
 gates the page; it only emits `atlas-layout.json` and must leave every shared artifact byte-identical.
 F6 is redefined as flag purity (F6a), double-render identity (F6b) and inline-data integrity (F6c).
@@ -195,9 +199,10 @@ Atlas canvas stays `width:100%` with the preserved `868`-wide viewBox; the four 
 fill their grid; and the map/story chrome uses a `clamp()` type ramp anchored so **1440 px renders
 the H1 sizes** and **3072 px caps at 1.5×**. The always-on Atlas story is full-width too: `.page`,
 `.story-head` and `.canvas-shell` follow the page width, and the story canvas keeps its
-`1400/718` aspect ratio. Linked SVG figures (the legacy Explorer stems) scale down with
-`max-width:100%` but are **not upscaled past their intrinsic width** and are centred — upscaling
-them would turn the page into a multi-thousand-pixel vertical stretch without adding information.
+`1400/718` aspect ratio. There are no linked SVG figures inside `report.html` after H4: the eight chart stems are linked
+from `report.md` §5 as static evidence and are **not upscaled past their intrinsic width** in a
+viewer — upscaling them would turn the page into a multi-thousand-pixel vertical stretch without
+adding information.
 
 **Optional fixed width.** `--report-width <auto|1280|1440|1920|2560|3072>` (default `auto`) is a
 public, layout-only render hint. It changes only `report.html` CSS: the `--report-max` design width
@@ -210,6 +215,18 @@ setting and never detects the scanning machine's display.
 possibly on another machine; baking the scanning display's resolution would be wrong more often
 than right. A future "match my display" convenience would be an explicit separate decision.
 
+**Type scale (H4, shipped).** One contract: body 16 px, UI/table text floor 13 px, SVG label
+floor 12 px at the figure's design scale, tabular numerics on every numeric table, and one shared
+table/spacing block. It applies to `atlas-weight.html`, `atlas-q2.html`, `findings-detail.html`,
+`profile-queue.html`, the shared shell (so the full composition inherits it) and the in-report
+story chrome (kickers, transport, key strip, legend, narration, footer). The fixed-scale Atlas
+hero canvas and the story stage keep their H2-approved viewBox unit scale — enlarging those user
+units would break the node layout that the artboard was designed around. The standalone chart-set
+SVGs (`charts/*.svg`) are also a documented exception: they keep chart-set-v1 metrics (11 px user
+units at intrinsic size), because they are linked audit figures rather than report-family UI and
+re-scaling their labels would re-open the ratified chart-set layout. The 12 px floor is the design
+target for report-family SVG labels added or edited by H4.
+
 **High-DPI.** All output is vector; charts and the canvas stay DPR-independent (no rasterization,
 no `image-rendering` hacks). Acceptance runs at DPR 1 and 2.
 
@@ -217,9 +234,10 @@ no `image-rendering` hacks). Acceptance runs at DPR 1 and 2.
 line must end above the fold at every supported width (measured bottom: 427 px at 1280/1440, 428 at 1920,
 424 at 2560, 436 at 3072). The document-height budget is re-baselined with evidence on the hyperfine fixture:
 16,927 px at 1440 and 21,241 px at 3072 (H1: 18,747 / 20,646); the story section is 1,029 px at
-1440 and 1,875 px at 3072 (full-width canvas). The 1440 height is lower than H1 because the
-legacy Explorer pan/zoom figures now downscale to their figure (no internal overflow); the 3072
-growth is the full-width story canvas. Wider layouts grow with content, not by stretching legacy
+1440 and 1,875 px at 3072 (H2; H4's type floor measures 1,273 px at 1440 and 1,974 px at 3072). The 1440 height was lower than H1 because the
+legacy Explorer pan/zoom figures downscaled to their figure; H4 removes those figures from the
+page entirely, so the measured heights above are the H2 baseline and H5 re-baselines the final
+numbers. The 3072 growth is the full-width story canvas. Wider layouts grow with content, not by stretching legacy
 figures; cJSON and the 3k fixture are recorded in
 `docs/evidence/polish-report/H2/PAGE-HEIGHT.md`.
 
@@ -230,11 +248,14 @@ the story boots to the final summary beat, and the JS-off fallback keeps every s
 
 ## 7. Invariants (must not break)
 
-- Schema stays 1.8 unless a deliberate contract change is approved (prefer none).
-- A12 as amended (ADR-0014): exactly three script elements in `report.html` — the unchanged fixed
-  `REPORT_SCRIPT`, the fixed `STORY_SCRIPT`, and one inline `application/json` data block; no
-  fetch/HTTP, no eval/`Function`, no `setTimeout`/`setInterval`, no randomness; story data inline; JS-disabled static
-  fallback (canonical canvas + `<noscript>` narrative); `--story` changes no shared artifact.
+- Schema stays 1.9 unless a deliberate contract change is approved (prefer none).
+- A12 as amended (ADR-0014), scoped by composition: the **shipped sim-only** `report.html` carries
+  exactly two script elements — the fixed `STORY_SCRIPT` and one inline `application/json` data
+  block; the **library/audit full composition** carries exactly three — those two plus the unchanged
+  fixed `REPORT_SCRIPT`. No fetch/HTTP, no eval/`Function`, no `setTimeout`/`setInterval`, no
+  randomness; story data inline; JS-disabled fallback scoped by composition (full composition:
+  canonical static canvas + `<noscript>` narrative; shipped page: `<noscript>` narrative + drill
+  links); `--story` changes no shared artifact.
 - No network/external assets; no telemetry.
 - Byte-determinism: repeated runs are byte-identical on deterministic surfaces.
 - Output-contract §2 layout: fixed filenames; any removal/merge is an explicit contract change with
@@ -247,10 +268,11 @@ the story boots to the final summary beat, and the JS-off fallback keeps every s
    per content class/format; no two artifacts carry the same complete list; every cap is printed and
    named in `data_quality.caps`; every link consumer resolves to an emitted artifact.
 2. Style contract (`tests/style_contract.rs`): heading order per artifact (including the drill
-   `<h1>`/`<h2>` scale and the 10px drill-body exception), hostile-input escaping, and the
-   table/link/empty-state contract (including the empty-scan `#ranked-actions` stub).
+   `<h1>`/`<h2>` scale and the shared 16 px body / 13 px UI type contract), hostile-input escaping,
+   and the table/link/empty-state contract (including the empty-scan `#ranked-actions` stub).
 3. Atlas composition: answer line → map → ranked actions → components/files/findings order asserted;
-   `#explorer` absent from `report.html`; `explorer.html` exists and links back.
+   `#explorer` absent from `report.html`; no `explorer.html` is emitted; the eight chart stems stay
+   on disk and are linked from `report.md` §5.
 4. Resolution: render at the five widths above; assert no horizontal overflow at 1280, canvas fills
    its container, and the page is usable with JS disabled.
 5. Determinism: existing byte-determinism suite green; no `preserve_order`.

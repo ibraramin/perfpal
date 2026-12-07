@@ -590,28 +590,30 @@ fn report_breadcrumb_and_map_drill_path_resolve() {
         !crumb_line.contains("#architecture") && !crumb_line.contains("Workspace"),
         "breadcrumb must not claim #architecture is the workspace section: {crumb_line}"
     );
-    // The Atlas has its own nav entry (first), then the Explorer tier.
+    // The Atlas has its own nav entry (first); H4 removed the Explorer tier.
     let nav_atlas = html
         .find("<li><a href=\"#map\">Atlas</a></li>")
         .expect("Atlas nav item");
-    let nav_explorer = html
-        .find("<li><a href=\"#explorer\">Explorer</a></li>")
-        .expect("Explorer nav item");
-    assert!(nav_atlas < nav_explorer, "Atlas must precede Explorer");
-    assert!(html.contains("<li><a href=\"#explorer\">Explorer</a></li>"));
+    let nav_components = html
+        .find("<li><a href=\"#components\">Components</a></li>")
+        .expect("Components nav item");
+    assert!(nav_atlas < nav_components, "Atlas must precede Components");
+    assert!(!html.contains("href=\"#explorer\""), "H4 removed #explorer");
     assert!(!html.contains("<li><a href=\"#architecture\">Architecture</a></li>"));
     assert!(html.contains("<a href=\"findings-detail.html\">Findings detail</a>"));
 
-    // Nav → #map → #atlas-story → #explorer, exactly one #map.
+    // Nav → #map → #atlas-story → components, exactly one #map.
     let nav = html.find("</nav>").expect("nav close");
     let map = html.find("<section id=\"map\">").expect("#map");
     let story = html
         .find("<section id=\"atlas-story\"")
         .expect("#atlas-story");
-    let explorer = html.find("<section id=\"explorer\">").expect("#explorer");
+    let components = html
+        .find("<section id=\"components\">")
+        .expect("#components");
     assert!(
-        nav < map && map < story && story < explorer,
-        "map/story/explorer section order wrong"
+        nav < map && map < story && story < components,
+        "map/story/components section order wrong"
     );
     assert_eq!(html.matches("<section id=\"map\">").count(), 1);
     assert_eq!(
@@ -655,18 +657,16 @@ fn report_breadcrumb_and_map_drill_path_resolve() {
     assert!(!map_body.contains("data-chart=\"layer-workspace\""));
     assert!(!map_body.contains(FINDING_LEGEND));
 
-    // The eight stems render under Explorer, including the workspace figure
-    // and every emitted component detail page.
-    let explorer_section = html
-        .split("<section id=\"explorer\">")
-        .nth(1)
-        .expect("#explorer body")
-        .split("</section>")
-        .next()
-        .expect("#explorer close");
+    // H4 removed the linked-figure Explorer section: no `figure.pz` / chart
+    // stems render inside report.html; the component index still carries its
+    // honest cap note and the component detail pages stay linked from #map.
     assert!(
-        explorer_section.contains("<figure class=\"pz\" data-chart=\"layer-workspace\">"),
-        "workspace figure missing from #explorer"
+        !html.contains("<section id=\"explorer\">"),
+        "#explorer removed"
+    );
+    assert!(
+        !html.contains("data-chart=\"layer-"),
+        "no linked chart figures"
     );
     let components_section = html
         .split("<section id=\"components\">")
@@ -680,11 +680,24 @@ fn report_breadcrumb_and_map_drill_path_resolve() {
         "honest component-index cap note missing"
     );
     for name in &names {
-        if name.starts_with("component-") && name != "component-coupling.svg" {
-            assert!(
-                explorer_section.contains(&format!("charts/{name}")),
-                "#explorer must link emitted component page {name}"
-            );
+        if let Some(rest) = name
+            .strip_prefix("component-")
+            .and_then(|rest| rest.strip_suffix(".svg"))
+            && name != "component-coupling.svg"
+        {
+            let rank: usize = rest
+                .split('-')
+                .next()
+                .and_then(|rank| rank.parse().ok())
+                .expect("component page rank");
+            // The component index shows the top 10; deeper pages stay on
+            // disk but are outside the bounded human composition.
+            if rank <= 10 {
+                assert!(
+                    html.contains(&format!("charts/{name}")),
+                    "top-10 component detail page {name} must stay linked from #map"
+                );
+            }
         }
     }
 

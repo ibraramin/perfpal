@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>Perfpal — Atlas sim · schema 1.9</title>
+<title>Perfpal Atlas — schema 1.9</title>
 <style>
 :root{--paper:#f4f1ea;--ink:#202b35;--muted:#6f6a61;--rule:#d6d0c4;--card:#fffdf8;--accent:#7c2d12;--head:#ece8df;--zebra:#fbf9f4}
+:root{--font-body:16px;--font-ui-floor:13px}
+body{font-size:var(--font-body);line-height:1.5}
+table{font-variant-numeric:tabular-nums}
 *{box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;margin:0}
 h1,h2,h3,h4{margin:1rem 0 .5rem;line-height:1.25}
 h1{font-size:1.6rem;font-weight:800}
 h2{font-size:1.15rem;font-weight:800;padding-top:.75rem;border-top:1px solid var(--rule)}
@@ -33,6 +36,10 @@ body{max-width:min(100%,var(--report-max));box-sizing:border-box;margin:1.5rem a
 header{margin:0 0 1.25rem}
 nav{margin:0 0 1.25rem}
 nav ul{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;list-style:none;margin:0;padding:0}
+nav .nav-current{font-weight:800;color:var(--ink)}
+.answer-strip{margin:0 0 1.25rem;padding:.65rem .9rem;border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:.25rem;background:var(--card);font-size:1rem;line-height:1.45}
+.answer-strip code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9375rem}
+.answer-caveat{color:var(--muted)}
 footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
 .kv h3{margin:.25rem 0 .35rem;font-size:1.05rem}
 .kv-action{margin:.15rem 0 .75rem;color:#444}
@@ -45,15 +52,15 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
 .kv-loc:hover{text-decoration:underline}
 .kv-title{font-weight:600}
 .kv-key{margin:.1rem 0 .6rem;color:#333;font-size:.85rem}
-.kv-note{margin-left:.4rem;font-size:.78rem;color:#4a5568}
+.kv-note{margin-left:.4rem;font-size:.8125rem;color:#4a5568}
 .kv-caption{margin:.1rem 0 .6rem;color:#333;font-size:.85rem}
-.kv-badge,.kv-class,.kv-dem{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:0 .3rem;border:1px solid #999;border-radius:.2rem;white-space:normal;overflow-wrap:anywhere}
+.kv-badge,.kv-class,.kv-dem{display:inline-block;font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:0 .3rem;border:1px solid #999;border-radius:.2rem;white-space:normal;overflow-wrap:anywhere}
 .kv-class.nonprod{background:#f3e8ff;border-color:#9f7aea}
 .sev-hot{background:#fff5f5;border-color:#e53e3e;color:#9b2c2c}
 .sev-warn{background:#fffaf0;border-color:#dd6b20;color:#975a16}
 .sev-info{background:#f7fafc;border-color:#a0aec0;color:#2d3748}
 .kv-dem{background:#edf2f7;border-color:#a0aec0;color:#2d3748;margin-left:.35rem}
-.kv-anchor,.kv-value{font-family:monospace,monospace;font-size:.8rem;color:#333;overflow-wrap:anywhere;white-space:normal;line-height:1.35}
+.kv-anchor,.kv-value{font-family:monospace,monospace;font-size:.8125rem;color:#333;overflow-wrap:anywhere;white-space:normal;line-height:1.35}
 .kv-why{margin-top:.2rem;overflow-wrap:anywhere;white-space:normal}
 .kv-counts{margin:.45rem 0 0;color:#444;font-size:.85rem}
 .kv-more{margin:.5rem 0 .2rem;font-weight:600}
@@ -72,11 +79,12 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
 </head>
 <body data-report-width="auto">
 <header>
-<h1>Perfpal — Atlas sim</h1>
+<h1>Perfpal Atlas</h1>
 <p>schema_version 1.9 · perfpal 0.5.1 · 3 files · 15 findings (7 hot, 6 warn, 2 info) · languages: c</p>
 </header>
-<nav>
+<nav aria-label="Artifacts">
 <ul>
+<li><span class="nav-current" aria-current="page">Atlas</span></li>
 <li><a href="report.md">Full report</a></li>
 <li><a href="findings-detail.html">Findings detail</a></li>
 <li><a href="atlas-weight.html">Weight drill</a></li>
@@ -86,6 +94,7 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
 <li><a href="metrics.json">metrics.json</a></li>
 </ul>
 </nav>
+<p class="answer-strip" data-atlas-answer="sim">Open first: <a href="findings-detail.html#finding-PERF-C-ALLOC-001-src-main-c-34-21"><code>src/main.c:34</code></a> — Heap allocation inside loop (HOT · HIGH). <span class="answer-caveat">Static inference, profile to confirm.</span></p>
 <section id="atlas-story" class="atlas-story" data-atlas-block="story" aria-labelledby="atlas-story-title">
 <div class="story-head"><div class="story-kicker">ATLAS STORY</div><h2 id="atlas-story-title">The inferred run, beat by beat</h2><p class="story-sub">Static inference · profile to confirm · entry → stages → loops → I/O → stop</p></div>
 <noscript><style>#atlas-story .page,#atlas-story #s4-detail{display:none!important}</style></noscript>
@@ -940,20 +949,43 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
 #atlas-story .story-sub{margin:0;font-size:9px;color:var(--muted)}
 #atlas-story .masthead{min-height:40px;justify-content:flex-end}
 #atlas-story .masthead .brand{display:none}
-#atlas-story{--story-fs-8:clamp(8px,calc(4.4704px + .0024512*var(--report-max,100vw)),12px);--story-fs-8-2:clamp(8.2px,calc(4.58216px + .00251248*var(--report-max,100vw)),12.3px);--story-fs-8-5:clamp(8.5px,calc(4.7498px + .0026044*var(--report-max,100vw)),12.75px);--story-fs-9:clamp(9px,calc(5.0292px + .0027576*var(--report-max,100vw)),13.5px);--story-fs-9-5:clamp(9.5px,calc(5.3086px + .0029108*var(--report-max,100vw)),14.25px);--story-fs-12:clamp(12px,calc(6.7056px + .0036768*var(--report-max,100vw)),18px);--story-fs-16:clamp(16px,calc(8.9408px + .0049024*var(--report-max,100vw)),24px)}
+#atlas-story{--story-fs-8:clamp(13px,calc(4.4704px + .0024512*var(--report-max,100vw)),18px);--story-fs-8-5:clamp(13.5px,calc(4.7498px + .0026044*var(--report-max,100vw)),19.125px);--story-fs-9:clamp(14px,calc(5.0292px + .0027576*var(--report-max,100vw)),20.25px);--story-fs-9-5:clamp(14px,calc(5.3086px + .0029108*var(--report-max,100vw)),21.375px);--story-fs-12:clamp(15px,calc(6.7056px + .0036768*var(--report-max,100vw)),22.5px);--story-fs-16:clamp(16px,calc(8.9408px + .0049024*var(--report-max,100vw)),24px)}
 #atlas-story .page{max-width:min(100%,var(--report-max,100vw));height:auto;min-height:0}
 #atlas-story .canvas-shell{max-width:100%;flex:0 0 auto;aspect-ratio:1400/718;height:auto;min-height:0}
 #atlas-story .story-head{max-width:min(100%,var(--report-max,100vw))}
-#atlas-story .kicker,#atlas-story .story-kicker{font-size:var(--story-fs-8)}
+#atlas-story .story-kicker{font-size:var(--story-fs-8)}
+#atlas-story .story-sub{font-size:var(--story-fs-8-5)}
+#atlas-story .story-head h2{font-size:var(--story-fs-16)}
+#atlas-story .kicker{font-size:var(--story-fs-8)}
 #atlas-story .subline{font-size:var(--story-fs-8-5)}
-#atlas-story .story-sub{font-size:var(--story-fs-9)}
 #atlas-story .transport-btn,#atlas-story #speed,#atlas-story #beat-label{font-size:var(--story-fs-9-5)}
 #atlas-story #case-select{font-size:var(--story-fs-9)}
+#atlas-story .case-wrap,#atlas-story .chip{font-size:var(--story-fs-8)}
+#atlas-story .honesty,#atlas-story #case-select{height:auto;min-height:26px}
+#atlas-story .honesty{flex:0 0 auto;min-height:30px}
+#atlas-story .honesty-label{font-size:var(--story-fs-8-5)}
+#atlas-story .key-strip{height:auto;min-height:56px;flex:0 0 auto}
+#atlas-story .key-row{height:auto;flex-wrap:wrap;row-gap:2px;white-space:normal}
+#atlas-story .key-top,#atlas-story .key-mid,#atlas-story .key-bottom{height:auto;min-height:18px}
+#atlas-story .key{flex-wrap:wrap}
 #atlas-story .key-label{font-size:var(--story-fs-8)}
-#atlas-story .key-defs,#atlas-story .legend{font-size:var(--story-fs-8-2)}
-#atlas-story .narration-title{font-size:var(--story-fs-12)}
-#atlas-story .story-head h2{font-size:var(--story-fs-16)}
-#atlas-story details.s4-detail>summary.s4-summary{font-size:var(--story-fs-9)}</style>
+#atlas-story .key-value{font-size:var(--story-fs-9);white-space:normal;text-overflow:clip;overflow-wrap:anywhere}
+#atlas-story #key-path{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#atlas-story .key-caps,#atlas-story .start-actions,#atlas-story .legend,#atlas-story .legend-sub,#atlas-story .lg,#atlas-story .key-defs{font-size:var(--story-fs-8)}
+#atlas-story .legend{flex-wrap:wrap;row-gap:2px;gap:6px}
+#atlas-story .starts{flex-wrap:wrap;overflow:visible}
+#atlas-story .start-actions{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#atlas-story .key-defs{flex-wrap:wrap;row-gap:2px;white-space:normal;overflow:visible}
+#atlas-story .key-defs .definition,#atlas-story .key-defs .caveat{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#atlas-story .narration{height:auto;min-height:44px;flex:0 0 auto;align-items:flex-start;padding:4px 2px}
+#atlas-story .narration-title{font-size:var(--story-fs-12);white-space:normal;max-width:min(24rem,100%)}
+#atlas-story .narration-body{font-size:var(--story-fs-9);display:block;overflow:visible;-webkit-line-clamp:unset;line-height:1.4}
+#atlas-story .canvas-footer{height:auto;min-height:19px;flex:0 0 auto;padding:2px 0;font-size:var(--story-fs-8);line-height:1.35;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#atlas-story .stub-card p,#atlas-story .stub-card .stub-note,#atlas-story .insp-path,#atlas-story .insp-meta,#atlas-story .insp-section h3,#atlas-story .insp-table,#atlas-story .insp-table th,#atlas-story .insp-note,#atlas-story .insp-findings,#atlas-story .insp-findings .sev,#atlas-story .insp-io,#atlas-story .insp-unresolved,#atlas-story .insp-why,#atlas-story .insp-empty,#atlas-story .s4-panel h2,#atlas-story .s4-caps,#atlas-story .s4-scene-path,#atlas-story .s4-badge,#atlas-story .s4-scene-meta,#atlas-story .s4-files li,#atlas-story .s4-note,#atlas-story .s4-queue-row,#atlas-story .s4-pathclass,#atlas-story .s4-trust,#atlas-story .s4-trust dt,#atlas-story .s4-caveat{font-size:var(--story-fs-8)}
+#atlas-story details.s4-detail>summary.s4-summary{font-size:var(--story-fs-8)}
+#atlas-story .insp-table th{white-space:nowrap}
+#atlas-story .stub-kicker,#atlas-story .inspector-kicker{font-size:var(--story-fs-8)}
+#atlas-story .error-card .error-kicker,#atlas-story .error-card p,#atlas-story .error-card pre,#atlas-story .error-card .error-note{font-size:var(--story-fs-8)}</style>
 <div class="page">
   <header class="masthead">
     <div class="brand">

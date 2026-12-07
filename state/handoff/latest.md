@@ -1,59 +1,70 @@
-# Handoff — revised post-v0.5.1 roadmap agreed; H4 redefined (2026-12-08)
+# Handoff — H4 implemented: Atlas surface coherence + type scale (2026-12-08)
 
-**Objective:** turn the report.html showcase review into the revised project roadmap and re-baseline
-H4/H5.
+**Objective:** implement the redefined H4 (`polish-report`) — the final shipped Atlas surface and one
+typographic contract — then hand off to H5 finalize.
 
-**Status:** **roadmap agreed and written; no product code changed.** D-pf-283: **H4 → H5 → V7 →
-launch**. H4 is redefined as **Atlas surface coherence + type scale** (one session). D1 closed
-(narrative-only JS-off; **ADR-0014 Decision 5** + `report-format` §5/§7 amendment — A12's script budget
-is unchanged); Explorer reframed (`report.md` §5 "Visual evidence (static charts)", `#explorer` dropped
-from the audit composition, stale `explorer.html` spec requirement retired); no action teaser;
-`v0.5.1` stays **Pre-release** (`v0.1.0` keeps Latest — GitHub forbids Latest on a prerelease).
-**No push/tag.**
+**Status:** **H4 implemented in the worktree; review panel closed; commit next; no push/tag.** Shipped `report.html` is
+**Perfpal Atlas** (D2 one-line answer strip, current-page nav marker, no action teaser); the legacy
+`#explorer` section is removed from the full composition while the eight chart files stay on disk and
+`report.md` §5 is **"Visual evidence (static charts)"**; §2 carries the coverage disclosure; the
+drill/detail pages, shared shell and in-report story chrome meet the 16 px body / 13 px UI-table
+contract; ADR-0014 Decision 5 is amended for the narrative-only JS-off shipped page. Evidence:
+`docs/evidence/polish-report/H4/{GATE,VISION,budget.txt}`.
 
 ## What changed
 
-- `docs/roadmap.md` — new **"Revised roadmap — post-v0.5.1 (2026-12-08)"** section; refreshed status
-  snapshot (v0.5.1, schema 1.9, Cargo 0.5.1), milestone historical note, map-first status note,
-  C++/JS-TS deferred line, versioning.
-- `docs/plans/polish-report.md` — **H4 redefined** (old "move Explorer to explorer.html" scope
-  superseded; no `explorer.html` exists), H5 scoped to finalize the polish program.
-- `state/session-state.json` — D-pf-283 added; D-pf-277/278/279/280/281/282 moved to the cold ledger
-  (settled); R-pf-063/067 resolved and moved; A-pf-136 removed (v0.5.1 assets verified); A-pf-134
-  rewritten; hot state **5,231 B**.
-- `docs/activeContext.md` — current task / next updated.
+- **Shipped IA** — `src/reporter/mod.rs`: title/h1 `Perfpal Atlas`, artifact nav with
+  `<span aria-current="page">Atlas</span>` (no self-link) then full report → findings detail → weight
+  drill → blast-radius drill → profile queue → agent report → metrics.json; `sim_answer_strip()`
+  (first KV1 action + "static inference, profile to confirm"; empty-scan fallback to the profile
+  queue). No action teaser.
+- **Explorer removal** — deleted `html_architecture`/`html_chart_split`/`push_chart_figure`/
+  `KNOWN_OVERVIEW_STEMS`, the nav entry, the `#map` links entry, the masthead button, and the dead
+  `.atlas-explorer` CSS. The resolver-tier standing caveat moved onto the `#map` page
+  (`data-atlas-caveat="resolver"`). Charts stay in `charts/`; `report.md` §5 links them.
+- **report.md** — §5 retitled + one-line intro; eight chart links, component table/detail pages and
+  `graph.dot` kept; coupling note shortened (formula retained); KV1 demoted line de-Explorer'd; §2
+  gains the `files_without_functions` / partially-parsed coverage table.
+- **Type scale** — `format.rs` TYPE_SCALE (body 16, `--font-ui-floor:13px`, tabular numerics);
+  KEY_VIEW_CSS sub-13 rem sizes → 13 px; drill CSS body 16 / breadcrumb-caption-h4-table 13 + tabular
+  numerics + aligned breadcrumb; story fluid ramp floored at 13–14 px with auto-height chrome rows
+  (kickers, transport, key strip, legend, narration, footer, failure-state cards); `#key-path`
+  single-line ellipsis. Fixed-scale Atlas canvas/story artboards and chart-set SVGs are documented
+  exceptions (`report-format` §6).
+- **D1 / docs** — ADR-0014 Decision 5 + Gates scoped by composition; `report-format` §5/§6/§7/§8
+  reconciled (schema 1.9, two vs three script elements, explorer.html retired); `output-contract`
+  report.html row/§2 Atlas page/§4 entry points rewritten for shipped-vs-audit; `agent-report`
+  wording + §12 re-measure (+14 B); roadmap/plan status updated.
+- **Tests/evidence** — Explorer locks rewritten; new `style_contract` shipped-surface/type test;
+  hostile answer-strip test; hardened story-script banned list; `tests/full_composition_budget.rs`
+  (ignored, 3k ceiling); six golden trees regenerated.
 
-## Next — H4 (one session)
+## Next — H5 (one session)
 
-1. Read `docs/plans/polish-report.md` H4 + `docs/roadmap.md` → revised section; read the review.
-2. Implement: answer strip + Perfpal Atlas rename; `report.md` §5 reframe; remove `#explorer` from
-   `html_architecture` (+ nav/jump links, dead `.atlas-explorer` CSS); type contract (body 16 px,
-   UI/table 13 px, SVG label 12 px) on `atlas-weight.html` (9–10 px today), `findings-detail.html`
-   (.72–.8 rem today), `atlas-q2.html`, `profile-queue.html`, story, shared shell; `report.md` §2
-   files-without-functions / partial-parse disclosure; amend **ADR-0014 Decision 5** + `report-format`
-   §5/§7 (A12 unchanged); retire the `explorer.html` requirement in `report-format` §5/§8; reconcile
-   `output-contract.md` §5 + `agent-report.md` Explorer wording; fix the stale schema 1.8 line.
-3. Evidence: full gate + story gate + goldens + byte-determinism; `@vision` at 1280/1440/3072; 3k
-   full composition ≤ 524,288 B. No push/tag.
+Full gate (fmt/clippy/test/deny/semantic), story gate (`bash sim/gate.sh` after the commit makes the
+tree clean), golden regen, docs (README/output-contract/specs/CHANGELOG — merge the duplicate
+`[Unreleased]` blocks, add `[0.5.0]`, refresh `metrics-json-v1.md` to 1.9, fold the stale 'Fix before
+the next publish' drift list), state/handoff/EOL, ADR index. V7 map/ranking is a later track. No
+push/tag.
 
 ## Verification
 
 | Claim | Evidence | Result |
 |---|---|---|
-| Revised roadmap written | `grep -n "Revised roadmap — post-v0.5.1" docs/roadmap.md` | found |
-| H4 redefined in the plan | `grep -n "REDEFINED 2026-12-08" docs/plans/polish-report.md` | found |
-| Hot state valid, ≤ 8 KB | `jq -e . state/session-state.json`; `wc -c` | valid; 5,231 B |
-| Cold ledger appended | `tail -8 state/archive/ledger.jsonl` | 5 settled decisions (277–282) + 2 resolved risks |
-| v0.5.1 release untouched | `gh release edit v0.5.1 --latest` → HTTP 422; decision recorded | no mutation |
-| v0.5.1 assets real | `gh release view v0.5.1 --json assets` | 6 binaries + `.sha256` + legal + SBOM |
-| No code changed | `git status --short` | docs/state only |
-| Review panel | R1 (correctness) CHANGES_REQUESTED → fixes → APPROVE; fresh R2 confirmation APPROVE; Q1 (requirements) CHANGES_REQUESTED → fix → APPROVED | 3 lanes green |
-
-Panel scope: lightest workflow per the session instruction — two `@reviewer` lanes (original + fresh
-confirmation) and one `@requirements-reviewer` lane (two passes); no second requirements lane.
+| H4 surface + type contract | `docs/evidence/polish-report/H4/GATE.md` (claim→command table) | all rows pass |
+| Vision at 1280/1440/3072 | `docs/evidence/polish-report/H4/VISION.md` | PASS-WITH-NITS, no blocking defect |
+| Full-composition 3k ≤ 524,288 B | `cargo test --locked --offline --test full_composition_budget -- --ignored --nocapture`; `H4/budget.txt` | **508,540 B**, headroom 15,748 B |
+| Format/lint/tests/deny/semantic | `cargo fmt --check` · `cargo clippy … -D warnings` · `cargo test --locked --offline` · `cargo deny check licenses` · semantic clippy/tests | all exit 0 |
+| Story gate / 3k scale | `python3 sim/verify.py` · `bash sim/scale.sh` | 304/304 · 44/44 |
+| Goldens + byte-determinism | `PERFPAL_REGEN_GOLDEN=1 cargo test --test p6_hardening regenerate_goldens`; suite green | regenerated, comparator green |
+| No push/tag | `git log -1` = `ce743ac`; tags unchanged | confirmed |
+| Review panel | Round 1: R1 APPROVED (+ story-panel type gap), R2 CHANGES_REQUESTED, Q1/Q2 BLOCKED (doc-contract drift + missing evidence); fixes; fresh R3/Q3 confirmation | R3 APPROVED; Q3 APPROVED after re-check; vision PASS-WITH-NITS; zero blocking findings |
 
 ## Uncommitted files / state
 
-`docs/roadmap.md`, `docs/plans/polish-report.md`, `docs/activeContext.md`, `CHANGELOG.md`,
-`state/session-state.json`, `state/archive/ledger.jsonl`, `state/handoff/latest.md`.
-No code, no push/tag, no release mutation.
+Source (`src/reporter/{mod,format,atlas_render,atlas_brief,atlas_story_render,agent_report}.rs`,
+`src/cli/mod.rs`), tests (incl. new `tests/full_composition_budget.rs`), six golden trees, docs
+(ADR-0014, report-format, output-contract, agent-report, roadmap, plan, README, CHANGELOG,
+activeContext, H4 `{GATE,VISION,budget.txt,capture.py,panels.py}`), state (`session-state.json`
+D-pf-284/R-pf-110/A-pf-134-135). No schema/dependency change; no push/tag/release mutation.
+Hot state 6,875 B.

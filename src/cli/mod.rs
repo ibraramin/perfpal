@@ -268,7 +268,7 @@ fn run_pipeline(args: &Args) -> Result<RunSummary, PipelineError> {
     // LINKED variant — zero JavaScript): pure function of the same
     // `(document, chart_names)` pair, so findings stay byte-identical.
     // v0.5.1: the main report is the Atlas sim, and only the Atlas sim. The
-    // full map/charts/Explorer/Findings composition remains available through
+    // full map/charts/Findings composition remains available through
     // `render_html_with_story_at_width` for the audit contract and the later
     // finalization pass; the other artifacts are unchanged and linked from
     // the sim page's nav.

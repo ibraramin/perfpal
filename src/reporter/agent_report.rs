@@ -930,7 +930,7 @@ pub fn render_markdown(doc: &MetricsDocument) -> String {
         quality.unknown_trip_functions
     ));
     lines.push(format!(
-        "- component-level findings excluded from actions: {} (see the human Explorer)",
+        "- component-level findings excluded from actions: {} (see `report.md` §5, visual evidence)",
         quality.component_findings_excluded
     ));
     lines.push(format!(
@@ -2650,7 +2650,7 @@ mod tests {
             "demotion counts"
         );
         assert!(markdown.contains(
-            "- component-level findings excluded from actions: 1 (see the human Explorer)"
+            "- component-level findings excluded from actions: 1 (see `report.md` §5, visual evidence)"
         ));
     }
 
@@ -2706,7 +2706,7 @@ mod tests {
         assert!(markdown.contains(STUB_NO_RULES));
         assert!(markdown.contains(STUB_NO_FINDINGS));
         assert!(markdown.contains(&format!(
-            "- component-level findings excluded from actions: {total} (see the human Explorer)"
+            "- component-level findings excluded from actions: {total} (see `report.md` §5, visual evidence)"
         )));
     }
 
@@ -2715,10 +2715,10 @@ mod tests {
         // Exact pins: intentional renderer changes must update this table and
         // spec §12 (the pinned sizes are part of the measured contract).
         let pinned = [
-            ("tests/golden/report/metrics.json", 13_490usize),
-            ("tests/golden/report-mixed/metrics.json", 8_900),
-            ("tests/golden/report-python/metrics.json", 26_932),
-            ("tests/golden/report-rust/metrics.json", 25_891),
+            ("tests/golden/report/metrics.json", 13_504usize),
+            ("tests/golden/report-mixed/metrics.json", 8_914),
+            ("tests/golden/report-python/metrics.json", 26_946),
+            ("tests/golden/report-rust/metrics.json", 25_905),
         ];
         for (relative, expected) in pinned {
             let doc = load_metrics(relative);
@@ -2793,7 +2793,7 @@ mod tests {
         );
         assert_eq!(
             markdown.len(),
-            77_763,
+            77_777,
             "intentional renderer changes must update this table and spec §12: synthetic"
         );
         assert!(

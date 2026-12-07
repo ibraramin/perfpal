@@ -49,16 +49,22 @@ fn report_contains_every_branch_block_and_the_story_in_order() {
         previous = position;
     }
 
-    // The story is a sibling after the map and before the legacy Explorer
-    // (H4 moves Explorer out of the report).
+    // The story is a sibling after the map and before the component index
+    // (H4 removed the legacy Explorer section).
     let map = html.find("<section id=\"map\">").expect("#map");
     let story = html
         .find("<section id=\"atlas-story\"")
         .expect("#atlas-story");
-    let explorer = html.find("<section id=\"explorer\">").expect("#explorer");
+    let components = html
+        .find("<section id=\"components\">")
+        .expect("#components");
     assert!(
-        map < story && story < explorer,
-        "#map < #atlas-story < #explorer"
+        map < story && story < components,
+        "#map < #atlas-story < #components"
+    );
+    assert!(
+        !html.contains("<section id=\"explorer\">"),
+        "#explorer removed"
     );
 
     // Exactly the seven branch surfaces plus the story, and the four charts.

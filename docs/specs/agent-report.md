@@ -232,7 +232,7 @@ Exactly these sections, in this order, in every scan state:
 - cost scale: {v2} v2 / {v1} v1 functions
 - resolver tier(s): {sorted tiers}
 - functions with unknown trip counts: {N} — their cost estimate is incomplete
-- component-level findings excluded from actions: {N} (see the human Explorer)
+- component-level findings excluded from actions: {N} (see `report.md` §5, visual evidence)
 - caps: top 25 actions and 25 profile rows here; all actions + top 100 profile rows in `agent-actions.json`
 
 ## Start here — ranked actions
@@ -526,6 +526,10 @@ omitted: a zero is printed as zero, an absent source as its stub or `null`.
     (+50), `report-rust` 25 (+50), synthetic 25 (+50). Pins: `report` 13,490 B · `report-mixed` 8,900 ·
     `report-python` 26,932 · `report-rust` 25,891 · synthetic **77,763 B** (headroom
     81,920 − 77,763 = **4,157 B**, 5.1% of the budget).
+  - **H4 re-measure (2026-12-08):** the Explorer disposition changes one data-quality line
+    ("see the human Explorer" → "see report.md §5, visual evidence") — **+14 B once per report**.
+    Pins: `report` 13,504 B · `report-mixed` 8,914 · `report-python` 26,946 · `report-rust` 25,905 ·
+    synthetic **77,777 B** (headroom 81,920 − 77,777 = **4,143 B**, 5.1% of the budget).
   - the three external scans (`~/Opencode/perfpal-test/out-{cJSON,hyperfine,bat}`) are an **optional
     manual check** (`PERFPAL_EXTERNAL_SCANS=1 cargo test --locked --test agent_report -- --nocapture`),
     not part of the required gate. A fresh checkout or CI therefore gates on the committed fixtures,

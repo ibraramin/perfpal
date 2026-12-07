@@ -18,7 +18,7 @@
 - cost scale: 4 v2 / 0 v1 functions
 - resolver tier(s): syntactic
 - functions with unknown trip counts: 2 — their cost estimate is incomplete
-- component-level findings excluded from actions: 0 (see the human Explorer)
+- component-level findings excluded from actions: 0 (see `report.md` §5, visual evidence)
 - caps: top 25 actions and 25 profile rows here; all actions + top 100 profile rows in `agent-actions.json`
 
 ## Start here — ranked actions

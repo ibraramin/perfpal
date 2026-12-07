@@ -308,7 +308,12 @@ fn examples_js_corpus_fires_exactly_the_11_js_rules() {
     let report = fs::read_to_string(out.join("report.md")).expect("report.md present");
     // §4 embeds ids through the reporter's Markdown escaper (`-` → `\-`),
     // so compare against the DE-ESCAPED section.
-    let sec4 = section(&report, "## 4. Findings", "## 5. Explorer").replace('\\', "");
+    let sec4 = section(
+        &report,
+        "## 4. Findings",
+        "## 5. Visual evidence (static charts)",
+    )
+    .replace('\\', "");
     for rule in &seen {
         assert!(
             sec4.contains(rule),

@@ -151,11 +151,21 @@ fn tokens_css() -> String {
     )
 }
 
+/// One type scale for every report-family page (plan `polish-report` H4):
+/// body 16 px, UI/table floor 13 px, tabular numerics, one table/spacing
+/// block. The shared shell applies it to `report.html` (full composition),
+/// `findings-detail.html` and `profile-queue.html`; the drill pages and the
+/// in-report story override their own shells with the same floors.
+const TYPE_SCALE: &str = "\
+:root{--font-body:16px;--font-ui-floor:13px}\n\
+body{font-size:var(--font-body);line-height:1.5}\n\
+table{font-variant-numeric:tabular-nums}\n";
+
 /// Shared base CSS: warm paper body, one heading scale, accent links,
 /// tabular tables, card figures, flex nav.
 const BASE_CSS: &str = "\
 *{box-sizing:border-box}\n\
-body{background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;margin:0}\n\
+body{background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;margin:0}\n\
 h1,h2,h3,h4{margin:1rem 0 .5rem;line-height:1.25}\n\
 h1{font-size:1.6rem;font-weight:800}\n\
 h2{font-size:1.15rem;font-weight:800;padding-top:.75rem;border-top:1px solid var(--rule)}\n\
@@ -192,15 +202,15 @@ pub(crate) const KEY_VIEW_CSS: &str = "\
          .kv-loc:hover{text-decoration:underline}\n\
          .kv-title{font-weight:600}\n\
          .kv-key{margin:.1rem 0 .6rem;color:#333;font-size:.85rem}\n\
-         .kv-note{margin-left:.4rem;font-size:.78rem;color:#4a5568}\n\
+         .kv-note{margin-left:.4rem;font-size:.8125rem;color:#4a5568}\n\
          .kv-caption{margin:.1rem 0 .6rem;color:#333;font-size:.85rem}\n\
-         .kv-badge,.kv-class,.kv-dem{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:0 .3rem;border:1px solid #999;border-radius:.2rem;white-space:normal;overflow-wrap:anywhere}\n\
+         .kv-badge,.kv-class,.kv-dem{display:inline-block;font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:0 .3rem;border:1px solid #999;border-radius:.2rem;white-space:normal;overflow-wrap:anywhere}\n\
          .kv-class.nonprod{background:#f3e8ff;border-color:#9f7aea}\n\
          .sev-hot{background:#fff5f5;border-color:#e53e3e;color:#9b2c2c}\n\
          .sev-warn{background:#fffaf0;border-color:#dd6b20;color:#975a16}\n\
          .sev-info{background:#f7fafc;border-color:#a0aec0;color:#2d3748}\n\
          .kv-dem{background:#edf2f7;border-color:#a0aec0;color:#2d3748;margin-left:.35rem}\n\
-         .kv-anchor,.kv-value{font-family:monospace,monospace;font-size:.8rem;color:#333;overflow-wrap:anywhere;white-space:normal;line-height:1.35}\n\
+         .kv-anchor,.kv-value{font-family:monospace,monospace;font-size:.8125rem;color:#333;overflow-wrap:anywhere;white-space:normal;line-height:1.35}\n\
          .kv-why{margin-top:.2rem;overflow-wrap:anywhere;white-space:normal}\n\
          .kv-counts{margin:.45rem 0 0;color:#444;font-size:.85rem}\n\
          .kv-more{margin:.5rem 0 .2rem;font-weight:600}\n\
@@ -236,6 +246,7 @@ pub(crate) fn html_page_head(out: &mut String, title: &str, page_css: &str, body
     out.push_str(&format!("<title>{}</title>\n", escape_html(title)));
     out.push_str("<style>\n");
     out.push_str(&tokens_css());
+    out.push_str(TYPE_SCALE);
     out.push_str(BASE_CSS);
     out.push_str(page_css);
     out.push_str(KEY_VIEW_CSS);

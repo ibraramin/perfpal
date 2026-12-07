@@ -76,6 +76,11 @@
    - a `<noscript>` narrative of the same run (entry → stages → loops → I/O → stop, plus the
      stop reason and the first action), and
    - direct links to the drill pages and the complete lists.
+   **H4 amendment (founder-approved 2026-12-08): the static-canvas clause is scoped to the full
+   audit composition.** The shipped sim-only `report.html` contains no static Atlas canvas, so its
+   JS-off fallback is the `<noscript>` narrative plus the drill links (no flag, no second `<svg>`,
+   no raster). The full composition keeps the canonical static canvas + narrative. A12's
+   three-script budget is unchanged in both compositions.
    No second `<svg>` is inlined; no raster fallback. With JS disabled the report remains fully
    usable and the map remains the final frame.
 6. **Scoped playback.** The story keeps play/pause/step/scrub/speed/select, starts at the final
@@ -142,7 +147,8 @@
 
 - Report: F6a–F6c; structural parity (all seven branch blocks, the four charts and the story — 12
   `data-atlas-block` values in order); no `fetch`/XHR/`eval`/`http://`; JSON parses; JS-off fallback
-  present (shell hidden, canvas + narrative); double-render identity; 1280/1440/3072 no-hscroll.
+  present per composition (full composition: shell hidden, canvas + narrative; shipped sim page:
+  narrative + drill links); double-render identity; 1280/1440/3072 no-hscroll.
 - Story prototype: `bash sim/gate.sh` (304/304 + 3k scale). The standalone `sim/` player is not
   the shipped surface; it remains the reference implementation.
 - Full CI gate + semantic features as in `AGENTS.md`.

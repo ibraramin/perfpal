@@ -94,7 +94,6 @@ const ANIMATION_CSS: &str = r#"#map{box-sizing:border-box;background:#f4f1ea;col
 #map .atlas-pause{display:inline-block;border:1px solid #9d9588;background:#fffdf8;color:#3c4650;padding:6px 10px;border-radius:4px;font-size:var(--atlas-fs-9);font-weight:700;cursor:pointer;user-select:none}
 #map .atlas-pause-input:focus-visible + .atlas-pause{outline:2px solid #c2410c;outline-offset:2px}
 #map #atlas-pause:checked + .atlas-pause{background:#ece8df;border-color:#c2410c}
-#map .atlas-explorer{display:inline-block;background:#1f2d3a;color:#fff;text-decoration:none;padding:7px 10px;border-radius:4px;font-size:var(--atlas-fs-9);font-weight:750}
 #map .atlas-keymetrics{border-bottom:1px solid #d6d0c4;padding:2px 0;font-size:var(--atlas-fs-9);line-height:1.15;color:#6f6a61}
 #map .atlas-keymetrics-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 10px}
 #map .atlas-keymetrics b{color:#202b35;font-weight:700}
@@ -1554,7 +1553,6 @@ fn render_page_chrome(
     out.push_str("<div class=\"atlas-masthead-actions\">\n");
     out.push_str("<input type=\"checkbox\" id=\"atlas-pause\" class=\"atlas-pause-input\" aria-label=\"Pause the animation\">\n");
     out.push_str("<label for=\"atlas-pause\" class=\"atlas-pause\">Pause</label>\n");
-    out.push_str("<a class=\"atlas-explorer\" href=\"#explorer\">Explorer →</a>\n");
     out.push_str("</div>\n</header>\n");
     out.push_str("<div class=\"atlas-keymetrics\">\n");
     out.push_str("<div class=\"atlas-keymetrics-line\">\n");

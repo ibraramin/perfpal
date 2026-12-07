@@ -40,25 +40,53 @@ const STORY_CSS: &str = include_str!("../../sim/sim.report.css");
 /// generated sources and stay untouched.
 ///
 /// Type sizes use the same anchored `clamp()` ramp as the map, keyed on
-/// `--report-max` (not the viewport): at a 1440px design width each value
-/// equals the stylesheet's current px size, and the ceiling is 1.5× at 3072px.
-/// A pinned `--report-width` therefore keeps the pinned page's type sizes even
-/// on a wider monitor. The story stage's SVG text is untouched — SVG user
-/// units already scale with the viewBox.
-const STORY_FLUID_CSS: &str = r#"#atlas-story{--story-fs-8:clamp(8px,calc(4.4704px + .0024512*var(--report-max,100vw)),12px);--story-fs-8-2:clamp(8.2px,calc(4.58216px + .00251248*var(--report-max,100vw)),12.3px);--story-fs-8-5:clamp(8.5px,calc(4.7498px + .0026044*var(--report-max,100vw)),12.75px);--story-fs-9:clamp(9px,calc(5.0292px + .0027576*var(--report-max,100vw)),13.5px);--story-fs-9-5:clamp(9.5px,calc(5.3086px + .0029108*var(--report-max,100vw)),14.25px);--story-fs-12:clamp(12px,calc(6.7056px + .0036768*var(--report-max,100vw)),18px);--story-fs-16:clamp(16px,calc(8.9408px + .0049024*var(--report-max,100vw)),24px)}
+/// `--report-max` (not the viewport), but floored at the H4 type contract:
+/// the player chrome (kickers, transport, key strip, legend, narration,
+/// footer, inspector, whole-repo summary) never renders below the 13 px UI
+/// floor. The small tiers floor at 13–15 px (their original 1.5× ceilings sat
+/// below the floor, so they stay flat at wide widths); the body tier still
+/// scales 16→24 px. The
+/// fixed-height chrome rows become `auto` so the larger type can wrap instead
+/// of clipping. A pinned `--report-width` therefore keeps the pinned page's
+/// type sizes even on a wider monitor. The story stage's fixed-scale SVG
+/// artboard is untouched — its user units already scale with the viewBox.
+const STORY_FLUID_CSS: &str = r#"#atlas-story{--story-fs-8:clamp(13px,calc(4.4704px + .0024512*var(--report-max,100vw)),18px);--story-fs-8-5:clamp(13.5px,calc(4.7498px + .0026044*var(--report-max,100vw)),19.125px);--story-fs-9:clamp(14px,calc(5.0292px + .0027576*var(--report-max,100vw)),20.25px);--story-fs-9-5:clamp(14px,calc(5.3086px + .0029108*var(--report-max,100vw)),21.375px);--story-fs-12:clamp(15px,calc(6.7056px + .0036768*var(--report-max,100vw)),22.5px);--story-fs-16:clamp(16px,calc(8.9408px + .0049024*var(--report-max,100vw)),24px)}
 #atlas-story .page{max-width:min(100%,var(--report-max,100vw));height:auto;min-height:0}
 #atlas-story .canvas-shell{max-width:100%;flex:0 0 auto;aspect-ratio:1400/718;height:auto;min-height:0}
 #atlas-story .story-head{max-width:min(100%,var(--report-max,100vw))}
-#atlas-story .kicker,#atlas-story .story-kicker{font-size:var(--story-fs-8)}
+#atlas-story .story-kicker{font-size:var(--story-fs-8)}
+#atlas-story .story-sub{font-size:var(--story-fs-8-5)}
+#atlas-story .story-head h2{font-size:var(--story-fs-16)}
+#atlas-story .kicker{font-size:var(--story-fs-8)}
 #atlas-story .subline{font-size:var(--story-fs-8-5)}
-#atlas-story .story-sub{font-size:var(--story-fs-9)}
 #atlas-story .transport-btn,#atlas-story #speed,#atlas-story #beat-label{font-size:var(--story-fs-9-5)}
 #atlas-story #case-select{font-size:var(--story-fs-9)}
+#atlas-story .case-wrap,#atlas-story .chip{font-size:var(--story-fs-8)}
+#atlas-story .honesty,#atlas-story #case-select{height:auto;min-height:26px}
+#atlas-story .honesty{flex:0 0 auto;min-height:30px}
+#atlas-story .honesty-label{font-size:var(--story-fs-8-5)}
+#atlas-story .key-strip{height:auto;min-height:56px;flex:0 0 auto}
+#atlas-story .key-row{height:auto;flex-wrap:wrap;row-gap:2px;white-space:normal}
+#atlas-story .key-top,#atlas-story .key-mid,#atlas-story .key-bottom{height:auto;min-height:18px}
+#atlas-story .key{flex-wrap:wrap}
 #atlas-story .key-label{font-size:var(--story-fs-8)}
-#atlas-story .key-defs,#atlas-story .legend{font-size:var(--story-fs-8-2)}
-#atlas-story .narration-title{font-size:var(--story-fs-12)}
-#atlas-story .story-head h2{font-size:var(--story-fs-16)}
-#atlas-story details.s4-detail>summary.s4-summary{font-size:var(--story-fs-9)}"#;
+#atlas-story .key-value{font-size:var(--story-fs-9);white-space:normal;text-overflow:clip;overflow-wrap:anywhere}
+#atlas-story #key-path{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#atlas-story .key-caps,#atlas-story .start-actions,#atlas-story .legend,#atlas-story .legend-sub,#atlas-story .lg,#atlas-story .key-defs{font-size:var(--story-fs-8)}
+#atlas-story .legend{flex-wrap:wrap;row-gap:2px;gap:6px}
+#atlas-story .starts{flex-wrap:wrap;overflow:visible}
+#atlas-story .start-actions{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#atlas-story .key-defs{flex-wrap:wrap;row-gap:2px;white-space:normal;overflow:visible}
+#atlas-story .key-defs .definition,#atlas-story .key-defs .caveat{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#atlas-story .narration{height:auto;min-height:44px;flex:0 0 auto;align-items:flex-start;padding:4px 2px}
+#atlas-story .narration-title{font-size:var(--story-fs-12);white-space:normal;max-width:min(24rem,100%)}
+#atlas-story .narration-body{font-size:var(--story-fs-9);display:block;overflow:visible;-webkit-line-clamp:unset;line-height:1.4}
+#atlas-story .canvas-footer{height:auto;min-height:19px;flex:0 0 auto;padding:2px 0;font-size:var(--story-fs-8);line-height:1.35;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#atlas-story .stub-card p,#atlas-story .stub-card .stub-note,#atlas-story .insp-path,#atlas-story .insp-meta,#atlas-story .insp-section h3,#atlas-story .insp-table,#atlas-story .insp-table th,#atlas-story .insp-note,#atlas-story .insp-findings,#atlas-story .insp-findings .sev,#atlas-story .insp-io,#atlas-story .insp-unresolved,#atlas-story .insp-why,#atlas-story .insp-empty,#atlas-story .s4-panel h2,#atlas-story .s4-caps,#atlas-story .s4-scene-path,#atlas-story .s4-badge,#atlas-story .s4-scene-meta,#atlas-story .s4-files li,#atlas-story .s4-note,#atlas-story .s4-queue-row,#atlas-story .s4-pathclass,#atlas-story .s4-trust,#atlas-story .s4-trust dt,#atlas-story .s4-caveat{font-size:var(--story-fs-8)}
+#atlas-story details.s4-detail>summary.s4-summary{font-size:var(--story-fs-8)}
+#atlas-story .insp-table th{white-space:nowrap}
+#atlas-story .stub-kicker,#atlas-story .inspector-kicker{font-size:var(--story-fs-8)}
+#atlas-story .error-card .error-kicker,#atlas-story .error-card p,#atlas-story .error-card pre,#atlas-story .error-card .error-note{font-size:var(--story-fs-8)}"#;
 
 /// The inline data block's `id`.
 pub const STORY_DATA_TAG: &str = "perfpal-atlas-story-data";
@@ -391,6 +419,14 @@ mod tests {
             "https://",
             "eval(",
             "Function(",
+            "XMLHttpRequest",
+            "setTimeout",
+            "setInterval",
+            "innerHTML",
+            "outerHTML",
+            "document.write",
+            "new Date",
+            "Math.random",
         ] {
             assert!(
                 !STORY_SCRIPT.contains(banned),

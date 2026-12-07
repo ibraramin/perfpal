@@ -29,7 +29,7 @@ showing top 5 of 9 actions
 
 [Complete ranked list](findings-detail.html#ranked-actions) — all 9 ranked actions (9 findings, production-first).
 
-0 non-production files demoted · 0 component-level findings in Explorer.
+0 non-production files demoted · 0 component-level findings not ranked.
 
 ### What breaks if I touch it?
 
@@ -70,6 +70,13 @@ showing top 4 of 4 functions
 No failed or partially parsed files.
 
 Findings overlapping parse-error regions are flagged (`error_node_overlap`) and confidence-capped — never silently dropped.
+
+### Coverage disclosure
+
+| coverage | files |
+|---|---:|
+| files without functions | 1 |
+| partially parsed source files | 0 |
 
 ## 3. Codebase statistics
 - Languages: c, rust
@@ -123,7 +130,9 @@ Distribution — max\_loop\_depth:
 
 All 9 of 9 findings: [findings-detail.html](findings-detail.html) — complete ranked action list and per-finding detail (8 rules).
 
-## 5. Explorer
+## 5. Visual evidence (static charts)
+Static charts of the same `metrics.json` source — open any figure at full size; each stays a pure function of the scan.
+
 [Dependency graph — internal #include, mod/use dependencies between scanned files.](charts/include-graph.svg)
 [File hot-path map — top files by degree with reachable reserve, heat by candidate function cost (v2 where available; v1 fallback); highest-cost shown file outlined (ties → path-asc first).](charts/layer-file.svg)
 [Entry-stratified cost map — files stratified by resolved entry reachability, heat by candidate function cost; LOW-confidence call edges excluded.](charts/layer-entry.svg)
@@ -144,7 +153,7 @@ Component detail pages (one per component above):
 [Component src — per-file hot-path map.](charts/component-01-src.svg)
 
 The dependency graph reflects resolved internal include/module edges between scanned files — C `#include` directives and Rust `mod`/`use` module paths; unresolved internal edges are retained as data, and external (system headers/crates) dependencies are excluded from coupling edges.
-Coupling heat blends edge counts with per-function cost (cost = cyclomatic + cognitive + 2·max_loop_depth + 3·alloc_site_count + call fanout/fanin/depth, +2 if recursive, +1 each for error_path / alloc_family; each edge weighs 1 + mean endpoint cost normalized by the scan maximum) — charts remain pure functions of metrics.json.
+Coupling heat weighs each edge at 1 + mean endpoint cost ÷ scan max, with function cost = cyclomatic + cognitive + 2·loop_depth + 3·alloc_sites + call fanout/fanin/depth (+2 recursive, +1 per error_path/alloc_family) — charts remain pure functions of metrics.json.
 Machine-readable graph: [graph.dot](charts/graph.dot) — deterministic DOT export of the include/call/component graphs (same source data as the SVGs above).
 Standing caveat: cross-file call edges are LOW confidence until a semantic resolver tier exists (ADR-0001).
 

@@ -151,7 +151,7 @@ fn heading_order_report_md() {
             "## 2. Scan provenance & parse health",
             "## 3. Codebase statistics",
             "## 4. Findings",
-            "## 5. Explorer",
+            "## 5. Visual evidence (static charts)",
             "## Appendix A. Heuristic reference",
             "## Appendix B. How to read this report",
         ]
@@ -572,7 +572,7 @@ fn hostile_input_is_neutralized_everywhere() {
     let sec4 = report
         .split("## 4. Findings")
         .nth(1)
-        .and_then(|rest| rest.split("## 5. Explorer").next())
+        .and_then(|rest| rest.split("## 5. Visual evidence (static charts)").next())
         .expect("§4 present");
     let table_lines: Vec<&str> = sec4.lines().filter(|l| l.starts_with('|')).collect();
     assert!(table_lines.len() >= 3);
@@ -722,6 +722,108 @@ fn tables_are_rectangular_and_all_text_is_lf_with_trailing_newline() {
 }
 
 #[test]
+fn shipped_atlas_surface_and_type_scale_contract() {
+    let out = run_pipeline("h4-surface-type");
+    let report = fs::read_to_string(out.join("report.html")).expect("report.html");
+
+    // D2 shipped IA: Perfpal Atlas, answer strip first, current-page nav
+    // marker (no self-link), no action teaser and no legacy #explorer.
+    assert!(
+        report.contains("<title>Perfpal Atlas — schema "),
+        "report.html title must be Perfpal Atlas"
+    );
+    assert!(
+        report.contains("<h1>Perfpal Atlas</h1>"),
+        "report.html h1 must be Perfpal Atlas"
+    );
+    assert!(
+        report.contains("aria-current=\"page\">Atlas</span>"),
+        "nav must mark Atlas as the current page without a self-link"
+    );
+    assert!(
+        !report.contains("<a href=\"report.html\">Atlas</a>"),
+        "nav must not self-link Atlas"
+    );
+    // The full H4 nav order, and no action teaser block on the page.
+    let nav = report
+        .split("<nav aria-label=\"Artifacts\">")
+        .nth(1)
+        .expect("artifact nav")
+        .split("</nav>")
+        .next()
+        .expect("nav close");
+    let mut cursor = 0;
+    for item in [
+        "Atlas</span>",
+        ">Full report<",
+        ">Findings detail<",
+        ">Weight drill<",
+        ">Blast-radius drill<",
+        ">Profile queue<",
+        ">Agent report<",
+        ">metrics.json<",
+    ] {
+        let position = nav[cursor..]
+            .find(item)
+            .unwrap_or_else(|| panic!("nav item {item} missing or out of order"));
+        cursor += position + item.len();
+    }
+    assert!(
+        !report.contains("data-atlas-block=\"actions\""),
+        "the shipped page must not carry an action teaser"
+    );
+    assert!(
+        report.contains("data-atlas-answer=\"sim\""),
+        "the D2 answer strip must render"
+    );
+    assert!(
+        report.contains("Static inference, profile to confirm."),
+        "the answer strip must carry the static caveat"
+    );
+    assert!(
+        !report.contains("href=\"#explorer\""),
+        "H4 removed #explorer from the shipped page"
+    );
+
+    // H4 type contract: body 16 px in the shared shell and drill pages,
+    // UI/table text never below 13 px (no sub-13 rem sizes in the shell).
+    assert!(
+        report.contains("--font-body:16px"),
+        "shared shell must declare the 16 px body"
+    );
+    assert!(
+        !report.contains("font-size:.72rem") && !report.contains("font-size:.8rem"),
+        "shared shell must not carry sub-13 px key-view type"
+    );
+    for name in ["atlas-weight.html", "atlas-q2.html"] {
+        let drill = fs::read_to_string(out.join(name)).expect("drill page");
+        assert!(
+            drill.contains("font-size:16px;line-height:1.5"),
+            "{name}: drill body must be 16 px"
+        );
+        assert!(
+            drill.contains("font-size:13px") && drill.contains("font-variant-numeric:tabular-nums"),
+            "{name}: drill tables must meet the 13 px floor with tabular numerics"
+        );
+        assert!(
+            !drill.contains("font-size:10px") && !drill.contains("font-size:9px"),
+            "{name}: drill type must not fall below the 13 px floor"
+        );
+    }
+    for name in ["findings-detail.html", "profile-queue.html"] {
+        let page = fs::read_to_string(out.join(name)).expect("detail page");
+        assert!(
+            page.contains("--font-body:16px"),
+            "{name}: shared shell must carry the 16 px body"
+        );
+        assert!(
+            !page.contains("font-size:.72rem") && !page.contains("font-size:.8rem"),
+            "{name}: shared shell must not carry sub-13 px key-view type"
+        );
+    }
+}
+
+#[test]
 fn js_off_map_forces_the_final_frame_and_ranked_actions_wrap() {
     let out = run_pipeline("js-off-final-frame");
     let report = fs::read_to_string(out.join("report.html")).expect("report.html");
@@ -749,6 +851,23 @@ fn js_off_map_forces_the_final_frame_and_ranked_actions_wrap() {
         assert!(
             report.contains(&format!("href=\"{drill}\"")),
             "JS-off narrative must link {drill}"
+        );
+    }
+    // H4 story floor regression lock: the small tiers clamp at 13 px and the
+    // inspector/S4 panels carry the floor overrides.
+    assert!(
+        report.contains("--story-fs-8:clamp(13px"),
+        "story small-tier floor must be 13 px"
+    );
+    for selector in [
+        "#atlas-story .key-label{font-size:var(--story-fs-8)}",
+        "#atlas-story .insp-path",
+        "#atlas-story .s4-caveat",
+        "#atlas-story .insp-table th",
+    ] {
+        assert!(
+            report.contains(selector),
+            "story floor override missing: {selector}"
         );
     }
     // The ranked-action table lives in #ranked-actions (not #findings), so the

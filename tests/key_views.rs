@@ -278,17 +278,8 @@ fn map_section(html: &str) -> &str {
     &html[start..start + end]
 }
 
-fn explorer_section(html: &str) -> &str {
-    html.split("<section id=\"explorer\">")
-        .nth(1)
-        .expect("#explorer")
-        .split("</section>")
-        .next()
-        .expect("#explorer close")
-}
-
 #[test]
-fn atlas_page_orders_canvas_brief_blocks_then_explorer() {
+fn atlas_page_orders_canvas_brief_blocks_then_components() {
     let doc = doc();
     let charts = perfpal::charts::render(&doc);
     let names: Vec<String> = charts.iter().map(|(name, _)| name.clone()).collect();
@@ -336,21 +327,26 @@ fn atlas_page_orders_canvas_brief_blocks_then_explorer() {
     assert!(!map.contains("data-chart="));
     assert!(!map.contains("Component index"));
 
-    // ADR-0014: the story section is a sibling after #map and before #explorer.
+    // ADR-0014: the story section is a sibling after #map and before the
+    // component index; H4 removed the linked-figure Explorer section.
     let story = html
         .find("<section id=\"atlas-story\"")
         .expect("#atlas-story present");
-    let explorer_start = html.find("<section id=\"explorer\">").expect("#explorer");
+    let components = html
+        .find("<section id=\"components\">")
+        .expect("#components present");
     assert!(
-        html.find("<section id=\"map\">").expect("#map") < story && story < explorer_start,
-        "story must sit between #map and #explorer"
+        html.find("<section id=\"map\">").expect("#map") < story && story < components,
+        "story must sit between #map and #components"
     );
     assert!(
         html.contains("data-atlas-block=\"story\""),
         "story block marker missing"
     );
-
-    let explorer = explorer_section(&html);
+    assert!(
+        !html.contains("<section id=\"explorer\">"),
+        "#explorer removed"
+    );
     for stem in [
         "include-graph",
         "layer-file",
@@ -362,8 +358,8 @@ fn atlas_page_orders_canvas_brief_blocks_then_explorer() {
         "layer-findings",
     ] {
         assert!(
-            explorer.contains(&format!("charts/{stem}.svg")),
-            "Explorer missing emitted stem {stem}"
+            !html.contains(&format!("charts/{stem}.svg")),
+            "report.html must not link the {stem} overview stem after H4"
         );
         assert!(
             !map.contains(&format!("charts/{stem}.svg")),

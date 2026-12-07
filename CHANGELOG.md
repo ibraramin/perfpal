@@ -8,6 +8,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **H4 — Atlas surface coherence + type scale.** `report.html` is now **Perfpal Atlas**: a one-line
+  answer strip (open first + "static, profile to confirm"), an artifact nav whose Atlas entry is the
+  current-page marker (no self-link), no action teaser, and the unchanged self-contained story player.
+  The legacy `#explorer` section is removed from the full composition (nav/jump links, masthead
+  button, dead `.atlas-explorer` CSS); `report.md` §5 becomes **"Visual evidence (static charts)"**
+  with a one-line intro, a shortened coupling note, and the eight chart links + component table/detail
+  pages + `graph.dot` kept, while §2 gains the coverage disclosure table
+  (`files_without_functions`, partially parsed source files). One shipped type contract — body 16 px,
+  UI/table 13 px floor, tabular numerics — covers the drill pages, findings detail, profile queue, the
+  shared shell and the in-report story chrome; the fixed-scale map/story artboards keep their
+  viewBox scale. ADR-0014 Decision 5 is amended (static-canvas fallback scoped to the full
+  composition; the shipped page falls back to the narrative + drill links), the stale `explorer.html`
+  requirement is retired, and `report-format` §5/§6/§7/§8 + `output-contract` + `agent-report`
+  wording are reconciled. No schema change, no push/tag.
 - **Docs: revised post-v0.5.1 roadmap (D-pf-283).** H4 is redefined as Atlas surface coherence +
   type scale (answer strip + Perfpal Atlas rename, `report.md` §5 "Visual evidence (static charts)",
   `#explorer` removed from the library-only composition with the stale `explorer.html` spec requirement
