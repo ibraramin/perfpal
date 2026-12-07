@@ -45,6 +45,8 @@ subpage visual review is at 1440, their overflow/console checks at all three).
 ## Fixes landed from the first pass
 
 - Drill breadcrumb padding now aligns with the 72rem content column at every width (measured link
-  left = h1 left: 80 px @1280, 160 px @1440, 976 px @3072).
+  left = h1 left: 80 px @1280, 160 px @1440, 976 px @3072). **Re-checked PASS** at 1440 for both
+  drills (breadcrumb flush with the h1/content column, no new clipping).
 - The story `#key-path` value is single-line with ellipsis instead of mid-word wrapping.
+  **Re-checked PASS** at 1280 and 1440 (single line, ellipsis, no clipping/overlap).
 - The inspector `th` headers stay on one line (`white-space:nowrap`).
