@@ -1,38 +1,37 @@
 # Active Context
 
 ## Current Task
-**v0.5.1 public-release prep (2026-11-27).** The founder explicitly waived the publish gate: the
-repository is now **PUBLIC**, and the release will be unsigned (checksum-only assets, no minisign
-secrets). Version is **0.5.1**, metrics schema stays **1.9**. The CLI's `report.html` now emits the
-**Atlas sim only** via `render_sim_report_at_width` (two scripts: inline JSON + fixed player); the
-previous full composition is preserved in `render_html_with_story_at_width` for the audit contract
-and a later finalization. `sim/sim.js` gained an SVG-namespace fallback so the player works when the
-page has no static map SVG. All other report artifacts are unchanged.
-
-CV-facing README leads with hero → brag-video placeholder (founder-owned) → showcase GIF
-(`docs/assets/perfpal-demo.gif`, real CLI scan + real player frames) → technical contract.
-EULA/PRIVACY contacts are real; `release.yml` publishes 18 unsigned assets; CHANGELOG `[0.5.1]`.
-
-Gates: fmt / clippy / `cargo test` / `cargo deny` / semantic feature gate all green; 6 golden trees
-regenerated; rendered sim page inspected via headless Chromium screenshots. **Published:** `main`
-at `92552f3`, tag `v0.5.1`, GitHub pre-release with 18 unsigned assets (Linux + Windows among them),
-`v0.1.0` still "Latest". Review panel: R1/Q1 APPROVED; R2/Q2 failed upstream and the founder
-approved proceeding with the two approvals plus orchestrator-run gates.
+**report.html showcase review complete (2026-12-08).** The founder reviewed every block of the full
+H3 composition and the shipped sim-only page item by item in a local browser gallery. Result: most
+blocks are passable (header, nav, answer, canvas/rail, four charts, file cards, story player,
+component index, file drill-down, findings, Appendix A, footer); **Explorer is the outlier**
+(outdated, design-mismatched, likely redundant); **key metrics are cluttered**; **weight, blast,
+ranked actions and drills type is too small**; **noise/confidence is unformatted text**. The bigger
+problem is **coherence/data density** — the report is a heap of data and needs curation, not more
+blocks. **H4 implementation is deferred** to the revised project roadmap.
+Evidence: `docs/evidence/polish-report/H4/SHOWCASE-REVIEW.md`; gallery (local, not committed):
+`/var/tmp/opencode/perfpal-report-showcase/index.html`.
 
 ## Recent Decisions
-- **Founder waiver (2026-11-27):** publish gate B-pf-001/B-pf-002 waived; repo public; no minisign
-  signature at v0.5.1; checksum-only verification.
-- **D-pf-281:** v0.5.1 sim-only main report; full composition kept as a library function for later
-  finalization; `sim.js` namespace fix; version/sample/golden re-baseline.
-- Earlier: D-pf-280 (H3 closed), D-pf-279 (H2), D-pf-278 (H1), ADR-0014 (in-report story), ADR-0015.
+- **D-pf-282 (live, 2026-12-08):** showcase review recorded; H4 deferred to the revised roadmap.
+- **Decision A (locked):** shipped `report.html` stays **sim-only**; the full composition
+  (`render_html_with_story_at_width`) remains **library/audit-only**.
+- **D2 (approved):** add the one-line answer strip and rename the page to **Perfpal Atlas**.
+- **D1 (open):** JS-off static Atlas canvas + narrative vs narrative-only.
+- Earlier: D-pf-280 (H3 closed), D-pf-281 (v0.5.1 public release), D-pf-279 (H2), D-pf-278 (H1).
+- Archived decisions live in `state/archive/ledger.jsonl` (D-pf-251/276 compacted out of hot state).
 
 ## In Progress
-- Nothing in flight; v0.5.1 is published. Founder still owns the README brag-video insertion.
+- Nothing in flight. The showcase was a working artifact under `/var/tmp`; the review file is the
+  durable record. **No push, no tag.**
 
 ## Next
-1. Founder inserts the launch film into the README placeholder.
-2. Founder inserts the launch film into the README placeholder.
-3. Later: `polish-report` H4/H5 finalization of the full composition; map/ranking follow-ups.
+1. **Revised project roadmap session:** use the showcase review to decide report IA/coherence, the
+   design system/typography, Explorer disposition (drop vs redesign), D1, and H4/H5 sequencing.
+2. **Then H4** (as redefined by the roadmap), then **H5** finalize.
+3. **Map/ranking backlog:** A-pf-098/099/100/108; R-pf-105/106/108; F treemap, memchr fold.
+4. **Release follow-ups:** founder brag/launch video in README; consider marking `v0.5.1` as
+   “Latest” instead of `v0.1.0`.
 
 ## Blockers
-- None for the release. The tag/release is pending only the commit+push step and review-panel sign-off.
+- None for the roadmap. D1 remains an open decision; the report’s coherence/IA is the main work.

@@ -1,54 +1,62 @@
-# Handoff — Perfpal v0.5.1 public-release prep
+# Handoff — report.html showcase review done; H4 deferred to the revised roadmap (2026-12-08)
 
-**Date:** 2026-11-28 · **State:** v0.5.1 / metrics schema 1.9 · branch `main` at `92552f3`, clean ·
-repository **PUBLIC** · tag **`v0.5.1`** pushed · GitHub **pre-release published** with 18 unsigned
-assets. The founder explicitly waived the publish gate; B-pf-001 (contact) and B-pf-002 (minisign
-secrets) are closed by decision / by removing the signing step. `v0.1.0` remains "Latest".
+**Objective:** review every block that has appeared in `report.html`, item by item, in a browser, and
+decide what the final page should include.
 
-## What changed
-- `src/reporter/mod.rs`: new `render_sim_report_at_width` — the CLI's `report.html` is now the Atlas
-  sim only (shell + scan line + artifact nav + player + footer, exactly two scripts). The full
-  map/charts/Explorer/Findings composition is preserved unchanged in
-  `render_html_with_story_at_width` for the audit contract and later finalization.
-- `sim/sim.js`: fallback SVG namespace constant so the player works on a page with no static map
-  SVG (literal `http://` avoided so the fixed-script safety guard still passes).
-- `src/cli/mod.rs`, `src/reporter/atlas_brief.rs`, `src/reporter/atlas_story_render.rs`: CLI switch,
-  drill/back links retargeted to `report.html#atlas-story`, JS-off narrative reworded.
-- Version 0.5.1 (Cargo.toml/lock), samples/goldens re-baselined; EULA/PRIVACY contact set to
-  `ibrarshafin2002@gmail.com`; `release.yml` now ships checksum-only assets (no minisign);
-  release notes updated.
-- CV-facing README: hero → brag-video placeholder (founder-owned) → showcase GIF → technical
-  contract. `docs/assets/perfpal-demo.gif` is 960×540, ~369 KB, built from a real scan of
-  `hyperfine` and real browser frames of the sim player at beats 1/4/7/10/13/16.
-- CHANGELOG `[0.5.1]` entry; session-state compacted and updated (7,522 B).
+**Status:** **review complete; no product code changed.** The local showcase (full H3 composition +
+v0.5.1 sim-only + JS-off view) was built and browser-verified; the founder reviewed all 20 items.
+**H4 implementation is deferred** — the revised project roadmap redefines it. Decision A stands:
+the shipped CLI page is **sim-only**; the full composition remains **library/audit-only**.
+Evidence: `docs/evidence/polish-report/H4/SHOWCASE-REVIEW.md`.
+**No push, no tag.**
 
-## Verification (claim → evidence)
-| Claim | Command / artifact | Observed |
+## What the showcase showed
+
+- **Passable:** header, artifact nav, answer line, Atlas canvas + rail, four charts, file cards,
+  Atlas story player, component index, file drill-down, findings, Appendix A, footer.
+- **Design gaps:** weight/blast/ranked-actions/drills type is too small; key metrics are cluttered;
+  noise/confidence is raw text instead of a designed block.
+- **Outlier:** Explorer — outdated graphs, inconsistent with the rest, and likely redundant with the
+  Atlas map/charts; decide drop vs redesign (if the data is not covered elsewhere, make a digestible
+  aligned view).
+- **The real problem:** coherence and data density. The report is a heap of data; even well formatted
+  it would drown developers. The final page needs curation, progressive disclosure, and one narrative
+  (answer → map → action → drill), not every block restored.
+
+## Decisions
+
+- **Decision A (locked):** shipped `report.html` stays **sim-only**; the full composition
+  (`render_html_with_story_at_width`) stays library/audit-only.
+- **D2 (approved):** add the one-line answer strip and rename the page to **Perfpal Atlas**.
+- **D1 (open):** JS-off static Atlas canvas + narrative vs narrative-only. The showcase compares the
+  full composition’s static canvas with the sim page’s current narrative-only fallback.
+- **D-pf-282:** showcase review recorded; H4 deferred to the roadmap.
+
+## Next — revised project roadmap session
+
+1. Read `docs/evidence/polish-report/H4/SHOWCASE-REVIEW.md`, `docs/plans/polish-report.md` (H4 status),
+   `state/session-state.json`, `docs/activeContext.md`.
+2. Build the revised roadmap around the review inputs:
+   - report information architecture / coherence (what ships, what is progressive disclosure);
+   - design system / typography (readable minimums, key-metrics simplification, noise/confidence block,
+     weight/blast/actions/drills alignment);
+   - Explorer disposition (drop vs redesign; confirm redundancy);
+   - D1 JS-off fallback;
+   - H4/H5 sequencing;
+   - map/ranking backlog (A-pf-098/099/100/108, R-pf-105/106/108);
+   - release follow-ups (founder brag video/README, “Latest” marker).
+3. Then execute the revised H4, then H5; one session per plan step.
+
+## Verification
+
+| Claim | Evidence | Result |
 |---|---|---|
-| Full suite green | `cargo test --offline --no-fail-fast` | EXIT 0; 74 `test result: ok` lines |
-| Format clean | `cargo fmt --all -- --check` | EXIT 0 |
-| Lint clean | `cargo clippy --locked --all-targets -- -D warnings` | EXIT 0 |
-| Licenses clean | `cargo deny check licenses` | `licenses ok` |
-| Feature gate | `cargo clippy --locked --all-targets --features semantic-clang -- -D warnings`; `PERFPAL_SEMANTIC_TESTS=1 cargo test --locked --features semantic-clang` | EXIT 0 |
-| Byte determinism | `grep preserve_order Cargo.lock` | no match |
-| Golden parity | `PERFPAL_REGEN_GOLDEN=1 cargo test --offline --test p6_hardening regenerate_goldens` | ok; 6 trees regenerated |
-| Real CLI scan | `perfpal ../perfpal-test/hyperfine -o /var/tmp/opencode/hyperfine-report` | exit 0; 53 files / 348 findings |
-| Sim renders correctly | headless Chromium at `file:///var/tmp/opencode/hyperfine-report/report.html`, screenshot inspected | no page errors; 19 SVG nodes; 16 beats; player visible — `/var/tmp/opencode/shots/hyperfine-sim.png`, `demo-sim-final.png` |
-| GIF | `docs/assets/perfpal-demo.gif`, 8 frames, frames inspected | 960×540, ~369 KB, real CLI + beats |
-| Repo public | `gh repo view ibraramin/perfpal --json visibility` | `PUBLIC` |
-| Committed + pushed | `git checkout main && git merge --ff-only feat/structural-0.5.0 && git push origin main` | `e0928b8..92552f3 main -> main` |
-| Tag pushed | `git tag -a v0.5.1 -m … 92552f3 && git push origin v0.5.1` | `* [new tag] v0.5.1 -> v0.5.1` |
-| Release published | `gh run watch 46048423774 --exit-status` | conclusion `success`; publish job ✓ |
-| Assets | `gh release view v0.5.1 --json assets` | 18 assets incl. `perfpal-x86_64-pc-windows-msvc.exe`, three Linux binaries + checksums, `SHA256SUMS`; draft=false, prerelease=true |
+| Showcase built from the real artifacts | H3 full composition (`git archive fbda69b tests/golden/report`) + current sim golden | 20-item gallery |
+| Gallery works | headless Chromium: index 20 rows; solo mode; hide/reopen; JS-off narrative | no console errors |
+| Review recorded | `docs/evidence/polish-report/H4/SHOWCASE-REVIEW.md` | committed |
+| Hot state ≤ 8 KB | `state/session-state.json` | 8,015 B after compacting D-pf-251/276 (already in the cold ledger) |
+| Clean tree / no tag | final check | clean; tag empty; no push |
 
-## Review panel
-R1 (correctness) **APPROVED**, Q1 (verbatim scope) **APPROVED**. R2 and Q2 were dispatched but failed
-with upstream provider 400 errors on every retry; the founder explicitly approved proceeding with
-R1+Q1 plus orchestrator-run gates. All non-blocking R1 notes were fixed (duplicated tool name in
-the header, stale module comments, namespace-split comment) and gates re-run green.
+## Uncommitted files / state
 
-## Next
-1. Founder inserts the brag video into the README placeholder.
-2. Tool track: `polish-report` H4/H5 finalization of the full composition; map/ranking follow-ups.
-
-**Uncommitted files:** none at release time; this state/handoff refresh is a docs-only follow-up commit.
+None after the close commit; **no push/tag**.
