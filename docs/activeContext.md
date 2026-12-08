@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Task
-**A-pf-136 complete locally (2026-12-09, D-pf-294; commit `459af7d`, not pushed).**
+**A-pf-136 complete and pushed (2026-12-09, D-pf-294/295; commits `459af7d`+`2c0026e`, pushed FF main only, no tag).**
 `docs/schema/metrics-json-v1.md` §5 backfilled with the missing v1.3→v1.4 (eight OPTIONAL fields incl.
 `cfg_gated` — precision fix 2026-10-16 within the minor; `stats.distributions[]` pre-existed in v1.3 and was
 first populated by v1.4), v1.4→v1.5 (`entry_kind`/`entry_confidence`/`reachable_from_entry`), and
@@ -13,7 +13,8 @@ named fields. Docs/docstring only; no schema/code/CLI change. Gates: fmt/clippy 
 e758681 10-17, daffa62 10-21).
 
 ## Recent Decisions
-- **D-pf-294 (live, 2026-12-09):** A-pf-136 metrics-doc backfill + schema docstring fix; local commit `459af7d`, no push/tag.
+- **D-pf-295 (live, 2026-12-09):** founder-approved push of D-pf-294 (FF `5c31b90..2c0026e`, main only, no tag).
+- **D-pf-294 (live, 2026-12-09):** A-pf-136 metrics-doc backfill + schema docstring fix; pushed per D-pf-295.
 - **D-pf-293 (live, 2026-12-09):** founder-approved push of D-pf-292 (FF, main only, no tag).
 - **D-pf-292 (live, 2026-12-09):** Atlas PATH-wrap + hull-contained edge labels (Plan A); pushed per D-pf-293.
 - **D-pf-291 (live, 2026-12-09):** founder-approved push + remote reconcile; A-pf-137 complete.
@@ -27,7 +28,7 @@ e758681 10-17, daffa62 10-21).
 - Earlier decisions are in `state/archive/ledger.jsonl`.
 
 ## In Progress
-- Nothing in flight. D-pf-294 committed locally (`459af7d` + this state closeout); **not pushed** — awaits founder go.
+- Nothing in flight. D-pf-294 pushed to origin main; no tag.
 
 ## Next
 1. Deferred: A-pf-103 (semantic-tier goldens), A-pf-125 (F treemap, memchr fold, map follow-ups),

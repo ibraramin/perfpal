@@ -1,7 +1,7 @@
 # Handoff — A-pf-136 metrics-doc backfill + schema docstring fix (D-pf-294) (2026-12-09)
 
 **Updated:** 2026-12-09
-**Repo:** `Perfpal` (repo root; `main` — implementation `459af7d` committed locally, **not pushed**; no tag)
+**Repo:** `Perfpal` (repo root; `main` — D-pf-294 `459af7d`+`2c0026e` pushed FF on founder go, this closeout pushed after it; no tag)
 **Session:** founder picked A-pf-136 from deferred list → schema-diff-derived backfill → parallel panel → local commit
 **Verdicts:** R1/R2/Q1/Q2 all APPROVED round 1 (no blocking findings); R2 suggestion (interrupt list) applied →
 R2 delta APPROVED + fresh confirmation APPROVED (conditional on caller `git diff --stat`, run and converted).
@@ -66,13 +66,13 @@ No push/tag without explicit founder go — nothing pushed.
 
 ## Blockers
 
-- n/a (implementation committed locally; push awaits explicit founder go)
+- n/a (D-pf-294 pushed on founder go, D-pf-295)
 
 ## Next actions
 
 1. Deferred, unchanged: `A-pf-103` (semantic-tier goldens), `A-pf-125` (F treemap / memchr fold / map
    follow-ups — needs scoping decision gate), `A-pf-133` (Atlas Story `perfpal story` entry point).
-2. Optional founder calls: push D-pf-294; Plan B label declutter; bottom `mod.rs` card placement.
+2. Optional founder calls: Plan B label declutter; bottom `mod.rs` card placement.
 
 ## Panel trail
 
@@ -86,8 +86,10 @@ No push/tag without explicit founder go — nothing pushed.
 
 ## Commits (this session)
 
-- `459af7d` — docs(schema): backfill metrics-doc v1.3->v1.6 delta history (A-pf-136). **Not pushed.**
-- This state closeout commit — local only, no push/tag.
+- `459af7d` — docs(schema): backfill metrics-doc v1.3->v1.6 delta history (A-pf-136);
+  `2c0026e` — docs(state): record A-pf-136 completion (D-pf-294); both pushed FF
+  `5c31b90..2c0026e` on founder go (main only, no tag) — D-pf-295.
+- This state closeout commit — pushed FF after `2c0026e` as main tip.
 
-**Resume in a fresh session:** A-pf-136 done locally (459af7d + closeout), awaiting founder push go.
-Pick next from deferred `A-pf-103/125/133`.
+**Resume in a fresh session:** D-pf-294/295 pushed; pick next from deferred `A-pf-103/125/133`.
+Nothing awaiting push.
