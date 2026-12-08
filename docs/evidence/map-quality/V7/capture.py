@@ -50,17 +50,46 @@ with sync_playwright() as p:
             page.goto(f"file://{page_path}", wait_until="networkidle")
             page.wait_for_timeout(900)
             metrics = page.evaluate(
-                """() => ({
-                  title: document.title,
-                  h1: document.querySelector('h1')?.textContent,
-                  answer: document.querySelector('.answer-strip')?.innerText,
-                  caption: document.querySelector('.atlas-structural-caption')?.textContent,
-                  caveat: document.querySelector('.atlas-caveat')?.textContent,
-                  keymetrics: document.querySelector('.atlas-keymetrics')?.innerText,
-                  bodyFont: getComputedStyle(document.body).fontSize,
-                  scrollWidth: document.documentElement.scrollWidth,
-                  innerWidth: window.innerWidth,
-                })"""
+                """() => {
+                  const caption = document.querySelector('.atlas-structural-caption');
+                  const strip = document.querySelector('.atlas-keymetrics');
+                  const rects = [];
+                  for (const line of strip ? strip.querySelectorAll('.atlas-keymetrics-line') : []) {
+                    for (const el of line.children) {
+                      const r = el.getBoundingClientRect();
+                      if (r.width > 0 && r.height > 0) {
+                        rects.push({text: (el.textContent || '').trim().slice(0, 60), x: r.x, y: r.y, w: r.width, h: r.height});
+                      }
+                    }
+                  }
+                  const overlaps = [];
+                  for (let i = 0; i < rects.length; i += 1) {
+                    for (let j = i + 1; j < rects.length; j += 1) {
+                      const a = rects[i];
+                      const b = rects[j];
+                      const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+                      const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+                      if (ox > 1 && oy > 1) overlaps.push({a: a.text, b: b.text, ox, oy});
+                    }
+                  }
+                  const cr = caption ? caption.getBoundingClientRect() : null;
+                  return {
+                    title: document.title,
+                    h1: document.querySelector('h1')?.textContent,
+                    answer: document.querySelector('.answer-strip')?.innerText,
+                    caption: caption?.textContent,
+                    captionRect: cr ? {x: cr.x, y: cr.y, w: cr.width, h: cr.height} : null,
+                    captionFont: caption ? getComputedStyle(caption).fontSize : null,
+                    caveat: document.querySelector('.atlas-caveat')?.textContent,
+                    keymetrics: strip?.innerText,
+                    stripScrollWidth: strip ? strip.scrollWidth : null,
+                    stripClientWidth: strip ? strip.clientWidth : null,
+                    stripOverlaps: overlaps,
+                    bodyFont: getComputedStyle(document.body).fontSize,
+                    scrollWidth: document.documentElement.scrollWidth,
+                    innerWidth: window.innerWidth,
+                  };
+                }"""
             )
             shot = OUT / f"{name}-{width}-top.png"
             page.screenshot(path=str(shot), full_page=False)

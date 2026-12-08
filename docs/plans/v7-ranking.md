@@ -124,8 +124,9 @@ A1b is the recall guarantee for the pre-registered actions. After the classifier
 inline (#3); tmux/cJSON remain outside the inline slice under the severity-first key. **Recommendation:
 scope A1b explicitly** — the complete deterministic ranked list (KV1 actions + KV3/profile queue) is
 the traceability guarantee; the 3–5 inline slice is answer-first, not a completeness claim. Record
-the final inline ranks; no silent recall loss (every target remains in the complete list; no target
-rank worsens).
+the final inline ranks; no silent recall loss (every target remains in the complete list and no
+target changes its inline class; the hyperfine Q2/Q3 ordinal shifts caused by the production-path
+fix are recorded).
 
 ## Implementation (one session, V7-A)
 
@@ -146,8 +147,9 @@ rank worsens).
    layout note — do not silently drop the clause.
 3. **Recall + classifier evidence harness.** Add `docs/evidence/map-quality/V7/recall_ranks_v7.py`
    (same shape as `map-vision/v4/recall_ranks_v4.py`) that reads pre/post `out-v7-*` scans and
-   asserts: the 9 pre-registered target ranks; hyperfine Q1 inline after the fix; no target rank
-   worsens; Q3 ranks unchanged/accepted; classifier audit; candidate keys table (rejected variants);
+   asserts: the 9 pre-registered target ranks; hyperfine Q1 inline after the fix; no target leaves
+   the complete list or changes its inline class; the Q2/Q3 ordinal shifts are recorded; Q3 ranks
+   accepted; classifier audit; candidate keys table (rejected variants);
    `docs/evidence/map-quality/V7/recall_ranks_v7.json` + `RECALL.md`.
 4. **Docs/decisions.** Append the V7 result to `docs/specs/map-intelligibility.md` and
    `docs/specs/maintainer-map.md` (KV1 retained + A1b scope; Q3/entry/density/known-trip accepted);

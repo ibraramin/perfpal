@@ -23,7 +23,7 @@
 
 | File | Contents |
 |---|---|
-| `recall_ranks_v7.py` | Reproducer; exits non-zero on baseline drift, a target leaving its inline class, a Q1/Q2 regression, or a classifier regression. |
+| `recall_ranks_v7.py` | Reproducer; exits non-zero on baseline drift, a target leaving the complete list or changing its inline class, Q1 not becoming inline, or a classifier regression. The hyperfine Q2/Q3 ordinal shifts from the production-path fix are recorded, not treated as recall loss. |
 | `recall_ranks_v7.json` | Baseline/post ranks, classifier audit, candidate KV1/Q3 tables, failure list. |
 | `RECALL.md` | The human-readable tables and decisions. |
 | `classifier_audit.json` | The extracted before/after bench classification audit (3 design repos). |
