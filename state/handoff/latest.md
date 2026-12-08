@@ -33,7 +33,7 @@ touching product code, schema, ranking or the release.
 | Capture is deterministic | `prep_assets.py` re-run ×3 | band PNG sha256 `c5640923…` identical every time | 0 |
 | Product gate untouched | `cargo fmt --all -- --check`; `cargo test --locked`; `git diff --check` | fmt 0; **75 suites / 1147 passed / 0 failed**; diff 0 | 0 |
 | Presentation-only | `git show --name-only --format= 33d1c09` | 34 files, **none** under `src/`, `tests/`, `Cargo`, `deny`, `rust-toolchain`, `.github` | 0 |
-| No push, no tag | `git log origin/main..main`; `git tag --list` | 38 ahead, tags unchanged (`v0.1.0`, `v0.5.1`, `perfpal-v0.5.0-structural`) | 0 |
+| No push, no tag | `git log origin/main..main`; `git tag --list` | 42 ahead at `007c0f5` (43 with this EOL commit), tags unchanged (`v0.1.0`, `v0.5.1`, `perfpal-v0.5.0-structural`) | 0 |
 | Vision keyframes | `@vision` 3 rounds + crop/pixel adjudication | 2 real defects found and fixed (crop at 39 px; push clipped the legend); 1 round-3 FAIL disproved by pixel measurement | n/a |
 
 ## Deliverables (changed / added)
@@ -93,11 +93,20 @@ touching product code, schema, ranking or the release.
   path made repo-relative; CHANGELOG/STORYBOARD/plan byte sizes reconciled to the artifacts.
 - **Round 2 (confirmation):** Q2 re-run returned one real contradiction (docs quoting pre-final-encode
   sizes — fixed) and one unfalsifiable claim (`gate.md` asserted manifest verification without
-  printing it — now prints the recompute and three frame hashes).
+  printing it — now prints the recompute and three frame hashes). The fresh R3 lane found a latent
+  data-loss path (`capture.py --list` rewrote the DoD manifest with count 0) and a docstring that
+  claimed a hash assertion that did not exist; both fixed in `7b68803`, and a negative control now
+  proves `audit_layout.py` exits 1 on a breach.
+- **Final:** the complete plan DoD block was re-run at `007c0f5` and pasted verbatim into `gate.md`
+  §6b (every command exit 0; 42 commits ahead; tags unchanged).
 
 ## Commits (this session)
 - `33d1c09` — docs(launch): remake the 24 s silent film and rewrite the README
-- EOL commit — docs(state): launch media handoff, gate transcript, vision adjudication
+- `6c231a1` — docs(state): launch media handoff, gate transcript and vision adjudication
+- `f08683d` — docs(state): demote D-pf-288 to the cold ledger
+- `7b68803` — fix(launch): subset capture must never write the frame manifest
+- `007c0f5` — docs(evidence): record the GIF's exact 6.000 s loop timing
+- EOL commit — docs(evidence/state): final DoD run, no-push stamp at final HEAD, handoff
 
 **Resume in a fresh session:** plan `launch-demo-readme` (implemented), next task launch/release
 follow-ups (`A-pf-137`), last commit on `main`; no push/tag.

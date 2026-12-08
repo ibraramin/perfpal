@@ -162,6 +162,83 @@ $ python3 audit_layout.py ; echo $?
 ```
 That is the proof the gate can fail, not just report.
 
+## 6b. Full DoD block, final run at `007c0f5`
+
+```
+### run at 2026-12-09T01:27:21+06:00 · HEAD 007c0f5
+
+$ ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate -of json docs/assets/perfpal-launch.mp4
+{
+    "streams": [
+        {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "30/1"
+        }
+    ],
+    "format": {
+        "duration": "24.000000",
+        "size": "2735933"
+    }
+}
+exit=0
+
+$ ffmpeg -v error -i docs/assets/perfpal-launch.mp4 -f null - && echo DECODE_OK
+DECODE_OK
+exit=0
+
+$ test $(stat -c%s docs/assets/perfpal-launch.mp4) -le 8388608 && echo IN_BUDGET
+IN_BUDGET
+exit=0
+
+$ ffprobe -show_entries stream=codec_type -of csv=p=0 docs/assets/perfpal-launch.mp4
+video
+exit=0
+
+$ identify docs/assets/perfpal-launch-poster.jpg docs/assets/perfpal-demo.gif
+docs/assets/perfpal-launch-poster.jpg JPEG 1920x1080
+docs/assets/perfpal-demo.gif[0] GIF 1920x1080
+exit=0
+
+$ test $(stat -c%s docs/assets/perfpal-demo.gif) -le 3145728 && echo IN_BUDGET
+IN_BUDGET
+exit=0
+
+$ cmark README.md > /tmp/perfpal-readme.html
+exit=0 bytes=16880
+
+$ grep -nE "BRAG VIDEO PLACEHOLDER|will be embedded here|brag" README.md
+exit=1 (1 = clean)
+
+$ python3 docs/evidence/launch/check_links.py
+39 targets: 39 ok/remote/anchor, 0 missing, 7 remote, 1 anchor(s)
+exit=0
+
+$ ls docs/evidence/launch/{STORYBOARD.md,manifest.json,vision.md,gate.md}
+docs/evidence/launch/gate.md
+docs/evidence/launch/manifest.json
+docs/evidence/launch/STORYBOARD.md
+docs/evidence/launch/vision.md
+exit=0
+
+$ git diff --check
+exit=0
+
+$ cargo fmt --all -- --check
+exit=0
+
+$ git show --name-only --format= f92c4b1..HEAD | grep -E "^src/|^tests/|^Cargo|^deny|^rust-toolchain|^.github"
+exit=1 (1 = no product paths)
+
+$ git rev-list --count origin/main..main ; git tag --list
+42
+perfpal-v0.5.0-structural
+v0.1.0
+v0.5.1
+```
+
 ## 7. Evidence inventory
 
 ```

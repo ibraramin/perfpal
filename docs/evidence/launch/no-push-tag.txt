@@ -1,14 +1,17 @@
 == date ==
-2026-12-09T01:20:20+06:00
+2026-12-09T01:27:40+06:00
 
 == HEAD ==
-33d1c09 docs(launch): remake the 24 s silent film and rewrite the README
+007c0f5 docs(evidence): record the GIF's exact 6.000 s loop timing
 
 == commits ahead of origin/main ==
+007c0f5 docs(evidence): record the GIF's exact 6.000 s loop timing
+7b68803 fix(launch): subset capture must never write the frame manifest
+f08683d docs(state): demote D-pf-288 to the cold ledger
+6c231a1 docs(state): launch media handoff, gate transcript and vision adjudication
 33d1c09 docs(launch): remake the 24 s silent film and rewrite the README
 f92c4b1 docs(plan): design launch film remake and README rewrite
-e02e56d docs(state): V7 EOL — final handoff, panel verdicts, caption literal lock
-... (38 total ahead)
+... (42 total ahead)
 
 == tags ==
 perfpal-v0.5.0-structural
@@ -20,17 +23,12 @@ origin	https://github.com/ibraramin/perfpal.git (fetch)
 origin	https://github.com/ibraramin/perfpal.git (push)
 
 == working tree ==
- M CHANGELOG.md
- M README.md
- M docs/activeContext.md
- M docs/evidence/launch/STORYBOARD.md
- M docs/evidence/launch/film/prep_assets.py
  M docs/evidence/launch/gate.md
  M docs/evidence/launch/no-push-tag.txt
- M docs/evidence/launch/readme-after.md
- M docs/evidence/launch/vision.md
- M docs/plans/launch-demo-readme.md
  M state/handoff/latest.md
- M state/session-state.json
 
-note: this file's own EOL commit is one ahead of the HEAD recorded above, by construction.
+note: the "working tree" lines above are the EOL payload itself (this file, the handoff and the
+gate transcript). This file's own EOL commit is one ahead of the HEAD recorded above, by
+construction - the same construction V7 used - because a snapshot cannot contain the commit that
+adds it. Substance: HEAD is 42 commits ahead of origin/main (nothing pushed), and the tag list is
+unchanged from before this session.
