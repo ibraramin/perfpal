@@ -38,6 +38,9 @@ fn full_composition_3k_budget() {
     let names: Vec<String> = charts.iter().map(|(name, _)| name.clone()).collect();
     let story = perfpal::reporter::atlas_story::build(&doc, Some(target));
     let html = perfpal::reporter::render_html_with_story(&doc, &names, &story);
+    if let Ok(path) = std::env::var("PERFPAL_FULLCOMP_OUT") {
+        std::fs::write(path, &html).expect("write full composition");
+    }
     println!(
         "FULLCOMP_BYTES={} CEILING={} HEADROOM={}",
         html.len(),
