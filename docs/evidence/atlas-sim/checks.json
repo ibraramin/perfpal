@@ -122,32 +122,32 @@
     },
     {
       "check": "hyperfine: S4 profile counts reconcile with profileMeta/trust",
-      "detail": "{'candidateTotal': 35, 'demotedProduction': 159, 'productionRanked': 194, 'queueVersion': 1, 'shown': 12, 'totalRanked': 353} \u00b7 {'candidateTotal': 35, 'demotedProduction': 159, 'productionRanked': 194, 'shown': 12, 'totalRanked': 353}",
+      "detail": "{'candidateTotal': 39, 'demotedProduction': 200, 'productionRanked': 239, 'queueVersion': 1, 'shown': 12, 'totalRanked': 353} \u00b7 {'candidateTotal': 39, 'demotedProduction': 200, 'productionRanked': 239, 'shown': 12, 'totalRanked': 353}",
       "ok": true
     },
     {
       "check": "hyperfine: S4 profile meta matches the core block",
-      "detail": "{'candidate_total': 35, 'demoted_production': 159, 'production_ranked': 194, 'queue_version': 1, 'rows': [{'cost': 213.0, 'cost_text': '213 static cost units (v2) \u00b7 30\u00d7 median \u00b7 top 1%', 'demotions': [], 'id': 'src/output/report.rs#print#19:1', 'known_trip_value': None, 'line': 19, 'name': 'print', 'path': 'src/output/report.rs', 'path_class': 'production', 'production': True, 'rank': 1, 'unknown_trip_loops': 3}, {'cost': 165.0, 'cost_text': '165 static cost units (v2) \u00b7 24\u00d7 median \u00b7 top 1%', 'd",
+      "detail": "{'candidate_total': 39, 'demoted_production': 200, 'production_ranked': 239, 'queue_version': 1, 'rows': [{'cost': 213.0, 'cost_text': '213 static cost units (v2) \u00b7 30\u00d7 median \u00b7 top 1%', 'demotions': [], 'id': 'src/output/report.rs#print#19:1', 'known_trip_value': None, 'line': 19, 'name': 'print', 'path': 'src/output/report.rs', 'path_class': 'production', 'production': True, 'rank': 1, 'unknown_trip_loops': 3}, {'cost': 178.0, 'cost_text': '178 static cost units (v2) \u00b7 25\u00d7 median \u00b7 top 1%', 'd",
       "ok": true
     },
     {
       "check": "hyperfine: S4 scene counts and caps reconcile",
-      "detail": "{'fileCap': 5, 'nonProductionFiles': 16, 'omitted': {'cost': 0, 'files': 0, 'findings': 0, 'productionCost': 0, 'scenes': 0}, 'productionFiles': 35, 'sceneCap': 24, 'sceneVersion': 1, 'shownFiles': 51, 'shownScenes': 11, 'totalFiles': 51, 'totalScenes': 11}",
+      "detail": "{'fileCap': 5, 'nonProductionFiles': 11, 'omitted': {'cost': 0, 'files': 0, 'findings': 0, 'productionCost': 0, 'scenes': 0}, 'productionFiles': 40, 'sceneCap': 24, 'sceneVersion': 1, 'shownFiles': 51, 'shownScenes': 11, 'totalFiles': 51, 'totalScenes': 11}",
       "ok": true
     },
     {
       "check": "hyperfine: S4 scene production split reconciles with metrics",
-      "detail": "production=35/35 non-production=16/16 trust=35/16",
+      "detail": "production=40/40 non-production=11/11 trust=40/11",
       "ok": true
     },
     {
       "check": "hyperfine: S4 scene top files are capped and sorted",
-      "detail": "[5, 5, 3, 5, 2, 3, 3, 1, 3, 5, 5]",
+      "detail": "[5, 5, 5, 3, 5, 2, 3, 3, 1, 3, 5]",
       "ok": true
     },
     {
       "check": "hyperfine: S4 scene scales and flags are valid",
-      "detail": "[('src', 'v2', 1), ('src/export', 'v2', 2), ('src/output', 'v2', 2)]",
+      "detail": "[('src', 'v2', 1), ('src/benchmark', 'v2', 2), ('src/export', 'v2', 2)]",
       "ok": true
     },
     {
@@ -167,12 +167,12 @@
     },
     {
       "check": "hyperfine: S4 scene trust reconciles",
-      "detail": "{'files': 51, 'nonProductionFiles': 16, 'omitted': 0, 'productionFiles': 35, 'shown': 11, 'shownFiles': 51, 'total': 11} vs {'fileCap': 5, 'nonProductionFiles': 16, 'omitted': {'cost': 0, 'files': 0, 'findings': 0, 'productionCost': 0, 'scenes': 0}, 'productionFiles': 35, 'sceneCap': 24, 'sceneVersion': 1, 'shownFiles': 51, 'shownScenes': 11, 'totalFiles': 51, 'totalScenes': 11}",
+      "detail": "{'files': 51, 'nonProductionFiles': 11, 'omitted': 0, 'productionFiles': 40, 'shown': 11, 'shownFiles': 51, 'total': 11} vs {'fileCap': 5, 'nonProductionFiles': 11, 'omitted': {'cost': 0, 'files': 0, 'findings': 0, 'productionCost': 0, 'scenes': 0}, 'productionFiles': 40, 'sceneCap': 24, 'sceneVersion': 1, 'shownFiles': 51, 'shownScenes': 11, 'totalFiles': 51, 'totalScenes': 11}",
       "ok": true
     },
     {
       "check": "hyperfine: S4 scenes keep core order",
-      "detail": "['src', 'src/export', 'src/output']",
+      "detail": "['src', 'src/benchmark', 'src/export']",
       "ok": true
     },
     {
@@ -587,17 +587,17 @@
     },
     {
       "check": "hyperfine: S4 scene cards match shownScenes",
-      "detail": "11/11 \u00b7 ['src', 'src/export', 'src/output']",
+      "detail": "11/11 \u00b7 ['src', 'src/benchmark', 'src/export']",
       "ok": true
     },
     {
       "check": "hyperfine: S4 scene caps disclose shown/total",
-      "detail": "11 of 11 scenes \u00b7 top 5 files each \u00b7 51 source files \u00b7 0 scenes / 0 files omitted \u00b7 16 test/bench files",
+      "detail": "11 of 11 scenes \u00b7 top 5 files each \u00b7 51 source files \u00b7 0 scenes / 0 files omitted \u00b7 11 test/bench files",
       "ok": true
     },
     {
       "check": "hyperfine: S4 scene caps disclose test/bench files",
-      "detail": "11 of 11 scenes \u00b7 top 5 files each \u00b7 51 source files \u00b7 0 scenes / 0 files omitted \u00b7 16 test/bench files",
+      "detail": "11 of 11 scenes \u00b7 top 5 files each \u00b7 51 source files \u00b7 0 scenes / 0 files omitted \u00b7 11 test/bench files",
       "ok": true
     },
     {
@@ -612,17 +612,17 @@
     },
     {
       "check": "hyperfine: S4 profile caps disclose the candidate set",
-      "detail": "top 12 of 35 production candidates \u00b7 353 functions ranked \u00b7 159 production rows demoted (startup/no-loop)",
+      "detail": "top 12 of 39 production candidates \u00b7 353 functions ranked \u00b7 200 production rows demoted (startup/no-loop)",
       "ok": true
     },
     {
       "check": "hyperfine: S4 trust panel carries scenes, profile and unresolved totals",
-      "detail": "caps19 of 19 reachable files shown \u00b7 0 aggregatedpartial parsenonon-production share5/19 drawn files (test/bench)unknown-trip functions16 (estimate incomplete)findings included148/348I/O coverageI/O: ",
+      "detail": "caps19 of 19 reachable files shown \u00b7 0 aggregatedpartial parsenonon-production share2/19 drawn files (test/bench)unknown-trip functions16 (estimate incomplete)findings included148/348I/O coverageI/O: ",
       "ok": true
     },
     {
       "check": "hyperfine: S4 trust panel carries the scan-wide test/bench split",
-      "detail": "caps19 of 19 reachable files shown \u00b7 0 aggregatedpartial parsenonon-production share5/19 drawn files (test/bench)unknown-trip functions16 (estimate incomplete)findings included148/348I/O coverageI/O: 8 effects / 5 files \u2014 3 literal (env \"NO_COLOR\", env \"TERM\",",
+      "detail": "caps19 of 19 reachable files shown \u00b7 0 aggregatedpartial parsenonon-production share2/19 drawn files (test/bench)unknown-trip functions16 (estimate incomplete)findings included148/348I/O coverageI/O: 8 effects / 5 files \u2014 3 literal (env \"NO_COLOR\", env \"TERM\",",
       "ok": true
     },
     {
@@ -682,7 +682,7 @@
     },
     {
       "check": "hyperfine: profile narration is non-empty",
-      "detail": "Whole-repo queue: 5 of 12 carried \u00b7 194 production rows ranked \u00b7 35 production candidates ",
+      "detail": "Whole-repo queue: 5 of 12 carried \u00b7 239 production rows ranked \u00b7 39 production candidates ",
       "ok": true
     },
     {
@@ -692,7 +692,7 @@
     },
     {
       "check": "hyperfine: trust narration is non-empty",
-      "detail": "caps: 19 of 19 reachable files shown \u00b7 0 aggregated \u00b7 partial: no \u00b7 non-production: 5/19 d",
+      "detail": "caps: 19 of 19 reachable files shown \u00b7 0 aggregated \u00b7 partial: no \u00b7 non-production: 2/19 d",
       "ok": true
     },
     {
@@ -717,7 +717,7 @@
     },
     {
       "check": "hyperfine: S3 trust line carries I/O coverage",
-      "detail": "caps: 19 of 19 reachable files shown \u00b7 0 aggregated \u00b7 partial: no \u00b7 non-production: 5/19 drawn (test/bench) \u00b7 unknown-trip: 16 (incomplete) \u00b7 findings: 148/348 ",
+      "detail": "caps: 19 of 19 reachable files shown \u00b7 0 aggregated \u00b7 partial: no \u00b7 non-production: 2/19 drawn (test/bench) \u00b7 unknown-trip: 16 (incomplete) \u00b7 findings: 148/348 ",
       "ok": true
     },
     {
@@ -742,7 +742,7 @@
     },
     {
       "check": "hyperfine: S3 trust keyframe",
-      "detail": "280710 bytes",
+      "detail": "272555 bytes",
       "ok": true
     },
     {
@@ -757,7 +757,7 @@
     },
     {
       "check": "hyperfine: S3 stores keyframe",
-      "detail": "271254 bytes",
+      "detail": "265316 bytes",
       "ok": true
     },
     {
@@ -772,7 +772,7 @@
     },
     {
       "check": "hyperfine: S3 inspector keyframe",
-      "detail": "337151 bytes",
+      "detail": "329036 bytes",
       "ok": true
     },
     {
@@ -792,7 +792,7 @@
     },
     {
       "check": "hyperfine: profile labels the whole-repo basis",
-      "detail": "whole-repo queue: 5 of 12 carried \u00b7 194 production rows ranked \u00b7 35 production candidates \u00b7 353 functions ranked \u00b7 159 production rows demoted (startup/no-loop). static candidates,",
+      "detail": "whole-repo queue: 5 of 12 carried \u00b7 239 production rows ranked \u00b7 39 production candidates \u00b7 353 functions ranked \u00b7 200 production rows demoted (startup/no-loop). static candidates,",
       "ok": true
     },
     {
@@ -817,7 +817,7 @@
     },
     {
       "check": "hyperfine: loop keyframe",
-      "detail": "255911 bytes",
+      "detail": "247963 bytes",
       "ok": true
     },
     {
@@ -922,17 +922,17 @@
     },
     {
       "check": "hyperfine: start keyframe",
-      "detail": "270841 bytes",
+      "detail": "262513 bytes",
       "ok": true
     },
     {
       "check": "hyperfine: mid keyframe",
-      "detail": "262114 bytes",
+      "detail": "254211 bytes",
       "ok": true
     },
     {
       "check": "hyperfine: end keyframe",
-      "detail": "278569 bytes",
+      "detail": "270108 bytes",
       "ok": true
     },
     {
@@ -1117,7 +1117,7 @@
     },
     {
       "check": "cjson: S3 trust keyframe",
-      "detail": "149707 bytes",
+      "detail": "149704 bytes",
       "ok": true
     },
     {
@@ -1132,7 +1132,7 @@
     },
     {
       "check": "cjson: S3 stores keyframe",
-      "detail": "144581 bytes",
+      "detail": "144577 bytes",
       "ok": true
     },
     {
@@ -1157,7 +1157,7 @@
     },
     {
       "check": "cjson: S3 inspector keyframe",
-      "detail": "219452 bytes",
+      "detail": "219443 bytes",
       "ok": true
     },
     {
@@ -1197,7 +1197,7 @@
     },
     {
       "check": "cjson: loop keyframe",
-      "detail": "137628 bytes",
+      "detail": "137618 bytes",
       "ok": true
     },
     {
@@ -1242,7 +1242,7 @@
     },
     {
       "check": "cjson: play advances the clock",
-      "detail": "349",
+      "detail": "353",
       "ok": true
     },
     {
@@ -1307,12 +1307,12 @@
     },
     {
       "check": "cjson: start keyframe",
-      "detail": "140544 bytes",
+      "detail": "140526 bytes",
       "ok": true
     },
     {
       "check": "cjson: mid keyframe",
-      "detail": "151939 bytes",
+      "detail": "151937 bytes",
       "ok": true
     },
     {
@@ -1332,7 +1332,7 @@
     },
     {
       "check": "hyperfine: F5 final frame DOM is deterministic across loads",
-      "detail": "ecddcb55666e725f == ecddcb55666e725f; data byte-identical across scans + DOM identical across loads \u21d2 frame deterministic; PNGs are rasterization-dependent",
+      "detail": "1417ed354fbc694f == 1417ed354fbc694f; data byte-identical across scans + DOM identical across loads \u21d2 frame deterministic; PNGs are rasterization-dependent",
       "ok": true
     },
     {
