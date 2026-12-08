@@ -63,7 +63,7 @@ The shipped key is production → severity → confidence → containing-functio
 | Candidate KV1 key (after the classifier fix) | tmux Q1 | hyperfine Q1 | cJSON Q1 | Verdict |
 |---|---:|---:|---:|---|
 | shipped (severity → confidence → cost) | 209 | **3** | 37 | baseline |
-| cost-first (prod → cost → severity) | **2,008** | 3 | 36 | **reject** — a warn finding falls behind thousands of higher-cost rows |
+| cost-first (prod → cost → severity) | **2,008** | 21 | 36 | **reject** — a warn finding falls behind thousands of higher-cost rows |
 | prod → severity → conf → cost × (1 + `call_fanin`) | 138 | 3 | 39 | ordinal-only; cJSON regresses +2 |
 | prod → severity → conf → cost × (1 + `call_depth`) | 101 | 3 | 35 | ordinal-only; no inline recall; needs agent-report contract v2 |
 
@@ -132,9 +132,11 @@ fix are recorded).
 
 1. **Classifier fix (R-pf-099).** In `src/aggregator/path_class.rs`, treat `bench`/`benches`/
    `benchmark`/`benchmarks` as `bench` only when the bench-like segment is **not under a source root**
-   (`src`, `lib`, `app`, `pkg`, `internal`): `src/benchmark/mod.rs` → production; `benchmark/b.rs`,
-   `benches/b.rs`, `rich/benchmarks/...`, `postgres/contrib/intarray/bench/...` → bench; `scripts/`,
-   `tools/`, `ci/`, `.github/` stay bench. `test`/`example`/`fixture`/`generated`/`vendor` precedence
+   (`src`, `lib`, `app`, `pkg`, `internal`): `src/benchmark/mod.rs` → production;
+   `scripts`/`tools` under a compiled `src/bin` tree are also production (postgres
+   `src/bin/scripts/*.c`); `benchmark/b.rs`, `benches/b.rs`, `rich/benchmarks/...`,
+   `postgres/contrib/intarray/bench/...` → bench; `scripts/`, `tools/`, `ci/`, `.github/` stay bench.
+   `test`/`example`/`fixture`/`generated`/`vendor` precedence
    is unchanged. Add the regression matrix (`src/benchmark` production, `packages/core/src/benchmark`
    production, root `benchmark/` + `benchmarks/` bench, `contrib/.../bench` bench, `src/benches`
    documented edge) and re-audit all `bench` classifications on tmux/hyperfine/cJSON (evidence).

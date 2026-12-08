@@ -40,8 +40,10 @@ under `src`, `lib`, `app`, `pkg` or `internal` is classified `bench`.
 **9-repo audit (old vs new rule, no rescan).** `classifier_audit_9repo.py` applies both classifiers to
 every path in the nine I5 snapshots (alacritty/bat/cJSON/click/django/hyperfine/postgres/rich/tmux);
 the Python replica is cross-checked against all files in the three post-V7 Rust scans (0 mismatches).
-Exactly **5** of 6,338 paths change, all in hyperfine `src/benchmark/*`; the other eight repos have no
-bench-under-source-root path. The >5% misclassification revert trigger is therefore not near.
+Exactly **17** of 6,338 paths change: the 5 hyperfine `src/benchmark/*` files plus **12 postgres
+`src/bin/scripts/*.{c,h}` compiled client utilities** (the `src/bin` exception in the tooling rule).
+The 13 postgres `src/tools/*` paths remain `bench` by the tooling carve-out (developer tools), and are
+disclosed in `accepted-limitations.md` F4; the >5% misclassification revert trigger is not near.
 
 ## 3. KV1 candidate-key table (post; source of the retention decision)
 

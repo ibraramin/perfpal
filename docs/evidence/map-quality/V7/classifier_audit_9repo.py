@@ -61,6 +61,20 @@ def is_generated_basename(basename: str) -> bool:
     return ".generated." in basename or ".pb." in basename or basename.endswith("_pb2.py")
 
 
+def has_tooling(segments: list[str]) -> bool:
+    for index, segment in enumerate(segments):
+        if segment not in TOOLING_SEGMENTS:
+            continue
+        under_src_bin = any(
+            segments[pair] == "src" and segments[pair + 1] == "bin"
+            for pair in range(index - 1)
+        )
+        if segment in {"scripts", "tools"} and under_src_bin:
+            continue
+        return True
+    return False
+
+
 def classify(path: str, new_rule: bool) -> str:
     lower = path.lower()
     segments = [segment for segment in lower.split("/") if segment]
@@ -79,7 +93,7 @@ def classify(path: str, new_rule: bool) -> str:
             if source_root is not None
             else any(segment in BENCH_DIR_SEGMENTS for segment in segments)
         )
-        if any(segment in TOOLING_SEGMENTS for segment in segments) or bench:
+        if has_tooling(segments) or bench:
             return "bench"
     elif any(segment in BENCH_DIR_SEGMENTS | TOOLING_SEGMENTS for segment in segments):
         return "bench"

@@ -1,4 +1,4 @@
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
      Running tests/artifact_matrix.rs (target/debug/deps/artifact_matrix-f789010ecb51e367)
 
 running 6 tests
@@ -12,6 +12,6 @@ test caps_are_disclosed_in_every_consumer ... ok
 test every_relative_link_resolves_and_no_md_detail_reference_survives ... ok
 test story_geometry_is_opt_in_only ... ok
 
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
 
 artifact_exit=0

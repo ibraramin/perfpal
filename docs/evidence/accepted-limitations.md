@@ -115,10 +115,14 @@ These are the V7 re-triage outcomes; evidence is
   cost share, not density; density views are Explorer-only and no key view is density-ranked. Future
   trigger: a chart-side minimum (e.g. ≥5 findings or ≥200 LOC) with an honest "N small scopes hidden"
   caption.
-- **F4 — known-trip ranking behaviour (R-pf-099, accepted).** Literal-trip inflation (django 10,000×
-  retry, tmux `format.c`) is disclosed by the `known trip ×N — verify it actually runs` badge and the
-  no-loop demotion. A ranking guard would have to guess whether a literal loop is real; the badge is
-  the honest disclosure. The production-path classifier defect is fixed (hyperfine `src/benchmark/`).
+- **F4 — known-trip ranking behaviour + tooling carve-out (R-pf-099, accepted).** Literal-trip
+  inflation (django 10,000× retry, tmux `format.c`) is disclosed by the `known trip ×N — verify it
+  actually runs` badge and the no-loop demotion. A ranking guard would have to guess whether a literal
+  loop is real; the badge is the honest disclosure. The production-path classifier defect is fixed
+  (hyperfine `src/benchmark/`; postgres `src/bin/scripts/*` compiled client utilities are production).
+  The 13 postgres `src/tools/*` paths remain `bench` by the tooling carve-out (developer tools, not
+  shipped server code); no key view excludes them, and the 9-repo audit records the 17 total changes
+  (`docs/evidence/map-quality/V7/classifier_audit_9repo.json`).
 - **F5 — structural LOW/MEDIUM edges on the hero canvas (R-pf-108, accepted residual).** ADR-0009
   option A is ratified; the full-composition caption is restored to
   `structural (LOW name-based + MEDIUM semantic), may over/under-approximate` and the `N MEDIUM / M LOW`

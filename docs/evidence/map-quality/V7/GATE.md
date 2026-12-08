@@ -18,7 +18,7 @@ All commands run from `/home/shafin/Opencode/Perfpal`; logs in `logs/`.
 | Benchmark baseline | `cargo test --locked --test benchmark`; fixture diff | 1 passed; `tests/fixtures/benchmark` unchanged (`logs/benchmark.log`) |
 | Full-composition budget | `cargo test --locked --offline --test full_composition_budget -- --ignored --nocapture` | **508,568 B ≤ 524,288 B** (headroom 15,720; +28 B from the caption) (`logs/full-composition-budget.log`) |
 | Recall | `python3 docs/evidence/map-quality/V7/recall_ranks_v7.py` | exit 0; hyperfine Q1 **172→3 (inline)**; all targets listed; inline status otherwise unchanged (`logs/recall.log`) |
-| 9-repo classifier audit | `python3 docs/evidence/map-quality/V7/classifier_audit_9repo.py` | exit 0; replica matches all 3 Rust scans (0 mismatches); exactly **5 / 6,338** paths change, all hyperfine `src/benchmark` (`classifier_audit_9repo.json`) |
+| 9-repo classifier audit | `python3 docs/evidence/map-quality/V7/classifier_audit_9repo.py` | exit 0; replica matches all 3 Rust scans (0 mismatches); exactly **17 / 6,338** paths change — 5 hyperfine `src/benchmark` + 12 postgres `src/bin/scripts`; 13 postgres `src/tools` stay bench by design (`classifier_audit_9repo.json`) |
 | Story gate | `bash sim/gate.sh` | **PASS** — story 304/304, scale 44/44, dirty non-evidence 0 (`docs/evidence/atlas-sim/GATE.txt`, run at `23157a3`) |
 | Vision | four `@vision` reads + focused caption crop | shipped 1440/3072 PASS; full-composition caption exact at 1440, crop PASS-WITH-NOTE (tail confirmed, leading word DOM-verified); one 3072 read reported nonexistent text/overlap contradicted by DOM + crop — recorded in `VISION.md` |
 | No push/tag | `git log origin/main..main`; `git tag --list` | no push; tags unchanged (`no-push-tag.txt`) |

@@ -59,18 +59,6 @@
     },
     "postgres": {
       "bench_under_source_root_after": [
-        "src/bin/scripts/clusterdb.c",
-        "src/bin/scripts/common.c",
-        "src/bin/scripts/common.h",
-        "src/bin/scripts/createdb.c",
-        "src/bin/scripts/createuser.c",
-        "src/bin/scripts/dropdb.c",
-        "src/bin/scripts/dropuser.c",
-        "src/bin/scripts/pg_isready.c",
-        "src/bin/scripts/reindexdb.c",
-        "src/bin/scripts/vacuumdb.c",
-        "src/bin/scripts/vacuuming.c",
-        "src/bin/scripts/vacuuming.h",
         "src/tools/ci/gha_ccache_decide.py",
         "src/tools/generate_editorconfig.py",
         "src/tools/pg_bsd_indent/args.c",
@@ -85,7 +73,68 @@
         "src/tools/pg_bsd_indent/parse.c",
         "src/tools/pg_bsd_indent/pr_comment.c"
       ],
-      "changes": [],
+      "changes": [
+        {
+          "new": "production",
+          "old": "bench",
+          "path": "src/bin/scripts/clusterdb.c"
+        },
+        {
+          "new": "production",
+          "old": "bench",
+          "path": "src/bin/scripts/common.c"
+        },
+        {
+          "new": "production",
+          "old": "bench",
+          "path": "src/bin/scripts/common.h"
+        },
+        {
+          "new": "production",
+          "old": "bench",
+          "path": "src/bin/scripts/createdb.c"
+        },
+        {
+          "new": "production",
+          "old": "bench",
+          "path": "src/bin/scripts/createuser.c"
+        },
+        {
+          "new": "production",
+          "old": "bench",
+          "path": "src/bin/scripts/dropdb.c"
+        },
+        {
+          "new": "production",
+          "old": "bench",
+          "path": "src/bin/scripts/dropuser.c"
+        },
+        {
+          "new": "production",
+          "old": "bench",
+          "path": "src/bin/scripts/pg_isready.c"
+        },
+        {
+          "new": "production",
+          "old": "bench",
+          "path": "src/bin/scripts/reindexdb.c"
+        },
+        {
+          "new": "production",
+          "old": "bench",
+          "path": "src/bin/scripts/vacuumdb.c"
+        },
+        {
+          "new": "production",
+          "old": "bench",
+          "path": "src/bin/scripts/vacuuming.c"
+        },
+        {
+          "new": "production",
+          "old": "bench",
+          "path": "src/bin/scripts/vacuuming.h"
+        }
+      ],
       "files": 2566
     },
     "rich": {
@@ -112,7 +161,7 @@
     "rich",
     "tmux"
   ],
-  "total_changes": 5,
+  "total_changes": 17,
   "validation_against_post_v7_rust_scans": {
     "cJSON": {
       "files": 101,

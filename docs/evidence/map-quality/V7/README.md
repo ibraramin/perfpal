@@ -27,7 +27,7 @@
 | `recall_ranks_v7.json` | Baseline/post ranks, classifier audit, candidate KV1/Q3 tables, failure list. |
 | `RECALL.md` | The human-readable tables and decisions. |
 | `classifier_audit.json` | The extracted before/after bench classification audit (3 design repos). |
-| `classifier_audit_9repo.py` / `.json` | Old-vs-new classifier audit over all nine I5 snapshots (5 changed paths, all hyperfine). |
+| `classifier_audit_9repo.py` / `.json` | Old-vs-new classifier audit over all nine I5 snapshots (17 changed paths: 5 hyperfine `src/benchmark`, 12 postgres `src/bin/scripts`). |
 | `GATE.md` + `logs/` | Full gate, semantic suite, goldens, story gate, determinism, budget. |
 | `VISION.md` + `shots/` | Shipped hyperfine Atlas page (classifier change) and full-composition caption, `@vision` reads. |
 | `no-push-tag.txt` | `git log origin/main..main`, `git tag --list`, working-tree state. |

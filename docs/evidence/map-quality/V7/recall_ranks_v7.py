@@ -91,6 +91,14 @@ def function_cost(fn: dict) -> float:
     return float(value) if value is not None else function_v1(fn)
 
 
+def kv1_cost(fn: dict | None) -> float:
+    """KV1's containing-function anchor is v2 or 0 (views.rs), never the v1 fallback."""
+    if fn is None:
+        return 0.0
+    value = fn.get("function_cost_v2")
+    return float(value) if value is not None else 0.0
+
+
 def containing_function(data: dict, finding_index: int) -> int | None:
     finding = data["findings"][finding_index]
     line = finding["span"]["start_line"]
@@ -126,7 +134,7 @@ def kv1_rows(data: dict, classes: dict[str, str]) -> list[dict]:
                 "production": classes.get(finding["path"], "unknown") == "production",
                 "severity": SEVERITY[finding["severity"]],
                 "confidence": CONFIDENCE[finding["confidence"]],
-                "cost": function_cost(fn) if fn is not None else 0.0,
+                "cost": kv1_cost(fn),
                 "fanin": (fn or {}).get("call_fanin") or 0,
                 "depth": (fn or {}).get("call_depth") or 0,
                 "function": (fn or {}).get("name"),
@@ -145,7 +153,7 @@ def kv1_rows(data: dict, classes: dict[str, str]) -> list[dict]:
     return rows
 
 
-def kv2_rows(data: dict, classes: dict[str, str]) -> list[str]:
+def kv2_rows(data: dict, classes: dict[str, str]) -> list[dict]:
     indegree: dict[str, set[str]] = {}
     graphs = data.get("graphs") or {}
     include = graphs.get("include_graph") or {}
@@ -155,17 +163,15 @@ def kv2_rows(data: dict, classes: dict[str, str]) -> list[str]:
             continue
         indegree.setdefault(target, set()).add(edge["from"])
     rows = [
-        (path, len(indegree.get(path, ())))
+        {
+            "path": path,
+            "degree": len(indegree.get(path, ())),
+            "production": classes.get(path, "unknown") == "production",
+        }
         for path in classes
     ]
-    rows.sort(
-        key=lambda row: (
-            classes.get(row[0], "unknown") != "production",
-            -row[1],
-            row[0],
-        )
-    )
-    return [path for path, _ in rows]
+    rows.sort(key=lambda row: (not row["production"], -row["degree"], row["path"]))
+    return rows
 
 
 def kv3_rows(data: dict, classes: dict[str, str]) -> list[dict]:
@@ -208,11 +214,27 @@ def find_kv1(rows: list[dict], finding_id: str) -> tuple[int, int, bool]:
     raise SystemExit(f"FATAL: finding {finding_id} not in KV1 rows")
 
 
-def find_kv2(rows: list[str], path: str) -> tuple[int, int, bool]:
-    for rank, candidate in enumerate(rows, 1):
-        if candidate == path:
-            return rank, len(rows), rank <= 10
-    raise SystemExit(f"FATAL: file {path} not in KV2 rows")
+def find_kv2(rows: list[dict], path: str) -> tuple[int, int, bool]:
+    rank = next(
+        (index for index, row in enumerate(rows, 1) if row["path"] == path), None
+    )
+    if rank is None:
+        raise SystemExit(f"FATAL: file {path} not in KV2 rows")
+    # Shipped inline slice: up to 8 production rows + up to 2 non-production rows,
+    # considering only files with at least one resolved dependent (views.rs:597-616).
+    shown: list[str] = []
+    production = 0
+    nonproduction = 0
+    for row in rows:
+        if row["degree"] == 0:
+            continue
+        if row["production"] and production < 8:
+            shown.append(row["path"])
+            production += 1
+        elif not row["production"] and nonproduction < 2:
+            shown.append(row["path"])
+            nonproduction += 1
+    return rank, len(rows), path in shown
 
 
 def find_kv3(rows: list[dict], selector: str) -> tuple[int, int, bool]:
