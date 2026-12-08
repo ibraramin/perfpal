@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Atlas label nits fixed — PATH wraps, edge labels hull-contained (Plan A minimal containment; D-pf-292).**
+  The story strip's `#key-path` no longer ellipsises (`3 steps · representative path (static, BFS-derived)`
+  now wraps in full on the hyperfine report), and story edge-label placement in `sim/sim.js` is hull-aware:
+  a 6px hull-border-band + outside-content-bounds spill term (×16) gates the `clean` tier, so labels no
+  longer straddle or leave dashed group hulls (hyperfine DOM: 29/49 labels spilling → 0/49; payload-drop
+  count unchanged). Round-1 review removed a categorical margin exclusion that could drop a payload despite
+  a collision-free top-margin placement. Goldens and atlas-sim evidence regenerated; 3k full-composition
+  is 511,459 B (12,829 B headroom). No schema/CLI/static-canvas change; committed locally, not pushed.
 - **Founder-approved push landed; remote divergence reconciled (A-pf-137 complete; D-pf-291).** Fetch
   showed remote `main` (`227cbaa`) had diverged at `f016b7f` with three founder commits adding a
   `brag.*` placeholder film; merge `7228a5f` (founder-chosen: favour local film) preserves those commits

@@ -551,7 +551,7 @@
       "ok": true
     },
     {
-      "check": "server answers on :8770",
+      "check": "server answers on :8768",
       "detail": "",
       "ok": true
     },
@@ -742,7 +742,7 @@
     },
     {
       "check": "hyperfine: S3 trust keyframe",
-      "detail": "272566 bytes",
+      "detail": "275275 bytes",
       "ok": true
     },
     {
@@ -757,7 +757,7 @@
     },
     {
       "check": "hyperfine: S3 stores keyframe",
-      "detail": "265382 bytes",
+      "detail": "267314 bytes",
       "ok": true
     },
     {
@@ -772,7 +772,7 @@
     },
     {
       "check": "hyperfine: S3 inspector keyframe",
-      "detail": "329087 bytes",
+      "detail": "330698 bytes",
       "ok": true
     },
     {
@@ -817,7 +817,7 @@
     },
     {
       "check": "hyperfine: loop keyframe",
-      "detail": "247992 bytes",
+      "detail": "248995 bytes",
       "ok": true
     },
     {
@@ -857,7 +857,7 @@
     },
     {
       "check": "hyperfine: play advances the clock",
-      "detail": "353",
+      "detail": "352",
       "ok": true
     },
     {
@@ -922,17 +922,17 @@
     },
     {
       "check": "hyperfine: start keyframe",
-      "detail": "262513 bytes",
+      "detail": "265307 bytes",
       "ok": true
     },
     {
       "check": "hyperfine: mid keyframe",
-      "detail": "254211 bytes",
+      "detail": "255860 bytes",
       "ok": true
     },
     {
       "check": "hyperfine: end keyframe",
-      "detail": "270108 bytes",
+      "detail": "273011 bytes",
       "ok": true
     },
     {
@@ -1117,7 +1117,7 @@
     },
     {
       "check": "cjson: S3 trust keyframe",
-      "detail": "149713 bytes",
+      "detail": "149152 bytes",
       "ok": true
     },
     {
@@ -1132,7 +1132,7 @@
     },
     {
       "check": "cjson: S3 stores keyframe",
-      "detail": "144590 bytes",
+      "detail": "143521 bytes",
       "ok": true
     },
     {
@@ -1157,7 +1157,7 @@
     },
     {
       "check": "cjson: S3 inspector keyframe",
-      "detail": "219452 bytes",
+      "detail": "218972 bytes",
       "ok": true
     },
     {
@@ -1197,7 +1197,7 @@
     },
     {
       "check": "cjson: loop keyframe",
-      "detail": "137632 bytes",
+      "detail": "136829 bytes",
       "ok": true
     },
     {
@@ -1242,7 +1242,7 @@
     },
     {
       "check": "cjson: play advances the clock",
-      "detail": "353",
+      "detail": "349",
       "ok": true
     },
     {
@@ -1307,17 +1307,17 @@
     },
     {
       "check": "cjson: start keyframe",
-      "detail": "140526 bytes",
+      "detail": "140014 bytes",
       "ok": true
     },
     {
       "check": "cjson: mid keyframe",
-      "detail": "151937 bytes",
+      "detail": "151354 bytes",
       "ok": true
     },
     {
       "check": "cjson: end keyframe",
-      "detail": "147633 bytes",
+      "detail": "146998 bytes",
       "ok": true
     },
     {
@@ -1332,12 +1332,12 @@
     },
     {
       "check": "hyperfine: F5 final frame DOM is deterministic across loads",
-      "detail": "1417ed354fbc694f == 1417ed354fbc694f; data byte-identical across scans + DOM identical across loads \u21d2 frame deterministic; PNGs are rasterization-dependent",
+      "detail": "84d011e14c95b09a == 84d011e14c95b09a; data byte-identical across scans + DOM identical across loads \u21d2 frame deterministic; PNGs are rasterization-dependent",
       "ok": true
     },
     {
       "check": "cjson: F5 final frame DOM is deterministic across loads",
-      "detail": "a4636fa4ec703aed == a4636fa4ec703aed; data byte-identical across scans + DOM identical across loads \u21d2 frame deterministic; PNGs are rasterization-dependent",
+      "detail": "6b0a8e4f9894935f == 6b0a8e4f9894935f; data byte-identical across scans + DOM identical across loads \u21d2 frame deterministic; PNGs are rasterization-dependent",
       "ok": true
     },
     {
@@ -1377,7 +1377,7 @@
     },
     {
       "check": "no-forward-path: state keyframe",
-      "detail": "68739 bytes",
+      "detail": "68741 bytes",
       "ok": true
     },
     {
@@ -1417,7 +1417,7 @@
     },
     {
       "check": "empty: state keyframe",
-      "detail": "65869 bytes",
+      "detail": "65867 bytes",
       "ok": true
     },
     {
@@ -1521,7 +1521,7 @@
       "ok": true
     }
   ],
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "failed": 0,
   "passed": 304,
   "total": 304,

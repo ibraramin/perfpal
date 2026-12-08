@@ -545,6 +545,53 @@
     return rect(hull.x + 8, hull.y + 2, hull.x + 8 + width, hull.y + 14);
   }
 
+  function hullRect(hull) {
+    return rect(hull.x, hull.y, hull.x + hull.w, hull.y + hull.h);
+  }
+
+  // Effective bounds for edge labels: the union bbox of hulls+nodes expanded
+  // by 8px, intersected with the stage rect when that intersection is
+  // non-empty (else the expanded content bbox, else the stage alone).
+  function labelBounds(hulls, nodes, stage) {
+    let bounds = null;
+    const grow = (box) => {
+      bounds = bounds
+        ? rect(Math.min(bounds.x1, box.x1), Math.min(bounds.y1, box.y1),
+          Math.max(bounds.x2, box.x2), Math.max(bounds.y2, box.y2))
+        : { ...box };
+    };
+    for (const hull of hulls) grow(hullRect(hull));
+    for (const node of nodes) grow(nodeRect(node));
+    if (bounds) bounds = inflateRect(bounds, 8);
+    const stageBox = stage && stage.w > 0 && stage.h > 0 ? rect(0, 0, stage.w, stage.h) : null;
+    if (bounds && stageBox) {
+      const clipped = rect(Math.max(bounds.x1, stageBox.x1), Math.max(bounds.y1, stageBox.y1),
+        Math.min(bounds.x2, stageBox.x2), Math.min(bounds.y2, stageBox.y2));
+      return clipped.x2 > clipped.x1 && clipped.y2 > clipped.y1 ? clipped : bounds;
+    }
+    return bounds || stageBox;
+  }
+
+  // Hull spill (deterministic): area of the label box inside a 6px band
+  // around any hull border (hull rect outset 6 minus inset 6), so a label
+  // straddling or hugging a hull edge is penalised in proportion to the
+  // border segment it crosses, plus the area falling outside the effective
+  // content/stage bounds. A label deep inside a hull or well clear of every
+  // border and inside the bounds scores 0.
+  function hullSpillArea(box, hulls, bounds) {
+    let spill = 0;
+    for (const hullBox of hulls) {
+      const outset = overlapArea(box, inflateRect(hullBox, 6));
+      const inset = overlapArea(box, inflateRect(hullBox, -6));
+      spill += Math.max(0, outset - inset);
+    }
+    if (bounds) {
+      const boxArea = Math.max(0, box.x2 - box.x1) * Math.max(0, box.y2 - box.y1);
+      spill += boxArea - overlapArea(box, bounds);
+    }
+    return spill;
+  }
+
   function labelWidth(text) {
     return Math.min(String(text).length * LABEL_CHAR_W, LABEL_MAX_W);
   }
@@ -600,12 +647,13 @@
     return candidates;
   }
 
-  function scoreLabel(candidate, text, nodes, hullLabels, placed) {
+  function scoreLabel(candidate, text, nodes, hullLabels, placed, hullRects, bounds) {
     const box = labelRect(candidate.x, candidate.y, text, candidate.anchor);
     let nodeOverlap = 0;
     let textOverlap = 0;
     let hullOverlap = 0;
     let labelOverlap = 0;
+    const hullSpill = hullSpillArea(box, hullRects || [], bounds || null);
     let anchorInside = false;
     let darkOverlap = false;
     for (const node of nodes) {
@@ -622,13 +670,20 @@
     for (const hull of hullLabels) hullOverlap += overlapArea(box, hull);
     for (const other of placed) labelOverlap += overlapArea(box, other);
     return {
-      score: nodeOverlap + textOverlap * 8 + hullOverlap * 8 + labelOverlap * 12,
+      // Hull spill is weighted heaviest (*16): a label crossing a hull
+      // border or leaving the content bounds loses to any in-bounds label
+      // that is otherwise comparably clear.
+      score: nodeOverlap + textOverlap * 8 + hullOverlap * 8 + labelOverlap * 12 + hullSpill * 16,
       nodeOverlap,
       textOverlap,
       hullOverlap,
       labelOverlap,
+      hullSpill,
+      // Margin candidates are not categorically unclean: bottom-row
+      // placements fail via hullSpill (outside content bounds), while
+      // top-row placements may legitimately be clean when all metrics are 0.
       clean: !anchorInside && !darkOverlap && nodeOverlap === 0
-        && textOverlap === 0 && hullOverlap === 0 && labelOverlap === 0,
+        && textOverlap === 0 && hullOverlap === 0 && labelOverlap === 0 && hullSpill === 0,
       hard: anchorInside || darkOverlap,
       box,
     };
@@ -649,7 +704,8 @@
     const scored = [];
     for (const attempt of attempts) {
       for (const candidate of attempt.list) {
-        const result = scoreLabel(candidate, attempt.text, context.nodes, context.hullLabels, placed);
+        const result = scoreLabel(candidate, attempt.text, context.nodes, context.hullLabels, placed,
+          context.hullRects, context.bounds);
         scored.push({ ...candidate, text: attempt.text, dropped: attempt.dropped, ...result });
       }
     }
@@ -660,7 +716,11 @@
       (candidate) => candidate.dropped && !candidate.hard && candidate.nodeOverlap === 0,
     ).sort(byScore)[0];
     if (safeClass) return safeClass;
-    const safe = scored.find((candidate) => !candidate.hard && candidate.nodeOverlap === 0);
+    // Sorted by score (which carries the hull-spill weight) so the
+    // least-spilling node-clear candidate wins, as in safeClass/final above.
+    const safe = scored.filter(
+      (candidate) => !candidate.hard && candidate.nodeOverlap === 0,
+    ).sort(byScore)[0];
     if (safe) return { ...safe, text: label, dropped: Boolean(edge.payload) };
     return scored.filter((candidate) => candidate.dropped).sort(byScore)[0] || scored[0];
   }
@@ -901,7 +961,13 @@
     // A collision-free candidate keeps the payload half; otherwise the label
     // drops to the class token. On-path labels are placed first so they keep
     // the most legible spots.
-    const labelContext = { nodes: data.nodes, hullLabels: data.hulls.map(hullLabelRect), stage: data.stage };
+    const labelContext = {
+      nodes: data.nodes,
+      hullLabels: data.hulls.map(hullLabelRect),
+      hullRects: data.hulls.map(hullRect),
+      bounds: labelBounds(data.hulls, data.nodes, data.stage),
+      stage: data.stage,
+    };
     const placed = [];
     const orderedForLabels = [...data.edges].sort(
       (a, b) => (Number(Boolean(b.onPath)) - Number(Boolean(a.onPath))) || (a.order - b.order),

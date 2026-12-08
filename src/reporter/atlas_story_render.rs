@@ -71,7 +71,6 @@ const STORY_FLUID_CSS: &str = r#"#atlas-story{--story-fs-8:clamp(13px,calc(4.470
 #atlas-story .key{flex-wrap:wrap}
 #atlas-story .key-label{font-size:var(--story-fs-8)}
 #atlas-story .key-value{font-size:var(--story-fs-9);white-space:normal;text-overflow:clip;overflow-wrap:anywhere}
-#atlas-story #key-path{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #atlas-story .key-caps,#atlas-story .start-actions,#atlas-story .legend,#atlas-story .legend-sub,#atlas-story .lg,#atlas-story .key-defs{font-size:var(--story-fs-8)}
 #atlas-story .legend{flex-wrap:wrap;row-gap:2px;gap:6px}
 #atlas-story .starts{flex-wrap:wrap;overflow:visible}

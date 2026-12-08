@@ -1,88 +1,105 @@
-# Handoff — A-pf-137 founder-approved push + remote reconcile (D-pf-291) (2026-12-09)
+# Handoff — Atlas label nits fixed (Plan A minimal containment, D-pf-292) (2026-12-09)
 
 **Updated:** 2026-12-09
-**Repo:** `Perfpal` (repo root; `main`)
-**Session:** launch follow-ups (`A-pf-137`) — fetch/reconcile remote-main divergence, push, verify GitHub README player
-**Verdicts:** D-pf-290 panel already closed on identical tree (see below); no new panel — merge tree is
-byte-identical to panel-closed `37ea8f8`, sole deltas are merged ancestry + these state docs recording
-the push itself (direct verification per lightest-workflow instruction; one-line reason recorded here per AGENTS.md).
+**Repo:** `Perfpal` (repo root; `main` @ `33f1170` + this local commit, **not pushed**)
+**Session:** founder-judged hyperfine Atlas nits (PATH truncation + edge-label spill) → Plan A fix → panel → local commit
+**Verdicts:** Panel round 1: R2 APPROVED, R1/Q1/Q2 CHANGES_REQUESTED (1 major + procedural/evidence only) →
+fixes → round 2: R1/Q1/Q2 APPROVED + fresh confirmation APPROVED. Vision FIXED both nits ×2 rounds.
 
 ## Objective
 
-Execute the founder-approved remainder of `A-pf-137`: fetch/reconcile the remote-`main` divergence
-(remote `227cbaa` ≠ stale local `origin/main f016b7f`), push `main`, and eyeball the rendered README
-player on github.com. No tag/release mutation.
+Fix the two genuine nits the founder flagged on the hyperfine Atlas report
+(`/var/tmp/opencode/perfpal-hyperfine-20261209/report.html`): PATH label truncation and edge-label
+spill outside group bounds. Founder chose Plan A (minimal containment) at the decision gate.
+No push/tag without explicit founder go — this work is committed locally only.
 
 ## Phase / plan
 
-- Signpost plan approved in-session by founder question gate: “Fetch, push if FF” → fetch proved
-  divergence → second founder gate chose “Merge, favour local film (Recommended)” over keep-both /
-  rebase / hold. No force-push at any point.
-- Starting HEAD: `37ea8f8` (clean tree, 52 ahead of stale `f016b7f`); remote `main` at `227cbaa`.
+- North-star: maintainer birdseye map is the core feature; label legibility on the shipped Atlas
+  serves it directly. No drift. (NORTH-STAR.md `Current stage` text is stale vs v0.5.1 state —
+  founder-owned, flagged only.)
+- Root causes (reconciled vision vs code): PATH = `#key-path{white-space:nowrap;…ellipsis}` override
+  in `src/reporter/atlas_story_render.rs`; spill = story-JS `placeEdgeLabel`/`scoreLabel` in
+  `sim/sim.js` had no hull-rect containment (static-canvas pills were not the culprit).
+- Starting HEAD: `33f1170` (clean tree, D-pf-291 pushed).
 
 ## Verification (claim → evidence)
 
 | Claim | Command | Observed result | Exit |
 |---|---|---|---|
-| Divergence diagnosed before any push | `git fetch origin`; ancestor checks; `log HEAD..origin/main` | Remote-only 3 founder commits (`5d1e004 c99e758 227cbaa`, 2026-11-28) on merge-base `f016b7f`; local-only 52; neither ancestor of other | 0 |
-| Merge preserves remote commits, content favours local film | `git merge --no-commit origin/main`; resolve README `--ours`; `git rm -qf docs/assets/brag.*`; commit `7228a5f` | Conflict in README.md only; result tree `d0803465…` == tree(`37ea8f8`); parents `37ea8f8` + `227cbaa` | 0 |
-| Pre-push checks | `check_links.py`; `git diff --check 37ea8f8..HEAD`; tree equality | 37 targets / 0 missing; diff-check clean; fmt/test gate carries from D-pf-290 (identical tree, 75 suites/1147 passed at `47411f0`, docs-only since) | 0 |
-| Push landed, main only | `git push origin main`; `git ls-remote` | `227cbaa..7228a5f main -> main`; remote `main` = `7228a5f2…`; tags unchanged (3) | 0 |
-| Film player visible on github.com | `curl -sL https://github.com/ibraramin/perfpal`, inspect README HTML | Exactly 1 `<video controls muted>`; canonical filename `21b08792-54f8-48cd-9601-dee9512c9872.mp4` (signed URLs redacted, none committed); poster/GIF references present | 0 |
-| No secrets / no product change in closeout | `git diff` secret-pattern check over the closeout diff; tree equality above | No JWT/token material in committed files (evidence file redacted); merge tree identical to `37ea8f8` | 0 |
+| Both nits genuine pre-fix | `@vision` on shots `perfpal-hyperfine-atlas-{top,full}-20261209.png` | PATH `3 steps · rep…` confirmed; `unresolved` labels straddle/outside hulls on all 4 sides confirmed | 0 |
+| PATH wraps in full | Rebuilt release rescan of hyperfine → `perfpal-hyperfine-postfix2-20261209`; Playwright DOM + screenshots | `#key-path` = `3 steps · representative path (static, BFS-derived)`; vision: full wrapped text, CAPS/ENTRY/HOTTEST/START unclipped (×2 rounds) | 0 |
+| Edge spill eliminated (hyperfine) | `python3 /var/tmp/opencode/atlas-nits-spill.py` → `atlas-nits-spill.log` | OLD spill>0 29/49 (total 9996, max 1207) → NEW 0/49 (total 0); sources grid 43/path 6/margin 0; dropped-payload 1 both | 0 |
+| No visual regression | `@vision` round 2 on `…-postfix2-20261209.png` (1440×1000 / 1440×1571) | Both nits FIXED both shots; answer-first PASS; no label on stage edge; residue = dense on-connector stacks inside hulls only | 0 |
+| Rescan equivalence | Release binary on `/home/shafin/Opencode/perfpal-test/hyperfine` | 53 files / 348 findings (20 hot, 52 warn, 276 info), identical counts pre/post | 0 |
+| Full test gate | `cargo test --locked` (`atlas-nits2-test.log`) | 1147 passed / 0 failed / 2 ignored | 0 |
+| Story gate | `python3 sim/verify.py` (`atlas-nits2-verify.log`) | 304/304 checks passed; evidence PNGs/checks.json regenerated | 0 |
+| Lint/format/JS syntax | `cargo clippy --locked --all-targets -- -D warnings`; `cargo fmt --all -- --check`; `node --check sim/sim.js` (round-2 logs) | All exit 0, no diagnostics | 0 |
+| Size budget | `cargo test … full_composition_3k_budget -- --ignored` (`atlas-nits2-budget.log`) | FULLCOMP_BYTES=511459 ≤ 524288, HEADROOM=12829 (R-pf-110 updated from 508568/15720) | 0 |
+| Goldens current | `PERFPAL_REGEN_GOLDEN=1 cargo test --locked regenerate_goldens`; comparator in full gate | 6 report goldens = embedded sim.js + deleted CSS line only | 0 |
+| Scope holds | `git diff --name-only HEAD` (`atlas-nits2-diffstat.log`) | 25 files ⊆ {sim.js, atlas_story_render.rs, goldens, atlas-sim evidence}; no schema/CLI/static-canvas/node-placement change; HEAD was 33f1170 pre-commit | 0 |
 
-Raw evidence: `docs/evidence/launch/push-verification.txt` (fetch/divergence/merge/push/eyeball transcript, redacted).
+Raw evidence: `/var/tmp/opencode/atlas-nits2-{test,verify,budget,clippy,fmt-node,diffstat}.log`,
+`/var/tmp/opencode/atlas-nits-spill.{py,log}`, screenshots in `/var/tmp/opencode/shots/*postfix2*20261209.png`.
 
 ## Deliverables
 
-- Merge commit `7228a5f` — origin/main (`227cbaa`) merged into main; README resolved to the local
-  D-pf-288/290 film section (asset `21b08792…`); superseded `brag.jpg`/`brag.mp4` placeholder dropped.
-- `main` pushed to `7228a5f` (plus this state closeout commit, also pushed — see Commits).
-- `docs/evidence/launch/push-verification.txt`; `state/session-state.json` (D-pf-291, A-pf-137 done),
-  `docs/activeContext.md`, `CHANGELOG.md`, this handoff.
+- `sim/sim.js` — `hullRect`/`labelBounds`/`hullSpillArea` (6px hull-border band + outside-bounds,
+  ×16 in `scoreLabel`); `clean` requires `hullSpill === 0`; `safe` fallback score-sorted;
+  round-1 R1 fix: removed categorical margin exclusion (sole-clean margin-full keeps payload).
+- `src/reporter/atlas_story_render.rs` — deleted the `#key-path` nowrap/ellipsis CSS line.
+- 6 × `tests/golden/report*/report.html`; `docs/evidence/atlas-sim/{checks.json,*.png}` (verify regen).
+- State closeout: `state/session-state.json` (D-pf-292, R-pf-110 numbers), this handoff,
+  `docs/activeContext.md`, `CHANGELOG.md`.
 
 ## Decisions (live)
 
-- `D-pf-291` — FOUNDER-APPROVED PUSH + REMOTE RECONCILE 2026-12-09: `A-pf-137` complete. Remote
-  divergence reconciled by merge favouring the local film (founder choice at the decision gate);
-  FF push of `main` only; GitHub README player verified. No tag/release mutation. (Full text: hot state.)
+- `D-pf-292` — ATLAS LABEL NITS FIXED 2026-12-09 (Plan A): PATH wraps; story edge labels
+  hull-contained; hyperfine spill 29/49 → 0/49; panel all-APPROVED; local commit only, no push/tag.
+  (Full text: hot state.)
 
 ## Observations (non-blocking)
 
-1. **Remote film was an earlier founder placeholder.** The 2026-11-28 remote commits added an
-   abstract “radiograph” placeholder film (`brag.*`, attachment `f72482c1…`) based on `f016b7f`.
-   D-pf-288 (founder-approved Gate 1) replaced that placeholder with the real-scan film, so the merge
-   drops `brag.*` while keeping the remote commits in ancestry. The remote attachment itself is
-   untouched server-side; it is simply no longer referenced.
-2. **Pre-existing diff-check notices.** `git diff --check f016b7f..HEAD` reports blank-line-at-EOF in
-   older evidence logs (between `f016b7f` and `37ea8f8`); the merge introduces no tree change, so none are new.
-3. `state/handoff/TEMPLATE.md` does not exist in this repo; this handoff follows the prior handoff structure.
+1. **Dense on-connector label stacks remain** along the left column / inter-column gaps (vision
+   round 2): labels sit on dashed connectors inside hulls. Legible-enough residue, not spill;
+   the declutter alternative (labels only on-path, Plan B) remains available if the founder wants it.
+2. **Bottom-centre `mod.rs` card outside the hull** (vision pre-fix): node placement, unchanged by
+   Plan A (likely a <2-member group with no hull drawn) — out of scope, noted for founder judgement.
+3. **Margin-clean path unexercised on hyperfine** (0 margin picks): correctness rests on code-path
+   inspection (R1 round 2 + fresh lane), not a placement unit test — none exists for sim.js scoring.
+4. `docs/evidence/atlas-sim/GATE.txt` is a stale 2026-12-08 transcript (verify.py never writes it);
+   pre-existing, left untouched.
+5. NORTH-STAR.md `Current stage` text lags reality (v0.5.1/schema 1.9 shipped) — founder-owned, flag only.
 
 ## Risks (open)
 
 - `R-pf-109` (low) — H3 visual nits; no functional impact.
-- `R-pf-110` (low) — 3k full-composition `report.html` 508,568 B; 15,720 B headroom.
+- `R-pf-110` (low) — 3k full-composition `report.html` 511,459 B; 12,829 B (2.4%) headroom.
 
 ## Blockers
 
-- n/a
+- n/a (push of this commit awaits explicit founder go)
 
 ## Next actions
 
 1. Deferred, unchanged: `A-pf-136` (metrics-doc v1.4–v1.6 backfill), `A-pf-103` (semantic-tier
    goldens), `A-pf-125` (post-beta follow-ups), `A-pf-133` (Atlas Story companion follow-up).
-2. `A-pf-137` is **done** (D-pf-291): film embedded and visible on github.com after push.
+2. Optional founder calls: push D-pf-292; Plan B declutter if dense stacks bother; bottom `mod.rs`
+   card placement.
 
 ## Panel trail
 
-- D-pf-290 (content now pushed): round 1 R1/R2/Q1 APPROVED, Q2 CHANGES_REQUESTED (evidence only) →
-  fixes `f0c2e52` → round 2 Q2 + fresh R3 APPROVED. See prior handoff (git history at `37ea8f8`).
-- This push/merge session: no panel re-dispatched — merge tree byte-identical to the panel-closed
-  `37ea8f8` tree; direct verification substituted (reason recorded in the header above).
+- Round 1: R1 CHANGES_REQUESTED (major: margin-never-clean payload drop, `sim/sim.js` clean condition) ·
+  R2 APPROVED · Q1 CHANGES_REQUESTED (G1 diff-list unavailable in-lane only; no scope defect) ·
+  Q2 CHANGES_REQUESTED (evidence logs F1–F5 only). Fixes: margin condition removed + comment corrected;
+  all gates re-captured to attributed round-2 logs; `git diff --name-only` supplied.
+- Round 2: R1 APPROVED (major closed) · Q1 APPROVED (G1 closed) · Q2 APPROVED (F1–F5 closed) ·
+  fresh confirmation APPROVED (delta-only). R2 rested on round-1 approval (contract surface unchanged by delta).
 
 ## Commits (this session)
 
-- `7228a5f` — merge: origin/main (227cbaa) into main; local film supersedes brag placeholder
-- EOL commit — docs(state): record A-pf-137 push + player verification (D-pf-291); pushed FF after `7228a5f`
+- Local commit — fix(atlas): wrap PATH label and contain edge labels within hulls (D-pf-292);
+  **not pushed, no tag** (push awaits explicit founder go).
 
-**Resume in a fresh session:** pick from deferred `A-pf-136/103/125/133`; `A-pf-137` complete, nothing awaiting push.
+**Resume in a fresh session:** D-pf-292 is committed locally; pick from deferred
+`A-pf-136/103/125/133`, or push D-pf-292 on founder go.
