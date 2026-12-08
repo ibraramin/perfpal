@@ -4,7 +4,8 @@
 **Repo:** `Perfpal` (repo root; `main`)
 **Session:** launch/release follow-ups (`A-pf-137`) — verification + docs only
 **Verdicts:** release-asset verification **PASS** · cross-platform runbook **PASS** · panel round 1
-**CHANGES_REQUESTED → fixed** (R1/R2/Q2; Q1 approved) · round 2 **APPROVED** (R1/R2/Q2 + fresh R3)
+**CHANGES_REQUESTED → fixed** (R1/R2/Q2; Q1 approved) · round 2 **APPROVED** (R1/R2/Q2 + fresh R3;
+final `Latest`-assertion delta **APPROVED**)
 
 ## Objective
 
@@ -39,11 +40,11 @@ Windows/Wine cross-platform runbook, and surface the optional MP4-hosting decisi
 | Product gate untouched | `cargo fmt --all -- --check`; `cargo test --locked`; `git diff --check` | fmt clean; **75 suites / 1147 passed / 0 failed**; diff clean | 0 |
 | Film master intact (prior gate carried forward) | `ffprobe`; `ffmpeg -v error … -f null -` | 24.000000 s, 1920×1080, 30/1, h264, yuv420p, one video stream; `DECODE_OK` | 0 |
 | README + safe area (prior gate carried forward) | `python3 docs/evidence/launch/check_links.py`; `python3 docs/evidence/launch/film/audit_layout.py` | **39 targets, 0 missing**; audit **PASS** | 0 |
-| No release mutation / push / tag | all commands read-only; `git log origin/main..main`; `git tag --list` | release unchanged; commits ahead (see below); tags unchanged | 0 |
+| No release mutation / push / tag | all commands read-only; `git log origin/main..main`; `git tag --list`; `gh release view`; `gh api …/releases/latest` | release unchanged (prerelease, 18 assets, Latest=`v0.1.0`); **48 commits ahead** at `c769c3b`; tags unchanged — see `docs/evidence/release/v0.5.1/no-push-tag.txt` | 0 |
 
 Raw evidence: `docs/evidence/release/v0.5.1/` (`VERIFY.md`, `release.json`, `release-list.txt`,
 `SHA256SUMS.txt`, `api-digests.txt`, `spdx-summary.txt`, `binary-smoke.txt`, `e2e-scan.txt`,
-`repro-run.txt`) and `docs/evidence/cross-platform/2026-12-09-run.txt`.
+`repro-run.txt`, `no-push-tag.txt`) and `docs/evidence/cross-platform/2026-12-09-run.txt`.
 
 ## Deliverables
 
@@ -113,7 +114,8 @@ Raw evidence: `docs/evidence/release/v0.5.1/` (`VERIFY.md`, `release.json`, `rel
 
 ## Commits (this session)
 
-- EOL commit — docs(release): verify the v0.5.1 asset set and re-run the Windows runbook
+- `c769c3b` — docs(release): verify the v0.5.1 asset set and re-run the Windows runbook
+- EOL commit — docs(state): release-verification handoff closeout
 
 **Resume in a fresh session:** `A-pf-137` remaining (MP4 hosting decision), last commit on `main`;
 no push/tag.

@@ -1,0 +1,12 @@
+# No-push / no-tag stamp — 2026-12-09
+# HEAD: c769c3b3f9cf020e8553dd2abc32e26d1262be7f
+# Branch: main
+# Commits ahead of origin/main: 48
+# Tags:
+#   perfpal-v0.5.0-structural
+#   v0.1.0
+#   v0.5.1
+# Release v0.5.1:
+#   tag=v0.5.1 draft=false prerelease=true target=main published=2026-11-27T18:22:30Z assets=18
+# Latest release: v0.1.0
+# Working tree before this stamp: (clean)
