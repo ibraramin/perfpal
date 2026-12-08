@@ -209,7 +209,7 @@
       "cJSON": {
         "bench_count": 0,
         "bench_files": [],
-        "bench_under_source_root": [],
+        "bench_like_under_source_root": [],
         "src_benchmark_mod": null
       },
       "hyperfine": {
@@ -229,7 +229,7 @@
           "src/benchmark/mod.rs",
           "src/benchmark/scheduler.rs"
         ],
-        "bench_under_source_root": [
+        "bench_like_under_source_root": [
           "src/benchmark/benchmark_result.rs",
           "src/benchmark/executor.rs",
           "src/benchmark/measurement.rs",
@@ -241,7 +241,7 @@
       "tmux": {
         "bench_count": 0,
         "bench_files": [],
-        "bench_under_source_root": [],
+        "bench_like_under_source_root": [],
         "src_benchmark_mod": null
       }
     },
@@ -249,7 +249,7 @@
       "cJSON": {
         "bench_count": 0,
         "bench_files": [],
-        "bench_under_source_root": [],
+        "bench_like_under_source_root": [],
         "src_benchmark_mod": null
       },
       "hyperfine": {
@@ -264,13 +264,13 @@
           "scripts/plot_whisker.py",
           "scripts/welch_ttest.py"
         ],
-        "bench_under_source_root": [],
+        "bench_like_under_source_root": [],
         "src_benchmark_mod": "production"
       },
       "tmux": {
         "bench_count": 0,
         "bench_files": [],
-        "bench_under_source_root": [],
+        "bench_like_under_source_root": [],
         "src_benchmark_mod": null
       }
     }

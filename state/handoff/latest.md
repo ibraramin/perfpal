@@ -3,7 +3,9 @@
 **Updated:** 2026-12-08
 **Repo:** `/home/shafin/Opencode/Perfpal`
 **Session:** V7-A — ranking re-triage (plan `v7-ranking`)
-**Verdicts:** `@reviewer` pending · `@requirements-reviewer` pending (panel is the remaining closeout step)
+**Verdicts:** `@reviewer` R1 **APPROVED** (round 2) · R2 **APPROVED** (round 2) · R3 fresh
+**APPROVED** (round 2 confirmation) · `@requirements-reviewer` Q1 **APPROVED** (round 3, EOL
+confirmation) · Q2 **APPROVED** (round 2)
 
 ## Objective
 Re-triage the shipped ranking keys: fix or explicitly accept the I5 map-quality findings (entry strata,
@@ -11,7 +13,7 @@ production-path/known-trip, density denominator), resolve the structural-edge ho
 re-golden and record evidence without changing precision/benchmark baselines or pushing/tagging.
 
 ## Phase / plan
-- Plan: `v7-ranking` · status: implemented (panel pending)
+- Plan: `v7-ranking` · status: implemented, panel closed
 - Previous milestone: `e784f57` (H5 finalize; D-pf-285); V7 plan `8092e7e`.
 
 ## Verification (claim → evidence)
@@ -28,13 +30,14 @@ re-golden and record evidence without changing precision/benchmark baselines or 
 | Determinism | `cargo test --locked --test determinism_guard --test p4_determinism`; recall double-run | 3 passed; JSON byte-identical | 0 |
 | Benchmark baseline unchanged | `cargo test --locked --test benchmark`; `tests/fixtures/benchmark` status | 1 passed; no fixture diff | 0 |
 | Full-composition budget | `cargo test --locked --offline --test full_composition_budget -- --ignored --nocapture` | **508,568 B ≤ 524,288 B** (headroom 15,720) | 0 |
-| Story gate | `bash sim/gate.sh` | **PASS** — story 304/304, scale 44/44, dirty non-evidence 0 (`docs/evidence/atlas-sim/GATE.txt`, run at `23157a3`) | 0 |
+| Story gate | `bash sim/gate.sh` | **PASS** — story 304/304, scale 44/44, dirty non-evidence 0 (`docs/evidence/atlas-sim/GATE.txt`, final clean-tree run at `e259199`) | 0 |
 | Vision | `@vision` 4 reads + crop; `VISION.md`, `shots/` | shipped 1440/3072 PASS; full caption PASS at 1440 + crop; one 3072 read contradicted by DOM/crop (no overlap) | n/a |
 | No push/tag | `git log origin/main..main`; `git tag --list` | no push; tags unchanged | 0 |
 
 ## Deliverables (changed / added)
 - `src/aggregator/path_class.rs` — bench-like dirs inside `src/lib/app/pkg/internal` are production;
-  matrix tests; hyperfine regression case.
+  `scripts`/`tools` under a compiled `src/bin` tree are production (postgres clients); matrix tests;
+  hyperfine regression case.
 - `src/reporter/atlas_render.rs`, `src/reporter/atlas_brief.rs` — ADR-0009 caption/caveat restored.
 - `src`/`tests` gate logs — `docs/evidence/map-quality/V7/logs/`.
 - `docs/evidence/map-quality/V7/{README,RECALL,GATE,VISION}.md`, `recall_ranks_v7.py/json`,
@@ -64,9 +67,18 @@ re-golden and record evidence without changing precision/benchmark baselines or 
 
 ## Uncommitted files
 ```
-None at `415581c`; `git status --short` is clean. The panel re-review/confirmation and this EOL
-commit are the remaining steps; `no-push-tag.txt` records the origin/main divergence point-in-time.
+None after this EOL commit; `git status --short` is clean. `no-push-tag.txt` records the origin/main
+divergence point-in-time (the commit adding it is the EOL commit, so it is one commit behind by
+construction).
 ```
+
+## Panel trail
+- **Round 1:** R1 APPROVED; R2 CHANGES_REQUESTED (postgres `src/bin/scripts` compiled clients still
+  bench); Q1 CHANGES_REQUESTED (EOL durability/no-push/handoff); Q2 CHANGES_REQUESTED (DOM probe not
+  archived, recall wording, plan status). All fixed in `64914b7`/`e259199` and the evidence docs.
+- **Round 2:** R1/R2/Q2 APPROVED; Q1 CHANGES_REQUESTED only on EOL timing (handoff/commit must be
+  final); R3 fresh CHANGES_REQUESTED only on the plan-vs-handoff verdict-record contradiction. This
+  EOL commit records the final verdicts and the 9-repo audit; Q1/R3 confirmation is the last check.
 
 ## Commits (this session)
 - `8092e7e` — docs(plan): V7 ranking re-triage plan for approval
@@ -86,6 +98,9 @@ commit are the remaining steps; `no-push-tag.txt` records the origin/main diverg
 - `4fb3a92` — docs(evidence): final V7 story gate PASS at e259199
 - `067d7b8` — docs(evidence): record final story gate run
 - `415581c` — docs(evidence): refresh V7 no-push snapshot at final HEAD
+- `d520cc4` — docs(spec): V7 classifier covers src/bin compiled scripts
+- `ffe9f89` — docs(evidence): note V7 panel round-1 postgres classifier fix
+- EOL commit — docs(state/evidence): final V7 handoff, caption literal lock, no-push snapshot
 
 **Resume in a fresh session:** plan `v7-ranking` (implemented), next task launch follow-ups (`A-pf-137`),
 last commit on `main`; no push/tag.

@@ -1,7 +1,11 @@
-No push / no new tags — V7 (snapshot at 067d7b8; the commit that adds this file is the next commit)
+No push / no new tags — V7 (snapshot at ffe9f89; the commit that adds this file is the EOL commit, so this record is one commit behind by construction)
 date: 2026-12-08
 
 git log --oneline origin/main..main:
+ffe9f89 docs(evidence): note V7 panel round-1 postgres classifier fix
+d520cc4 docs(spec): V7 classifier covers src/bin compiled scripts
+fde1d3b docs(state): refresh V7 handoff commit list at final HEAD
+415581c docs(evidence): refresh V7 no-push snapshot at final HEAD
 067d7b8 docs(evidence): record final story gate run at e259199
 4fb3a92 docs(evidence): final V7 story gate PASS at e259199
 e259199 docs(evidence): close V7 panel — postgres src/bin audit and final gates
@@ -39,8 +43,31 @@ perfpal-v0.5.0-structural
 v0.1.0
 v0.5.1
 
-git status --short (at snapshot):
+git status --short (at snapshot; this file plus the EOL commit's docs/test/source-edit entries):
+ M CHANGELOG.md
+ M docs/activeContext.md
+ M docs/evidence/map-quality/V7/GATE.md
+ M docs/evidence/map-quality/V7/RECALL.md
+ M docs/evidence/map-quality/V7/VISION.md
+ M docs/evidence/map-quality/V7/logs/artifact-matrix.log
+ M docs/evidence/map-quality/V7/logs/benchmark.log
+ M docs/evidence/map-quality/V7/logs/clippy.log
+ M docs/evidence/map-quality/V7/logs/determinism.log
+ M docs/evidence/map-quality/V7/logs/full-composition-budget.log
+ M docs/evidence/map-quality/V7/logs/golden-comparator.log
+ M docs/evidence/map-quality/V7/logs/golden-regen.log
+ M docs/evidence/map-quality/V7/logs/semantic-clippy.log
+ M docs/evidence/map-quality/V7/logs/semantic-test.log
+ M docs/evidence/map-quality/V7/logs/test.log
  M docs/evidence/map-quality/V7/no-push-tag.txt
+ M docs/evidence/map-quality/V7/recall_ranks_v7.json
+ M docs/evidence/map-quality/V7/recall_ranks_v7.py
+ M docs/plans/v7-ranking.md
+ M docs/roadmap.md
+ M src/aggregator/path_class.rs
+ M src/reporter/atlas_render.rs
+ M state/handoff/latest.md
+ M state/session-state.json
 
 origin/main: f016b7fdd7f05bbf5edc0bd6127a635123d5887f
-main: 067d7b818c10425ee95b0925df267abc6fe6b4a9
+main: ffe9f8962dba44387fb49932089dd5f4d4b240f9

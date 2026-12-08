@@ -34,8 +34,10 @@ the inline status is unchanged (Q2 inline, Q3 non-inline).
 
 The five corrected files are `src/benchmark/{mod,executor,measurement,scheduler,benchmark_result}.rs`.
 The eight remaining `bench` files are `scripts/plot_*.py` / `scripts/welch_ttest.py` (repo tooling,
-intentionally demoted). tmux/cJSON have no bench-classified files; `tests/` stays `test`; no file
-under `src`, `lib`, `app`, `pkg` or `internal` is classified `bench`.
+intentionally demoted). tmux/cJSON have no bench-classified files; `tests/` stays `test`; in these
+three design-repo scans no file under `src`, `lib`, `app`, `pkg` or `internal` is classified `bench`.
+The 9-repo audit's 13 postgres `src/tools/*` developer-tool paths are the disclosed tooling carve-out
+(F4), not a design-repo residual.
 
 **9-repo audit (old vs new rule, no rescan).** `classifier_audit_9repo.py` applies both classifiers to
 every path in the nine I5 snapshots (alacritty/bat/cJSON/click/django/hyperfine/postgres/rich/tmux);

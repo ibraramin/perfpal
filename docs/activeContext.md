@@ -21,10 +21,11 @@ push/tag.
 - Earlier decisions are in `state/archive/ledger.jsonl`.
 
 ## In Progress
-- V7-A implementation is committed and gated; the parallel review panel is the remaining closeout
-  step. Current evidence: full gate + semantic + goldens + determinism + story gate (304/304, 44/44)
-  + recall PASS; vision PASS with one recorded 3072 read discrepancy (DOM/crop contradict its overlap
-  claim).
+- V7-A implementation is committed and gated; the parallel review panel is closed (R1/R2/Q2
+  APPROVED; Q1/R3 only required the final EOL commit/verdict record). Current evidence: full gate +
+  semantic + goldens + determinism + story gate (304/304, 44/44) + recall PASS; vision PASS with one
+  recorded 3072 read discrepancy (DOM/crop contradict its overlap claim); 9-repo classifier audit
+  17/6,338 (5 hyperfine + 12 postgres `src/bin/scripts`; 13 `src/tools` disclosed).
 
 ## Next
 1. **Launch/release follow-ups** (A-pf-137, founder-driven): README demo/GIF after V7, release-asset

@@ -47,8 +47,9 @@ const EXAMPLE_SEGMENTS: [&str; 4] = ["example", "examples", "sample", "samples"]
 /// A bench-like segment **inside a source tree** (`src/benchmark/`) is a
 /// source module, not benchmark scaffolding — see [`SOURCE_ROOT_SEGMENTS`].
 const BENCH_DIR_SEGMENTS: [&str; 4] = ["bench", "benches", "benchmark", "benchmarks"];
-/// Path segments that classify as `bench` because they are repo tooling/harness,
-/// regardless of where they appear.
+/// Path segments that classify as `bench` because they are repo tooling/harness.
+/// `scripts`/`tools` are exempt when they sit under a compiled `src/bin` tree
+/// (see [`has_tooling_segment`]); `ci`/`.github` always classify bench.
 const TOOLING_SEGMENTS: [&str; 4] = ["scripts", "tools", "ci", ".github"];
 /// Source-root segments: a bench-like segment after one of these is production
 /// source (hyperfine's `src/benchmark/` is the regression case).

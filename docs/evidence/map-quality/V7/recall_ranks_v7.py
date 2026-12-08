@@ -405,15 +405,30 @@ def q3_candidate_table(measured: dict, repo: str) -> dict:
 def classifier_audit(measured: dict) -> dict:
     classes = measured["classes"]
     bench = sorted(path for path, class_ in classes.items() if class_ == "bench")
-    bench_under_src = [
-        path
-        for path in bench
-        if any(segment in ("src", "lib", "app", "pkg", "internal") for segment in path.split("/")[:-1])
-    ]
+
+    def bench_like_under_source(path: str) -> bool:
+        segments = [segment for segment in path.lower().split("/") if segment]
+        source_root = next(
+            (
+                index
+                for index, segment in enumerate(segments)
+                if segment in ("src", "lib", "app", "pkg", "internal")
+            ),
+            None,
+        )
+        if source_root is None:
+            return False
+        return any(
+            segment in ("bench", "benches", "benchmark", "benchmarks")
+            for segment in segments[source_root:]
+        )
+
     return {
         "bench_files": bench,
         "bench_count": len(bench),
-        "bench_under_source_root": bench_under_src,
+        "bench_like_under_source_root": [
+            path for path in bench if bench_like_under_source(path)
+        ],
         "src_benchmark_mod": classes.get("src/benchmark/mod.rs"),
     }
 
@@ -489,10 +504,10 @@ def main() -> int:
     if post_audit["hyperfine"]["bench_count"] >= baseline_audit["hyperfine"]["bench_count"]:
         failures.append("hyperfine bench file count did not drop")
     for repo in REPOS:
-        if post_audit[repo]["bench_under_source_root"]:
+        if post_audit[repo]["bench_like_under_source_root"]:
             failures.append(
-                f"{repo}: bench file under a source root remains: "
-                f"{post_audit[repo]['bench_under_source_root']}"
+                f"{repo}: bench-like dir under a source root remains: "
+                f"{post_audit[repo]['bench_like_under_source_root']}"
             )
 
     payload = {

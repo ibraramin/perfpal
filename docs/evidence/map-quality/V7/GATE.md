@@ -2,7 +2,8 @@
 
 **Tree:** `5d22201` (classifier + caption) · `cb3ed9a` (decision/recall docs) · `23157a3` (story data)
 · `b0c49ff` (test-only full-composition write hook) · `fc84dbe` (story gate assets) · `64914b7`
-(panel fix: `src/bin` compiled source) · `e259199` (evidence/logs). **No push/tag.**
+(panel fix: `src/bin` compiled source) · `e259199` (evidence/logs) · `d520cc4` (spec) · `ffe9f89`
+(panel note) · EOL commit (final handoff + caption literal lock). **No push/tag.**
 All commands run from `/home/shafin/Opencode/Perfpal`; logs in `logs/`.
 
 | Gate | Command | Result |

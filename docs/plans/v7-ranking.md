@@ -200,8 +200,8 @@ python3 docs/evidence/map-quality/V7/recall_ranks_v7.py   # exits non-zero on ra
   harness double-run; byte-identical ranks.
 - Recall: every pre-registered target present in the complete list; no target leaves its
   inline/completeness class. The production-path fix necessarily reorders KV2/KV3 for hyperfine
-  (Q2 4→6, Q3 58→67, both still non-inline-or-inline as before); record the deltas explicitly.
-  Hyperfine Q1 is inline after the fix (#3); Q3 accepted ranks recorded.
+  (Q2 4→6, still inline; Q3 58→67, still non-inline); record the deltas explicitly. Hyperfine Q1 is
+  inline after the fix (#3); Q3 accepted ranks recorded.
 - Benchmark/precision: `cargo test --locked --test benchmark` passes; `tests/fixtures/benchmark/
   baseline.json` and all rule/threshold code untouched.
 - Vision: shipped hyperfine Atlas page + full-composition caption at 1440/3072; `@vision` no blocking

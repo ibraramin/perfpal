@@ -41,7 +41,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **V7 — ranking re-triage (D-pf-287).** The production-path classifier no longer treats a bench-like
   directory inside a source root as `bench`: hyperfine's five `src/benchmark/*.rs` production files
   are `production`, moving the pre-registered Q1 target from **172/346** to **3/346 (inline)**; the
-  remaining `bench` files are repo tooling. KV1's severity-first key is retained (cost-first degrades
+  same rule keeps `scripts`/`tools` under a compiled `src/bin` tree as production (postgres
+  `src/bin/scripts/*.c`, 12 files), while `src/tools` stays bench by the tooling carve-out. KV1's
+  severity-first key is retained (cost-first degrades
   tmux 209→2,008; call-weighted tiebreaks improve ordinals but do not make tmux/cJSON inline and
   would require an agent-report contract bump). Q3 is explicitly accepted as a static-analysis
   limitation (no existing-field call-weighted key restores the targets; the complete profile queue

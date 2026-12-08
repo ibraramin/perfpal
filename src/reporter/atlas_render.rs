@@ -1845,6 +1845,16 @@ mod tests {
     }
 
     #[test]
+    fn structural_caption_is_the_adr_literal() {
+        // Lock the literal, not just the constant: 468d772 shortened the
+        // constant and the tests followed it, silently dropping the clause.
+        assert_eq!(
+            STRUCTURAL_CAPTION,
+            "structural (LOW name-based + MEDIUM semantic), may over/under-approximate"
+        );
+    }
+
+    #[test]
     fn canvas_carries_units_anchors_and_structural_caption() {
         let html = render_canvas_html(&build_atlas_view(&application_fixture()));
         assert!(html.contains(STRUCTURAL_CAPTION));

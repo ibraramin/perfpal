@@ -144,7 +144,9 @@ and record evidence; keep precision/benchmark baselines unchanged. DoD: gate gre
 changes documented; no silent recall loss.
 
 **Implemented 2026-12-08 (D-pf-287).** The confirmed defect was the production-path classifier
-(hyperfine `src/benchmark/` → `bench`): the Q1 target moves 172/346 → **3/346 (inline)**. KV1's
+(hyperfine `src/benchmark/` → `bench`): the Q1 target moves 172/346 → **3/346 (inline)**. The same
+rule treats postgres `src/bin/scripts/*.c` compiled clients as production (12 files); the 13 postgres
+`src/tools/*` developer-tool paths stay bench by the tooling carve-out (F4). KV1's
 severity-first key is retained (cost-first degrades tmux 209→2,008; call-weighted tiebreaks do not
 make tmux/cJSON inline and would bump the agent-report contract); Q3 is accepted as a
 static-analysis limitation (no existing-field key restores the targets; complete profile queue keeps
