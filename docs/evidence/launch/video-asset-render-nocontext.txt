@@ -1,0 +1,4 @@
+# Markdown API render - bare URL WITHOUT context (negative case)
+# Command: gh api -X POST /markdown -f text=<URL> -f mode=gfm
+<p><a href="https://github.com/user-attachments/assets/21b08792-54f8-48cd-9601-dee9512c9872">https://github.com/user-attachments/assets/21b08792-54f8-48cd-9601-dee9512c9872</a></p>
+# Assertion: the render line below is a plain link with no video tag (contrast video-asset-render.txt, with context)

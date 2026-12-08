@@ -8,8 +8,6 @@ REMOTE   badge-img  https://img.shields.io/badge/rust-1.92.0%2B-orange.svg
 OK       badge-link rust-toolchain.toml
 OK       image      docs/assets/perfpal-demo.gif
 OK       media-src  docs/assets/perfpal-launch-poster.jpg
-OK       media-src  docs/assets/perfpal-launch.mp4
-OK       poster     docs/assets/perfpal-launch-poster.jpg
 ANCHOR   link       #license--legal
 OK       link       docs/assets/perfpal-launch.mp4
 OK       link       docs/assets/perfpal-launch-poster.jpg
@@ -38,4 +36,4 @@ OK       link       docs/evidence/accepted-limitations.md
 OK       link       EULA.md
 OK       link       PRIVACY.md
 
-39 targets: 39 ok/remote/anchor, 0 missing, 7 remote, 1 anchors
+37 targets: 37 ok/remote/anchor, 0 missing, 7 remote, 1 anchor(s)
