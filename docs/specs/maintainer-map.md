@@ -125,7 +125,9 @@ NOT done; A1b is not claimed closed.
 **V7 re-triage (2026-12-08, D-pf-287).** The confirmed ranking defect was production-path
 classification: hyperfine's five `src/benchmark/*.rs` production files were `bench`, pushing the Q1
 target to **172/346**; reclassifying them as `production` moves it to **3/346 (inline)** with no rule
-or key change. The KV1 severity-first key is **retained**: cost-first degrades tmux Q1 (209→2,008),
+or key change. The same rule keeps `scripts`/`tools` under a compiled `src/bin` tree as production
+(postgres `src/bin/scripts/*.c`, 12 files); the 13 postgres `src/tools/*` developer-tool paths stay
+`bench` by the tooling carve-out and are disclosed in `accepted-limitations.md` F4. The KV1 severity-first key is **retained**: cost-first degrades tmux Q1 (209→2,008),
 and call-weighted tiebreaks improve ordinals (call-fanin 138, call-depth 101; cJSON 39/35) without
 making tmux/cJSON inline and would require an agent-report contract bump. **A1b is scoped**: the
 complete deterministic list is the recall guarantee; the inline slice is answer-first and measured,

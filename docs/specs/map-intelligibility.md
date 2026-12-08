@@ -426,8 +426,10 @@ Plan `docs/plans/v7-ranking.md`; evidence `docs/evidence/map-quality/V7/` (`RECA
 
 - **Classifier fix (R-pf-099).** Hyperfine's five `src/benchmark/*.rs` production files were classified
   `bench`; the production-path rule now treats a bench-like directory inside a source root
-  (`src`, `lib`, `app`, `pkg`, `internal`) as production. Q1 target **172/346 → 3/346 (inline)**;
-  remaining `bench` files are repo tooling. No rule/threshold changed.
+  (`src`, `lib`, `app`, `pkg`, `internal`) as production, and `scripts`/`tools` under a compiled
+  `src/bin` tree as production (postgres `src/bin/scripts/*.c`, 12 files). Q1 target
+  **172/346 → 3/346 (inline)**; remaining `bench` files are repo tooling, including 13 postgres
+  `src/tools/*` developer tools disclosed in `accepted-limitations.md` F4. No rule/threshold changed.
 - **KV1 retained (R-pf-105).** The severity-first key stands: cost-first degrades tmux Q1 (209→2,008);
   call-weighted tiebreaks improve ordinals (call-fanin 138, call-depth 101; cJSON 39/35) but do not
   make tmux/cJSON inline and require an agent-report contract bump. The tmux/cJSON misses are
