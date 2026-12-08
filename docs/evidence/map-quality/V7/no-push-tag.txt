@@ -1,7 +1,15 @@
-No push / no new tags — V7
+No push / no new tags — V7 (snapshot at 067d7b8; the commit that adds this file is the next commit)
 date: 2026-12-08
 
 git log --oneline origin/main..main:
+067d7b8 docs(evidence): record final story gate run at e259199
+4fb3a92 docs(evidence): final V7 story gate PASS at e259199
+e259199 docs(evidence): close V7 panel — postgres src/bin audit and final gates
+64914b7 fix(aggregator): keep src/bin scripts/tools as production source
+24175b4 docs(evidence): close V7 Q2 nits — reproducible DOM probe and recall wording
+500c069 docs(evidence): close V7 panel scope nits — 9-repo audit and plan status
+f43de9e docs(state): finalize V7 handoff placeholders
+9fd8aec docs(evidence): V7 no-push/no-tag record
 3343f79 docs(evidence): record V7 vision read discrepancy honestly
 fe481cb docs(state): record V7 implementation, decisions and handoff
 4f2637e docs(evidence): V7 gate, vision and capture bundle
@@ -31,8 +39,8 @@ perfpal-v0.5.0-structural
 v0.1.0
 v0.5.1
 
-git status --short:
-?? docs/evidence/map-quality/V7/no-push-tag.txt
+git status --short (at snapshot):
+ M docs/evidence/map-quality/V7/no-push-tag.txt
 
 origin/main: f016b7fdd7f05bbf5edc0bd6127a635123d5887f
-main: 3343f79edc8978d8eeeee5cb2e2f404eda2774c6
+main: 067d7b818c10425ee95b0925df267abc6fe6b4a9
