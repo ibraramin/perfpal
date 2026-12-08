@@ -62,7 +62,7 @@ def main() -> None:
         f"\n{len(rows)} targets: {len(rows) - len(miss)} ok/remote/anchor, "
         f"{len(miss)} missing, "
         f"{sum(1 for r in rows if r.startswith('REMOTE'))} remote, "
-        f"{sum(1 for r in rows if r.startswith('ANCHOR'))} anchors"
+        f"{sum(1 for r in rows if r.startswith('ANCHOR'))} anchor(s)"
     )
     sys.exit(1 if miss else 0)
 

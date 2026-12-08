@@ -106,8 +106,9 @@ $ git show --name-only --format= 33d1c09 | wc -l
   `metrics_json_sha256` differs run to run **by design** — `metrics.json` carries `started_at` and
   `duration_ms`, the two values the determinism contract excludes.
 - `film/capture.py` writes `docs/evidence/launch/manifest.json`: 720 frames, per-frame sha256, an
-  aggregate digest over the concatenated digests, and the fonts Chromium actually used. Subset runs
-  (`--list`) no longer overwrite it. Verification transcript, run against the shipped frames:
+  aggregate digest over the concatenated digests, and the fonts Chromium actually used. A subset run
+  (`--list`, `--range`) does **not** write the manifest at all — verified by running
+  `capture.py --list 96` and re-reading the file (`count` stayed 720). Verification transcript, run against the shipped frames:
 
 ```
 indices 0..719 exact: True
@@ -141,6 +142,20 @@ PASS — no overflow, nothing outside the frame, all text inside the safe margin
 ```
 The check now **fails** on a safe-margin breach (round-1 finding) and covers the product screenshot's
 own box, which at the maximum 1.05 push still sits at x 120.25–1789.75 and y 144–789.
+
+Negative control — the same script with `SAFE` raised to 600 must fail, and does:
+
+```
+$ sed 's/^SAFE = 120/SAFE = 600/' audit_layout.py > /tmp/audit_breach.py; python3 /tmp/audit_breach.py
+  frame 650: .frame breaks the 600px safe margin (l=120.3 t=144.7 r=1789.8 b=788.3) — '[screenshot]'
+  frame 650: .cap-1 breaks the 600px safe margin (l=200 t=849 r=1134.6 b=907) — 'Open first: src/output/report.rs:144'
+  FAIL
+  exit=1
+$ python3 audit_layout.py ; echo $?
+  PASS
+  0
+```
+That is the proof the gate can fail, not just report.
 
 ## 7. Evidence inventory
 

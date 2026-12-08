@@ -115,7 +115,10 @@ def main() -> None:
                 if i % 60 == 0 or i == frames[-1]:
                     print(f"  frame {i:04d} ({i/FPS:5.2f}s)")
 
-            if not args.no_manifest:
+            write_manifest = not args.no_manifest and len(frames) == total
+            if not write_manifest and not args.no_manifest:
+                print("subset run: manifest not written (the 720-frame manifest is the DoD artifact)")
+            if write_manifest:
                 digest = hashlib.sha256(
                     "".join(f["sha256"] for f in manifest["frames"]).encode()
                 ).hexdigest()

@@ -10,8 +10,9 @@
 5. Writes assets/atlas-band.png + assets/data.json and prints provenance.
 
 The scan is byte-deterministic apart from run provenance, and report.html carries no
-timestamps, so the captured band is reproducible: re-running this script must produce a
-byte-identical PNG (capture.py asserts the recorded hash).
+timestamps, so the captured band is reproducible: re-running this script produces a
+byte-identical PNG, whose sha256 is recorded in assets/provenance.json as `band_png_sha256`
+(nothing asserts it automatically - compare it by hand or in `gate.md`).
 
 Usage: python3 docs/evidence/launch/film/prep_assets.py
 """
