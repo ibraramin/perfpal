@@ -1,0 +1,8 @@
+{
+ "binary": "target/release/perfpal",
+ "binary_sha256": "f2b557a665b696b36abd869002989f2fe1588935f573b143b46c804eb78affe5",
+ "report_html_sha256": "6a7c2cdcc119773495a5502158c3d62d085e1ebd3ba5a0f80746bb915a8e6bfd",
+ "band_png_sha256": "c56409232b2629b935d44c317d35f6962b1092f0a372a9add27687390eea7579",
+ "metrics_json_sha256": "5a59090ca7cac96f890c9d7fcf74ef72a0b7a21b70d872eec7632401a163856d",
+ "agent_actions_sha256": "524bb0e4af41297fd59560970581234a3813c477bbc7ed9dc93e8c2cad435585"
+}

@@ -1,0 +1,59 @@
+{
+ "scan": {
+  "cmd": "perfpal hyperfine",
+  "scan": "scanned 53 files (53 ok, 0 partial, 0 failed) · 348 findings (20 hot, 52 warn, 276 info)",
+  "report": "report: perfpal-report",
+  "emphasis": "348 findings"
+ },
+ "atlas": {
+  "src": "assets/atlas-band.png",
+  "css_w": 1440,
+  "css_h": 554,
+  "hl": [
+   {
+    "id": "report",
+    "x": 114.98,
+    "y": 154.38,
+    "w": 226.02,
+    "h": 30.0
+   },
+   {
+    "id": "bench",
+    "x": 18.03,
+    "y": 502.77,
+    "w": 197.2,
+    "h": 28.0
+   }
+  ]
+ },
+ "excerpts": {
+  "actions": [
+   "      \"action_id\": \"PERF-RS-ALLOC-001:src/output/report.rs:144:9\",",
+   "      \"rank\": 1,",
+   "      \"rule_id\": \"PERF-RS-ALLOC-001\",",
+   "      \"title\": \"Heap allocation inside loop (Rust)\",",
+   "      \"path\": \"src/output/report.rs\",",
+   "      \"symbol\": \"print\",",
+   "      \"span\": {",
+   "        \"start_line\": 144,",
+   "        \"start_col\": 9,",
+   "        \"end_line\": 192,"
+  ],
+  "report": [
+   "## Start here — ranked actions",
+   "",
+   "showing top 25 of 346 actions",
+   "",
+   "### 1. PERF-RS-ALLOC-001 · `src/output/report.rs:144` · hot/HIGH · production",
+   "- what: Heap allocation inside loop (Rust)",
+   "- function: `print` (`src/output/report.rs:19`) · 213 static cost units (v2) · 30× median · top 1%"
+  ],
+  "metrics": [
+   "{",
+   "  \"schema_version\": \"1.9\",",
+   "  \"tool\": {",
+   "    \"name\": \"perfpal\",",
+   "    \"version\": \"0.5.1\""
+  ]
+ }
+}

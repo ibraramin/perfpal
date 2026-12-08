@@ -1,0 +1,133 @@
+# Launch demo + README — gate transcript
+
+**Plan:** `docs/plans/launch-demo-readme.md` · **Date:** 2026-12-09 · **Repo:** Perfpal
+**Scope:** film + poster + GIF + README + evidence. No product code, schema, ranking, release or
+push/tag change.
+
+## 1. Film metadata / integrity (plan DoD, verbatim commands)
+
+```
+$ ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate \
+    -of json docs/assets/perfpal-launch.mp4
+streams: [ { codec_name: h264, codec_type: video, width: 1920, height: 1080,
+             pix_fmt: yuv420p, r_frame_rate: 30/1 } ]
+format:  { duration: 24.000000, size: 2735933 }
+```
+- duration **24.000000 s** ✅ · 1920×1080 ✅ · 30/1 ✅ · h264 ✅ · yuv420p ✅
+- **exactly one stream, `codec_type=video` — no audio stream** ✅
+- size **2,735,933 B** (2.61 MiB) ≤ 8,388,608 ✅
+
+```
+$ ffmpeg -v error -i docs/assets/perfpal-launch.mp4 -f null - && echo DECODE_OK
+DECODE_OK
+$ ffprobe -v error -show_entries stream=codec_type -of csv=p=0 docs/assets/perfpal-launch.mp4
+video
+$ test $(stat -c%s docs/assets/perfpal-launch.mp4) -le 8388608 ; echo $?
+0
+```
+
+## 2. Poster / GIF
+
+```
+$ identify docs/assets/perfpal-launch-poster.jpg docs/assets/perfpal-demo.gif
+perfpal-launch-poster.jpg 1920x1080 158522B
+perfpal-demo.gif 1920x1080 87682B        (72 frames, 12 fps, 6 s, loops)
+$ test $(stat -c%s docs/assets/perfpal-demo.gif) -le 3145728 ; echo $?
+0
+```
+- Poster **1920×1080 JPG, 158,522 B** ≤ 512,000 ✅ (frame 366 = t 12.20 s, push 1.033)
+- GIF **1920×1080, 87,682 B** ≤ 3,145,728 ✅ — 1920 px is 1.5× the plan's 1280×720, per the
+  founder's Gate-1 change; the 3 MiB budget held, so the GIF camera is held (see `STORYBOARD.md`).
+- GIF segment starts at **7.533 s**, after the scene-2 crossfade closes at 7.45 s, so the loop never
+  shows a ghosted dissolve frame. Motion verified by decoding frames 0/25/55/71 and sampling accent
+  pixels: **1372 → 1646 → 1886 → 1886** — callout 1 lands between 0 and 25, callout 2 between 25
+  and 55, and the loop is intact.
+
+## 3. README
+
+```
+$ cmark README.md > /tmp/perfpal-readme.html        # exit 0
+$ grep -nE 'BRAG VIDEO PLACEHOLDER|will be embedded here|brag' README.md
+(no match — exit 1)
+$ python3 docs/evidence/launch/check_links.py
+39 targets: 39 ok/remote/anchor, 0 missing, 7 remote, 1 anchors      # exit 0
+```
+
+`check_links.py` parses nested badges properly (`[![alt](IMAGE)](LINK)`), so `LICENSE` and
+`rust-toolchain.toml` are checked as link targets rather than being mistaken for image URLs. Full
+list: `links.txt`.
+
+> DoD deviation, recorded: the plan's snippet asserts `Path(target).exists()` for **every** markdown
+> image, which fails on the four remote badge URLs the README has always carried. The check is
+> implemented as "every repo-relative target exists; remote targets are allowed" — the plan's stated
+> intent ("every image/link target exists").
+
+`cmark` here is 0.31.2, whose default mode is *safe*: it exits 0 and replaces raw HTML with
+`<!-- raw HTML omitted -->`, so `<video>` parses but is not emitted. `cmark --unsafe` emits it
+verbatim. GitHub may still drop `<video>` in a README; the plan's mitigation is in place — the
+poster+GIF render regardless, and the MP4/poster/GIF are plain links.
+
+Claims re-verified against the tree: 78 heuristics (23 C + 22 Rust + 22 Python + 11 JS/TS), schema
+`1.9`, version `0.5.1`, 18 release assets, hyperfine **53 files / 348 findings (20 hot, 52 warn,
+276 info)**, Atlas answer strip `src/output/report.rs:144`, story START includes
+`src/benchmark/mod.rs:333`, exit codes 0/1/2/3, Rust floor 1.92.0. The 2 MiB scan cap is stated as
+**JS/TS-only**, which is what `src/scanner/mod.rs` implements.
+
+## 4. Product gate untouched
+
+```
+$ cargo fmt --all -- --check          -> exit 0
+$ cargo test --locked                 -> 75 suites, 1147 passed, 0 failed
+$ git diff --check                    -> exit 0
+```
+
+## 5. Reproducibility
+
+- `film/prep_assets.py` re-run three times across the session: `atlas-band.png` sha256 identical
+  every time (`c56409232b2629b935d44c317d35f6962b1092f0a372a9add27687390eea7579`). The capture is a
+  pure function of the shipped binary + the pinned browser; `provenance.json` records the hashes.
+  `metrics_json_sha256` differs run to run **by design** — `metrics.json` carries `started_at` and
+  `duration_ms`, the two values the determinism contract excludes.
+- `film/capture.py` writes `docs/evidence/launch/manifest.json`: 720 frames, per-frame sha256, an
+  aggregate digest over the concatenated digests, and the fonts Chromium actually used. Verified
+  after the final render: indices are exactly 0..719, spot-checked frame hashes match, and the
+  recomputed aggregate equals the recorded one. Subset runs (`--list`) no longer overwrite it.
+- `renderFrame(t)` is a pure function of `t` (no `Date`, no random, no rAF, no CSS transition); the
+  layout audit renders six frames and measures the text's own box on the topmost scene only.
+- Fonts are asserted twice: in `capture.py` (composition probes) and in `prep_assets.py` (the band
+  capture), both via measured widths + CDP `CSS.getPlatformFontsForNode` → `JetBrainsMono NF`
+  (advance exactly `600.0 px` at 100 px = 0.6 em) and `Cantarell`.
+
+## 6. Layout proof (objective, machine-checked)
+
+```
+$ python3 docs/evidence/launch/film/audit_layout.py
+frame  45:  9 text nodes, 0 inside the 120px safe margin
+frame 150: 11 text nodes, 0 inside the 120px safe margin
+frame 300:  2 text nodes, 0 inside the 120px safe margin
+frame 400:  2 text nodes, 0 inside the 120px safe margin
+frame 520:  9 text nodes, 0 inside the 120px safe margin
+frame 650:  5 text nodes, 0 inside the 120px safe margin
+
+PASS — no overflow, nothing outside the frame, all text inside the safe margin     # exit 0
+```
+The check now **fails** on a safe-margin breach (round-1 finding) and covers the product screenshot's
+own box, which at the maximum 1.05 push still sits at x 120.25–1789.75 and y 144–789.
+
+## 7. Evidence inventory
+
+```
+docs/evidence/launch/STORYBOARD.md      approved scene/copy table + audio policy + founder change
+docs/evidence/launch/manifest.json      720 frames + sha256 + aggregate digest + fonts (plan DoD path)
+docs/evidence/launch/vision.md          @vision transcripts, verdicts and the objectively false claims
+docs/evidence/launch/gate.md            this file
+docs/evidence/launch/keyframes/         frames 0060 / 0330 / 0366 / 0708
+docs/evidence/launch/film/              composition, capture, prep, audit, render/poster/gif scripts,
+                                        assets/{data.json,atlas-band.png,provenance.json,palette.png}
+docs/evidence/launch/poster.jpg         1920x1080 poster copy
+docs/evidence/launch/readme-before.md   README as it was
+docs/evidence/launch/readme-after.md    README as shipped
+docs/evidence/launch/links.txt          every README target, checked (39, 0 missing)
+docs/evidence/launch/check_links.py     the checker itself (re-runnable)
+docs/evidence/launch/no-push-tag.txt    git log / tag state at final HEAD
+```

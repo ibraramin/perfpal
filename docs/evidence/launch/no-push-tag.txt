@@ -1,0 +1,63 @@
+== date ==
+2026-12-09T00:53:52+06:00
+
+== HEAD ==
+f92c4b1 docs(plan): design launch film remake and README rewrite
+
+== commits ahead of origin/main ==
+f92c4b1 docs(plan): design launch film remake and README rewrite
+e02e56d docs(state): V7 EOL — final handoff, panel verdicts, caption literal lock
+ffe9f89 docs(evidence): note V7 panel round-1 postgres classifier fix
+d520cc4 docs(spec): V7 classifier covers src/bin compiled scripts
+fde1d3b docs(state): refresh V7 handoff commit list at final HEAD
+415581c docs(evidence): refresh V7 no-push snapshot at final HEAD
+067d7b8 docs(evidence): record final story gate run at e259199
+4fb3a92 docs(evidence): final V7 story gate PASS at e259199
+e259199 docs(evidence): close V7 panel — postgres src/bin audit and final gates
+64914b7 fix(aggregator): keep src/bin scripts/tools as production source
+24175b4 docs(evidence): close V7 Q2 nits — reproducible DOM probe and recall wording
+500c069 docs(evidence): close V7 panel scope nits — 9-repo audit and plan status
+f43de9e docs(state): finalize V7 handoff placeholders
+9fd8aec docs(evidence): V7 no-push/no-tag record
+3343f79 docs(evidence): record V7 vision read discrepancy honestly
+fe481cb docs(state): record V7 implementation, decisions and handoff
+4f2637e docs(evidence): V7 gate, vision and capture bundle
+fc84dbe docs(evidence): V7 story gate PASS — refreshed hyperfine story assets
+b0c49ff test(evidence): optional full-composition HTML write hook
+23157a3 chore(sim): refresh hyperfine story data for V7 classifier fix
+cb3ed9a docs(evidence): V7 ranking re-triage decisions and recall bundle
+5d22201 feat(report): V7 production-path classifier + structural caption
+8092e7e docs(plan): V7 ranking re-triage plan for approval
+e784f57 docs(evidence): correct H5 evidence provenance note
+c79765c docs(evidence): close H5 panel — provenance, no-diff captures, EOL tail
+7a6e6b7 docs(report): close H5 review fixes — runbook, wording, durable evidence
+ccdd903 docs(runbook): finish the schema 1.3 -> 1.9 fold
+02dfa8a docs(state): close H5 and polish program; handoff and EOL
+12bf6b0 docs(evidence): record H5 finalize gate and transcript
+6d7375e docs(report): H5 finalize — merge changelogs, schema 1.9 doc, ADR index, drift fold
+81d9c68 docs(evidence): record H4 vision nit re-check (all PASS)
+a3b9c52 docs(state): finalize H4 handoff commit/tag state
+5c8cecd docs(state): H4 gate transcript, panel outcome and handoff
+c0d4749 chore(sim): refresh story data metrics fingerprints for schema 1.9
+3785815 feat(report): H4 Atlas surface coherence + type scale
+ce743ac docs(state): revise post-v0.5.1 roadmap; redefine H4 (D-pf-283)
+1c4404a docs(state): record report.html showcase review; H4 deferred to roadmap
+
+== tags ==
+perfpal-v0.5.0-structural
+v0.1.0
+v0.5.1
+
+== remotes ==
+origin	https://github.com/ibraramin/perfpal.git (fetch)
+origin	https://github.com/ibraramin/perfpal.git (push)
+
+== working tree ==
+ M .gitignore
+ M CHANGELOG.md
+ M README.md
+ M docs/assets/perfpal-demo.gif
+ M docs/plans/launch-demo-readme.md
+?? docs/assets/perfpal-launch-poster.jpg
+?? docs/assets/perfpal-launch.mp4
+?? docs/evidence/launch/

@@ -1,12 +1,12 @@
 ---
 plan name: launch-demo-readme
 plan description: Remake the launch film and professionalize the README
-plan status: active
+plan status: implemented
 ---
 
-> **Status 2026-12-08:** designed for the next session; **not implemented**. This is the launch
-> track (`A-pf-137`) after V7 closed (D-pf-287). No product code, schema, ranking, or release
-> mutation. No push/tag without founder go.
+> **Status 2026-12-09:** **implemented** (Gate 1 approved, keyframes vision-gated, panel closed).
+> Launch track (`A-pf-137`) after V7 closed (D-pf-287). No product code, schema, ranking, or release
+> mutation. No push/tag.
 
 ## North-star alignment
 
@@ -193,3 +193,35 @@ production and should be scoped separately; it is not this plan.
 
 - Any product/schema/ranking/CLI change; release upload/push/tag; website; new languages; benchmark
   or audit composition changes; README changes that require new claims not already evidenced.
+
+## Refinements (append-only)
+
+- **2026-12-09 — Gate 1 approved with one founder change.** The 5-scene table, exact burned-in copy,
+  silent-audio policy and answer-strip poster were approved before any rendering. The founder asked
+  for a **higher-resolution GIF preview**: it ships at **1920×1080** (was 1280×720), still 12 fps,
+  6 s, palette-optimised. The **≤ 3 MiB** budget is unchanged and remains binding; the master
+  film spec (24.0 s, 1920×1080, 30 fps, H.264 High, yuv420p, **no audio stream**) is unchanged.
+  Rationale: 1920 px is 2× pixel density at GitHub's ~880 px README column.
+- **2026-12-09 — capture-pipeline note.** The plan named pinned Chromium 1243; the installed
+  Playwright 1.64 build is Chromium **1248**, and `manifest.json` records the actual revision used.
+  The composition renders with the installed Cantarell + JetBrains Mono (resolved and asserted via
+  CDP `CSS.getPlatformFontsForNode`), so no font binaries are vendored into the repo.
+- **2026-12-09 — capture-side font substitution.** The shipped `report.html` declares
+  `ui-sans-serif, system-ui, …`; the still is captured with that stack rendered as Cantarell so it
+  matches the Atlas type contract. DOM, layout and every string remain the shipped page's.
+- **2026-12-09 — GIF camera held.** At 1920×1080 the scene-3 push costs 4.2–5.0 MiB at 12 fps even
+  at 192 colours (every pixel shifts per frame); holding the camera costs 197 KiB. The 3 MiB budget
+  stands, so the GIF holds the frame and animates only the two callouts. Master film unchanged.
+- **2026-12-09 — safe area.** Vision round 1 flagged the product crop sitting 39 px from the frame
+  edge. The crop is now inset to the full 120 px safe area on all four sides and ends on paper, not
+  through a glyph row (the initial cut sliced the legend row).
+
+- **2026-12-09 — closeout deltas from the review panel.**
+  - README hero carries the poster + play link explicitly (structure item 1); GitHub strips `<video>`
+    in READMEs, so the hero still is the primary visual and the embedded player is progressive.
+  - The frame manifest lives at `docs/evidence/launch/manifest.json` (this plan's DoD `ls` path); the
+    Pipeline section's "frame manifest" is that file, not a second copy under `film/`.
+  - A compact CLI flag table and the exit-code contract are kept as a `###` inside Quickstart. Not
+    listed in the structure above, but dropping the documented CLI/exit-code surface from the front
+    page would be a user-facing regression; they document only shipped behaviour and add no claim.
+  - CHANGELOG quotes exact byte sizes (173,927 B poster; 200,467 B GIF) rather than rounded KB.

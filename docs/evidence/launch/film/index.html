@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Perfpal launch film — deterministic composition</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!--
+  Deterministic composition. Every scene state is a pure function of t (seconds).
+  No CSS animation, no transition, no Date, no random. See timeline.js:renderFrame(t).
+  Palette + type: Atlas warm paper. Palette is the shipped report.html :root contract.
+-->
+<div id="stage">
+
+  <!-- ============================ S1 · cold open ============================ -->
+  <section class="scene" id="scene-1">
+    <div class="s1-col">
+      <h1 class="h1">One offline scan.</h1>
+      <p class="sub">No build, no compile DB, no network.</p>
+      <div class="term">
+        <div class="term-line"><span class="ps1">$</span> <span id="term-cmd"></span></div>
+        <div class="term-line out"><span id="term-scan"></span></div>
+        <div class="term-line out"><span id="term-report"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ S2 · three outputs ======================== -->
+  <section class="scene" id="scene-2">
+    <div class="s2-col">
+      <h1 class="h1">A map. A schema. An agent brief.</h1>
+      <p class="sub">Same deterministic scan.</p>
+      <div class="cols">
+        <div class="col">
+          <div class="col-idx">01</div>
+          <div class="col-name">Atlas</div>
+          <div class="col-meta">report.html</div>
+        </div>
+        <div class="col">
+          <div class="col-idx">02</div>
+          <div class="col-name">metrics.json</div>
+          <div class="col-meta">schema 1.9</div>
+        </div>
+        <div class="col">
+          <div class="col-idx">03</div>
+          <div class="col-name">agent-report.md</div>
+          <div class="col-meta">contract 1</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ S3 · the Atlas answer ==================== -->
+  <section class="scene" id="scene-3">
+    <div class="shot" id="shot">
+      <div class="frame" id="frame">
+        <div class="inner" id="inner">
+          <img id="atlas-band" alt="Perfpal Atlas — answer strip, ENTRY/HOTTEST keys and the story START row, captured from the real report.html">
+          <div class="hl" id="hl-report"></div>
+          <div class="hl" id="hl-bench"></div>
+        </div>
+      </div>
+    </div>
+    <div class="caption">
+      <div class="cap-1 mono">Open first: src/output/report.rs:144</div>
+      <div class="cap-2">Static inference — profile to confirm.</div>
+    </div>
+  </section>
+
+  <!-- ============================ S4 · the machine layer =================== -->
+  <section class="scene" id="scene-4">
+    <div class="s4-col">
+      <h1 class="s4-h1">LLM-consumable, bounded, complete where it matters.</h1>
+
+      <div class="panel" id="panel-a">
+        <div class="panel-label">agent-actions.json</div>
+        <pre class="code" id="code-actions"></pre>
+      </div>
+
+      <div class="panel" id="panel-b">
+        <div class="panel-label">agent-report.md</div>
+        <pre class="code" id="code-report"></pre>
+      </div>
+
+      <div class="panel" id="panel-c">
+        <div class="panel-label">metrics.json</div>
+        <pre class="code" id="code-metrics"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ S5 · end card ============================ -->
+  <section class="scene" id="scene-5">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="endcap">
+      <div class="end-rule"></div>
+      <div class="wordmark">Perfpal</div>
+      <div class="tagline">See where to look first.</div>
+      <div class="chip mono">perfpal .</div>
+    </div>
+  </section>
+
+  <!-- font probes (never visible; asserted by capture.py) -->
+  <div id="probe" aria-hidden="true">
+    <span id="probe-mono">MMMMMMMMMM</span>
+    <span id="probe-cant">Perfpal</span>
+    <span id="probe-sans">Perfpal</span>
+  </div>
+</div>
+<script src="timeline.js"></script>
+</body>
+</html>

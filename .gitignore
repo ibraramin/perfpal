@@ -29,3 +29,7 @@ __pycache__/
 
 # Generated scan output
 perfpal-report/
+
+# Launch film frame cache (720 x 1920x1080 PNG; regenerate with capture.py)
+/docs/evidence/launch/film/frames/
+/docs/evidence/launch/film/frames-gif/
