@@ -105,7 +105,7 @@
     {
       "id": "A-pf-136",
       "status": "active",
-      "action": "H5 follow-up (deferred): backfill metrics-json-v1.md delta history v1.3\u2192v1.4\u2192v1.5\u2192v1.6 (pre-existing documentation gap; fields are documented in the schema copies and architecture docs)."
+      "action": "H5 follow-up (deferred): backfill metrics-json-v1.md delta history v1.3\u2192v1.4\u2192v1.5\u2192v1.6 (pre-existing documentation gap; fields are documented in the schema copies and architecture docs); also fix the pre-existing src/schema/mod.rs v1.9 docstring that names only three additive fields."
     }
   ],
   "last_updated": "2026-12-08"

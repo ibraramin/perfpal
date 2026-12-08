@@ -123,7 +123,8 @@ ever emitted. Scope:
 
 Full gate (fmt/clippy/test/deny/semantic), story gate, golden regen, docs (README/output-contract/
 specs/CHANGELOG), state/handoff/EOL, ADR index. DoD: every command exits 0; artifacts unique per the
-H3 matrix; `@vision` APPROVED (no visual delta in H5 — H4's vision gate stands). No push/tag. This
+H3 matrix; `@vision` PASS-WITH-NITS / no blocking defect stands — H5 has no visual delta (approved
+with the H5 plan). No push/tag. This
 closes the polish program; V7 is a later track.
 
 Result: the two `[Unreleased]` blocks are merged, `[0.5.0]` (structural freeze) is recorded,
@@ -311,5 +312,5 @@ ranking-quality items are **V7** in the revised roadmap above.
   betas/GA as scoped.
 - `metrics.json` schema follows its own `MAJOR.MINOR` (currently **1.9** — the JS/TS track landed the
   additive 1.7 → 1.8 MINOR admitting `"js"`/`"ts"`/`"tsx"`, and the Atlas story/structural line landed
-  1.9; contract: `docs/schema/metrics.schema.v1.9.json`. `docs/schema/metrics-json-v1.md` still says
-  1.8 and is refreshed in H5.)
+  1.9; contract: `docs/schema/metrics.schema.v1.9.json`. `docs/schema/metrics-json-v1.md` carries
+  the 1.9 contract, refreshed in H5.)

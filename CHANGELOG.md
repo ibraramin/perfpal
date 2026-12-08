@@ -134,10 +134,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Structural study instrument — metrics schema 1.9.** Seven additive, optional function-level fields
   across the five languages: `loop_count` and `loop_body_loc` (union of loop-body line spans; the frozen
   primary outcome), per-function `parse_health` (`{status, overlapping_error_regions}`, never `ok` under a
-  failed file), and — for C/Rust — `alloc_sites_in_loops` plus `resource_sites[]` (per-site `kind`,
-  1-based `line`, 0-based `column`, `loop_depth`, `language`, and C-only `cfg_gated`: `null` elsewhere,
-  never coerced to `false`); `io_site_count`/`io_sites_in_loops` cover external file/stdio/net I/O for all
-  five languages. No new required property — every 1.8 document validates unchanged under the re-marked
+  failed file), `alloc_sites_in_loops` for C/Rust, `io_site_count`/`io_sites_in_loops` for all five
+  languages, and `resource_sites[]` — one record per in-loop allocation (C/Rust) or external-I/O site
+  (all five; per-site `kind`, 1-based `line`, 0-based `column`, `loop_depth`, `language`, and C-only
+  `cfg_gated`, `null` elsewhere and never coerced to `false`). No new required property — every 1.8 document validates unchanged under the re-marked
   1.9 schema; the bundled and `docs/schema/` copies are byte-identical.
 - **ICC reliability harness (`tools/icc/`).** Independent-parser agreement over 200 real functions
   (clang 23 AST, Python `ast`, `syn`, TypeScript compiler): `loop_count` ICC 1.0000, `max_loop_depth`
