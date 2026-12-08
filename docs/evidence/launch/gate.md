@@ -39,7 +39,12 @@ frame 719: 1920x1080, mean abs diff per channel (0.96, 1.92, 2.95)   # h264 is l
 ```
 $ identify docs/assets/perfpal-launch-poster.jpg docs/assets/perfpal-demo.gif
 perfpal-launch-poster.jpg 1920x1080 158522B
-perfpal-demo.gif 1920x1080 87682B        (72 frames, 12 fps, 6 s, loops)
+perfpal-demo.gif 1920x1080 87682B        (72 frames, 6.000 s sum of delays, loops)
+
+$ ffprobe -show_entries stream=duration,nb_frames -of default=nw=1 docs/assets/perfpal-demo.gif
+duration=6.000000
+nb_frames=72
+$ sum of per-frame GIF delays = 6000 ms
 $ test $(stat -c%s docs/assets/perfpal-demo.gif) -le 3145728 ; echo $?
 0
 ```
