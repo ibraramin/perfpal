@@ -1,72 +1,54 @@
-# Handoff — H4 implemented: Atlas surface coherence + type scale (2026-12-08)
+# Handoff — H5 finalized: polish program closed (2026-12-08)
 
-**Objective:** implement the redefined H4 (`polish-report`) — the final shipped Atlas surface and one
-typographic contract — then hand off to H5 finalize.
+**Objective:** close the polish program with the docs/state finalize after H4 — no product code.
 
-**Status:** **H4 implemented and committed; review panel closed; full `sim/gate.sh` PASS; no push/tag.**
-Code/docs commit `3785815`; story-data fingerprint refresh `c0d4749`; gate transcript `docs/evidence/atlas-sim/GATE.txt`. Shipped `report.html` is
-**Perfpal Atlas** (D2 one-line answer strip, current-page nav marker, no action teaser); the legacy
-`#explorer` section is removed from the full composition while the eight chart files stay on disk and
-`report.md` §5 is **"Visual evidence (static charts)"**; §2 carries the coverage disclosure; the
-drill/detail pages, shared shell and in-report story chrome meet the 16 px body / 13 px UI-table
-contract; ADR-0014 Decision 5 is amended for the narrative-only JS-off shipped page. Evidence:
-`docs/evidence/polish-report/H4/{GATE,VISION,budget.txt}`.
+**Status:** **H5 complete (D-pf-285).** Docs commit `6d7375e`; gate/evidence commit `12bf6b0`;
+state/handoff/EOL in this commit. Full gate, semantic suite, story gate and golden comparator all
+pass; artifact-matrix uniqueness green. **No product code changed, so there is no visual delta**: the
+H4 `VISION.md` (PASS-WITH-NITS, no blocking defect) stands. No push/tag.
 
 ## What changed
 
-- **Shipped IA** — `src/reporter/mod.rs`: title/h1 `Perfpal Atlas`, artifact nav with
-  `<span aria-current="page">Atlas</span>` (no self-link) then full report → findings detail → weight
-  drill → blast-radius drill → profile queue → agent report → metrics.json; `sim_answer_strip()`
-  (first KV1 action + "static inference, profile to confirm"; empty-scan fallback to the profile
-  queue). No action teaser.
-- **Explorer removal** — deleted `html_architecture`/`html_chart_split`/`push_chart_figure`/
-  `KNOWN_OVERVIEW_STEMS`, the nav entry, the `#map` links entry, the masthead button, and the dead
-  `.atlas-explorer` CSS. The resolver-tier standing caveat moved onto the `#map` page
-  (`data-atlas-caveat="resolver"`). Charts stay in `charts/`; `report.md` §5 links them.
-- **report.md** — §5 retitled + one-line intro; eight chart links, component table/detail pages and
-  `graph.dot` kept; coupling note shortened (formula retained); KV1 demoted line de-Explorer'd; §2
-  gains the `files_without_functions` / partially-parsed coverage table.
-- **Type scale** — `format.rs` TYPE_SCALE (body 16, `--font-ui-floor:13px`, tabular numerics);
-  KEY_VIEW_CSS sub-13 rem sizes → 13 px; drill CSS body 16 / breadcrumb-caption-h4-table 13 + tabular
-  numerics + aligned breadcrumb; story fluid ramp floored at 13–14 px with auto-height chrome rows
-  (kickers, transport, key strip, legend, narration, footer, failure-state cards); `#key-path`
-  single-line ellipsis. Fixed-scale Atlas canvas/story artboards and chart-set SVGs are documented
-  exceptions (`report-format` §6).
-- **D1 / docs** — ADR-0014 Decision 5 + Gates scoped by composition; `report-format` §5/§6/§7/§8
-  reconciled (schema 1.9, two vs three script elements, explorer.html retired); `output-contract`
-  report.html row/§2 Atlas page/§4 entry points rewritten for shipped-vs-audit; `agent-report`
-  wording + §12 re-measure (+14 B); roadmap/plan status updated.
-- **Tests/evidence** — Explorer locks rewritten; new `style_contract` shipped-surface/type test;
-  hostile answer-strip test; hardened story-script banned list; `tests/full_composition_budget.rs`
-  (ignored, 3k ceiling); six golden trees regenerated.
+- **CHANGELOG** — the two `[Unreleased]` blocks merged into one; added `[0.5.0] - 2026-11-04`
+  (structural-suite freeze, schema 1.9, ICC harness, `io_sites_in_loops` dropped) from
+  `docs/evidence/structural-0.5.0/FREEZE.md`; folded the stale "Fix before the next publish" list —
+  cross-platform runbook schema 1.3 → 1.9, while the README `v0.2.0-beta.1` and roadmap js-ts items
+  were verified already fixed; B-pf-001 contact address marked landed with v0.5.1.
+- **`docs/schema/metrics-json-v1.md`** — status v1.9 and the v1.8 → v1.9 additive delta
+  (`loop_count`, `loop_body_loc`, per-function `parse_health`, `alloc_sites_in_loops`,
+  `io_site_count`/`io_sites_in_loops`, `resource_sites[]`); §2 function row updated. No new required
+  property.
+- **`docs/adr/README.md`** — new index for ADR-0001…0015 (number/title/status/date; no ADR edited).
+- **README** — removed the false "will be finalized in a later release" clause (H4 closed it).
+- **Plan/roadmap** — `polish-report` H1–H5 ✅ (H5 D-pf-285); roadmap H5 heading/status updated.
 
 ## Commits
 
-- `3785815` — `feat(report): H4 Atlas surface coherence + type scale` (78 files).
-- `c0d4749` — `chore(sim): refresh story data metrics fingerprints for schema 1.9` (2 lines;
-  pre-existing v0.5.1 drift caught by the gate, story content unchanged).
+- `6d7375e` — `docs(report): H5 finalize — merge changelogs, schema 1.9 doc, ADR index, drift fold`.
+- `12bf6b0` — `docs(evidence): record H5 finalize gate and transcript`.
+- state/handoff/EOL — this commit.
 
-## Next — H5 (one session)
+## Next — V7 (separate track, A-pf-108)
 
-Full gate (fmt/clippy/test/deny/semantic — green at H4 close), golden regen, docs (README/output-contract/specs/CHANGELOG — merge the duplicate
-`[Unreleased]` blocks, add `[0.5.0]`, refresh `metrics-json-v1.md` to 1.9, fold the stale 'Fix before
-the next publish' drift list), state/handoff/EOL, ADR index. V7 map/ranking is a later track. No
-push/tag.
+Map/ranking re-triage: KV1 rank key (R-pf-105), call-weighted/per-iteration Q3 ranking (R-pf-106),
+fix or explicitly accept R-pf-098/099/100, resolve R-pf-108; re-golden and record evidence; no silent
+recall loss. Then the founder-driven launch/release follow-ups. Deferred H5 follow-up: backfill
+`metrics-json-v1.md` v1.4–v1.6 delta history (A-pf-136; pre-existing gap). No push/tag.
 
 ## Verification
 
 | Claim | Evidence | Result |
 |---|---|---|
-| H4 surface + type contract | `docs/evidence/polish-report/H4/GATE.md` (claim→command table) | all rows pass |
-| Vision at 1280/1440/3072 | `docs/evidence/polish-report/H4/VISION.md` | PASS-WITH-NITS, no blocking defect |
-| Full-composition 3k ≤ 524,288 B | `cargo test --locked --offline --test full_composition_budget -- --ignored --nocapture`; `H4/budget.txt` | **508,540 B**, headroom 15,748 B |
-| Format/lint/tests/deny/semantic | `cargo fmt --check` · `cargo clippy … -D warnings` · `cargo test --locked --offline` · `cargo deny check licenses` · semantic clippy/tests | all exit 0 |
-| Story gate / 3k scale | `bash sim/gate.sh` (full transcript) | **PASS** — story 304/304 · scale 44/44 · worktree clean |
-| Goldens + byte-determinism | `PERFPAL_REGEN_GOLDEN=1 cargo test --test p6_hardening regenerate_goldens`; suite green | regenerated, comparator green |
-| No push/tag | `git log origin/main..main` = 6 commits (2 pre-existing roadmap/state + 4 H4); no push performed; no new tags | confirmed |
-| Review panel | Round 1: R1 APPROVED (+ story-panel type gap), R2 CHANGES_REQUESTED, Q1/Q2 BLOCKED (doc-contract drift + missing evidence); fixes; fresh R3/Q3 confirmation | R3 APPROVED; Q3 APPROVED after re-check; vision PASS-WITH-NITS; zero blocking findings |
+| Format/lint/tests/licenses | `docs/evidence/atlas-sim/GATE.txt` (re-run at `6d7375e`); `H5/GATE.md` | fmt/clippy/test/deny all exit 0; 0 failures |
+| Semantic feature | `cargo clippy … --features semantic-clang`; `PERFPAL_SEMANTIC_TESTS=1 cargo test …` | exit 0; 0 failures |
+| Story gate / 3k scale | `bash sim/gate.sh`; `GATE.txt` | **PASS** — story 304/304 · scale 44/44 · dirty non-evidence paths 0 |
+| Goldens + comparator | regen `p6_hardening regenerate_goldens`; `cargo test --test p6_hardening` | no golden diff; 4 passed |
+| Artifacts unique per matrix | `cargo test --test artifact_matrix` | 6 passed incl. `one_owner_per_uniqueness_class_and_format` |
+| No duplicate full lists | golden `report.md` grep | 1 complete-list link; 0 Appendix C |
+| Vision | H4 `VISION.md`; no product/HTML change in H5 | PASS-WITH-NITS stands; no visual delta |
+| Full-composition 3k budget | H4 `budget.txt`; no product code change | 508,540 B ≤ 524,288 B |
+| No push/tag | `git log origin/main..main`; `git tag --list` | no push; no new tags |
 
 ## Uncommitted files / state
 
-All work is committed (H4 code/docs + sim-data fingerprint refresh + gate transcript/handoff).
-No schema/dependency change; no push/tag/release mutation. Hot state 6,875 B; tree clean.
+None after this commit. Hot state 7,901 B; no schema/dependency change; no push/tag/release mutation.
