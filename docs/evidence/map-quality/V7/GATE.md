@@ -19,7 +19,7 @@ All commands run from `/home/shafin/Opencode/Perfpal`; logs in `logs/`.
 | Full-composition budget | `cargo test --locked --offline --test full_composition_budget -- --ignored --nocapture` | **508,568 B ≤ 524,288 B** (headroom 15,720; +28 B from the caption) (`logs/full-composition-budget.log`) |
 | Recall | `python3 docs/evidence/map-quality/V7/recall_ranks_v7.py` | exit 0; hyperfine Q1 **172→3 (inline)**; all targets listed; inline status otherwise unchanged (`logs/recall.log`) |
 | Story gate | `bash sim/gate.sh` | **PASS** — story 304/304, scale 44/44, dirty non-evidence 0 (`docs/evidence/atlas-sim/GATE.txt`, run at `23157a3`) |
-| Vision | four `@vision` reads + focused caption crop | shipped 1440/3072 PASS; full-composition caption PASS at 1440 and in the focused crop; one 3072 read hallucinated text/overlap contradicted by DOM measurement — recorded in `VISION.md` |
+| Vision | four `@vision` reads + focused caption crop | shipped 1440/3072 PASS; full-composition caption exact at 1440, crop PASS-WITH-NOTE (tail confirmed, leading word DOM-verified); one 3072 read reported nonexistent text/overlap contradicted by DOM + crop — recorded in `VISION.md` |
 | No push/tag | `git log origin/main..main`; `git tag --list` | no push; tags unchanged (`no-push-tag.txt`) |
 
 ## Notes

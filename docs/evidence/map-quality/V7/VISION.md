@@ -17,8 +17,12 @@ surface/width), plus a focused crop read for the 3072 key-metrics strip.
 
 ## Focused caption crop
 
-`shots/full-composition-3k-3072-keymetrics.png` — read result: **PASS** (caption exact, no overlap,
-no clipping). DOM measurement: strip `scrollWidth 2880 == clientWidth 2880`; caption span
+`shots/full-composition-3k-3072-keymetrics.png` — read result: **PASS-WITH-NOTE** (resolution-limited).
+The read confirmed the visible tail `(LOW name-based + MEDIUM semantic), may over/under-approximate`,
+no overlap and no clipping; it could not resolve the leading word `structural` at the delivered scale,
+so it did not claim the full string verbatim. The exact full string is verified by the DOM probe
+(`.atlas-structural-caption` textContent) and the unit/contract tests, and the 1440 read resolved it
+verbatim. DOM measurement: strip `scrollWidth 2880 == clientWidth 2880`; caption span
 `x 1073.4 → 1614.1`, height 15.5 px; no pairwise overlap with the other strip spans.
 
 ## What this gate covers
