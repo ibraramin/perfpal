@@ -2064,10 +2064,10 @@
     "title": "Heap allocation inside loop (Rust)"
    },
    {
-    "anchor": "src/options.rs:304",
-    "function": "from_cli_arguments",
-    "onCanvas": true,
-    "scene": "src",
+    "anchor": "src/benchmark/mod.rs:333",
+    "function": "run",
+    "onCanvas": false,
+    "scene": "src/benchmark",
     "title": "Heap allocation inside loop (Rust)"
    }
   ],
@@ -2075,7 +2075,7 @@
   "entry": "production main \u00b7 src/main.rs:88 main \u00b7 confidence HIGH \u00b7 0 alternatives",
   "findingsIncluded": 148,
   "findingsTotal": 348,
-  "footer": "19 of 51 source files reachable (37%) \u00b7 49 of 49 file pairs drawn \u00b7 0 MEDIUM / 297 LOW structural edges \u00b7 unreached production: 21 \u00b7 non-production: 11 \u00b7 parse 53 ok / 0 partial / 0 failed \u00b7 33/238 unresolved includes \u00b7 16 files demoted",
+  "footer": "19 of 51 source files reachable (37%) \u00b7 49 of 49 file pairs drawn \u00b7 0 MEDIUM / 297 LOW structural edges \u00b7 unreached production: 23 \u00b7 non-production: 9 \u00b7 parse 53 ok / 0 partial / 0 failed \u00b7 33/238 unresolved includes \u00b7 11 files demoted",
   "hottest": "src/command.rs \u00b7 611 static cost units (v2) \u00b7 87\u00d7 median function",
   "path": "PATH \u00b7 3 steps \u00b7 representative path (static, BFS-derived)"
  },
@@ -2558,13 +2558,13 @@
    "y": 282
   },
   {
-   "badge": "INFO \u00d78 \u00b7 bench",
+   "badge": "INFO \u00d78",
    "column": 1,
    "cost": 74,
    "costText": "74 static cost units (v2)",
-   "dash": "3 2",
+   "dash": null,
    "entry": false,
-   "fill": "#f7f0f7",
+   "fill": "#fdfbf6",
    "findings": {
     "hot": 0,
     "info": 8,
@@ -2612,12 +2612,12 @@
    "hottest": false,
    "id": "src/benchmark/scheduler.rs",
    "name": "scheduler.rs",
-   "nonproduction": true,
+   "nonproduction": false,
    "partialParse": false,
    "pathStep": null,
    "ratioText": "11\u00d7 median function",
    "scene": "src/benchmark",
-   "stroke": "#8a6f9e",
+   "stroke": "#8b8173",
    "strokeWidth": 1,
    "title": "src/benchmark/scheduler.rs \u00b7 74 static cost units (v2)",
    "topText": "top 29% of files",
@@ -2994,13 +2994,13 @@
    "y": 177
   },
   {
-   "badge": "INFO \u00d718 \u00b7 bench",
+   "badge": "INFO \u00d718",
    "column": 2,
    "cost": 170,
    "costText": "170 static cost units (v2)",
-   "dash": "3 2",
+   "dash": null,
    "entry": false,
-   "fill": "#f7f0f7",
+   "fill": "#fdfbf6",
    "findings": {
     "hot": 2,
     "info": 19,
@@ -3048,12 +3048,12 @@
    "hottest": false,
    "id": "src/benchmark/executor.rs",
    "name": "executor.rs",
-   "nonproduction": true,
+   "nonproduction": false,
    "partialParse": false,
    "pathStep": null,
    "ratioText": "24\u00d7 median function",
    "scene": "src/benchmark",
-   "stroke": "#8a6f9e",
+   "stroke": "#8b8173",
    "strokeWidth": 1,
    "title": "src/benchmark/executor.rs \u00b7 170 static cost units (v2)",
    "topText": "top 18% of files",
@@ -3098,13 +3098,13 @@
    "y": 282
   },
   {
-   "badge": "INFO \u00d711 \u00b7 bench",
+   "badge": "INFO \u00d711",
    "column": 2,
    "cost": 120,
    "costText": "120 static cost units (v2)",
-   "dash": "3 2",
+   "dash": null,
    "entry": false,
-   "fill": "#f7f0f7",
+   "fill": "#fdfbf6",
    "findings": {
     "hot": 0,
     "info": 14,
@@ -3152,12 +3152,12 @@
    "hottest": false,
    "id": "src/benchmark/measurement.rs",
    "name": "measurement.rs",
-   "nonproduction": true,
+   "nonproduction": false,
    "partialParse": false,
    "pathStep": null,
    "ratioText": "17\u00d7 median function",
    "scene": "src/benchmark",
-   "stroke": "#8a6f9e",
+   "stroke": "#8b8173",
    "strokeWidth": 1,
    "title": "src/benchmark/measurement.rs \u00b7 120 static cost units (v2)",
    "topText": "top 20% of files",
@@ -4136,6 +4136,25 @@
    "unknownTripLoops": 3
   },
   {
+   "cost": 178.0,
+   "costText": "178 static cost units (v2) \u00b7 25\u00d7 median \u00b7 top 1%",
+   "demotions": [],
+   "fanIn": 0,
+   "fanOut": 25,
+   "id": "src/benchmark/mod.rs#run#160:5",
+   "knownTripValue": null,
+   "line": 160,
+   "loopDepth": 1,
+   "name": "run",
+   "path": "src/benchmark/mod.rs",
+   "pathClass": "production",
+   "production": true,
+   "rank": 2,
+   "recursive": false,
+   "tripSource": "unknown",
+   "unknownTripLoops": 3
+  },
+  {
    "cost": 165.0,
    "costText": "165 static cost units (v2) \u00b7 24\u00d7 median \u00b7 top 1%",
    "demotions": [],
@@ -4149,7 +4168,7 @@
    "path": "src/options.rs",
    "pathClass": "production",
    "production": true,
-   "rank": 2,
+   "rank": 3,
    "recursive": false,
    "tripSource": "unknown",
    "unknownTripLoops": 1
@@ -4168,7 +4187,7 @@
    "path": "src/command.rs",
    "pathClass": "production",
    "production": true,
-   "rank": 3,
+   "rank": 4,
    "recursive": false,
    "tripSource": "unknown",
    "unknownTripLoops": 3
@@ -4187,7 +4206,7 @@
    "path": "src/export/csv.rs",
    "pathClass": "production",
    "production": true,
-   "rank": 4,
+   "rank": 5,
    "recursive": false,
    "tripSource": "unknown",
    "unknownTripLoops": 3
@@ -4206,7 +4225,7 @@
    "path": "src/shell_syntax.rs",
    "pathClass": "production",
    "production": true,
-   "rank": 5,
+   "rank": 6,
    "recursive": true,
    "tripSource": "unknown",
    "unknownTripLoops": 3
@@ -4225,7 +4244,7 @@
    "path": "src/main.rs",
    "pathClass": "production",
    "production": true,
-   "rank": 6,
+   "rank": 7,
    "recursive": false,
    "tripSource": "unknown",
    "unknownTripLoops": 1
@@ -4244,7 +4263,7 @@
    "path": "src/metric.rs",
    "pathClass": "production",
    "production": true,
-   "rank": 7,
+   "rank": 8,
    "recursive": false,
    "tripSource": "unknown",
    "unknownTripLoops": 1
@@ -4263,7 +4282,7 @@
    "path": "src/command.rs",
    "pathClass": "production",
    "production": true,
-   "rank": 8,
+   "rank": 9,
    "recursive": false,
    "tripSource": "unknown",
    "unknownTripLoops": 2
@@ -4282,7 +4301,7 @@
    "path": "src/command.rs",
    "pathClass": "production",
    "production": true,
-   "rank": 9,
+   "rank": 10,
    "recursive": false,
    "tripSource": "unknown",
    "unknownTripLoops": 3
@@ -4301,7 +4320,7 @@
    "path": "src/export/markup.rs",
    "pathClass": "production",
    "production": true,
-   "rank": 10,
+   "rank": 11,
    "recursive": false,
    "tripSource": "unknown",
    "unknownTripLoops": 1
@@ -4320,25 +4339,6 @@
    "path": "src/export/mod.rs",
    "pathClass": "production",
    "production": true,
-   "rank": 11,
-   "recursive": false,
-   "tripSource": "unknown",
-   "unknownTripLoops": 1
-  },
-  {
-   "cost": 39.0,
-   "costText": "39 static cost units (v2) \u00b7 5.6\u00d7 median \u00b7 top 7%",
-   "demotions": [],
-   "fanIn": 0,
-   "fanOut": 0,
-   "id": "src/shell_syntax.rs#tokenizer_preserves_words_quotes_and_escapes#143:5",
-   "knownTripValue": null,
-   "line": 143,
-   "loopDepth": 1,
-   "name": "tokenizer_preserves_words_quotes_and_escapes",
-   "path": "src/shell_syntax.rs",
-   "pathClass": "production",
-   "production": true,
    "rank": 12,
    "recursive": false,
    "tripSource": "unknown",
@@ -4346,9 +4346,9 @@
   }
  ],
  "profileMeta": {
-  "candidateTotal": 35,
-  "demotedProduction": 159,
-  "productionRanked": 194,
+  "candidateTotal": 39,
+  "demotedProduction": 200,
+  "productionRanked": 239,
   "queueVersion": 1,
   "shown": 12,
   "totalRanked": 353
@@ -4361,7 +4361,7 @@
  },
  "sceneMeta": {
   "fileCap": 5,
-  "nonProductionFiles": 16,
+  "nonProductionFiles": 11,
   "omitted": {
    "cost": 0,
    "files": 0,
@@ -4369,7 +4369,7 @@
    "productionCost": 0,
    "scenes": 0
   },
-  "productionFiles": 35,
+  "productionFiles": 40,
   "sceneCap": 24,
   "sceneVersion": 1,
   "shownFiles": 51,
@@ -4442,6 +4442,75 @@
      "hottest": false,
      "name": "main.rs",
      "path": "src/main.rs",
+     "production": true,
+     "scale": "v2"
+    }
+   ]
+  },
+  {
+   "cost": 589,
+   "depth": 2,
+   "entry": false,
+   "files": 5,
+   "findings": 81,
+   "hottest": false,
+   "path": "src/benchmark",
+   "productionCost": 589,
+   "productionFiles": 5,
+   "scale": "v2",
+   "topFiles": [
+    {
+     "cost": 224,
+     "entry": false,
+     "findings": 33,
+     "functionCount": 8,
+     "hottest": false,
+     "name": "mod.rs",
+     "path": "src/benchmark/mod.rs",
+     "production": true,
+     "scale": "v2"
+    },
+    {
+     "cost": 170,
+     "entry": false,
+     "findings": 23,
+     "functionCount": 18,
+     "hottest": false,
+     "name": "executor.rs",
+     "path": "src/benchmark/executor.rs",
+     "production": true,
+     "scale": "v2"
+    },
+    {
+     "cost": 120,
+     "entry": false,
+     "findings": 15,
+     "functionCount": 13,
+     "hottest": false,
+     "name": "measurement.rs",
+     "path": "src/benchmark/measurement.rs",
+     "production": true,
+     "scale": "v2"
+    },
+    {
+     "cost": 74,
+     "entry": false,
+     "findings": 9,
+     "functionCount": 5,
+     "hottest": false,
+     "name": "scheduler.rs",
+     "path": "src/benchmark/scheduler.rs",
+     "production": true,
+     "scale": "v2"
+    },
+    {
+     "cost": 1,
+     "entry": false,
+     "findings": 1,
+     "functionCount": 1,
+     "hottest": false,
+     "name": "benchmark_result.rs",
+     "path": "src/benchmark/benchmark_result.rs",
      "production": true,
      "scale": "v2"
     }
@@ -4835,75 +4904,6 @@
    ]
   },
   {
-   "cost": 589,
-   "depth": 2,
-   "entry": false,
-   "files": 5,
-   "findings": 81,
-   "hottest": false,
-   "path": "src/benchmark",
-   "productionCost": 0,
-   "productionFiles": 0,
-   "scale": "v2",
-   "topFiles": [
-    {
-     "cost": 224,
-     "entry": false,
-     "findings": 33,
-     "functionCount": 8,
-     "hottest": false,
-     "name": "mod.rs",
-     "path": "src/benchmark/mod.rs",
-     "production": false,
-     "scale": "v2"
-    },
-    {
-     "cost": 170,
-     "entry": false,
-     "findings": 23,
-     "functionCount": 18,
-     "hottest": false,
-     "name": "executor.rs",
-     "path": "src/benchmark/executor.rs",
-     "production": false,
-     "scale": "v2"
-    },
-    {
-     "cost": 120,
-     "entry": false,
-     "findings": 15,
-     "functionCount": 13,
-     "hottest": false,
-     "name": "measurement.rs",
-     "path": "src/benchmark/measurement.rs",
-     "production": false,
-     "scale": "v2"
-    },
-    {
-     "cost": 74,
-     "entry": false,
-     "findings": 9,
-     "functionCount": 5,
-     "hottest": false,
-     "name": "scheduler.rs",
-     "path": "src/benchmark/scheduler.rs",
-     "production": false,
-     "scale": "v2"
-    },
-    {
-     "cost": 1,
-     "entry": false,
-     "findings": 1,
-     "functionCount": 1,
-     "hottest": false,
-     "name": "benchmark_result.rs",
-     "path": "src/benchmark/benchmark_result.rs",
-     "production": false,
-     "scale": "v2"
-    }
-   ]
-  },
-  {
    "cost": 401,
    "depth": 1,
    "entry": false,
@@ -4976,8 +4976,8 @@
  "source": {
   "artifact": "atlas-layout.json",
   "layoutVersion": 1,
-  "metricsContentSha256": "eb881f2d1f67cbbe17e4a02b2bd68ca00a24ea56f43df7a0dcfeb70e3a0d6432",
-  "sha256": "b0884d5fb18a3686c12c26c30c89f3a2a8ffad50610165a1b97cd9705c3f6d9e"
+  "metricsContentSha256": "2450f5348d17300b7366e0aa5d53d62c5a6ff8b4376778cbd3a5a298e93a6f0c",
+  "sha256": "12a578ffa12d42f4822244dcdacd14898e5a047789c3f0e77051e5cf99daafac"
  },
  "stage": {
   "h": 718,
@@ -5035,12 +5035,12 @@
    "unknownTarget": 5,
    "write": 3
   },
-  "nonProductionNodes": 5,
+  "nonProductionNodes": 2,
   "partialParse": false,
   "profile": {
-   "candidateTotal": 35,
-   "demotedProduction": 159,
-   "productionRanked": 194,
+   "candidateTotal": 39,
+   "demotedProduction": 200,
+   "productionRanked": 239,
    "shown": 12,
    "totalRanked": 353
   },
@@ -5050,9 +5050,9 @@
   },
   "scenes": {
    "files": 51,
-   "nonProductionFiles": 16,
+   "nonProductionFiles": 11,
    "omitted": 0,
-   "productionFiles": 35,
+   "productionFiles": 40,
    "shown": 11,
    "shownFiles": 51,
    "total": 11
