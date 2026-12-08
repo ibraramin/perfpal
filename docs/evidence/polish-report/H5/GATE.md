@@ -20,8 +20,8 @@ artifact-matrix runs are committed beside this document as `*.log` (durable copi
 | Semantic feature lint | `cargo clippy --locked --all-targets --features semantic-clang -- -D warnings` | exit 0 (`semantic-clippy.log`) |
 | Semantic feature tests | `PERFPAL_SEMANTIC_TESTS=1 cargo test --locked --features semantic-clang` | exit 0; 0 failures (`semantic-test.log`) |
 | Story gate | `bash sim/gate.sh` | exit 0; **PASS** — story 304/304, 3k scale 44/44, dirty non-evidence paths 0 (`GATE.txt`) |
-| Golden regen | `PERFPAL_REGEN_GOLDEN=1 cargo test --locked --offline --test p6_hardening regenerate_goldens` | exit 0; regenerated trees byte-identical, no golden diff (`golden-regen.log`) |
-| Golden comparator | `cargo test --locked --offline --test p6_hardening` | 4 passed, 0 failed (`golden-comparator.log`) |
+| Golden regen | `PERFPAL_REGEN_GOLDEN=1 cargo test --locked --offline --test p6_hardening regenerate_goldens` | exit 0; `regenerate_goldens` ok (`golden-regen.log`); byte-identity is proven by the comparator row |
+| Golden comparator | `cargo test --locked --offline --test p6_hardening` | 4 passed incl. `report_matches_committed_goldens`; no golden diff (`golden-comparator.log`) |
 | Artifact matrix uniqueness | `cargo test --locked --offline --test artifact_matrix` | 6 passed, 0 failed — incl. `one_owner_per_uniqueness_class_and_format` (no duplicate `(uniqueness, format)` pair) (`artifact-matrix.log`) |
 | No duplicate full list | `grep -c "All .* of .* findings: \[findings-detail.html\]" tests/golden/report/report.md`; `grep -c "^## Appendix C"` | `1` complete-list link; `0` Appendix C sections |
 | Vision | `git diff 81d9c68..HEAD -- src tests/golden` empty; H4 `VISION.md` | **PASS-WITH-NITS (no blocking defect)** stands; no visual delta. The DoD note (approved with the H5 plan) scopes the vision clause to the standing H4 verdict. |

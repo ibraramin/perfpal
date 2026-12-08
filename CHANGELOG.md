@@ -135,7 +135,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   across the five languages: `loop_count` and `loop_body_loc` (union of loop-body line spans; the frozen
   primary outcome), per-function `parse_health` (`{status, overlapping_error_regions}`, never `ok` under a
   failed file), `alloc_sites_in_loops` for C/Rust, `io_site_count`/`io_sites_in_loops` for all five
-  languages, and `resource_sites[]` — one record per in-loop allocation (C/Rust) or external-I/O site
+  languages, and `resource_sites[]` — one record per in-loop allocation (C/Rust) or in-loop external-I/O site
   (all five; per-site `kind`, 1-based `line`, 0-based `column`, `loop_depth`, `language`, and C-only
   `cfg_gated`, `null` elsewhere and never coerced to `false`). No new required property — every 1.8 document validates unchanged under the re-marked
   1.9 schema; the bundled and `docs/schema/` copies are byte-identical.

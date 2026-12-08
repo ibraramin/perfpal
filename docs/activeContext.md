@@ -21,7 +21,8 @@ golden comparator pass; H4's vision verdict stands (no visual delta). Evidence:
 - Archived decisions live in `state/archive/ledger.jsonl`.
 
 ## In Progress
-- Nothing in flight. H5 is committed; the gate transcript + H5 evidence are the last artifacts.
+- Nothing in flight. H5 is committed and the review panel is closed (R1/Q1/Q2 re-review + fresh R3,
+  all APPROVED); the final evidence/state bookkeeping is committed.
 
 ## Next
 1. **V7 — Map/ranking quality** (A-pf-108) as a separate track; then launch/release follow-ups.

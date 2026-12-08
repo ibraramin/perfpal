@@ -311,6 +311,6 @@ ranking-quality items are **V7** in the revised roadmap above.
   unsigned pre-release) → **H4/H5** (report surface finalize) → **V7** (map/ranking) → later
   betas/GA as scoped.
 - `metrics.json` schema follows its own `MAJOR.MINOR` (currently **1.9** — the JS/TS track landed the
-  additive 1.7 → 1.8 MINOR admitting `"js"`/`"ts"`/`"tsx"`, and the Atlas story/structural line landed
-  1.9; contract: `docs/schema/metrics.schema.v1.9.json`. `docs/schema/metrics-json-v1.md` carries
+  additive 1.7 → 1.8 MINOR admitting `"js"`/`"ts"`/`"tsx"`, and the structural line landed 1.9 (the
+  in-report story made no schema change); contract: `docs/schema/metrics.schema.v1.9.json`. `docs/schema/metrics-json-v1.md` carries
   the 1.9 contract, refreshed in H5.)

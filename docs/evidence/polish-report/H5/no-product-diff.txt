@@ -1,0 +1,14 @@
+# No product / test / schema-JSON change across H5 (81d9c68..HEAD)
+# Captured at HEAD 7a6e6b7 (before the final evidence/state commit).
+
+$ git diff --stat 81d9c68..HEAD -- src Cargo.toml Cargo.lock tests
+(empty)
+
+$ git diff --name-only 81d9c68..HEAD | grep -E '^(src/|Cargo\.|tests/|docs/schema/.*\.json)'
+(no matches)
+
+$ git diff --stat 81d9c68..HEAD -- src tests/golden docs/schema/metrics.schema.v1.9.json
+(empty)
+
+Note: `docs/schema/metrics-json-v1.md` is documentation, not a schema artifact; it is the only
+docs/schema path changed by H5.

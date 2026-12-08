@@ -2,10 +2,12 @@
 
 **Objective:** close the polish program with the docs/state finalize after H4 — no product code.
 
-**Status:** **H5 complete (D-pf-285).** Docs commit `6d7375e`; gate/evidence commit `12bf6b0`;
-state/handoff/EOL in this commit. Full gate, semantic suite, story gate and golden comparator all
-pass; artifact-matrix uniqueness green. **No product code changed, so there is no visual delta**: the
-H4 `VISION.md` (PASS-WITH-NITS, no blocking defect) stands. No push/tag.
+**Status:** **H5 complete (D-pf-285); review panel closed.** Docs `6d7375e`; evidence `12bf6b0`;
+state `02dfa8a`; review fixes `ccdd903` + `7a6e6b7`; final EOL bookkeeping in this commit. Full gate,
+semantic suite, story gate, golden comparator and artifact-matrix uniqueness all pass. **No product
+code changed, so there is no visual delta**: the H4 `VISION.md` (PASS-WITH-NITS, no blocking defect)
+stands under the plan-approved DoD note. Panel: R1/Q1/Q2 re-review + fresh R3 = **APPROVED**; zero
+blocking findings. No push/tag.
 
 ## What changed
 
@@ -26,7 +28,10 @@ H4 `VISION.md` (PASS-WITH-NITS, no blocking defect) stands. No push/tag.
 
 - `6d7375e` — `docs(report): H5 finalize — merge changelogs, schema 1.9 doc, ADR index, drift fold`.
 - `12bf6b0` — `docs(evidence): record H5 finalize gate and transcript`.
-- state/handoff/EOL — this commit.
+- `02dfa8a` — `docs(state): close H5 and polish program; handoff and EOL`.
+- `ccdd903` — `docs(runbook): finish the schema 1.3 -> 1.9 fold` (review fix).
+- `7a6e6b7` — `docs(report): close H5 review fixes — runbook, wording, durable evidence`.
+- final EOL/evidence bookkeeping — this commit.
 
 ## Next — V7 (separate track, A-pf-108)
 
@@ -44,11 +49,14 @@ recall loss. Then the founder-driven launch/release follow-ups. Deferred H5 foll
 | Story gate / 3k scale | `bash sim/gate.sh`; `GATE.txt` | **PASS** — story 304/304 · scale 44/44 · dirty non-evidence paths 0 |
 | Goldens + comparator | regen `p6_hardening regenerate_goldens`; `cargo test --test p6_hardening` | no golden diff; 4 passed |
 | Artifacts unique per matrix | `cargo test --test artifact_matrix` | 6 passed incl. `one_owner_per_uniqueness_class_and_format` |
-| No duplicate full lists | golden `report.md` grep | 1 complete-list link; 0 Appendix C |
-| Vision | H4 `VISION.md`; no product/HTML change in H5 | PASS-WITH-NITS stands; no visual delta |
+| No duplicate full lists | grep across all six goldens | 1 complete-list link each; 0 Appendix C |
+| Vision | H4 `VISION.md`; `git diff 81d9c68..HEAD -- src tests/golden` empty | PASS-WITH-NITS (no blocking defect) stands; no visual delta; DoD note approved with the H5 plan |
 | Full-composition 3k budget | H4 `budget.txt`; no product code change | 508,540 B ≤ 524,288 B |
-| No push/tag | `git log origin/main..main`; `git tag --list` | no push; no new tags |
+| No push/tag | `git log origin/main..main`; `git tag --list`; `H5/no-push-tag.txt` | no push; 3 tags, unchanged |
+| Review panel | R1/Q1/Q2 re-review + fresh R3; blocking fixes `ccdd903`, `7a6e6b7` | R1/Q1/Q2/R3 all **APPROVED**, zero blocking findings |
 
 ## Uncommitted files / state
 
-None after this commit. Hot state 7,901 B; no schema/dependency change; no push/tag/release mutation.
+None after this commit. Hot state 7,999 B; no schema/dependency change; no push/tag/release mutation.
+Review evidence: `docs/evidence/polish-report/H5/` (`GATE.md`, six run logs, `no-product-diff.txt`,
+`no-push-tag.txt`, provenance `README.md`).
