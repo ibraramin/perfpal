@@ -1,0 +1,12 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running tests/p6_hardening.rs (target/debug/deps/p6_hardening-49072cb041023892)
+
+running 4 tests
+test regenerate_goldens ... ok
+test kitchen_sink_finding_ids_are_globally_unique ... ok
+test e2e_finding_ids_are_globally_unique ... ok
+test report_matches_committed_goldens ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+p6_exit=0

@@ -1,0 +1,32 @@
+warning[license-not-encountered]: license was not encountered
+   ┌─ /home/shafin/Opencode/Perfpal/deny.toml:11:4
+   │
+11 │   "Apache-2.0 WITH LLVM-exception",
+   │    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ unmatched license allowance
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ /home/shafin/Opencode/Perfpal/deny.toml:12:4
+   │
+12 │   "BSD-2-Clause",
+   │    ━━━━━━━━━━━━ unmatched license allowance
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ /home/shafin/Opencode/Perfpal/deny.toml:13:4
+   │
+13 │   "BSD-3-Clause",
+   │    ━━━━━━━━━━━━ unmatched license allowance
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ /home/shafin/Opencode/Perfpal/deny.toml:14:4
+   │
+14 │   "CC0-1.0",
+   │    ━━━━━━━ unmatched license allowance
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ /home/shafin/Opencode/Perfpal/deny.toml:15:4
+   │
+15 │   "ISC",
+   │    ━━━ unmatched license allowance
+
+licenses ok
+deny_exit=0

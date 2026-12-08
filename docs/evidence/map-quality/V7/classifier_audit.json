@@ -1,0 +1,73 @@
+{
+  "baseline": {
+    "cJSON": {
+      "bench_count": 0,
+      "bench_files": [],
+      "bench_under_source_root": [],
+      "src_benchmark_mod": null
+    },
+    "hyperfine": {
+      "bench_count": 13,
+      "bench_files": [
+        "scripts/advanced_statistics.py",
+        "scripts/plot_benchmark_comparison.py",
+        "scripts/plot_histogram.py",
+        "scripts/plot_parametrized.py",
+        "scripts/plot_progression.py",
+        "scripts/plot_utils.py",
+        "scripts/plot_whisker.py",
+        "scripts/welch_ttest.py",
+        "src/benchmark/benchmark_result.rs",
+        "src/benchmark/executor.rs",
+        "src/benchmark/measurement.rs",
+        "src/benchmark/mod.rs",
+        "src/benchmark/scheduler.rs"
+      ],
+      "bench_under_source_root": [
+        "src/benchmark/benchmark_result.rs",
+        "src/benchmark/executor.rs",
+        "src/benchmark/measurement.rs",
+        "src/benchmark/mod.rs",
+        "src/benchmark/scheduler.rs"
+      ],
+      "src_benchmark_mod": "bench"
+    },
+    "tmux": {
+      "bench_count": 0,
+      "bench_files": [],
+      "bench_under_source_root": [],
+      "src_benchmark_mod": null
+    }
+  },
+  "generated": "2026-12-08",
+  "post": {
+    "cJSON": {
+      "bench_count": 0,
+      "bench_files": [],
+      "bench_under_source_root": [],
+      "src_benchmark_mod": null
+    },
+    "hyperfine": {
+      "bench_count": 8,
+      "bench_files": [
+        "scripts/advanced_statistics.py",
+        "scripts/plot_benchmark_comparison.py",
+        "scripts/plot_histogram.py",
+        "scripts/plot_parametrized.py",
+        "scripts/plot_progression.py",
+        "scripts/plot_utils.py",
+        "scripts/plot_whisker.py",
+        "scripts/welch_ttest.py"
+      ],
+      "bench_under_source_root": [],
+      "src_benchmark_mod": "production"
+    },
+    "tmux": {
+      "bench_count": 0,
+      "bench_files": [],
+      "bench_under_source_root": [],
+      "src_benchmark_mod": null
+    }
+  },
+  "rule": "bench-like dirs inside a source root are production (src/lib/app/pkg/internal)"
+}

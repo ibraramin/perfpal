@@ -38,6 +38,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   create a horizontal overflow.
 
 ### Changed
+- **V7 — ranking re-triage (D-pf-286).** The production-path classifier no longer treats a bench-like
+  directory inside a source root as `bench`: hyperfine's five `src/benchmark/*.rs` production files
+  are `production`, moving the pre-registered Q1 target from **172/346** to **3/346 (inline)**; the
+  remaining `bench` files are repo tooling. KV1's severity-first key is retained (cost-first degrades
+  tmux 209→2,008; call-weighted tiebreaks improve ordinals but do not make tmux/cJSON inline and
+  would require an agent-report contract bump). Q3 is explicitly accepted as a static-analysis
+  limitation (no existing-field call-weighted key restores the targets; the complete profile queue
+  keeps traceability); entry strata, known-trip ranking and the raw density ratio are explicitly
+  accepted with the same evidence. ADR-0009's structural caption is restored to
+  `structural (LOW name-based + MEDIUM semantic), may over/under-approximate`. A1b is scoped:
+  complete-list recall is the guarantee, inline recall is measured. Evidence
+  `docs/evidence/map-quality/V7/`; plan `docs/plans/v7-ranking.md`. No schema/rule/threshold change;
+  no push/tag.
 - **H4 — Atlas surface coherence + type scale.** `report.html` is now **Perfpal Atlas**: a one-line
   answer strip (open first + "static, profile to confirm"), an artifact nav whose Atlas entry is the
   current-page marker (no self-link), no action teaser, and the unchanged self-contained story player.

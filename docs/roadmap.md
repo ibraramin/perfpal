@@ -143,6 +143,15 @@ Q3 ranking (R-pf-106); fix or explicitly accept A-pf-098/099/100 (R-pf-098/099/1
 and record evidence; keep precision/benchmark baselines unchanged. DoD: gate green; ranked-order
 changes documented; no silent recall loss.
 
+**Implemented 2026-12-08 (D-pf-286).** The confirmed defect was the production-path classifier
+(hyperfine `src/benchmark/` → `bench`): the Q1 target moves 172/346 → **3/346 (inline)**. KV1's
+severity-first key is retained (cost-first degrades tmux 209→2,008; call-weighted tiebreaks do not
+make tmux/cJSON inline and would bump the agent-report contract); Q3 is accepted as a
+static-analysis limitation (no existing-field key restores the targets; complete profile queue keeps
+traceability); R-pf-098/099/100 are explicitly accepted; R-pf-108's ADR-0009 caption is restored and
+the residual accepted. A1b is scoped: complete-list recall is the guarantee, inline recall is measured.
+Evidence `docs/evidence/map-quality/V7/`; plan `docs/plans/v7-ranking.md`.
+
 ### Launch / release follow-ups (founder-driven, last)
 
 Brag video/GIF in the README after H4 + V7 (the demo shows the final surface and ranking); release

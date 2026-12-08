@@ -122,6 +122,19 @@ reads PASS** (cJSON `cJSON.h` #1; hyperfine `BENCH` rows read as demoted-but-nev
 Holdout released only for the V6 timed test (postgres timed, django smoke); `map-build` remains
 NOT done; A1b is not claimed closed.
 
+**V7 re-triage (2026-12-08, D-pf-286).** The confirmed ranking defect was production-path
+classification: hyperfine's five `src/benchmark/*.rs` production files were `bench`, pushing the Q1
+target to **172/346**; reclassifying them as `production` moves it to **3/346 (inline)** with no rule
+or key change. The KV1 severity-first key is **retained**: cost-first degrades tmux Q1 (209→2,008),
+and call-weighted tiebreaks improve ordinals (call-fanin 138, call-depth 101; cJSON 39/35) without
+making tmux/cJSON inline and would require an agent-report contract bump. **A1b is scoped**: the
+complete deterministic list is the recall guarantee; the inline slice is answer-first and measured,
+not guaranteed. R-pf-106 is **accepted** (no existing-field call-weighted key restores the Q3 targets;
+the V5 falsifier and `RECALL.md` §4 stand); entry strata, known-trip ranking and the raw density ratio
+are accepted with the same bundle; R-pf-108's ADR-0009 caption is restored and the residual
+structural-edge risk is accepted. Evidence: `docs/evidence/map-quality/V7/`; plan
+`docs/plans/v7-ranking.md`.
+
 ## Non-goals
 Full-repo node-link beyond ~1k entities; force-directed full-corpus layout; runtime truth claims.
 

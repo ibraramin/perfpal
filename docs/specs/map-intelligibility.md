@@ -418,3 +418,32 @@ loop-I/O findings stay in KV1 as heuristics.
 candidate is **deferred** (F undecided, D-pf-251) and, when built, is `weight-treemap` in Explorer.
 All are labelled Explorer-tier and make no answer claim. Per-component pages remain Explorer-tier
 evidence.
+
+## V7 — ranking re-triage (2026-12-08, D-pf-286)
+
+Plan `docs/plans/v7-ranking.md`; evidence `docs/evidence/map-quality/V7/` (`RECALL.md`,
+`recall_ranks_v7.json`, classifier audit, gate/vision). The re-triage outcome:
+
+- **Classifier fix (R-pf-099).** Hyperfine's five `src/benchmark/*.rs` production files were classified
+  `bench`; the production-path rule now treats a bench-like directory inside a source root
+  (`src`, `lib`, `app`, `pkg`, `internal`) as production. Q1 target **172/346 → 3/346 (inline)**;
+  remaining `bench` files are repo tooling. No rule/threshold changed.
+- **KV1 retained (R-pf-105).** The severity-first key stands: cost-first degrades tmux Q1 (209→2,008);
+  call-weighted tiebreaks improve ordinals (call-fanin 138, call-depth 101; cJSON 39/35) but do not
+  make tmux/cJSON inline and require an agent-report contract bump. The tmux/cJSON misses are
+  semantic, not a bug.
+- **Q3 accepted (R-pf-106).** The V5 falsifier plus the V7 candidate table show no existing-field
+  call-weighted key restores the Q3 targets to the inline top 8; the missing signal is data-dependent
+  call frequency. The complete profile queue keeps every target traceable; revisit with an additive
+  call-site frequency field or runtime profiles.
+- **R-pf-098/099/100 accepted** with the evidence in `docs/evidence/accepted-limitations.md` §F:
+  entry strata are Explorer-only and the Atlas election is unaffected; known-trip inflation stays
+  disclosed by the badge/no-loop demotion; the raw density ratio is Explorer-only and no key view is
+  density-ranked.
+- **R-pf-108.** ADR-0009's mandated caption is restored
+  (`structural (LOW name-based + MEDIUM semantic), may over/under-approximate`); the residual
+  structural-edge risk is accepted with the delegated A2 evidence and the live reversal trigger.
+- **A1b scoped.** The complete deterministic list is the recall guarantee; the inline slice is
+  answer-first and measured, not guaranteed. No pre-registered target leaves the complete list;
+  hyperfine Q2/Q3 ordinal shifts (4→6, 58→67) are the documented consequence of the production-path
+  fix, with inline status unchanged.

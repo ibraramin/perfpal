@@ -93,3 +93,45 @@ this page is that honesty). The M4-observed rule-level FPs are **follow-up candi
 arguable precision work is the name-matching family: `CALL-001` (PY/RS recursion name collisions),
 `ARCH-003` receiver-type awareness, and the Rust `TYPE-001/002`, `STR-002/003`, `LOOP-002` over-matches.
 Any fix must be precision-measured against the M1 KPI + M2 benchmark before landing (never lowered).
+
+## F. Map/ranking limitations (V7, 2026-12-08)
+
+These are the V7 re-triage outcomes; evidence is
+`docs/evidence/map-quality/V7/{RECALL.md,recall_ranks_v7.json}` and `docs/plans/v7-ranking.md`.
+
+- **F1 — static cost cannot rank per-byte/per-call leaves (R-pf-106, accepted).** The three
+  pre-registered Q3 targets are no-loop leaves whose call frequency lives in data-dependent
+  (unknown-trip) loops. The V5 falsifier shows removing the no-loop guard alone is insufficient
+  (820→325, 58→46, 60→45); existing-field call-weighted keys do not restore them either
+  (`RECALL.md` §4). The complete profile queue keeps every target traceable. Revisit when an
+  additive call-site frequency field or runtime-profile ingestion exists; do not guess unknown trips.
+- **F2 — entry strata over-mark C lib-roots (R-pf-098, accepted).** `entry_kind` marks 612/923 curl
+  and 1,592/2,566 postgres files as lib-root entries. The built-in key views do not use entry strata
+  (KV3 demotes only `main`/`script`); the Atlas elects one entry and does not render layer-entry
+  columns. Layer-entry is an Explorer-only legacy stem. A reachable-only Q3 would also hide cJSON
+  `cJSON_New_Item` (`reachable_from_entry=false`).
+- **F3 — density is denominator-sensitive (R-pf-100, accepted).** `finding_density` is a raw ratio:
+  postgres `src/include/pch` 1000.0 from 3 findings; `rich .` 333.33 from 1. The Atlas uses production
+  cost share, not density; density views are Explorer-only and no key view is density-ranked. Future
+  trigger: a chart-side minimum (e.g. ≥5 findings or ≥200 LOC) with an honest "N small scopes hidden"
+  caption.
+- **F4 — known-trip ranking behaviour (R-pf-099, accepted).** Literal-trip inflation (django 10,000×
+  retry, tmux `format.c`) is disclosed by the `known trip ×N — verify it actually runs` badge and the
+  no-loop demotion. A ranking guard would have to guess whether a literal loop is real; the badge is
+  the honest disclosure. The production-path classifier defect is fixed (hyperfine `src/benchmark/`).
+- **F5 — structural LOW/MEDIUM edges on the hero canvas (R-pf-108, accepted residual).** ADR-0009
+  option A is ratified; the full-composition caption is restored to
+  `structural (LOW name-based + MEDIUM semantic), may over/under-approximate` and the `N MEDIUM / M LOW`
+  mix prints. The delegated A2 read treated the edges as candidates, not runtime
+  (`docs/evidence/map-vision/v8/a2.md`). The ADR reversal trigger stays live: if blind reads mistake
+  structural edges for runtime behaviour, strengthen labelling or move to the resolved-only option B.
+- **F6 — A1b scope (V7).** The complete deterministic ranked list (KV1 actions + KV3/profile queue) is
+  the recall guarantee; the 3–5 inline slice is answer-first, not a completeness claim. Inline recall
+  is measured and recorded; hyperfine Q1 is inline after the classifier fix (#3), tmux/cJSON Q1 and
+  all three Q3 targets remain outside the inline slice under the retained severity-first/static-cost
+  keys. No target leaves the complete list.
+- **F7 — KV1 severity-first key retained (R-pf-105).** Cost-first degrades tmux Q1 (209→2,008);
+  call-weighted variants improve ordinals (tmux→101, cJSON→35) but do not make the targets inline and
+  would require an agent-report contract bump. The confirmed defect was the `src/benchmark/`
+  production-path classification, now fixed.
+
