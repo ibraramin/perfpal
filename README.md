@@ -15,7 +15,7 @@
 
 A silent 24-second tour of one real scan: the terminal summary, the three outputs, the Atlas answer, and the machine layer. No audio track, no music, no voiceover — the film is deliberately mute.
 
-<video src="docs/assets/perfpal-launch.mp4" poster="docs/assets/perfpal-launch-poster.jpg" controls muted playsinline width="100%"></video>
+https://github.com/user-attachments/assets/21b08792-54f8-48cd-9601-dee9512c9872
 
 ![Perfpal Atlas: the answer strip reads "Open first: src/output/report.rs:144"](docs/assets/perfpal-demo.gif)
 

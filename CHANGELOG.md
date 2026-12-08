@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Founder decisions recorded; launch film embedded on GitHub (presentation/docs only; D-pf-290).**
+  `docs/assets/perfpal-launch.mp4` was uploaded **once** via GitHub's user-attachments endpoint
+  (HTTP 201) and the resulting asset URL is recorded in `docs/evidence/launch/video-asset.md` — do not
+  re-upload. `README.md`'s relative `<video>` (which GitHub's sanitizer drops) is replaced by the bare
+  asset URL on its own line, which the Markdown API (gfm, repo context) renders as a `<video>` player;
+  the poster, GIF and repository-MP4 fallbacks are kept. The compact CLI flag/exit-code table under
+  Quickstart is kept unchanged per founder decision. No product/schema/release change and no push/tag —
+  the embed becomes visible only after the founder-approved push.
 - **Release-asset verification recorded for v0.5.1 (verification/docs only; no release mutation).**
   All **18** published assets are present and consistent: GitHub's per-asset `sha256:` digests match the
   downloaded bytes (18/18), `SHA256SUMS` verifies (6/6), every per-file `.sha256` verifies (6/6), and
