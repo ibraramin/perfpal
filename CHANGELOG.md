@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Founder-approved push landed; remote divergence reconciled (A-pf-137 complete; D-pf-291).** Fetch
+  showed remote `main` (`227cbaa`) had diverged at `f016b7f` with three founder commits adding a
+  `brag.*` placeholder film; merge `7228a5f` (founder-chosen: favour local film) preserves those commits
+  in ancestry, resolves `README.md` to the D-pf-288/290 real-scan film (asset `21b08792…`), and drops
+  `brag.*` — the merge tree is identical to panel-closed `37ea8f8`. Pushed fast-forward (main only, no
+  tag/release mutation); the github.com README now renders exactly one `<video controls muted>` player
+  for the film (verified post-push; evidence `docs/evidence/launch/push-verification.txt`).
 - **Founder decisions recorded; launch film embedded on GitHub (presentation/docs only; D-pf-290).**
   `docs/assets/perfpal-launch.mp4` was uploaded **once** via GitHub's user-attachments endpoint
   (HTTP 201) and the resulting asset URL is recorded in `docs/evidence/launch/video-asset.md` — do not

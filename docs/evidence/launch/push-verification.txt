@@ -1,0 +1,46 @@
+A-pf-137 founder-approved push verification (2026-12-09)
+(Signed per-render URLs redacted; no JWT material recorded.)
+
+Fetch / divergence diagnosis
+  git fetch origin                          -> f016b7f..227cbaa main -> origin/main
+  merge-base(HEAD=37ea8f8, origin/main)     -> f016b7f docs(state): record v0.5.1 publication and panel outcome
+  remote-only (HEAD..origin/main)           -> 3 commits: 5d1e004, c99e758, 227cbaa (2026-11-28, ibraramin)
+  local-only  (origin/main..HEAD)           -> 52 commits (37ea8f8 at tip)
+  ancestor checks                           -> neither is an ancestor of the other (diverged, not FF)
+
+Remote-only content (f016b7f..origin/main diff: 3 files)
+  README.md modified (launch-film section + one report.html rewording)
+  docs/assets/brag.jpg added (169,605 B), docs/assets/brag.mp4 added (762,913 B)
+  Remote film = abstract placeholder ("heat map is illustrative; no runtime numbers are plotted"),
+  attachment f72482c1-... (not the D-pf-290 asset). Superseded locally by D-pf-288
+  (real-scan film; brag placeholder removed) and the report.html rewording by H4 (D-pf-284).
+
+Reconcile (founder option: merge favouring local film; no force-push)
+  git merge --no-commit --no-ff origin/main -> CONFLICT (content) in README.md only; brag.* staged additions
+  resolution: README.md taken as local (37ea8f8, asset 21b08792-54f8-48cd-9601-dee9512c9872);
+              docs/assets/brag.jpg, docs/assets/brag.mp4 removed (git rm -qf)
+  merge commit 7228a5f2b9cc9ab6554f8147d03b3f5dded22665
+    parents: 37ea8f891ad2beaacdcc5d83c72eec5fb3c9ec8c, 227cbaa7bd7ef71ab0f669118a3836f2b87ec22a
+    tree:    d080346554e25061b1296651fe4cabac4d3d5313 == tree(37ea8f8)  (content identical, ancestry merged)
+  git merge-base --is-ancestor origin/main HEAD -> FF pushable; ahead=53 behind=0
+
+Pre-push direct checks (tree identical to panel-closed 37ea8f8, so D-pf-290 fmt/test gate carries)
+  python3 docs/evidence/launch/check_links.py -> 37 targets, 0 missing, exit 0
+  git diff --check 37ea8f8..HEAD              -> clean, exit 0
+  (git diff --check f016b7f..HEAD reports pre-existing blank-line-at-EOF notices in older evidence logs
+   between f016b7f and 37ea8f8; the merge introduces no tree change, so none are new.)
+
+Push (main only; no tags, no release)
+  git push origin main -> 227cbaa..7228a5f main -> main, exit 0
+  git ls-remote origin refs/heads/main -> 7228a5f2b9cc9ab6554f8147d03b3f5dded22665 refs/heads/main
+  remote tags unchanged: perfpal-v0.5.0-structural d654f8e, v0.1.0 3782fc3, v0.5.1 3a59394
+
+Post-push eyeball of github.com (direct HTML evidence)
+  curl -sL https://github.com/ibraramin/perfpal (first attempt after push)
+  exactly 1 <video> element in the rendered README HTML:
+    <video src="https://private-user-images.githubusercontent.com/84863112/734593471-21b08792-54f8-48cd-9601-dee9512c9872.mp4?jwt=<redacted>"
+           data-canonical-src="...21b08792-54f8-48cd-9601-dee9512c9872.mp4?jwt=<redacted>"
+           controls="controls" muted="muted" ...>
+  => the bare user-attachment URL renders as a <video> player on github.com with repo context,
+     as pre-verified pre-push via the Markdown API (video-asset-render.txt).
+  Poster (docs/assets/perfpal-launch-poster.jpg) and GIF (docs/assets/perfpal-demo.gif) references present.
