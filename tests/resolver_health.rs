@@ -725,4 +725,259 @@ void drain(int n) {
             "no proof about the fopen call itself: {fopen:?}"
         );
     }
+
+    /// Normalize a projected path for A-pf-103: repo-relative paths pass
+    /// through unchanged; absolute paths (e.g. `/usr/include/...` system
+    /// headers reachable via libclang's default search) collapse to
+    /// `ABS:<basename>` so the pinned projection never embeds a
+    /// machine-specific absolute prefix. `None` stays `None`.
+    fn normalize_projection_path(raw: Option<&str>) -> Option<String> {
+        raw.map(|p| {
+            if p.starts_with('/') {
+                let base = p.rsplit('/').next().unwrap_or(p);
+                format!("ABS:{base}")
+            } else {
+                p.to_string()
+            }
+        })
+    }
+
+    type ArchTuple = (String, String, String, String, String, String, String);
+    type CallEdgeTuple = (String, String, Option<String>, String);
+
+    struct ExpectedProjection {
+        arch: Vec<ArchTuple>,
+        edges: Vec<CallEdgeTuple>,
+        c_resolver: Vec<(String, String)>,
+        components: Vec<(String, String, i64)>,
+        dot_edges: Vec<String>,
+        component_pages: Vec<String>,
+    }
+
+    /// A-pf-103 regression lock: pin the semantic build's chart/report
+    /// TOPOLOGY for `e2e` and `e2e-mixed` as a projection (not bytes —
+    /// semantic output is version-brittle byte-wise under libclang drift).
+    /// Volatile fields are excluded by construction: `scan.root_path` /
+    /// provenance timestamps, float densities in `components[].metrics`,
+    /// and absolute system-header paths (normalized by
+    /// [`normalize_projection_path`]); USRs never appear in output.
+    /// Pinned values were captured from real libclang 23.1 runs over both
+    /// fixture trees. Tuple shapes:
+    /// (a) `(path, symbol-or-"", confidence, resolver_tier, callee_name,
+    ///     resolved, matched_path-normalized)` for `PERF-C-ARCH-003`;
+    /// (b) `(from_function, to_name, to_path-normalized-or-null,
+    ///     confidence)` for `call_graph.edges`;
+    /// (c) `(path, resolver)` for C-language files only — every C file
+    ///     must report `"ok"` (the mixed tree's Rust `src/lib.rs` reports
+    ///     `"failed"` and is excluded here as non-C);
+    /// (d) `(component_id, path_prefix, finding_count)` — integers only;
+    /// (e) trimmed `graph.dot` lines containing `"->"`;
+    /// (f) sorted `component-*.svg` filenames in the charts dir.
+    #[test]
+    fn semantic_topology_projection_is_pinned() {
+        if !semantic_ready() {
+            return;
+        }
+        let mixed_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/e2e-mixed");
+        let cases: Vec<(&str, PathBuf, ExpectedProjection)> = vec![
+            (
+                "pf103-e2e",
+                fixture_root(),
+                ExpectedProjection {
+                    arch: vec![(
+                        "src/main.c".to_string(),
+                        "main".to_string(),
+                        "MEDIUM".to_string(),
+                        "semantic".to_string(),
+                        "util_init".to_string(),
+                        "true".to_string(),
+                        "src/util.c".to_string(),
+                    )],
+                    edges: vec![(
+                        "src/main.c#main#121:1".to_string(),
+                        "util_init".to_string(),
+                        Some("src/util.c".to_string()),
+                        "MEDIUM".to_string(),
+                    )],
+                    c_resolver: vec![
+                        ("src/main.c".to_string(), "ok".to_string()),
+                        ("src/util.c".to_string(), "ok".to_string()),
+                        ("src/util.h".to_string(), "ok".to_string()),
+                    ],
+                    components: vec![("src".to_string(), "src".to_string(), 15)],
+                    dot_edges: vec![
+                        "\"src/main.c\" -> \"src/util.h\";".to_string(),
+                        "\"src/main.c#main#121:1\" -> \"src/util.c\" \
+                     [style=dashed, label=\"util_init\"];"
+                            .to_string(),
+                        "\"src/util.c\" -> \"src/util.h\";".to_string(),
+                    ],
+                    component_pages: vec![
+                        "component-01-src.svg".to_string(),
+                        "component-coupling.svg".to_string(),
+                    ],
+                },
+            ),
+            (
+                "pf103-mixed",
+                mixed_root,
+                ExpectedProjection {
+                    arch: vec![(
+                        "src/main.c".to_string(),
+                        "c_loop".to_string(),
+                        "MEDIUM".to_string(),
+                        "semantic".to_string(),
+                        "util_init".to_string(),
+                        "true".to_string(),
+                        "src/util.c".to_string(),
+                    )],
+                    edges: vec![(
+                        "src/main.c#c_loop#23:1".to_string(),
+                        "util_init".to_string(),
+                        Some("src/util.c".to_string()),
+                        "MEDIUM".to_string(),
+                    )],
+                    c_resolver: vec![
+                        ("src/main.c".to_string(), "ok".to_string()),
+                        ("src/util.c".to_string(), "ok".to_string()),
+                        ("src/util.h".to_string(), "ok".to_string()),
+                    ],
+                    components: vec![("src".to_string(), "src".to_string(), 9)],
+                    dot_edges: vec![
+                        "\"src/main.c\" -> \"src/util.h\";".to_string(),
+                        "\"src/main.c#c_loop#23:1\" -> \"src/util.c\" \
+                     [style=dashed, label=\"util_init\"];"
+                            .to_string(),
+                        "\"src/util.c\" -> \"src/util.h\";".to_string(),
+                    ],
+                    component_pages: vec![
+                        "component-01-src.svg".to_string(),
+                        "component-coupling.svg".to_string(),
+                    ],
+                },
+            ),
+        ];
+        for (tag, fixture, expected) in cases {
+            let out = temp_dir(tag).join("perfpal-report");
+            let code = run_with(argv(&[
+                "--output",
+                out.to_string_lossy().as_ref(),
+                fixture.to_string_lossy().as_ref(),
+            ]));
+            assert_eq!(code, 0, "pipeline over {tag} fixture must succeed");
+            let raw = fs::read_to_string(out.join("metrics.json")).expect("metrics.json present");
+            let doc: serde_json::Value = serde_json::from_str(&raw).expect("metrics.json parses");
+
+            // (a) ARCH-003 tuples.
+            let mut arch: Vec<ArchTuple> = doc["findings"]
+                .as_array()
+                .expect("findings[] present")
+                .iter()
+                .filter(|f| f["rule_id"] == "PERF-C-ARCH-003")
+                .map(|f| {
+                    let ev = &f["evidence"];
+                    let resolved = match &ev["resolved"] {
+                        serde_json::Value::String(s) => s.clone(),
+                        serde_json::Value::Bool(b) => b.to_string(),
+                        _ => String::new(),
+                    };
+                    (
+                        f["path"].as_str().unwrap_or("").to_string(),
+                        f["symbol"].as_str().unwrap_or("").to_string(),
+                        f["confidence"].as_str().unwrap_or("").to_string(),
+                        f["resolver_tier"].as_str().unwrap_or("").to_string(),
+                        ev["callee_name"].as_str().unwrap_or("").to_string(),
+                        resolved,
+                        normalize_projection_path(ev["matched_path"].as_str()).unwrap_or_default(),
+                    )
+                })
+                .collect();
+            arch.sort();
+            assert_eq!(arch, expected.arch, "{tag} ARCH-003 projection drifted");
+
+            // (b) call-graph edges.
+            let mut edges: Vec<CallEdgeTuple> = doc["graphs"]["call_graph"]["edges"]
+                .as_array()
+                .expect("call_graph.edges present")
+                .iter()
+                .map(|e| {
+                    (
+                        e["from_function"].as_str().unwrap_or("").to_string(),
+                        e["to_name"].as_str().unwrap_or("").to_string(),
+                        normalize_projection_path(e["to_path"].as_str()),
+                        e["confidence"].as_str().unwrap_or("").to_string(),
+                    )
+                })
+                .collect();
+            edges.sort();
+            assert_eq!(edges, expected.edges, "{tag} call_graph.edges drifted");
+
+            // (c) C files' resolver health.
+            let mut resolver_list: Vec<(String, String)> = doc["files"]
+                .as_array()
+                .expect("files[] present")
+                .iter()
+                .filter(|f| f["language"] == "c")
+                .map(|f| {
+                    (
+                        f["path"].as_str().unwrap_or("").to_string(),
+                        f["parse_health"]["resolver"]
+                            .as_str()
+                            .unwrap_or("")
+                            .to_string(),
+                    )
+                })
+                .collect();
+            resolver_list.sort();
+            assert_eq!(
+                resolver_list, expected.c_resolver,
+                "{tag} C parse_health.resolver projection drifted"
+            );
+
+            // (d) components — integers only, floats excluded.
+            let mut components: Vec<(String, String, i64)> = doc["components"]
+                .as_array()
+                .expect("components[] present")
+                .iter()
+                .map(|c| {
+                    (
+                        c["component_id"].as_str().unwrap_or("").to_string(),
+                        c["path_prefix"].as_str().unwrap_or("").to_string(),
+                        c["finding_count"]
+                            .as_i64()
+                            .expect("finding_count must be an integer"),
+                    )
+                })
+                .collect();
+            components.sort();
+            assert_eq!(components, expected.components, "{tag} components drifted");
+
+            // (e) graph.dot edge lines.
+            let dot_raw =
+                fs::read_to_string(out.join("charts/graph.dot")).expect("graph.dot present");
+            let mut dot_edges: Vec<String> = dot_raw
+                .lines()
+                .filter(|line| line.contains("->"))
+                .map(|line| line.trim().to_string())
+                .collect();
+            dot_edges.sort();
+            assert_eq!(
+                dot_edges, expected.dot_edges,
+                "{tag} graph.dot edges drifted"
+            );
+
+            // (f) component page filenames.
+            let mut pages: Vec<String> = fs::read_dir(out.join("charts"))
+                .expect("charts dir present")
+                .filter_map(|entry| entry.ok())
+                .filter_map(|entry| entry.file_name().into_string().ok())
+                .filter(|name| name.starts_with("component-") && name.ends_with(".svg"))
+                .collect();
+            pages.sort();
+            assert_eq!(
+                pages, expected.component_pages,
+                "{tag} component page filenames drifted"
+            );
+        }
+    }
 }
