@@ -742,7 +742,7 @@
     },
     {
       "check": "hyperfine: S3 trust keyframe",
-      "detail": "280760 bytes",
+      "detail": "280710 bytes",
       "ok": true
     },
     {
@@ -757,7 +757,7 @@
     },
     {
       "check": "hyperfine: S3 stores keyframe",
-      "detail": "271334 bytes",
+      "detail": "271254 bytes",
       "ok": true
     },
     {
@@ -817,7 +817,7 @@
     },
     {
       "check": "hyperfine: loop keyframe",
-      "detail": "255999 bytes",
+      "detail": "255911 bytes",
       "ok": true
     },
     {
@@ -857,7 +857,7 @@
     },
     {
       "check": "hyperfine: play advances the clock",
-      "detail": "353",
+      "detail": "352",
       "ok": true
     },
     {
@@ -922,7 +922,7 @@
     },
     {
       "check": "hyperfine: start keyframe",
-      "detail": "270859 bytes",
+      "detail": "270841 bytes",
       "ok": true
     },
     {
@@ -1117,7 +1117,7 @@
     },
     {
       "check": "cjson: S3 trust keyframe",
-      "detail": "149698 bytes",
+      "detail": "149707 bytes",
       "ok": true
     },
     {
@@ -1132,7 +1132,7 @@
     },
     {
       "check": "cjson: S3 stores keyframe",
-      "detail": "144577 bytes",
+      "detail": "144581 bytes",
       "ok": true
     },
     {
@@ -1157,7 +1157,7 @@
     },
     {
       "check": "cjson: S3 inspector keyframe",
-      "detail": "219443 bytes",
+      "detail": "219452 bytes",
       "ok": true
     },
     {
@@ -1197,7 +1197,7 @@
     },
     {
       "check": "cjson: loop keyframe",
-      "detail": "137618 bytes",
+      "detail": "137628 bytes",
       "ok": true
     },
     {
@@ -1242,7 +1242,7 @@
     },
     {
       "check": "cjson: play advances the clock",
-      "detail": "353",
+      "detail": "349",
       "ok": true
     },
     {
@@ -1307,17 +1307,17 @@
     },
     {
       "check": "cjson: start keyframe",
-      "detail": "140521 bytes",
+      "detail": "140544 bytes",
       "ok": true
     },
     {
       "check": "cjson: mid keyframe",
-      "detail": "151920 bytes",
+      "detail": "151939 bytes",
       "ok": true
     },
     {
       "check": "cjson: end keyframe",
-      "detail": "147610 bytes",
+      "detail": "147633 bytes",
       "ok": true
     },
     {
@@ -1521,7 +1521,7 @@
       "ok": true
     }
   ],
-  "date": "2026-10-28",
+  "date": "2026-12-08",
   "failed": 0,
   "passed": 304,
   "total": 304,
