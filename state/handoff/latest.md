@@ -33,7 +33,7 @@ touching product code, schema, ranking or the release.
 | Capture is deterministic | `prep_assets.py` re-run ×3 | band PNG sha256 `c5640923…` identical every time | 0 |
 | Product gate untouched | `cargo fmt --all -- --check`; `cargo test --locked`; `git diff --check` | fmt 0; **75 suites / 1147 passed / 0 failed**; diff 0 | 0 |
 | Presentation-only | `git show --name-only --format= 33d1c09` | 34 files, **none** under `src/`, `tests/`, `Cargo`, `deny`, `rust-toolchain`, `.github` | 0 |
-| No push, no tag | `git log origin/main..main`; `git tag --list` | 42 ahead at `007c0f5` (43 with this EOL commit), tags unchanged (`v0.1.0`, `v0.5.1`, `perfpal-v0.5.0-structural`) | 0 |
+| No push, no tag | `git log origin/main..main`; `git tag --list` | ahead of `origin/main` at the stamped HEAD, tags unchanged (`v0.1.0`, `v0.5.1`, `perfpal-v0.5.0-structural`) — see `docs/evidence/launch/no-push-tag.txt` | 0 |
 | Vision keyframes | `@vision` 3 rounds + crop/pixel adjudication | 2 real defects found and fixed (crop at 39 px; push clipped the legend); 1 round-3 FAIL disproved by pixel measurement | n/a |
 
 ## Deliverables (changed / added)
@@ -116,7 +116,11 @@ touching product code, schema, ranking or the release.
 - `f08683d` — docs(state): demote D-pf-288 to the cold ledger
 - `7b68803` — fix(launch): subset capture must never write the frame manifest
 - `007c0f5` — docs(evidence): record the GIF's exact 6.000 s loop timing
-- EOL commit — docs(evidence/state): final DoD run, no-push stamp at final HEAD, handoff
+- `fb9ea01` — docs(evidence/state): final DoD run, no-push stamp at final HEAD, handoff
+- `6b46c83` — fix(launch): record the renderer, and make the negative control reproducible
+- `d700e4a` — docs(evidence): make the audit transcript and renderer wording exact
+- `a9778c9` — docs(evidence): re-stamp no-push/no-tag at final HEAD
+- EOL commit — docs(state): handoff closeout
 
 **Resume in a fresh session:** plan `launch-demo-readme` (implemented), next task launch/release
 follow-ups (`A-pf-137`), last commit on `main`; no push/tag.
