@@ -99,6 +99,12 @@ touching product code, schema, ranking or the release.
   proves `audit_layout.py` exits 1 on a breach.
 - **Final:** the complete plan DoD block was re-run at `007c0f5` and pasted verbatim into `gate.md`
   §6b (every command exit 0; 42 commits ahead; tags unchanged).
+- **R confirmation (round 3):** found that the plan and `gate.md` claimed a recorded browser revision
+  the manifest never carried, and that the negative-control transcript had been recorded with a
+  command that cannot work (`/tmp` copy cannot serve `index.html`). Both fixed: the manifest now
+  records `renderer.{product,revision,user_agent,playwright,executable}` (cache-relative, no home
+  path), the negative control is re-run in place and pasted with its real exit code, and the subset
+  guard now requires the exact 0..719 set rather than a frame count.
 
 ## Commits (this session)
 - `33d1c09` — docs(launch): remake the 24 s silent film and rewrite the README

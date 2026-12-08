@@ -3614,5 +3614,12 @@
    "Cantarell"
   ],
   "mono_advance_px": 600
+ },
+ "renderer": {
+  "product": "HeadlessChrome/156.0.8078.4",
+  "revision": "@f842f52ef39fd97b449eb27cff414bf05a98ddce",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+  "playwright": "1.64.0",
+  "executable": "chromium-1248/chrome-linux64/chrome"
  }
 }

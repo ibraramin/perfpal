@@ -3,8 +3,10 @@
 
 Serves docs/evidence/launch/film/ over loopback (file:// blocks fetch + font metrics
 in some Chromium builds), then calls renderFrame(frame/30) and screenshots the
-1920x1080 stage. One page load, 720 screenshots, no animation clock: the pixels are a
-pure function of the frame index.
+1920x1080 stage. One page load, one screenshot per requested frame, no animation clock:
+the pixels are a pure function of the frame index. The manifest is written only for a
+complete 0..719 run, and records the fonts and the renderer (product, revision, user
+agent, Playwright version, executable) that produced the pixels.
 
 Usage:
   python3 docs/evidence/launch/film/capture.py                # all 720 frames
@@ -35,6 +37,11 @@ def serve(root: pathlib.Path) -> socketserver.ThreadingTCPServer:
     httpd.daemon_threads = True
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd
+
+
+def args_browser_version() -> str:
+    from importlib.metadata import version
+    return version("playwright")
 
 
 def sha256(path: pathlib.Path) -> str:
@@ -81,6 +88,17 @@ def main() -> None:
             page.wait_for_function("() => window.__READY === true", timeout=30000)
             page.wait_for_timeout(200)
 
+            cdp_browser = page.context.new_cdp_session(page)
+            browser_ver = cdp_browser.send("Browser.getVersion")
+            renderer = {
+                "product": browser_ver.get("product"),
+                "revision": browser_ver.get("revision"),
+                "user_agent": browser_ver.get("userAgent"),
+                "playwright": args_browser_version(),
+                "executable": str(p.chromium.executable_path).split("/ms-playwright/")[-1],
+            }
+            print(f"renderer: {renderer['product']} rev {renderer['revision']}")
+
             mono = platform_font(page, "#probe-mono")
             ui = platform_font(page, "#probe-cant")
             probe = page.evaluate("""() => {
@@ -106,18 +124,19 @@ def main() -> None:
             else:
                 frames = list(range(total))
             manifest = {"fps": FPS, "width": W, "height": H, "frames": []}
+            # A manifest is only meaningful for the complete, gap-free 0..719 render.
+            write_manifest = not args.no_manifest and sorted(frames) == list(range(total))
+            if not write_manifest and not args.no_manifest:
+                print("subset run: manifest not written (the 720-frame manifest is the DoD artifact)")
             for i in frames:
                 page.evaluate("(t) => window.renderFrame(t)", i / FPS)
                 path = out / f"frame-{i:04d}.png"
                 page.screenshot(path=str(path))
-                if not args.no_manifest and len(frames) == total:
+                if write_manifest:
                     manifest["frames"].append({"i": i, "t": round(i / FPS, 4), "sha256": sha256(path)})
                 if i % 60 == 0 or i == frames[-1]:
                     print(f"  frame {i:04d} ({i/FPS:5.2f}s)")
 
-            write_manifest = not args.no_manifest and len(frames) == total
-            if not write_manifest and not args.no_manifest:
-                print("subset run: manifest not written (the 720-frame manifest is the DoD artifact)")
             if write_manifest:
                 digest = hashlib.sha256(
                     "".join(f["sha256"] for f in manifest["frames"]).encode()
@@ -125,6 +144,7 @@ def main() -> None:
                 manifest["count"] = len(manifest["frames"])
                 manifest["aggregate_sha256"] = digest
                 manifest["fonts"] = {"mono": mono, "ui": ui, "mono_advance_px": probe["mono"]}
+                manifest["renderer"] = renderer
                 (HERE.parent / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
                 print(f"manifest: {len(manifest['frames'])} frames, aggregate {digest[:16]}… -> {HERE.parent / 'manifest.json'}")
             browser.close()

@@ -225,3 +225,8 @@ production and should be scoped separately; it is not this plan.
     listed in the structure above, but dropping the documented CLI/exit-code surface from the front
     page would be a user-facing regression; they document only shipped behaviour and add no claim.
   - CHANGELOG quotes exact byte sizes (158,522 B poster; 87,682 B GIF) rather than rounded KB.
+- **2026-12-09 — DoD snippet caveat (run it with this in mind).** The `python3 - <<'PY'` block in
+  "Definition of Done" asserts `Path(target).exists()` for every markdown image; the README carries
+  four remote badge URLs, so that loop fails by construction. Run
+  `python3 docs/evidence/launch/check_links.py` instead (39 targets, 0 missing) — it is a superset:
+  images, badge link targets, `<video>` src, poster, and every repo-relative link.

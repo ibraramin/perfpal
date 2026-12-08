@@ -128,6 +128,11 @@ frame 0719: MATCH 742aa3b5df1d227c…
   structure but not its content; the content check is re-running `capture.py`, which is deterministic.
 - `renderFrame(t)` is a pure function of `t` (no `Date`, no random, no rAF, no CSS transition); the
   layout audit renders six frames and measures the text's own box on the topmost scene only.
+- The renderer that produced the pixels is recorded, not assumed: `manifest.json` carries
+  `renderer.product` (`HeadlessChrome/156.0.8078.4`), `.revision`
+  (`@f842f52ef39fd97b449eb27cff414bf05a98ddce`), `.user_agent`, `.playwright` (`1.64.0`) and
+  `.executable` (`chromium-1248/chrome-linux64/chrome`, cache-relative — no home path). A re-run on a
+  different browser build is therefore detectable instead of producing unexplainable frame deltas.
 - Fonts are asserted twice: in `capture.py` (composition probes) and in `prep_assets.py` (the band
   capture), both via measured widths + CDP `CSS.getPlatformFontsForNode` → `JetBrainsMono NF`
   (advance exactly `600.0 px` at 100 px = 0.6 em) and `Cantarell`.
@@ -148,17 +153,23 @@ PASS — no overflow, nothing outside the frame, all text inside the safe margin
 The check now **fails** on a safe-margin breach (round-1 finding) and covers the product screenshot's
 own box, which at the maximum 1.05 push still sits at x 120.25–1789.75 and y 144–789.
 
-Negative control — the same script with `SAFE` raised to 600 must fail, and does:
+Negative control — the same script with `SAFE` raised to 600 must fail. It must be run **in place**
+(the script resolves `HERE = __file__.parent` and serves `index.html` from there, so a copy in `/tmp`
+serves nothing):
 
 ```
-$ sed 's/^SAFE = 120/SAFE = 600/' audit_layout.py > /tmp/audit_breach.py; python3 /tmp/audit_breach.py
+$ cd docs/evidence/launch/film
+$ sed 's/^SAFE = 120/SAFE = 600/' audit_layout.py > audit_breach_tmp.py
+$ python3 audit_breach_tmp.py > /tmp/negctl.log 2>&1 ; echo $?
+1
+$ tail -5 /tmp/negctl.log
+  frame 650: .tagline breaks the 600px safe margin (l=729.2 t=566 r=1190.8 b=621) — 'See where to look first.'
+  frame 650: .chip breaks the 600px safe margin (l=883.1 t=713 r=1036.9 b=750) — 'perfpal .'
   frame 650: .frame breaks the 600px safe margin (l=120.3 t=144.7 r=1789.8 b=788.3) — '[screenshot]'
   frame 650: .cap-1 breaks the 600px safe margin (l=200 t=849 r=1134.6 b=907) — 'Open first: src/output/report.rs:144'
-  FAIL
-  exit=1
+  frame 650: .cap-2 breaks the 600px safe margin (l=200 t=917.8 r=688.7 b=953.8) — 'Static inference — profile to confirm.'
 $ python3 audit_layout.py ; echo $?
-  PASS
-  0
+0
 ```
 That is the proof the gate can fail, not just report.
 

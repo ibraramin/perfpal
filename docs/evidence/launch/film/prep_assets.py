@@ -106,8 +106,8 @@ def capture_band(report: pathlib.Path) -> tuple[pathlib.Path, list[dict]]:
               const strip = document.querySelector('.answer-strip code');
               const items = Array.from(document.querySelectorAll('#start-actions > *'));
               const bench = Array.from(document.querySelectorAll('#start-actions .start-anchor'))
-                .find(e => e.textContent.trim() === 'src/benchmark/mod.rs:333')
-                || items.find(e => e.textContent.includes('benchmark/mod.rs:333'));
+                .find(e => e.textContent.trim() === 'src/benchmark/mod.rs:333');
+              if (bench && bench.getBoundingClientRect().width > 400) return {tooWide: true};
               if (!strip || !bench) return null;
               const km = rect(document.querySelector('.key-row.key-mid'));
               return {
@@ -123,6 +123,8 @@ def capture_band(report: pathlib.Path) -> tuple[pathlib.Path, list[dict]]:
         )
         if geom is None:
             sys.exit("report.html: answer strip / START row not found")
+        if geom.get("tooWide"):
+            sys.exit("START anchor resolved to a whole row, not the file:line token")
         # The crop must end on paper, never through a glyph row (vision gate, round 1).
         limit = CROP["y"] + CROP["height"] - 4
         if geom["keyMidBottom"] > limit:

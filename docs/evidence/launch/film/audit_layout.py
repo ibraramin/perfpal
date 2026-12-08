@@ -102,8 +102,6 @@ def main() -> None:
                             f"(l={r['left']} t={r['top']} r={r['right']} b={r['bottom']}) — {r['text']!r}")
                 print(f"frame {f:3d}: {len(rows):2d} text nodes, "
                       f"{sum(1 for r in rows if r['tightMargin'])} breaching the {SAFE}px safe margin")
-                if f == 300:
-                    print(json.dumps(rows, indent=1))
             browser.close()
     finally:
         httpd.shutdown()
