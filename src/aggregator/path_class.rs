@@ -17,10 +17,12 @@
 //!
 //! `bench` deliberately also covers repo tooling/harness paths
 //! (`scripts/`, `tools/`, `ci/`, `.github/`): hyperfine's `scripts/plot_*.py`
-//! must not rank as production source. Bench-like directory names **inside a
-//! source tree** are source modules, not scaffolding: hyperfine's
-//! `src/benchmark/` is production. `compat/` is compiled source, not
-//! scaffolding, and stays `production` (explicit regression test below).
+//! must not rank as production source. Two exceptions keep compiled source
+//! out of the tooling tier: bench-like directory names **inside a source
+//! tree** are source modules (hyperfine's `src/benchmark/` is production), and
+//! `scripts`/`tools` under a compiled `src/bin` tree are source (PostgreSQL's
+//! `src/bin/scripts/*.c`). `compat/` is compiled source, not scaffolding, and
+//! stays `production` (explicit regression test below).
 
 /// `production` — compiled/interpreted source that ships (the default).
 pub(crate) const PATH_PRODUCTION: &str = "production";
@@ -80,9 +82,7 @@ pub(crate) fn classify(path: &str) -> &'static str {
     if segments.iter().any(|s| EXAMPLE_SEGMENTS.contains(s)) {
         return PATH_EXAMPLE;
     }
-    if segments.iter().any(|s| TOOLING_SEGMENTS.contains(s))
-        || has_bench_dir_outside_source_root(&segments)
-    {
+    if has_tooling_segment(&segments) || has_bench_dir_outside_source_root(&segments) {
         return PATH_BENCH;
     }
     if segments.iter().any(|s| FIXTURE_SEGMENTS.contains(s)) {
@@ -95,6 +95,25 @@ pub(crate) fn classify(path: &str) -> &'static str {
         return PATH_VENDOR;
     }
     PATH_PRODUCTION
+}
+
+/// True when a path contains repo-tooling scaffolding. `scripts`/`tools` under a
+/// compiled `src/bin` tree are source (PostgreSQL's `src/bin/scripts/*.c`), not
+/// tooling; a bare `scripts/`/`tools/` or `src/tools/` stays bench.
+fn has_tooling_segment(segments: &[&str]) -> bool {
+    for (index, segment) in segments.iter().enumerate() {
+        if !TOOLING_SEGMENTS.contains(segment) {
+            continue;
+        }
+        let under_src_bin = segments[..index]
+            .windows(2)
+            .any(|pair| pair[0] == "src" && pair[1] == "bin");
+        if matches!(*segment, "scripts" | "tools") && under_src_bin {
+            continue;
+        }
+        return true;
+    }
+    false
 }
 
 /// True when a bench-like directory segment is **not** inside a source tree.
@@ -237,8 +256,12 @@ mod tests {
         assert_eq!(classify("benchmark/src/x.c"), PATH_BENCH);
         assert_eq!(classify("postgres/contrib/intarray/bench/x.c"), PATH_BENCH);
         assert_eq!(classify("rich/benchmarks/x.py"), PATH_BENCH);
-        // Tooling stays bench even under a source tree.
+        // `src/bin/scripts` is compiled source (PostgreSQL clients), not tooling.
+        assert_eq!(classify("src/bin/scripts/createdb.c"), PATH_PRODUCTION);
+        assert_eq!(classify("src/bin/tools/gen.py"), PATH_PRODUCTION);
+        // A developer-tools tree under `src` stays bench (tooling carve-out).
         assert_eq!(classify("src/tools/gen.py"), PATH_BENCH);
+        assert_eq!(classify("src/tools/ci/decide.py"), PATH_BENCH);
     }
 
     #[test]
