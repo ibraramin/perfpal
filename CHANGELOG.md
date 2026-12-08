@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Metrics-doc delta history backfilled (v1.3→v1.4→v1.5→v1.6) and schema docstring corrected (A-pf-136; D-pf-294).**
+  `docs/schema/metrics-json-v1.md` §5 gains the three missing minor-bump entries, derived from consecutive
+  schema-file diffs: v1.4's eight OPTIONAL instrument fields (incl. `cfg_gated`, landed with the 2026-10-16
+  precision fix inside the minor; `stats.distributions[]` pre-existed and was first populated by v1.4),
+  v1.5's entry/reachability fields, and v1.6's `function_cost_v2`/`unknown_trip_loops`. The
+  `SCHEMA_VERSION` docstring in `src/schema/mod.rs` now names all seven v1.9 fields (was three) and the
+  correct eight v1.4 fields. Docs/docstring only — no schema, code, or CLI change; local commit, no push/tag.
 - **Atlas label nits fixed — PATH wraps, edge labels hull-contained (Plan A minimal containment; D-pf-292).**
   The story strip's `#key-path` no longer ellipsises (`3 steps · representative path (static, BFS-derived)`
   now wraps in full on the hyperfine report), and story edge-label placement in `sim/sim.js` is hull-aware:

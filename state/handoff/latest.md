@@ -1,106 +1,93 @@
-# Handoff — Atlas label nits fixed (Plan A minimal containment, D-pf-292) (2026-12-09)
+# Handoff — A-pf-136 metrics-doc backfill + schema docstring fix (D-pf-294) (2026-12-09)
 
 **Updated:** 2026-12-09
-**Repo:** `Perfpal` (repo root; `main` — D-pf-292 `6736381` pushed FF on founder go, this closeout pushed after it; no tag)
-**Session:** founder-judged hyperfine Atlas nits (PATH truncation + edge-label spill) → Plan A fix → panel → local commit
-**Verdicts:** Panel round 1: R2 APPROVED, R1/Q1/Q2 CHANGES_REQUESTED (1 major + procedural/evidence only) →
-fixes → round 2: R1/Q1/Q2 APPROVED + fresh confirmation APPROVED. Vision FIXED both nits ×2 rounds.
+**Repo:** `Perfpal` (repo root; `main` — implementation `459af7d` committed locally, **not pushed**; no tag)
+**Session:** founder picked A-pf-136 from deferred list → schema-diff-derived backfill → parallel panel → local commit
+**Verdicts:** R1/R2/Q1/Q2 all APPROVED round 1 (no blocking findings); R2 suggestion (interrupt list) applied →
+R2 delta APPROVED + fresh confirmation APPROVED (conditional on caller `git diff --stat`, run and converted).
 
 ## Objective
 
-Fix the two genuine nits the founder flagged on the hyperfine Atlas report
-(`/var/tmp/opencode/perfpal-hyperfine-20261209/report.html`): PATH label truncation and edge-label
-spill outside group bounds. Founder chose Plan A (minimal containment) at the decision gate.
-No push/tag without explicit founder go — pushed later on founder go (D-pf-293, main only, no tag).
+Close A-pf-136: backfill `docs/schema/metrics-json-v1.md` §5 delta history v1.3→v1.4→v1.5→v1.6, and fix the
+pre-existing `src/schema/mod.rs` v1.9 docstring that named only three of the seven additive fields.
+No push/tag without explicit founder go — nothing pushed.
 
 ## Phase / plan
 
-- North-star: maintainer birdseye map is the core feature; label legibility on the shipped Atlas
-  serves it directly. No drift. (NORTH-STAR.md `Current stage` text is stale vs v0.5.1 state —
-  founder-owned, flagged only.)
-- Root causes (reconciled vision vs code): PATH = `#key-path{white-space:nowrap;…ellipsis}` override
-  in `src/reporter/atlas_story_render.rs`; spill = story-JS `placeEdgeLabel`/`scoreLabel` in
-  `sim/sim.js` had no hull-rect containment (static-canvas pills were not the culprit).
-- Starting HEAD: `33f1170` (clean tree, D-pf-291 pushed).
+- North-star: LLM-consumable quantified metrics are a core pillar; an accurate version-delta contract in the
+  schema doc serves it directly. No drift. (`NORTH-STAR.md` `Current stage` text still lags v0.5.1/schema-1.9
+  reality — founder-owned, flag only, unchanged this session.)
+- Starting HEAD: `5c31b90` (clean tree, D-pf-292/293 pushed).
+- Method: consecutive schema-file property diffs (`metrics.schema.v1.3.json`…`v1.9.json`) + git-log dates as
+  the sole derivation source; no field definition invented.
 
 ## Verification (claim → evidence)
 
 | Claim | Command | Observed result | Exit |
 |---|---|---|---|
-| Both nits genuine pre-fix | `@vision` on shots `perfpal-hyperfine-atlas-{top,full}-20261209.png` | PATH `3 steps · rep…` confirmed; `unresolved` labels straddle/outside hulls on all 4 sides confirmed | 0 |
-| PATH wraps in full | Rebuilt release rescan of hyperfine → `perfpal-hyperfine-postfix2-20261209`; Playwright DOM + screenshots | `#key-path` = `3 steps · representative path (static, BFS-derived)`; vision: full wrapped text, CAPS/ENTRY/HOTTEST/START unclipped (×2 rounds) | 0 |
-| Edge spill eliminated (hyperfine) | `python3 /var/tmp/opencode/atlas-nits-spill.py` → `atlas-nits-spill.log` | OLD spill>0 29/49 (total 9996, max 1207) → NEW 0/49 (total 0); sources grid 43/path 6/margin 0; dropped-payload 1 both | 0 |
-| No visual regression | `@vision` round 2 on `…-postfix2-20261209.png` (1440×1000 / 1440×1571) | Both nits FIXED both shots; answer-first PASS; no label on stage edge; residue = dense on-connector stacks inside hulls only | 0 |
-| Rescan equivalence | Release binary on `/home/shafin/Opencode/perfpal-test/hyperfine` | 53 files / 348 findings (20 hot, 52 warn, 276 info), identical counts pre/post | 0 |
-| Full test gate | `cargo test --locked` (`atlas-nits2-test.log`) | 1147 passed / 0 failed / 2 ignored | 0 |
-| Story gate | `python3 sim/verify.py` (`atlas-nits2-verify.log`) | 304/304 checks passed; evidence PNGs/checks.json regenerated | 0 |
-| Lint/format/JS syntax | `cargo clippy --locked --all-targets -- -D warnings`; `cargo fmt --all -- --check`; `node --check sim/sim.js` (round-2 logs) | All exit 0, no diagnostics | 0 |
-| Size budget | `cargo test … full_composition_3k_budget -- --ignored` (`atlas-nits2-budget.log`) | FULLCOMP_BYTES=511459 ≤ 524288, HEADROOM=12829 (R-pf-110 updated from 508568/15720) | 0 |
-| Goldens current | `PERFPAL_REGEN_GOLDEN=1 cargo test --locked regenerate_goldens`; comparator in full gate | 6 report goldens = embedded sim.js + deleted CSS line only | 0 |
-| Scope holds | `git diff --name-only HEAD` (`atlas-nits2-diffstat.log`) | 25 files ⊆ {sim.js, atlas_story_render.rs, goldens, atlas-sim evidence}; no schema/CLI/static-canvas/node-placement change; HEAD was 33f1170 pre-commit | 0 |
-
-Raw evidence: `/var/tmp/opencode/atlas-nits2-{test,verify,budget,clippy,fmt-node,diffstat}.log`,
-`/var/tmp/opencode/atlas-nits-spill.{py,log}`, screenshots in `/var/tmp/opencode/shots/*postfix2*20261209.png`.
+| v1.3→v1.4 = 8 fields, v1.4→v1.5 = 3, v1.5→v1.6 = 2, v1.8→v1.9 = 7 | python JSON property set-diffs of consecutive schema files (orchestrator) + R1/Q2 manual diffs | Exact sets: v1.4 `call_fanout,call_fanin,call_depth,is_recursive,idiom_hash,error_path,alloc_family,cfg_gated`; v1.5 `entry_kind,entry_confidence,reachable_from_entry`; v1.6 `function_cost_v2,unknown_trip_loops`; v1.9 `loop_count,loop_body_loc,parse_health,alloc_sites_in_loops,io_site_count,io_sites_in_loops,resource_sites`; no removals, `required` unchanged | 0 |
+| Dates 10-15/10-16/10-17/10-21 + cfg_gated inside v1.4 | `git log -1 --format='%h %ad %s' --date=short <commit>` (orchestrator, closing R1's no-git caveat) | `f899c11` 2026-10-15 (1.4 skeleton, 7 fields), `fb8fe8d` 2026-10-16 (precision fix adds `cfg_gated` to 1.4 schema), `e758681` 2026-10-17 (1.5), `daffa62` 2026-10-21 (1.6) | 0 |
+| Distributions pre-existed v1.3, first populated v1.4 | schema property lists v1.3/v1.4 + R1 cite `CHANGELOG.md:524` | `distributions` present identically in both; v1.4 step 1 first populated cyclomatic/max_loop_depth histograms | 0 |
+| Full test gate | `cargo test --locked --quiet` (fixer) | 1147 passed / 0 failed / 2 ignored (75 suites) | 0 |
+| Lint/format | `cargo clippy --locked --all-targets -- -D warnings`; `cargo fmt --all -- --check` (fixer; fmt re-run by orchestrator post-delta) | All exit 0, no diagnostics | 0 |
+| Scope holds | `git diff --stat`/`--name-only`/`--check` + `git status --porcelain` (orchestrator) | Exactly 2 files (`metrics-json-v1.md`, `src/schema/mod.rs`), +40/−6 post-fold; diff-check exit 0; no schema JSON, code, state, or CHANGELOG touched by implementation commit | 0 |
+| Screenshot gate | n/a — docs/docstring-only change, no rendered surface altered | Not applicable (no visual/UI/gameplay delta) | — |
 
 ## Deliverables
 
-- `sim/sim.js` — `hullRect`/`labelBounds`/`hullSpillArea` (6px hull-border band + outside-bounds,
-  ×16 in `scoreLabel`); `clean` requires `hullSpill === 0`; `safe` fallback score-sorted;
-  round-1 R1 fix: removed categorical margin exclusion (sole-clean margin-full keeps payload).
-- `src/reporter/atlas_story_render.rs` — deleted the `#key-path` nowrap/ellipsis CSS line.
-- 6 × `tests/golden/report*/report.html`; `docs/evidence/atlas-sim/{checks.json,*.png}` (verify regen).
-- State closeout: `state/session-state.json` (D-pf-292, R-pf-110 numbers), this handoff,
-  `docs/activeContext.md`, `CHANGELOG.md`.
+- `docs/schema/metrics-json-v1.md` §5 — three inserted entries (lines 80–111): v1.3→v1.4 (8 fields numbered,
+  distributions-population note, artifact sentence), v1.4→v1.5 (3 fields), v1.5→v1.6 (2 fields, full
+  `function_cost_v2` formula). Chronologically placed between v1.2→v1.3 and v1.6→v1.7 entries.
+- `src/schema/mod.rs` `SCHEMA_VERSION` docstring — v1.4 "seven"→"eight" (+`cfg_gated` 2026-10-16 note,
+  distributions pre-existed clarification); v1.8→v1.9 "three OPTIONAL"→seven named fields. Comment-only.
+- State closeout: `state/session-state.json` (D-pf-294, A-pf-136 done), this handoff, `docs/activeContext.md`,
+  `CHANGELOG.md` Unreleased entry.
 
 ## Decisions (live)
 
-- `D-pf-292` — ATLAS LABEL NITS FIXED 2026-12-09 (Plan A): PATH wraps; story edge labels
-  hull-contained; hyperfine spill 29/49 → 0/49; panel all-APPROVED; local commit only, no push/tag.
+- `D-pf-294` — METRICS-DOC BACKFILL 2026-12-09 (A-pf-136 complete; local commit `459af7d`; no push/tag).
   (Full text: hot state.)
 
-## Observations (non-blocking)
+## Observations (non-blocking, panel-noted)
 
-1. **Dense on-connector label stacks remain** along the left column / inter-column gaps (vision
-   round 2): labels sit on dashed connectors inside hulls. Legible-enough residue, not spill;
-   the declutter alternative (labels only on-path, Plan B) remains available if the founder wants it.
-2. **Bottom-centre `mod.rs` card outside the hull** (vision pre-fix): node placement, unchanged by
-   Plan A (likely a <2-member group with no hull drawn) — out of scope, noted for founder judgement.
-3. **Margin-clean path unexercised on hyperfine** (0 margin picks): correctness rests on code-path
-   inspection (R1 round 2 + fresh lane), not a placement unit test — none exists for sim.js scoring.
-4. `docs/evidence/atlas-sim/GATE.txt` is a stale 2026-12-08 transcript (verify.py never writes it);
-   pre-existing, left untouched.
+1. `alloc_family` called "closed tags" in the new text; the schema property is plain `string` (closedness is
+   producer-enforced) — operationally accurate, flagged by R1 for any future enum tightening.
+2. Blank line between v1.4 list items 3–4 (loose list, numbering continuous) — cosmetic nitpick from two lanes.
+3. Plan-step attribution: metrics doc says `divergence-revamp` steps 1–2, mod.rs says step 1 + precision-fix
+   note for `cfg_gated`; item 8's separate attribution keeps both accurate.
+4. Hot `state/session-state.json` is 11,267 B — already >8 KB guidance before this session (11,203 B at
+   `5c31b90`); D-pf-294 entry kept terse (+64 B net).
 5. NORTH-STAR.md `Current stage` text lags reality (v0.5.1/schema 1.9 shipped) — founder-owned, flag only.
 
 ## Risks (open)
 
-- `R-pf-109` (low) — H3 visual nits; no functional impact.
-- `R-pf-110` (low) — 3k full-composition `report.html` 511,459 B; 12,829 B (2.4%) headroom.
+- `R-pf-109` (low) — H3 visual nits; no functional impact. Unchanged.
+- `R-pf-110` (low) — 3k full-composition `report.html` 511,459 B; 12,829 B headroom. Unchanged (no size delta).
 
 ## Blockers
 
-- n/a (D-pf-292 pushed on founder go, D-pf-293)
+- n/a (implementation committed locally; push awaits explicit founder go)
 
 ## Next actions
 
-1. Deferred, unchanged: `A-pf-136` (metrics-doc v1.4–v1.6 backfill), `A-pf-103` (semantic-tier
-   goldens), `A-pf-125` (post-beta follow-ups), `A-pf-133` (Atlas Story companion follow-up).
-2. Optional founder calls: push D-pf-292; Plan B declutter if dense stacks bother; bottom `mod.rs`
-   card placement.
+1. Deferred, unchanged: `A-pf-103` (semantic-tier goldens), `A-pf-125` (F treemap / memchr fold / map
+   follow-ups — needs scoping decision gate), `A-pf-133` (Atlas Story `perfpal story` entry point).
+2. Optional founder calls: push D-pf-294; Plan B label declutter; bottom `mod.rs` card placement.
 
 ## Panel trail
 
-- Round 1: R1 CHANGES_REQUESTED (major: margin-never-clean payload drop, `sim/sim.js` clean condition) ·
-  R2 APPROVED · Q1 CHANGES_REQUESTED (G1 diff-list unavailable in-lane only; no scope defect) ·
-  Q2 CHANGES_REQUESTED (evidence logs F1–F5 only). Fixes: margin condition removed + comment corrected;
-  all gates re-captured to attributed round-2 logs; `git diff --name-only` supplied.
-- Round 2: R1 APPROVED (major closed) · Q1 APPROVED (G1 closed) · Q2 APPROVED (F1–F5 closed) ·
-  fresh confirmation APPROVED (delta-only). R2 rested on round-1 approval (contract surface unchanged by delta).
+- Round 1: R1 APPROVED (all 8+3+2 field definitions verified vs schemas; exact 10-15/10-16 dates not
+  lane-verifiable — closed by orchestrator git log) · R2 APPROVED (comment-only, determinism intact) ·
+  Q1 APPROVED (v1.4 eight/`cfg_gated`/distributions judged within scope per schema arbiter) ·
+  Q2 APPROVED (counts independently confirmed; gate reliance stated).
+- Post-panel delta: R2 suggestion applied (fold "Items 1–3…" sentence into item 3, uninterrupted list) →
+  R2 delta APPROVED · fresh confirmation APPROVED (conditional BLOCKED on caller `git diff --stat`;
+  orchestrator ran it — exactly 2 files — lane converted formally).
 
 ## Commits (this session)
 
-- `6736381` — fix(atlas): wrap PATH label and contain edge labels within hulls (D-pf-292);
-  pushed FF `33f1170..6736381` on founder go (main only, no tag) — D-pf-293.
-- This state closeout commit — pushed FF after `6736381` as main tip.
+- `459af7d` — docs(schema): backfill metrics-doc v1.3->v1.6 delta history (A-pf-136). **Not pushed.**
+- This state closeout commit — local only, no push/tag.
 
-**Resume in a fresh session:** D-pf-292/293 pushed; pick from deferred `A-pf-136/103/125/133`.
-Nothing awaiting push.
+**Resume in a fresh session:** A-pf-136 done locally (459af7d + closeout), awaiting founder push go.
+Pick next from deferred `A-pf-103/125/133`.

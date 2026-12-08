@@ -1,20 +1,19 @@
 # Active Context
 
 ## Current Task
-**Atlas label nits fixed and pushed (2026-12-09, D-pf-292/293; Plan A, panel APPROVED; pushed FF `33f1170..6736381`, main only, no tag).**
-Founder judged the hyperfine Atlas report and flagged two genuine nits: PATH label truncation
-(`3 steps · rep…`) and edge-label spill outside group bounds. Vision confirmed both on both
-screenshots; root causes were the `#key-path` nowrap/ellipsis override in
-`src/reporter/atlas_story_render.rs` and hull-blind edge scoring in `sim/sim.js`. Fix: PATH wraps
-(inherits `.key-value`); `scoreLabel` now penalises hull-border-band + outside-bounds spill (×16,
-`clean` requires spill 0), margin candidates gated by spill after the R1 round-1 payload fix.
-Hyperfine DOM spill 29/49 → 0/49 (margin picks 0, dropped-payload 1 unchanged); vision FIXED both
-shots in two rounds, answer-first intact; rescan identical (53 files / 348 findings). Gates:
-cargo test 1147/0/2, fmt/clippy/node-check exit 0, sim verify 304/304, 3k budget 511,459 B
-(headroom 12,829 B). Evidence logs in `/var/tmp/opencode/atlas-nits2-*.log` +
-`atlas-nits-spill.log`; screenshots `/var/tmp/opencode/shots/perfpal-hyperfine-atlas-{top,full}-postfix2-20261209.png`.
+**A-pf-136 complete locally (2026-12-09, D-pf-294; commit `459af7d`, not pushed).**
+`docs/schema/metrics-json-v1.md` §5 backfilled with the missing v1.3→v1.4 (eight OPTIONAL fields incl.
+`cfg_gated` — precision fix 2026-10-16 within the minor; `stats.distributions[]` pre-existed in v1.3 and was
+first populated by v1.4), v1.4→v1.5 (`entry_kind`/`entry_confidence`/`reachable_from_entry`), and
+v1.5→v1.6 (`function_cost_v2`/`unknown_trip_loops`) entries, all derived from consecutive schema diffs.
+`src/schema/mod.rs` `SCHEMA_VERSION` docstring corrected: v1.4 seven→eight fields, v1.8→v1.9 three→seven
+named fields. Docs/docstring only; no schema/code/CLI change. Gates: fmt/clippy exit 0, cargo test
+1147/0/2 ignored. Parallel panel R1/R2/Q1/Q2 + R2 delta + fresh confirmation all APPROVED
+(R1's unverified-dates caveat closed by orchestrator git-log check: f899c11 10-15, fb8fe8d 10-16,
+e758681 10-17, daffa62 10-21).
 
 ## Recent Decisions
+- **D-pf-294 (live, 2026-12-09):** A-pf-136 metrics-doc backfill + schema docstring fix; local commit `459af7d`, no push/tag.
 - **D-pf-293 (live, 2026-12-09):** founder-approved push of D-pf-292 (FF, main only, no tag).
 - **D-pf-292 (live, 2026-12-09):** Atlas PATH-wrap + hull-contained edge labels (Plan A); pushed per D-pf-293.
 - **D-pf-291 (live, 2026-12-09):** founder-approved push + remote reconcile; A-pf-137 complete.
@@ -28,11 +27,12 @@ cargo test 1147/0/2, fmt/clippy/node-check exit 0, sim verify 304/304, 3k budget
 - Earlier decisions are in `state/archive/ledger.jsonl`.
 
 ## In Progress
-- Nothing in flight. D-pf-292 pushed to origin main; no tag.
+- Nothing in flight. D-pf-294 committed locally (`459af7d` + this state closeout); **not pushed** — awaits founder go.
 
 ## Next
-1. Deferred: A-pf-136 (metrics-doc v1.4–v1.6 backfill), A-pf-103 (semantic-tier goldens),
-   A-pf-125/A-pf-133 (F treemap, memchr fold, story companion).
+1. Deferred: A-pf-103 (semantic-tier goldens), A-pf-125 (F treemap, memchr fold, map follow-ups),
+   A-pf-133 (Atlas Story `perfpal story` entry point). Optional founder calls: Plan B label declutter,
+   bottom `mod.rs` card placement.
 
 ## Blockers
-- None. R-pf-109 (H3 visual nits) and R-pf-110 (3k size headroom, now 12,829 B) remain open as low risks.
+- None. R-pf-109 (H3 visual nits) and R-pf-110 (3k size headroom, 12,829 B) remain open as low risks.
