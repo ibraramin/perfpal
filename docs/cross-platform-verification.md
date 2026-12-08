@@ -75,7 +75,7 @@ wine perfpal.exe --bogus-flag;                               echo "exit=$?"   # 
 wine perfpal.exe --output 'Z:\var\tmp\pf\src' 'Z:\path\to\repo\src'          # same counts as Linux
 ```
 
-**Pass criteria:** `--version` prints the current schema (1.3); usage errors exit `1`; a scan of a
+**Pass criteria:** `--version` prints the current schema (1.9); usage errors exit `1`; a scan of a
 known corpus produces the **same file/finding counts** as the Linux binary, ideally with a
 **byte-identical `metrics.json`** once provenance (`root_path`/`started_at`/`duration_ms`) is
 stripped. Wine maps Linux `/` to `Z:\`, so scan targets are `Z:\…` Windows paths.
