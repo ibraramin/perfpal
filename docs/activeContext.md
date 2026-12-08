@@ -1,32 +1,36 @@
 # Active Context
 
 ## Current Task
-**H5 finalized (2026-12-08, D-pf-285) — the polish program is closed.** Docs-only close: the two
-`[Unreleased]` CHANGELOG blocks are merged and `[0.5.0]` (structural freeze, schema 1.9) is recorded;
-`metrics-json-v1.md` is refreshed to v1.9 with the additive delta; `docs/adr/README.md` indexes
-ADR-0001…0015; the stale "Fix before the next publish" drift list is folded; the README future-finalize
-clause is gone. No product code changed. Full gate, semantic suite, story gate (304/304, 44/44) and the
-golden comparator pass; H4's vision verdict stands (no visual delta). Evidence:
-`docs/evidence/polish-report/H5/GATE.md`. No push/tag.
+**V7 implemented (2026-12-08, D-pf-287) — ranking re-triage.** The confirmed defect was the
+production-path classifier: hyperfine's five `src/benchmark/*.rs` production files were `bench`; they
+are now `production`, moving the pre-registered Q1 target **172/346 → 3/346 (inline)**. KV1's
+severity-first key is retained (cost-first 209→2,008; call-weighted tiebreaks do not make tmux/cJSON
+inline and would bump the agent-report contract). Q3 (R-pf-106), entry strata (R-pf-098), known-trip
+ranking (R-pf-099) and the raw density ratio (R-pf-100) are explicitly accepted with the V5+V7
+evidence; R-pf-108's ADR-0009 caption is restored and the residual structural-edge risk accepted; A1b
+is scoped (complete-list recall is the guarantee, inline recall is measured). Evidence:
+`docs/evidence/map-quality/V7/`; plan `docs/plans/v7-ranking.md`. No schema/rule/contract change; no
+push/tag.
 
 ## Recent Decisions
-- **D-pf-285 (live, 2026-12-08):** H5 finalized — changelog merge + `[0.5.0]`, schema doc 1.9, ADR
-  index, drift fold; gates green; no visual delta; no push/tag.
-- **D-pf-284 (live, 2026-12-08):** H4 implemented — Atlas surface coherence + type scale; full gate,
-  story gate, goldens, determinism and vision PASS-WITH-NITS; full-composition 3k 508,540 B.
-- **D-pf-283 (live, 2026-12-08):** revised roadmap (H4 → H5 → V7 → launch); D1 closed; Explorer
-  reframed; v0.5.1 stays Pre-release.
-- **Decision A (locked):** shipped `report.html` stays sim-only; full composition library/audit-only.
-- Earlier: D-pf-282 (showcase review), D-pf-281 (v0.5.1 public release), D-pf-280 (H3), D-pf-279 (H2).
-- Archived decisions live in `state/archive/ledger.jsonl`.
+- **D-pf-287 (live, 2026-12-08):** V7 implemented — classifier fix, KV1 retained, Q3/entry/density/
+  known-trip accepted, caption restored, A1b scoped.
+- **D-pf-285 (live, 2026-12-08):** H5 finalized the polish program (docs-only; schema 1.9 doc, ADR index).
+- **D-pf-284 (live, 2026-12-08):** H4 implemented — Atlas surface coherence + type scale.
+- **D-pf-283 (live, 2026-12-08):** revised roadmap (H4 → H5 → V7 → launch); Explorer reframed.
+- Earlier decisions are in `state/archive/ledger.jsonl`.
 
 ## In Progress
-- Nothing in flight. H5 is committed and the review panel is closed (R1/Q1/Q2 re-review + fresh R3,
-  all APPROVED); the final evidence/state bookkeeping is committed.
+- V7-A implementation is committed and gated; the parallel review panel is the remaining closeout
+  step. Current evidence: full gate + semantic + goldens + determinism + story gate (304/304, 44/44)
+  + recall PASS; vision PASS with one recorded 3072 read discrepancy (DOM/crop contradict its overlap
+  claim).
 
 ## Next
-1. **V7 — Map/ranking quality** (A-pf-108) as a separate track; then launch/release follow-ups.
-2. Deferred H5 follow-up: backfill `metrics-json-v1.md` v1.4–v1.6 delta history (A-pf-136).
+1. **Launch/release follow-ups** (A-pf-137, founder-driven): README demo/GIF after V7, release-asset
+   verification, periodic cross-platform runbook; no push/tag or release mutation without founder go.
+2. Deferred: A-pf-136 (metrics-doc v1.4–v1.6 backfill), A-pf-103 (semantic-tier golden coverage),
+   A-pf-125/A-pf-133 (F treemap, memchr fold, story companion).
 
 ## Blockers
-- None. R-pf-109 (H3 visual nits), R-pf-110 (3k size headroom) and R-pf-105/106/108 remain open for V7.
+- None. R-pf-109 (H3 visual nits) and R-pf-110 (3k size headroom, 15,720 B) remain open as low risks.

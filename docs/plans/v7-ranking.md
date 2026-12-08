@@ -150,7 +150,7 @@ rank worsens).
 4. **Docs/decisions.** Append the V7 result to `docs/specs/map-intelligibility.md` and
    `docs/specs/maintainer-map.md` (KV1 retained + A1b scope; Q3/entry/density/known-trip accepted);
    add §F "Map/ranking limitations" to `docs/evidence/accepted-limitations.md`; update
-   `docs/roadmap.md` V7 status; `CHANGELOG.md` [Unreleased]; record D-pf-286 in state.
+   `docs/roadmap.md` V7 status; `CHANGELOG.md` [Unreleased]; record D-pf-287 in state.
 5. **Gate + vision + panel.** Run the DoD below; capture the shipped hyperfine Atlas page (classifier
    change) and the full-composition caption at 1440/3072; `@vision` read; then dispatch the parallel
    panel (≥2 `@reviewer` + ≥2 `@requirements-reviewer`, disjoint lanes) and reconcile. Commit per

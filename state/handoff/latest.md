@@ -1,62 +1,79 @@
-# Handoff — H5 finalized: polish program closed (2026-12-08)
+# Handoff — V7 ranking re-triage implemented (2026-12-08)
 
-**Objective:** close the polish program with the docs/state finalize after H4 — no product code.
+**Updated:** 2026-12-08
+**Repo:** `/home/shafin/Opencode/Perfpal`
+**Session:** V7-A — ranking re-triage (plan `v7-ranking`)
+**Verdicts:** `@reviewer` pending · `@requirements-reviewer` pending (panel is the remaining closeout step)
 
-**Status:** **H5 complete (D-pf-285); review panel closed.** Docs `6d7375e`; evidence `12bf6b0`;
-state `02dfa8a`; review fixes `ccdd903` + `7a6e6b7`; final EOL bookkeeping in this commit. Full gate,
-semantic suite, story gate, golden comparator and artifact-matrix uniqueness all pass. **No product
-code changed, so there is no visual delta**: the H4 `VISION.md` (PASS-WITH-NITS, no blocking defect)
-stands under the plan-approved DoD note. Panel: R1/Q1/Q2 re-review + fresh R3 = **APPROVED**; zero
-blocking findings. No push/tag.
+## Objective
+Re-triage the shipped ranking keys: fix or explicitly accept the I5 map-quality findings (entry strata,
+production-path/known-trip, density denominator), resolve the structural-edge honesty risk, scope A1b,
+re-golden and record evidence without changing precision/benchmark baselines or pushing/tagging.
 
-## What changed
+## Phase / plan
+- Plan: `v7-ranking` · status: implemented (panel pending)
+- Previous milestone: `e784f57` (H5 finalize; D-pf-285); V7 plan `8092e7e`.
 
-- **CHANGELOG** — the two `[Unreleased]` blocks merged into one; added `[0.5.0] - 2026-11-04`
-  (structural-suite freeze, schema 1.9, ICC harness, `io_sites_in_loops` dropped) from
-  `docs/evidence/structural-0.5.0/FREEZE.md`; folded the stale "Fix before the next publish" list —
-  cross-platform runbook schema 1.3 → 1.9, while the README `v0.2.0-beta.1` and roadmap js-ts items
-  were verified already fixed; B-pf-001 contact address marked landed with v0.5.1.
-- **`docs/schema/metrics-json-v1.md`** — status v1.9 and the v1.8 → v1.9 additive delta
-  (`loop_count`, `loop_body_loc`, per-function `parse_health`, `alloc_sites_in_loops`,
-  `io_site_count`/`io_sites_in_loops`, `resource_sites[]`); §2 function row updated. No new required
-  property.
-- **`docs/adr/README.md`** — new index for ADR-0001…0015 (number/title/status/date; no ADR edited).
-- **README** — removed the false "will be finalized in a later release" clause (H4 closed it).
-- **Plan/roadmap** — `polish-report` H1–H5 ✅ (H5 D-pf-285); roadmap H5 heading/status updated.
+## Verification (claim → evidence)
+| Claim | Command | Observed result | Exit |
+|---|---|---|---|
+| Hyperfine `src/benchmark/` production-path fix | `python3 docs/evidence/map-quality/V7/recall_ranks_v7.py`; `RECALL.md` §1–2 | Q1 **172/346 → 3/346 (inline)**; 13→8 bench files; 5 files production; no bench under a source root | 0 |
+| KV1 severity-first key retained | same script; `RECALL.md` §3 | cost-first tmux 209→2,008; call-fanin 138; call-depth 101; no tmux/cJSON inline; contract unchanged | 0 |
+| Q3 accepted limitation | same script; `RECALL.md` §4 | no-loop removal 325/54/45; cost×fanin 850/79/50; cost×depth 1,414/65/54; no inline | 0 |
+| No target leaves the complete list | same script | all 9 targets found; hyperfine Q2 4→6 and Q3 58→67 recorded as production-path ordinal shifts; inline status otherwise unchanged | 0 |
+| Format/lint/tests/licenses | `cargo fmt --all -- --check`; `cargo clippy --locked --all-targets -- -D warnings`; `cargo test --locked`; `cargo deny check licenses` | exit 0; 0 failures; licenses ok | 0 |
+| Semantic feature | `cargo clippy … --features semantic-clang`; `PERFPAL_SEMANTIC_TESTS=1 cargo test …` | exit 0; 75 suites ok | 0 |
+| Goldens + comparator | regen `p6_hardening regenerate_goldens`; `cargo test --locked --test p6_hardening` | no golden diff; 4 passed | 0 |
+| Artifacts unique | `cargo test --locked --test artifact_matrix` | 6 passed | 0 |
+| Determinism | `cargo test --locked --test determinism_guard --test p4_determinism`; recall double-run | 3 passed; JSON byte-identical | 0 |
+| Benchmark baseline unchanged | `cargo test --locked --test benchmark`; `tests/fixtures/benchmark` status | 1 passed; no fixture diff | 0 |
+| Full-composition budget | `cargo test --locked --offline --test full_composition_budget -- --ignored --nocapture` | **508,568 B ≤ 524,288 B** (headroom 15,720) | 0 |
+| Story gate | `bash sim/gate.sh` | **PASS** — story 304/304, scale 44/44, dirty non-evidence 0 (`docs/evidence/atlas-sim/GATE.txt`, run at `23157a3`) | 0 |
+| Vision | `@vision` 4 reads + crop; `VISION.md`, `shots/` | shipped 1440/3072 PASS; full caption PASS at 1440 + crop; one 3072 read contradicted by DOM/crop (no overlap) | n/a |
+| No push/tag | `git log origin/main..main`; `git tag --list` | no push; tags unchanged | 0 |
 
-## Commits
+## Deliverables (changed / added)
+- `src/aggregator/path_class.rs` — bench-like dirs inside `src/lib/app/pkg/internal` are production;
+  matrix tests; hyperfine regression case.
+- `src/reporter/atlas_render.rs`, `src/reporter/atlas_brief.rs` — ADR-0009 caption/caveat restored.
+- `src`/`tests` gate logs — `docs/evidence/map-quality/V7/logs/`.
+- `docs/evidence/map-quality/V7/{README,RECALL,GATE,VISION}.md`, `recall_ranks_v7.py/json`,
+  `classifier_audit.json`, `capture.py/json`, `shots/`.
+- `docs/evidence/accepted-limitations.md` §F; `docs/specs/{maintainer-map,map-intelligibility,
+  atlas-layout,atlas-metrics}.md`; `docs/roadmap.md`; `CHANGELOG.md`; `docs/plans/v7-ranking.md`.
+- `sim/data-hyperfine.json` + refreshed `docs/evidence/atlas-sim/` story assets.
+- `state/session-state.json`, `state/archive/ledger.jsonl`, `docs/activeContext.md`.
 
-- `6d7375e` — `docs(report): H5 finalize — merge changelogs, schema 1.9 doc, ADR index, drift fold`.
-- `12bf6b0` — `docs(evidence): record H5 finalize gate and transcript`.
-- `02dfa8a` — `docs(state): close H5 and polish program; handoff and EOL`.
-- `ccdd903` — `docs(runbook): finish the schema 1.3 -> 1.9 fold` (review fix).
-- `7a6e6b7` — `docs(report): close H5 review fixes — runbook, wording, durable evidence`.
-- final EOL/evidence bookkeeping — this commit.
+## Decisions (live)
+- `D-pf-287` — V7 implemented: classifier fix, KV1 retained, Q3/entry/density/known-trip accepted,
+  caption restored, A1b scoped (full text: cold ledger).
 
-## Next — V7 (separate track, A-pf-108)
+## Risks (open)
+- `R-pf-109` (low) — H3 visual nits (findings-detail trailing column, weight drill title echo,
+  report-top mid-animation capture); no functional impact.
+- `R-pf-110` (low) — 3k full-composition report.html 508,568 B; 15,720 B headroom.
 
-Map/ranking re-triage: KV1 rank key (R-pf-105), call-weighted/per-iteration Q3 ranking (R-pf-106),
-fix or explicitly accept R-pf-098/099/100, resolve R-pf-108; re-golden and record evidence; no silent
-recall loss. Then the founder-driven launch/release follow-ups. Deferred H5 follow-up: backfill
-`metrics-json-v1.md` v1.4–v1.6 delta history (A-pf-136; pre-existing gap). No push/tag.
+## Blockers
+- n/a
 
-## Verification
+## Next actions
+1. `A-pf-137` — launch/release follow-ups (founder-driven): README demo/GIF after V7, release-asset
+   verification, cross-platform runbook; no push/tag without founder go.
+2. Deferred: `A-pf-136`, `A-pf-103`, `A-pf-125`, `A-pf-133`.
 
-| Claim | Evidence | Result |
-|---|---|---|
-| Format/lint/tests/licenses | `docs/evidence/atlas-sim/GATE.txt` (re-run at `6d7375e`); `H5/GATE.md` | fmt/clippy/test/deny all exit 0; 0 failures |
-| Semantic feature | `cargo clippy … --features semantic-clang`; `PERFPAL_SEMANTIC_TESTS=1 cargo test …` | exit 0; 0 failures |
-| Story gate / 3k scale | `bash sim/gate.sh`; `GATE.txt` | **PASS** — story 304/304 · scale 44/44 · dirty non-evidence paths 0 |
-| Goldens + comparator | regen `p6_hardening regenerate_goldens`; `cargo test --test p6_hardening` | no golden diff; 4 passed |
-| Artifacts unique per matrix | `cargo test --test artifact_matrix` | 6 passed incl. `one_owner_per_uniqueness_class_and_format` |
-| No duplicate full lists | grep across all six goldens | 1 complete-list link each; 0 Appendix C |
-| Vision | H4 `VISION.md`; `git diff 81d9c68..HEAD -- src tests/golden` empty | PASS-WITH-NITS (no blocking defect) stands; no visual delta; DoD note approved with the H5 plan |
-| Full-composition 3k budget | H4 `budget.txt`; no product code change | 508,540 B ≤ 524,288 B |
-| No push/tag | `git log origin/main..main`; `git tag --list`; `H5/no-push-tag.txt` | no push; 3 tags, unchanged |
-| Review panel | R1/Q1/Q2 re-review + fresh R3; blocking fixes `ccdd903`, `7a6e6b7` | R1/Q1/Q2/R3 all **APPROVED**, zero blocking findings |
+## Uncommitted files
+```
+<filled at final EOL commit>
+```
 
-## Uncommitted files / state
+## Commits (this session)
+- `8092e7e` — docs(plan): V7 ranking re-triage plan for approval
+- `5d22201` — feat(report): V7 production-path classifier + structural caption
+- `cb3ed9a` — docs(evidence): V7 ranking re-triage decisions and recall bundle
+- `23157a3` — chore(sim): refresh hyperfine story data for V7 classifier fix
+- `b0c49ff` — test(evidence): optional full-composition HTML write hook
+- `fc84dbe` — docs(evidence): V7 story gate PASS — refreshed hyperfine story assets
+- `4f2637e` — docs(evidence): V7 gate, vision and capture bundle
 
-None after this commit. Hot state 7,999 B; no schema/dependency change; no push/tag/release mutation.
-Review evidence: `docs/evidence/polish-report/H5/` (`GATE.md`, six run logs, `no-product-diff.txt`,
-`no-push-tag.txt`, provenance `README.md`).
+**Resume in a fresh session:** plan `v7-ranking` (implemented), next task launch follow-ups (`A-pf-137`),
+last commit on `main`; no push/tag.

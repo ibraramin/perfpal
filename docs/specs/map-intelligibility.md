@@ -419,7 +419,7 @@ candidate is **deferred** (F undecided, D-pf-251) and, when built, is `weight-tr
 All are labelled Explorer-tier and make no answer claim. Per-component pages remain Explorer-tier
 evidence.
 
-## V7 — ranking re-triage (2026-12-08, D-pf-286)
+## V7 — ranking re-triage (2026-12-08, D-pf-287)
 
 Plan `docs/plans/v7-ranking.md`; evidence `docs/evidence/map-quality/V7/` (`RECALL.md`,
 `recall_ranks_v7.json`, classifier audit, gate/vision). The re-triage outcome:
