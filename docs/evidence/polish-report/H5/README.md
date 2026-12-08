@@ -1,8 +1,10 @@
 # H5 evidence — provenance
 
-All runs were executed on 2026-12-08 against the worktree at commit `6d7375e` (docs: H5 finalize),
-before the docs-only review-fix commits. `docs/evidence/atlas-sim/GATE.txt` is the gate transcript
-re-run at that commit; the logs here are the durable copies of the runs the transcript does not cover.
+The six run logs were executed on 2026-12-08 against the worktree at commit `6d7375e` (docs: H5
+finalize); the two git captures were taken at `7a6e6b7`, before the final evidence/state bookkeeping
+commit `c79765c` (which adds only docs/evidence/state, so it cannot change those results).
+`docs/evidence/atlas-sim/GATE.txt` is the gate transcript re-run at `6d7375e`; the logs here are the
+durable copies of the runs the transcript does not cover.
 
 | File | Command | Run at |
 |---|---|---|
