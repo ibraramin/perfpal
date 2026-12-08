@@ -112,12 +112,12 @@ outside-frame **and** safe-margin breaches — round 1 found it only enforced th
 it a check that could not fail.
 
 ```
-frame  45:  9 text nodes, 0 inside the 120px safe margin
-frame 150: 11 text nodes, 0 inside the 120px safe margin
-frame 300:  2 text nodes, 0 inside the 120px safe margin
-frame 400:  2 text nodes, 0 inside the 120px safe margin
-frame 520:  9 text nodes, 0 inside the 120px safe margin
-frame 650:  5 text nodes, 0 inside the 120px safe margin
+frame  45:  9 text nodes, 0 breaching the 120px safe margin
+frame 150: 11 text nodes, 0 breaching the 120px safe margin
+frame 300:  2 text nodes, 0 breaching the 120px safe margin
+frame 400:  2 text nodes, 0 breaching the 120px safe margin
+frame 520:  9 text nodes, 0 breaching the 120px safe margin
+frame 650:  5 text nodes, 0 breaching the 120px safe margin
 
 PASS — no overflow, nothing outside the frame, all text inside the safe margin
 ```

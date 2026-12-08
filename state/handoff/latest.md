@@ -104,7 +104,11 @@ touching product code, schema, ranking or the release.
   command that cannot work (`/tmp` copy cannot serve `index.html`). Both fixed: the manifest now
   records `renderer.{product,revision,user_agent,playwright,executable}` (cache-relative, no home
   path), the negative control is re-run in place and pasted with its real exit code, and the subset
-  guard now requires the exact 0..719 set rather than a frame count.
+  guard now requires the exact 0..719 set rather than a frame count. A final confirmation lane then
+  returned **APPROVED**, with three wording/robustness nits folded in: the audit transcript in
+  `gate.md`/`vision.md` now matches the script's actual wording ("0 breaching"), `gate.md` no longer
+  calls the browser "pinned" (it is the Playwright-bundled build, recorded in the manifest), and the
+  executable path falls back to a bare filename so a distro Chromium cannot leak a home directory.
 
 ## Commits (this session)
 - `33d1c09` — docs(launch): remake the 24 s silent film and rewrite the README

@@ -39,7 +39,13 @@ def serve(root: pathlib.Path) -> socketserver.ThreadingTCPServer:
     return httpd
 
 
-def args_browser_version() -> str:
+def _cache_relative(path) -> str:
+    """Record the browser build without leaking a home directory into a public repo."""
+    parts = str(path).split("/ms-playwright/")
+    return parts[-1] if len(parts) == 2 else pathlib.Path(path).name
+
+
+def playwright_version() -> str:
     from importlib.metadata import version
     return version("playwright")
 
@@ -94,8 +100,8 @@ def main() -> None:
                 "product": browser_ver.get("product"),
                 "revision": browser_ver.get("revision"),
                 "user_agent": browser_ver.get("userAgent"),
-                "playwright": args_browser_version(),
-                "executable": str(p.chromium.executable_path).split("/ms-playwright/")[-1],
+                "playwright": playwright_version(),
+                "executable": _cache_relative(p.chromium.executable_path),
             }
             print(f"renderer: {renderer['product']} rev {renderer['revision']}")
 
