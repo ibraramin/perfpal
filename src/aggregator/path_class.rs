@@ -17,7 +17,9 @@
 //!
 //! `bench` deliberately also covers repo tooling/harness paths
 //! (`scripts/`, `tools/`, `ci/`, `.github/`): hyperfine's `scripts/plot_*.py`
-//! must not rank as production source. `compat/` is compiled source, not
+//! must not rank as production source. Bench-like directory names **inside a
+//! source tree** are source modules, not scaffolding: hyperfine's
+//! `src/benchmark/` is production. `compat/` is compiled source, not
 //! scaffolding, and stays `production` (explicit regression test below).
 
 /// `production` — compiled/interpreted source that ships (the default).
@@ -39,17 +41,16 @@ pub(crate) const PATH_VENDOR: &str = "vendor";
 const TEST_SEGMENTS: [&str; 5] = ["test", "tests", "testing", "spec", "specs"];
 /// Path segments that classify as `example`.
 const EXAMPLE_SEGMENTS: [&str; 4] = ["example", "examples", "sample", "samples"];
-/// Path segments that classify as `bench` (benchmarks + repo tooling/harness).
-const BENCH_SEGMENTS: [&str; 8] = [
-    "bench",
-    "benches",
-    "benchmark",
-    "benchmarks",
-    "scripts",
-    "tools",
-    "ci",
-    ".github",
-];
+/// Directory names that mark benchmark code at or near the repository root.
+/// A bench-like segment **inside a source tree** (`src/benchmark/`) is a
+/// source module, not benchmark scaffolding — see [`SOURCE_ROOT_SEGMENTS`].
+const BENCH_DIR_SEGMENTS: [&str; 4] = ["bench", "benches", "benchmark", "benchmarks"];
+/// Path segments that classify as `bench` because they are repo tooling/harness,
+/// regardless of where they appear.
+const TOOLING_SEGMENTS: [&str; 4] = ["scripts", "tools", "ci", ".github"];
+/// Source-root segments: a bench-like segment after one of these is production
+/// source (hyperfine's `src/benchmark/` is the regression case).
+const SOURCE_ROOT_SEGMENTS: [&str; 5] = ["src", "lib", "app", "pkg", "internal"];
 /// Path segments that classify as `fixture`.
 const FIXTURE_SEGMENTS: [&str; 5] = ["fixture", "fixtures", "testdata", "test-data", "test_data"];
 /// Path segments that classify as `generated`.
@@ -79,7 +80,9 @@ pub(crate) fn classify(path: &str) -> &'static str {
     if segments.iter().any(|s| EXAMPLE_SEGMENTS.contains(s)) {
         return PATH_EXAMPLE;
     }
-    if segments.iter().any(|s| BENCH_SEGMENTS.contains(s)) {
+    if segments.iter().any(|s| TOOLING_SEGMENTS.contains(s))
+        || has_bench_dir_outside_source_root(&segments)
+    {
         return PATH_BENCH;
     }
     if segments.iter().any(|s| FIXTURE_SEGMENTS.contains(s)) {
@@ -92,6 +95,27 @@ pub(crate) fn classify(path: &str) -> &'static str {
         return PATH_VENDOR;
     }
     PATH_PRODUCTION
+}
+
+/// True when a bench-like directory segment is **not** inside a source tree.
+///
+/// The first source-root segment splits the path: a bench-like segment before
+/// it (or anywhere when no source root exists) is benchmark scaffolding; a
+/// bench-like segment after it is a source module (`src/benchmark/mod.rs`).
+/// This keeps hyperfine's `src/benchmark/` production while root `benchmark/`,
+/// `benches/`, `rich/benchmarks/` and `contrib/.../bench/` stay bench.
+fn has_bench_dir_outside_source_root(segments: &[&str]) -> bool {
+    match segments
+        .iter()
+        .position(|segment| SOURCE_ROOT_SEGMENTS.contains(segment))
+    {
+        Some(source_root) => segments[..source_root]
+            .iter()
+            .any(|segment| BENCH_DIR_SEGMENTS.contains(segment)),
+        None => segments
+            .iter()
+            .any(|segment| BENCH_DIR_SEGMENTS.contains(segment)),
+    }
 }
 
 /// True when a single path segment classifies as `test`: an exact
@@ -192,6 +216,29 @@ mod tests {
         assert_eq!(classify("tests/fixtures/a.c"), PATH_TEST);
         assert_eq!(classify("src/testdata/a.c"), PATH_FIXTURE);
         assert_eq!(classify("src/test-data/a.c"), PATH_FIXTURE);
+    }
+
+    #[test]
+    fn bench_like_dirs_inside_a_source_tree_are_production() {
+        // hyperfine/src/benchmark/ is production source, not benchmark scaffolding.
+        assert_eq!(classify("src/benchmark/mod.rs"), PATH_PRODUCTION);
+        assert_eq!(
+            classify("src/benchmark/benchmark_result.rs"),
+            PATH_PRODUCTION
+        );
+        assert_eq!(
+            classify("packages/core/src/benchmark/x.ts"),
+            PATH_PRODUCTION
+        );
+        // Documented edge: a source-tree `src/benches/` is a module, not a bench dir.
+        assert_eq!(classify("src/benches/support.rs"), PATH_PRODUCTION);
+        // A bench dir before the source root (or with no source root) stays bench.
+        assert_eq!(classify("bench/src/x.c"), PATH_BENCH);
+        assert_eq!(classify("benchmark/src/x.c"), PATH_BENCH);
+        assert_eq!(classify("postgres/contrib/intarray/bench/x.c"), PATH_BENCH);
+        assert_eq!(classify("rich/benchmarks/x.py"), PATH_BENCH);
+        // Tooling stays bench even under a source tree.
+        assert_eq!(classify("src/tools/gen.py"), PATH_BENCH);
     }
 
     #[test]

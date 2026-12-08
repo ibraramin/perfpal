@@ -119,7 +119,7 @@ historical record. The page shape is identical for every scan; only content and 
   labelled hatch; unreached production files are grey with `unreached` text.
 - **Edges:** forward caller→callee edges solid with an arrowhead; back-edges dashed amber; the
   edge label is the distinct structural-edge count (M-10). The edge style key and the
-  `structural (LOW name-based + MEDIUM semantic)` caption are mandatory.
+  `structural (LOW name-based + MEDIUM semantic), may over/under-approximate` caption are mandatory.
 - **Component hulls:** light rounded outline behind nodes sharing a domain prefix, with the hull
   label and a disclosure that hulls are approximate prefix groups. Hulls are structure, not a
   metric channel.

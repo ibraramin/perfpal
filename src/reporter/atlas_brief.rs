@@ -1114,7 +1114,7 @@ fn caveat(view: &AtlasView) -> String {
             format_count(view.caps.aggregated_files as u64)
         );
     }
-    "the drawn edges are structural; see the Atlas legend for units and edge confidence."
+    "the drawn edges are structural and may over/under-approximate; see the Atlas legend for units and edge confidence."
         .to_string()
 }
 

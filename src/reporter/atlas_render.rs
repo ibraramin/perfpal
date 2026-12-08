@@ -34,7 +34,8 @@ use crate::reporter::views::CostScale;
 /// Mandatory disclosure for the default-tier structural call graph. This is
 /// the single full occurrence on the page (the key-metrics strip); the brief
 /// only points back to the Atlas legend.
-pub const STRUCTURAL_CAPTION: &str = "structural (LOW name-based + MEDIUM semantic)";
+pub const STRUCTURAL_CAPTION: &str =
+    "structural (LOW name-based + MEDIUM semantic), may over/under-approximate";
 /// Mandatory label for the representative path trace.
 pub const PATH_CAPTION: &str = "representative path (static, BFS-derived)";
 

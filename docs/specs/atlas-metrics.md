@@ -36,8 +36,8 @@ invite invalid comparison.
 6. **Caps and coverage printed.** `N of M`, `N aggregated`, `N drawn of M`, `N unresolved`,
    `N partial/failed` are part of the metric set, not debug text.
 7. **Structural is structural.** Edges drawn from the default-tier call graph are
-   `structural (LOW name-based + MEDIUM semantic)`; the Atlas never prints `resolved` or `reachable_from_entry` for that
-   set. `N MEDIUM / M LOW` is printed.
+   `structural (LOW name-based + MEDIUM semantic), may over/under-approximate`; the Atlas never prints `resolved` or
+   `reachable_from_entry` for that set. `N MEDIUM / M LOW` is printed.
 8. **State-unconditional.** Every metric block renders in every scan state, with a zero-state stub
    when the value is absent. Data changes content, never page structure.
 9. **Deterministic formatting.** Same input bytes → same strings; no locale-dependent formatting;
