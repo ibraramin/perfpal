@@ -35,5 +35,9 @@ All commands run from `/home/shafin/Opencode/Perfpal`; logs in `logs/`.
 - The 3k full-composition first screen is a **capped** state (2,711 aggregated); its sparse canvas is
   the documented cap, not a V7 regression. The structural caption is visible in the strip and the
   answer-line caveat keeps the aggregation caveat.
+- Panel round 1 found that the tooling carve-out still classified postgres `src/bin/scripts/*.{c,h}`
+  (compiled client utilities) as `bench`; fixed in `64914b7` (`src/bin` under a source root is
+  production). The 13 postgres `src/tools/*` developer-tool paths remain bench by design and are
+  accepted in `accepted-limitations.md` F4. Audit: 17 / 6,338 paths change.
 - No schema, rule, threshold, dependency, or Atlas composition change; the only full-composition
   delta is the restored ADR-0009 caption/caveat text.
