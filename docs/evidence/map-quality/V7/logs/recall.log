@@ -1,0 +1,14 @@
+target             baseline         post   inline
+tmux:Q1            209/7543     209/7543    False
+tmux:Q2               1/216        1/216     True
+tmux:Q3            820/3189     820/3189    False
+hyperfine:Q1        172/346        3/346     True
+hyperfine:Q2           4/53         6/53     True
+hyperfine:Q3         58/353       67/353    False
+cJSON:Q1             37/835       37/835    False
+cJSON:Q2              1/101        1/101     True
+cJSON:Q3            60/1055      60/1055    False
+
+classifier: {'tmux': 0, 'hyperfine': 8, 'cJSON': 0}
+PASS: baseline reproduced; every target remains listed; inline status unchanged except hyperfine Q1 (now inline).
+recall_exit=0

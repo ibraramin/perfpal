@@ -1,0 +1,66 @@
+{
+  "full-composition-3k": {
+    "1440": {
+      "console": [],
+      "metrics": {
+        "answer": null,
+        "bodyFont": "16px",
+        "caption": "structural (LOW name-based + MEDIUM semantic), may over/under-approximate",
+        "caveat": "Caveat: 2,711 reachable files are aggregated, so the canvas shows a capped set.",
+        "h1": "Perfpal Report",
+        "innerWidth": 1440,
+        "keymetrics": "ENTRY production main \u00b7 src/main.c:34 main \u00b7 confidence HIGH \u00b7 0 alternatives\nHOTTEST: src/mod29/sub08/f09.rs \u00b7 100,000,103 static cost units (v2) \u00b7 724,638\u00d7 median function\nPATH \u00b7 3 steps \u00b7 representative path (static, BFS-derived)\n19 of 2,730 reachable files shown \u00b7 2,711 aggregated\nSTART\nsrc/mod29/sub08/f09.rs:1 \u2014 High cyclomatic complexity (Rust)\nsrc/mod00/sub00/f00.c:7 \u2014 High cyclomatic complexity\nsrc/main.c:36 \u2014 Cross-file call coupling\nproduction\ntest/bench\nunreached\nforward\nback\npath\nstatic cost units (v2) \u2014 relative scale \u00b7 \u00d7 median function = all functions in the scan\nstructural (LOW name-based + MEDIUM semantic), may over/under-approximate",
+        "scrollWidth": 1440,
+        "title": "Perfpal Report \u2014 schema 1.9"
+      },
+      "shot": "shots/full-composition-3k-1440-top.png"
+    },
+    "3072": {
+      "console": [],
+      "metrics": {
+        "answer": null,
+        "bodyFont": "16px",
+        "caption": "structural (LOW name-based + MEDIUM semantic), may over/under-approximate",
+        "caveat": "Caveat: 2,711 reachable files are aggregated, so the canvas shows a capped set.",
+        "h1": "Perfpal Report",
+        "innerWidth": 3072,
+        "keymetrics": "ENTRY production main \u00b7 src/main.c:34 main \u00b7 confidence HIGH \u00b7 0 alternatives\nHOTTEST: src/mod29/sub08/f09.rs \u00b7 100,000,103 static cost units (v2) \u00b7 724,638\u00d7 median function\nPATH \u00b7 3 steps \u00b7 representative path (static, BFS-derived)\n19 of 2,730 reachable files shown \u00b7 2,711 aggregated\nSTART\nsrc/mod29/sub08/f09.rs:1 \u2014 High cyclomatic complexity (Rust)\nsrc/mod00/sub00/f00.c:7 \u2014 High cyclomatic complexity\nsrc/main.c:36 \u2014 Cross-file call coupling\nproduction\ntest/bench\nunreached\nforward\nback\npath\nstatic cost units (v2) \u2014 relative scale \u00b7 \u00d7 median function = all functions in the scan\nstructural (LOW name-based + MEDIUM semantic), may over/under-approximate",
+        "scrollWidth": 3072,
+        "title": "Perfpal Report \u2014 schema 1.9"
+      },
+      "shot": "shots/full-composition-3k-3072-top.png"
+    }
+  },
+  "shipped-hyperfine": {
+    "1440": {
+      "console": [],
+      "metrics": {
+        "answer": "Open first: src/output/report.rs:144 \u2014 Heap allocation inside loop (Rust) (HOT \u00b7 HIGH). Static inference, profile to confirm.",
+        "bodyFont": "16px",
+        "caption": null,
+        "caveat": null,
+        "h1": "Perfpal Atlas",
+        "innerWidth": 1440,
+        "keymetrics": null,
+        "scrollWidth": 1440,
+        "title": "Perfpal Atlas \u2014 schema 1.9"
+      },
+      "shot": "shots/shipped-hyperfine-1440-top.png"
+    },
+    "3072": {
+      "console": [],
+      "metrics": {
+        "answer": "Open first: src/output/report.rs:144 \u2014 Heap allocation inside loop (Rust) (HOT \u00b7 HIGH). Static inference, profile to confirm.",
+        "bodyFont": "16px",
+        "caption": null,
+        "caveat": null,
+        "h1": "Perfpal Atlas",
+        "innerWidth": 3072,
+        "keymetrics": null,
+        "scrollWidth": 3072,
+        "title": "Perfpal Atlas \u2014 schema 1.9"
+      },
+      "shot": "shots/shipped-hyperfine-3072-top.png"
+    }
+  }
+}
