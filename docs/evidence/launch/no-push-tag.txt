@@ -1,17 +1,18 @@
 == date ==
-2026-12-09T01:27:40+06:00
+2026-12-09T01:36:02+06:00
 
 == HEAD ==
-007c0f5 docs(evidence): record the GIF's exact 6.000 s loop timing
+d700e4a docs(evidence): make the audit transcript and renderer wording exact
 
 == commits ahead of origin/main ==
+d700e4a docs(evidence): make the audit transcript and renderer wording exact
+6b46c83 fix(launch): record the renderer, and make the negative control reproducible
+fb9ea01 docs(evidence/state): final DoD run, no-push stamp at final HEAD, handoff
 007c0f5 docs(evidence): record the GIF's exact 6.000 s loop timing
 7b68803 fix(launch): subset capture must never write the frame manifest
 f08683d docs(state): demote D-pf-288 to the cold ledger
 6c231a1 docs(state): launch media handoff, gate transcript and vision adjudication
-33d1c09 docs(launch): remake the 24 s silent film and rewrite the README
-f92c4b1 docs(plan): design launch film remake and README rewrite
-... (42 total ahead)
+... (45 total ahead)
 
 == tags ==
 perfpal-v0.5.0-structural
@@ -23,12 +24,9 @@ origin	https://github.com/ibraramin/perfpal.git (fetch)
 origin	https://github.com/ibraramin/perfpal.git (push)
 
 == working tree ==
- M docs/evidence/launch/gate.md
  M docs/evidence/launch/no-push-tag.txt
- M state/handoff/latest.md
 
-note: the "working tree" lines above are the EOL payload itself (this file, the handoff and the
-gate transcript). This file's own EOL commit is one ahead of the HEAD recorded above, by
-construction - the same construction V7 used - because a snapshot cannot contain the commit that
-adds it. Substance: HEAD is 42 commits ahead of origin/main (nothing pushed), and the tag list is
+note: the "working tree" lines above are the EOL payload itself. This file's own EOL commit is
+one ahead of the HEAD recorded above, by construction - a snapshot cannot contain the commit that
+adds it. Substance: HEAD is 45 commits ahead of origin/main (nothing pushed) and the tag list is
 unchanged from before this session.
