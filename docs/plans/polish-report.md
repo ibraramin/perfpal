@@ -4,10 +4,11 @@ plan description: Artifact and Atlas cleanup
 plan status: active
 ---
 
-> **Status 2026-12-08:** H1 ✅ (D-pf-278) · H2 ✅ (D-pf-279) · H3 ✅ (D-pf-280) · **H4 ✅
-> (D-pf-284, implemented 2026-12-08)**. **H5 finalizes** the program. The H4 text below is the
-> redefined scope from the revised roadmap (`docs/roadmap.md` → "Revised roadmap — post-v0.5.1");
-> evidence lives in `docs/evidence/polish-report/H4/`. One session per step; no push/tag.
+> **Status 2026-12-08:** H1 ✅ (D-pf-278) · H2 ✅ (D-pf-279) · H3 ✅ (D-pf-280) · H4 ✅
+> (D-pf-284, implemented 2026-12-08) · **H5 ✅ (D-pf-285, finalized 2026-12-08)**. The polish
+> program is closed; V7 (map/ranking) is a later track. The H4 text below is the redefined scope
+> from the revised roadmap (`docs/roadmap.md` → "Revised roadmap — post-v0.5.1"); evidence lives in
+> `docs/evidence/polish-report/H4/`. No push/tag.
 
 ## Idea
 Housekeeping and polishing program before the final launch, run as FIVE separate sessions (do not cram into one); H2 and H4 both touch `report.html` but are separate content and composition passes. Scope from the founder's six points plus the display-scaling finding, grounded in the M3 evidence:

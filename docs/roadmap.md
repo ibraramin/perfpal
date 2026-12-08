@@ -119,11 +119,18 @@ ever emitted. Scope:
 - **Evidence:** full gate + story gate + goldens + byte-determinism; `@vision` at 1280/1440/3072;
   full-composition 3k ≤ 524,288 B (R-pf-110); no push/tag.
 
-### H5 — Finalize (one session)
+### H5 — Finalize (implemented 2026-12-08, D-pf-285)
 
 Full gate (fmt/clippy/test/deny/semantic), story gate, golden regen, docs (README/output-contract/
 specs/CHANGELOG), state/handoff/EOL, ADR index. DoD: every command exits 0; artifacts unique per the
-H3 matrix; `@vision` APPROVED. No push/tag. This closes the polish program; V7 is a later track.
+H3 matrix; `@vision` APPROVED (no visual delta in H5 — H4's vision gate stands). No push/tag. This
+closes the polish program; V7 is a later track.
+
+Result: the two `[Unreleased]` blocks are merged, `[0.5.0]` (structural freeze) is recorded,
+`metrics-json-v1.md` refreshed to schema 1.9 with the v1.8→v1.9 delta, `docs/adr/README.md` indexes
+ADR-0001…0015, the stale "Fix before the next publish" drift list is folded (cross-platform runbook
+schema 1.3→1.9; the README/roadmap items were already fixed), and the full gate + story gate +
+golden comparator passed with no visual delta.
 
 ### V7 — Map/ranking quality (1–2 sessions; new track)
 
@@ -157,7 +164,7 @@ come last so the demo shows the final surface and ranking.
 | Languages supported | **C** + **Rust** + **Python** + **JavaScript** + **TypeScript/TSX** (`.c`/`.h`/`.rs`/`.py`/`.pyi`/`.js`/`.jsx`/`.mjs`/`.cjs`/`.ts`/`.mts`/`.cts`/`.tsx`; `.ipynb` and declaration-only `.d.*` excluded) |
 | Specs | `perfpal-core-spec` · `evidence-beta-spec` · `report-format` · `maintainer-map` · `atlas-{feature,layout,metrics,story}` · `map-*` · `divergence-study` · `merge-train` |
 | ADRs | `0001`–`0015` (parser · visualization · language order · cross-language deferral · evidence gate · shipping scope · python · map idiom · atlas core · animation · js-ts · story companion · branch reconciliation · in-report story · artifact consolidation) |
-| Plans | `evidence-beta` ✅ M1–M4 · `python-backend` ✅ · `js-ts` ✅ merged · `polish-report` H1–H4 ✅ (H4 2026-12-08, D-pf-284), **H5 pending** · `map-build` I1–I5 (I5 open) · `map-intelligibility` successor |
+| Plans | `evidence-beta` ✅ M1–M4 · `python-backend` ✅ · `js-ts` ✅ merged · `polish-report` H1–H5 ✅ (H5 2026-12-08, D-pf-285) · `map-build` I1–I5 (I5 open) · `map-intelligibility` successor |
 
 ## Milestone sequence
 

@@ -69,7 +69,7 @@ mkdir -p /var/tmp/pf-wine && cp target/x86_64-pc-windows-gnu/release/perfpal.exe
 cp /usr/x86_64-w64-mingw32/bin/libgcc_s_seh-1.dll /var/tmp/pf-wine/ 2>/dev/null   # if the exe needs it
 export WINEPREFIX=/var/tmp/pf-wine/prefix WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml=" DISPLAY=
 cd /var/tmp/pf-wine
-wine perfpal.exe --version                                    # expect: perfpal <ver> (metrics schema 1.3)
+wine perfpal.exe --version                                    # expect: perfpal <ver> (metrics schema 1.9)
 wine perfpal.exe --output 'Z:\var\tmp\pf\out' 'Z:\no\such'; echo "exit=$?"   # expect 1 (usage error)
 wine perfpal.exe --bogus-flag;                               echo "exit=$?"   # expect 1
 wine perfpal.exe --output 'Z:\var\tmp\pf\src' 'Z:\path\to\repo\src'          # same counts as Linux

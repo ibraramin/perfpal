@@ -7,59 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
-- **H4 — Atlas surface coherence + type scale.** `report.html` is now **Perfpal Atlas**: a one-line
-  answer strip (open first + "static, profile to confirm"), an artifact nav whose Atlas entry is the
-  current-page marker (no self-link), no action teaser, and the unchanged self-contained story player.
-  The legacy `#explorer` section is removed from the full composition (nav/jump links, masthead
-  button, dead `.atlas-explorer` CSS); `report.md` §5 becomes **"Visual evidence (static charts)"**
-  with a one-line intro, a shortened coupling note, and the eight chart links + component table/detail
-  pages + `graph.dot` kept, while §2 gains the coverage disclosure table
-  (`files_without_functions`, partially parsed source files). One shipped type contract — body 16 px,
-  UI/table 13 px floor, tabular numerics — covers the drill pages, findings detail, profile queue, the
-  shared shell and the in-report story chrome; the fixed-scale map/story artboards keep their
-  viewBox scale. ADR-0014 Decision 5 is amended (static-canvas fallback scoped to the full
-  composition; the shipped page falls back to the narrative + drill links), the stale `explorer.html`
-  requirement is retired, and `report-format` §5/§6/§7/§8 + `output-contract` + `agent-report`
-  wording are reconciled. No schema change, no push/tag.
-- **Docs: revised post-v0.5.1 roadmap (D-pf-283).** H4 is redefined as Atlas surface coherence +
-  type scale (answer strip + Perfpal Atlas rename, `report.md` §5 "Visual evidence (static charts)",
-  `#explorer` removed from the library-only composition with the stale `explorer.html` spec requirement
-  retired, a readable type floor on the shipped drill pages, narrative-only JS-off with the ADR-0014
-  Decision 5 / `report-format` §5/§7 amendment), then H5 finalize, then V7 map/ranking, then launch. No
-  product code changed.
-
-## [0.5.1] - 2026-11-27
-
-### Changed
-- **`report.html` is now the Atlas sim, and only the Atlas sim.** The CLI emits a deliberately
-  narrower page: warm-paper shell, one provenance-free scan line, links to the other artifacts,
-  and the always-on self-contained player. The previous map/charts/Explorer/Findings composition
-  is preserved unchanged as `render_html_with_story_at_width` for the audit contract and a later
-  finalization pass; all other report-directory artifacts are untouched. The player carries two
-  script elements (inline JSON data + fixed player), no pan/zoom script, and a JS-off narrative.
-- **Fixed the player's SVG namespace fallback in `sim/sim.js`.** The sim-only page has no static
-  map SVG to derive the namespace from, so the player now falls back to the SVG namespace constant
-  (built without a literal `http://` so the fixed-script safety guard still passes).
-- **Version is 0.5.1** (metrics schema stays 1.9); samples, goldens and release notes re-baselined.
-- **v0.5.1 release assets are checksum-only.** No minisign signature is shipped: the signing
-  gate was explicitly waived for this release and the repository secrets are not configured.
-  `SHA256SUMS` and per-file `.sha256` files remain. EULA/PRIVACY now carry a real contact address.
-
-### Added
-- A showcase GIF (`docs/assets/perfpal-demo.gif`) built from a real scan and real browser frames
-  of the player; the README leads with a launch-film placeholder, the GIF, then the technical contract.
-- The repository was made public for CV use.
-
-## [Unreleased]
-
 ### Added
 - **In-report, always-on Atlas story (ADR-0014; supersedes ADR-0012 D5).** `report.html` now embeds
   the self-contained interactive story on every scan, and its composition restores the seven
   `data-atlas-block` parity blocks plus the full-width hero. Exactly three script elements ship (A12
   as amended by ADR-0014): the unchanged fixed `REPORT_SCRIPT`, one fixed `STORY_SCRIPT`, and one
   inline `<script type="application/json">` payload projected once in Rust from the typed
-  document/Atlas blocks. No `fetch`/XHR/`eval`/HTTP, no new dependency; schema stays **1.8** and
+  document/Atlas blocks. No `fetch`/XHR/`eval`/HTTP, no new dependency and no schema change;
   `layout_version`/`flow_version` stay **1**. `--story` is layout-only: it emits
   `atlas-layout.json` and changes no shared artifact. JS-off falls back to the canonical static
   canvas plus a `<noscript>` beat narrative; reduced motion and print show the final frame; the
@@ -84,6 +38,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   create a horizontal overflow.
 
 ### Changed
+- **H4 — Atlas surface coherence + type scale.** `report.html` is now **Perfpal Atlas**: a one-line
+  answer strip (open first + "static, profile to confirm"), an artifact nav whose Atlas entry is the
+  current-page marker (no self-link), no action teaser, and the unchanged self-contained story player.
+  The legacy `#explorer` section is removed from the full composition (nav/jump links, masthead
+  button, dead `.atlas-explorer` CSS); `report.md` §5 becomes **"Visual evidence (static charts)"**
+  with a one-line intro, a shortened coupling note, and the eight chart links + component table/detail
+  pages + `graph.dot` kept, while §2 gains the coverage disclosure table
+  (`files_without_functions`, partially parsed source files). One shipped type contract — body 16 px,
+  UI/table 13 px floor, tabular numerics — covers the drill pages, findings detail, profile queue, the
+  shared shell and the in-report story chrome; the fixed-scale map/story artboards keep their
+  viewBox scale. ADR-0014 Decision 5 is amended (static-canvas fallback scoped to the full
+  composition; the shipped page falls back to the narrative + drill links), the stale `explorer.html`
+  requirement is retired, and `report-format` §5/§6/§7/§8 + `output-contract` + `agent-report`
+  wording are reconciled. No schema change, no push/tag.
+- **Docs: revised post-v0.5.1 roadmap (D-pf-283).** H4 is redefined as Atlas surface coherence +
+  type scale (answer strip + Perfpal Atlas rename, `report.md` §5 "Visual evidence (static charts)",
+  `#explorer` removed from the library-only composition with the stale `explorer.html` spec requirement
+  retired, a readable type floor on the shipped drill pages, narrative-only JS-off with the ADR-0014
+  Decision 5 / `report-format` §5/§7 amendment), then H5 finalize, then V7 map/ranking, then launch. No
+  product code changed.
 - **Unified artifact formatting and style contract (polish-report H3).** Every Markdown/HTML
   artifact now shares one style source: the Atlas warm-paper palette (`#f4f1ea` paper, `#202b35`
   ink, `#6f6a61` muted, `#d6d0c4` rule, `#fffdf8` card, `#7c2d12` accent, `#ece8df` table head,
@@ -116,8 +90,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   list and per-finding detail (<R> rules).` Section order is 1..5, Appendix A, Appendix B.
 
 ### Pending
-- **Publish gate (founder-owned):** B-pf-001 real contact address for EULA/PRIVACY; B-pf-002
-  `MINISIGN_SECRET_KEY`/`MINISIGN_PASSWORD` before any tag.
+- **Publish gate (founder-owned):** B-pf-002 `MINISIGN_SECRET_KEY`/`MINISIGN_PASSWORD` before any
+  tag (B-pf-001 real contact address landed with v0.5.1).
 - **Post-beta map/ranking:** F treemap decision (D-pf-251), memchr fold fix trigger (D-pf-256),
   `map-build`/A1b ranking recall (R-pf-105/106/108).
 - **JS/TS follow-ups:** `PERF-JS-ALLOC-001` triviality gate; ALLOC-003 member-root attribution;
@@ -129,10 +103,56 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Atlas Story follow-ups:** the in-report story ships (ADR-0014); the standalone `sim/` player remains the reference/evidence player; the §5 founder read/F8 remains deferred (not claimed), and a `perfpal story <repo>` entry point is not added by H1.
 - **Cross-platform verification:** run `scripts/verify-windows-compat.sh` after major/OS-facing
   changes and at milestones (not every session).
-- **Pre-existing docs drift (found by the M3 panel; not introduced by M3):** `README.md:43` shows an
-  unpublished `v0.2.0-beta.1` download, `docs/roadmap.md:71` still says js-ts "merge pending founder
-  approval", and `docs/cross-platform-verification.md:72` still expects `(metrics schema 1.3)`. Fix
-  before the next publish.
+
+## [0.5.1] - 2026-11-27
+
+### Changed
+- **`report.html` is now the Atlas sim, and only the Atlas sim.** The CLI emits a deliberately
+  narrower page: warm-paper shell, one provenance-free scan line, links to the other artifacts,
+  and the always-on self-contained player. The previous map/charts/Explorer/Findings composition
+  is preserved unchanged as `render_html_with_story_at_width` for the audit contract and a later
+  finalization pass; all other report-directory artifacts are untouched. The player carries two
+  script elements (inline JSON data + fixed player), no pan/zoom script, and a JS-off narrative.
+- **Fixed the player's SVG namespace fallback in `sim/sim.js`.** The sim-only page has no static
+  map SVG to derive the namespace from, so the player now falls back to the SVG namespace constant
+  (built without a literal `http://` so the fixed-script safety guard still passes).
+- **Version is 0.5.1** (metrics schema stays 1.9); samples, goldens and release notes re-baselined.
+- **v0.5.1 release assets are checksum-only.** No minisign signature is shipped: the signing
+  gate was explicitly waived for this release and the repository secrets are not configured.
+  `SHA256SUMS` and per-file `.sha256` files remain. EULA/PRIVACY now carry a real contact address.
+
+### Added
+- A showcase GIF (`docs/assets/perfpal-demo.gif`) built from a real scan and real browser frames
+  of the player; the README leads with a launch-film placeholder, the GIF, then the technical contract.
+- The repository was made public for CV use.
+
+## [0.5.0] - 2026-11-04
+
+*Structural-suite freeze; not published as a GitHub release (the local annotated tag is `perfpal-v0.5.0-structural`).*
+
+### Added
+- **Structural study instrument — metrics schema 1.9.** Seven additive, optional function-level fields
+  across the five languages: `loop_count` and `loop_body_loc` (union of loop-body line spans; the frozen
+  primary outcome), per-function `parse_health` (`{status, overlapping_error_regions}`, never `ok` under a
+  failed file), and — for C/Rust — `alloc_sites_in_loops` plus `resource_sites[]` (per-site `kind`,
+  1-based `line`, 0-based `column`, `loop_depth`, `language`, and C-only `cfg_gated`: `null` elsewhere,
+  never coerced to `false`); `io_site_count`/`io_sites_in_loops` cover external file/stdio/net I/O for all
+  five languages. No new required property — every 1.8 document validates unchanged under the re-marked
+  1.9 schema; the bundled and `docs/schema/` copies are byte-identical.
+- **ICC reliability harness (`tools/icc/`).** Independent-parser agreement over 200 real functions
+  (clang 23 AST, Python `ast`, `syn`, TypeScript compiler): `loop_count` ICC 1.0000, `max_loop_depth`
+  exact 100%, `loop_body_loc` automated ICC 1.0000 (pooled manual 0.9812), `alloc_sites_in_loops`
+  ICC 1.0000, C `cfg_gated` kappa 1.0000. The blind 100-site audit put `io_sites_in_loops` below its
+  pre-registered threshold (kappa 0.6617, recall 0.55), so it is **dropped from the confirmatory
+  family**; `io_site_count` remains descriptive only. Evidence: `tools/icc/results.{json,md}`,
+  `docs/evidence/structural-0.5.0/FREEZE.md`.
+
+### Changed
+- **Version is 0.5.0** (metrics schema 1.9), frozen at `f53a882` after the R1 re-freeze (local annotated
+  tag `perfpal-v0.5.0-structural`): the C `#if 0` dead-arm span, the 0-based `resource_sites[].column`
+  contract and the ICC site matcher were corrected; the `cargo` suite passed 1,142 tests (1,144 with
+  `semantic-clang`). The freeze is the study instrument — no production scan changes after it; a bug fix
+  increments the version and re-scans every cell so binary versions are never mixed across arms.
 
 ## [0.4.0] - 2026-10-27
 

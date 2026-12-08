@@ -1,6 +1,6 @@
 # Perfpal — metrics.json v1: Design & Stability Contract
 
-- **Status:** v1.8 — plan `js-ts` B2 (both language enums widened to C / JavaScript / Python / Rust / TypeScript / TSX). Formal schema: [`metrics.schema.v1.8.json`](./metrics.schema.v1.8.json) (JSON Schema Draft 2020-12). Internal representation: [`docs/architecture/ir-v1.md`](../architecture/ir-v1.md). Heuristic IDs: [`docs/heuristics/catalog-v1.md`](../heuristics/catalog-v1.md).
+- **Status:** v1.9 — structural suite (additive loop-shape, per-function parse health, allocation/I-O `resource_sites`; plan `structural-0.5.0`). Formal schema: [`metrics.schema.v1.9.json`](./metrics.schema.v1.9.json) (JSON Schema Draft 2020-12). Internal representation: [`docs/architecture/ir-v1.md`](../architecture/ir-v1.md). Heuristic IDs: [`docs/heuristics/catalog-v1.md`](../heuristics/catalog-v1.md).
 - **Audience:** consumers of Perfpal output — humans, tooling, and any LLM. The schema is deliberately **LLM-agnostic**: no vendor fields, no prompt-specific tuning (spec CONFIRMED-4).
 
 ---
@@ -19,7 +19,7 @@
 | `schema_version`, `tool`, `scan` | Provenance: which schema/binary scanned what, when | Everything |
 | `parse_health_summary` *(optional)* + per-file `parse_health` | Parse quality; ERROR regions reported, never analyzed as fiction | Confidence downgrades |
 | `files[]` | Per-file baseline stats (LOC, counts) + optional `path_class` (production-first classification: `production`/`test`/`example`/`bench`/`fixture`/`generated`/`vendor`; absent ⇒ `unknown`) | Pillar 1a; KV1/KV3 production-first ranking |
-| `stats.functions[]`, `stats.distributions[]` | Per-function measurements (complexity, loop depth, alloc sites, length) + optional trip provenance (`trip_count_source`: `literal`/`partial`/`unknown`, `known_trip_value`: largest clamped literal trip) | Pillar 1a, ARCH-002; KV3 estimate honesty |
+| `stats.functions[]`, `stats.distributions[]` | Per-function measurements (complexity, `loop_count`/`max_loop_depth`, `loop_body_loc`, alloc/I-O sites incl. in-loop counts and `resource_sites[]`, length, per-function `parse_health`) + optional trip provenance (`trip_count_source`: `literal`/`partial`/`unknown`, `known_trip_value`: largest clamped literal trip) | Pillar 1a, ARCH-002; KV3 estimate honesty |
 | `findings[]` | Heuristic detections with confidence/severity/evidence | Human report, LLM raw data |
 | `graphs.include_graph`, `graphs.call_graph` *(optional)* | Architecture-level structure (quoted vs angle includes; cross-file name-based call edges) | Pillar 1b visualization, ARCH-001/003 |
 | `components[]` *(optional)* | Hot-component ranking (ARCH-002 aggregation) | Bottleneck maps |
@@ -91,6 +91,17 @@ The schema artifact was re-emitted as `metrics.schema.v1.7.json` (the v1.6 copy 
 2. **`files[].language`** — widened to the same six sorted tokens, admitting JavaScript, TypeScript and TSX scanned files (the tokens are declared up front; the JS backend emits `js` in B2 and the TS backend emits `ts`/`tsx` in B3).
 
 The schema artifact was re-emitted as `metrics.schema.v1.8.json` (the v1.7 copy is kept as history); the bundled artifact shipped in `perfpal-report/` carries the full v1.8 name.
+
+**Minor bump v1.8 → v1.9 (2026-11-04, structural-suite freeze).** Seven additive OPTIONAL function-level fields; every v1.8 document validates once its version marker is re-marked `"1.9"` (no `required` list grew, no field was removed or retyped, `additionalProperties: false` stays):
+
+1. **`stats.functions[].loop_count`** — number of loop constructs lexically inside the function, counted by the same traversal as `max_loop_depth` (invariant: `loop_count >= 1` iff `max_loop_depth >= 1`). Omitted by pre-1.9 producers.
+2. **`stats.functions[].loop_body_loc`** — distinct source lines covered by at least one loop-body span (inclusive line span, union so nested bodies count once); `0` for loop-free functions; omitted when any loop-body span is unidentified. Frozen primary outcome of the structural study.
+3. **`stats.functions[].parse_health`** — `{status: ok | partial | failed, overlapping_error_regions}` derived from the file-level parse health; `status` is never `ok` when the file failed, and `overlapping_error_regions` counts file-level error regions intersecting the function span.
+4. **`stats.functions[].alloc_sites_in_loops`** — allocation sites whose innermost enclosing loop depth is ≥ 1; C/Rust only, omitted for Python/JS/TS.
+5. **`stats.functions[].io_site_count` / `io_sites_in_loops`** — external-I/O call sites (file/stdio/net) for all five languages; `io_site_count` is 0-aware (0 is a real value), and `io_sites_in_loops` is omitted only when the language I/O table is not computable. **Reliability caveat:** the blind site audit put `io_sites_in_loops` below its pre-registered threshold (kappa 0.6617, recall 0.55), so it is descriptive only, never confirmatory — see `docs/evidence/structural-0.5.0/FREEZE.md`.
+6. **`stats.functions[].resource_sites[]`** — one record per in-loop allocation (C/Rust) or external-I/O site, sorted by `(line, column, kind, language)` with traversal order as the final tie-break; fields `kind` (`alloc` | `io`), `line` (1-based), `column` (0-based byte column), `loop_depth` (≥ 1), `language`, and `cfg_gated` (C only: `true` inside a provably-dead `#if 0` region; Rust/Python/JS/TS: `null`, never coerced to `false`). Omitted when empty.
+
+The schema artifact was re-emitted as `metrics.schema.v1.9.json` (the v1.8 copy is kept as history); the bundled and `docs/schema/` copies are byte-identical, and `specs/report-format.md` §7 names it.
 
 ## 6. Worked example
 
