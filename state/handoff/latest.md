@@ -64,8 +64,8 @@ re-golden and record evidence without changing precision/benchmark baselines or 
 
 ## Uncommitted files
 ```
-None after the final EOL commit; `git status --short` is clean and `no-push-tag.txt` records the
-origin/main divergence. The review panel is the last open item.
+None at `415581c`; `git status --short` is clean. The panel re-review/confirmation and this EOL
+commit are the remaining steps; `no-push-tag.txt` records the origin/main divergence point-in-time.
 ```
 
 ## Commits (this session)
@@ -76,6 +76,16 @@ origin/main divergence. The review panel is the last open item.
 - `b0c49ff` — test(evidence): optional full-composition HTML write hook
 - `fc84dbe` — docs(evidence): V7 story gate PASS — refreshed hyperfine story assets
 - `4f2637e` — docs(evidence): V7 gate, vision and capture bundle
+- `3343f79` — docs(evidence): record V7 vision read discrepancy honestly
+- `9fd8aec` — docs(evidence): V7 no-push/no-tag record
+- `f43de9e` — docs(state): finalize V7 handoff placeholders
+- `500c069` — docs(evidence): 9-repo audit and plan status
+- `24175b4` — docs(evidence): reproducible DOM probe and recall wording
+- `64914b7` — fix(aggregator): keep src/bin scripts/tools as production source
+- `e259199` — docs(evidence): postgres src/bin audit and final gates
+- `4fb3a92` — docs(evidence): final V7 story gate PASS at e259199
+- `067d7b8` — docs(evidence): record final story gate run
+- `415581c` — docs(evidence): refresh V7 no-push snapshot at final HEAD
 
 **Resume in a fresh session:** plan `v7-ranking` (implemented), next task launch follow-ups (`A-pf-137`),
 last commit on `main`; no push/tag.
