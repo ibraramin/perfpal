@@ -63,7 +63,8 @@ re-golden and record evidence without changing precision/benchmark baselines or 
 
 ## Uncommitted files
 ```
-<filled at final EOL commit>
+None after the final EOL commit; `git status --short` is clean and `no-push-tag.txt` records the
+origin/main divergence. The review panel is the last open item.
 ```
 
 ## Commits (this session)
