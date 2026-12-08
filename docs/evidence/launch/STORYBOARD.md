@@ -46,7 +46,7 @@ Segment **7.53–13.53 s** (starts after the scene-2 crossfade ends at 7.45 s) (
 
 **The camera is held in the GIF.** Measured: at 1920×1080 the 1.00→1.05 push costs 4.2–5.0 MiB at
 12 fps even with a 192-colour palette, because every pixel shifts each frame; a held camera costs
-**197 KiB**. The 3 MiB budget is binding and GIF judder would look worse than no push, so the loop
+**86 KiB**. The 3 MiB budget is binding and GIF judder would look worse than no push, so the loop
 holds the frame and the motion is the two callouts appearing on the real answer strip (9.2 s and
 11.8 s in film time, both inside the loop). The master film keeps its full push.
 

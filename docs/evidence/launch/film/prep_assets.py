@@ -28,7 +28,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[3]
-FIXTURES = pathlib.Path(os.environ.get("PERFPAL_FIXTURES", "/home/shafin/Opencode/perfpal-test"))
+FIXTURES = pathlib.Path(os.environ.get("PERFPAL_FIXTURES") or pathlib.Path.home() / "Opencode/perfpal-test")
 BIN = pathlib.Path(os.environ.get("PERFPAL_BIN", REPO / "target/release/perfpal"))
 SCAN = pathlib.Path(os.environ.get("PERFPAL_LAUNCH_SCAN", "/var/tmp/opencode/pf-launch-scan"))
 

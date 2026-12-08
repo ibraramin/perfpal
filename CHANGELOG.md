@@ -15,8 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`Open first: src/output/report.rs:144`), the story START row (`src/benchmark/mod.rs:333`), and
   verbatim `agent-actions.json` / `agent-report.md` / `metrics.json` crops. Composition, frame capture,
   layout audit, render, poster and GIF scripts live in `docs/evidence/launch/film/` and are
-  reproducible offline (per-frame sha256 in `manifest.json`). Ships a 1920×1080 poster (173,927 B) and a
-  1920×1080 / 12 fps / 6 s GIF preview (200,467 B). `README.md` is restructured around the film: hero,
+  reproducible offline (per-frame sha256 in `manifest.json`). Ships a 1920×1080 poster (158,522 B) and a
+  1920×1080 / 12 fps / 6 s GIF preview (87,682 B). `README.md` is restructured around the film: hero,
   the 24-second film, the three outputs, quickstart + CLI/exit codes, how it works, condensed
   heuristic families with explicit limits, determinism/output contract, docs, status, license. No
   schema, ranking, CLI, output-contract, roadmap or release change; no push/tag.

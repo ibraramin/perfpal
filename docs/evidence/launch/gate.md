@@ -26,6 +26,14 @@ $ test $(stat -c%s docs/assets/perfpal-launch.mp4) -le 8388608 ; echo $?
 0
 ```
 
+The shipped encode provably matches the audited frames — decode frames 0 and 719 out of the MP4 and
+diff them against the captured PNGs:
+
+```
+frame   0: 1920x1080, mean abs diff per channel (0.46, 1.22, 1.94)
+frame 719: 1920x1080, mean abs diff per channel (0.96, 1.92, 2.95)   # h264 is lossy; < 3/255
+```
+
 ## 2. Poster / GIF
 
 ```
@@ -81,6 +89,15 @@ $ cargo test --locked                 -> 75 suites, 1147 passed, 0 failed
 $ git diff --check                    -> exit 0
 ```
 
+Presentation-only proof — no product path appears in the commit:
+
+```
+$ git show --name-only --format= 33d1c09 | grep -E '^src/|^tests/|^Cargo|^deny|^rust-toolchain|^.github'
+(no output)
+$ git show --name-only --format= 33d1c09 | wc -l
+34
+```
+
 ## 5. Reproducibility
 
 - `film/prep_assets.py` re-run three times across the session: `atlas-band.png` sha256 identical
@@ -89,9 +106,20 @@ $ git diff --check                    -> exit 0
   `metrics_json_sha256` differs run to run **by design** — `metrics.json` carries `started_at` and
   `duration_ms`, the two values the determinism contract excludes.
 - `film/capture.py` writes `docs/evidence/launch/manifest.json`: 720 frames, per-frame sha256, an
-  aggregate digest over the concatenated digests, and the fonts Chromium actually used. Verified
-  after the final render: indices are exactly 0..719, spot-checked frame hashes match, and the
-  recomputed aggregate equals the recorded one. Subset runs (`--list`) no longer overwrite it.
+  aggregate digest over the concatenated digests, and the fonts Chromium actually used. Subset runs
+  (`--list`) no longer overwrite it. Verification transcript, run against the shipped frames:
+
+```
+indices 0..719 exact: True
+recomputed aggregate: a7fa6c3b07222f6e1b70c0e60655e334758f53825020eebc13657cd89668ef63
+recorded aggregate:   a7fa6c3b07222f6e1b70c0e60655e334758f53825020eebc13657cd89668ef63
+aggregate matches:    True
+frame 0000: MATCH a1f5373e5aa1b20d…
+frame 0366: MATCH 5834dd397befa538…
+frame 0719: MATCH 742aa3b5df1d227c…
+```
+  The 720 frames are gitignored (they are 144 MB of PNG), so a clean clone can check the manifest's
+  structure but not its content; the content check is re-running `capture.py`, which is deterministic.
 - `renderFrame(t)` is a pure function of `t` (no `Date`, no random, no rAF, no CSS transition); the
   layout audit renders six frames and measures the text's own box on the topmost scene only.
 - Fonts are asserted twice: in `capture.py` (composition probes) and in `prep_assets.py` (the band
@@ -121,7 +149,8 @@ docs/evidence/launch/STORYBOARD.md      approved scene/copy table + audio policy
 docs/evidence/launch/manifest.json      720 frames + sha256 + aggregate digest + fonts (plan DoD path)
 docs/evidence/launch/vision.md          @vision transcripts, verdicts and the objectively false claims
 docs/evidence/launch/gate.md            this file
-docs/evidence/launch/keyframes/         frames 0060 / 0330 / 0366 / 0708
+docs/evidence/launch/keyframes/         frames 0060 / 0330 / 0366 / 0708 — the three gate stills plus
+                                        the poster frame; the @vision transcripts live in vision.md
 docs/evidence/launch/film/              composition, capture, prep, audit, render/poster/gif scripts,
                                         assets/{data.json,atlas-band.png,provenance.json,palette.png}
 docs/evidence/launch/poster.jpg         1920x1080 poster copy

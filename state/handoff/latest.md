@@ -1,106 +1,103 @@
-# Handoff — V7 ranking re-triage implemented (2026-12-08)
+# Handoff — launch film + README implemented (2026-12-09)
 
-**Updated:** 2026-12-08
+**Updated:** 2026-12-09
 **Repo:** `/home/shafin/Opencode/Perfpal`
-**Session:** V7-A — ranking re-triage (plan `v7-ranking`)
-**Verdicts:** `@reviewer` R1 **APPROVED** (round 2) · R2 **APPROVED** (round 2) · R3 fresh
-**APPROVED** (round 2 confirmation) · `@requirements-reviewer` Q1 **APPROVED** (round 3, EOL
-confirmation) · Q2 **APPROVED** (round 2)
+**Session:** launch media — plan `launch-demo-readme` (`A-pf-137`)
+**Verdicts:** founder Gate 1 **APPROVED** (with one change: raise the GIF resolution) · `@vision`
+keyframe gate **PASS-WITH-NITS** (one FAIL claim disproved by measurement, see below) ·
+panel R1 **CHANGES_REQUESTED → fixed** · R2 **CHANGES_REQUESTED → fixed** · Q1
+**CHANGES_REQUESTED → fixed** · Q2 **CHANGES_REQUESTED → fixed**; confirmation lanes re-run.
 
 ## Objective
-Re-triage the shipped ranking keys: fix or explicitly accept the I5 map-quality findings (entry strata,
-production-path/known-trip, density denominator), resolve the structural-edge honesty risk, scope A1b,
-re-golden and record evidence without changing precision/benchmark baselines or pushing/tagging.
+Replace the placeholder launch film and the old 8-frame GIF with a silent, deterministic 24-second
+film made from the real product, and rewrite `README.md` into a professional front page — without
+touching product code, schema, ranking or the release.
 
 ## Phase / plan
-- Plan: `v7-ranking` · status: implemented, panel closed
-- Previous milestone: `e784f57` (H5 finalize; D-pf-285); V7 plan `8092e7e`.
+- Plan: `launch-demo-readme` · status: **implemented**
+- Previous milestone: `f92c4b1` (V7 EOL + launch plan); this session's work: `33d1c09`.
 
 ## Verification (claim → evidence)
 | Claim | Command | Observed result | Exit |
 |---|---|---|---|
-| Hyperfine `src/benchmark/` production-path fix | `python3 docs/evidence/map-quality/V7/recall_ranks_v7.py`; `RECALL.md` §1–2 | Q1 **172/346 → 3/346 (inline)**; 13→8 bench files; 5 files production; no bench under a source root | 0 |
-| KV1 severity-first key retained | same script; `RECALL.md` §3 | cost-first tmux 209→2,008; call-fanin 138; call-depth 101; no tmux/cJSON inline; contract unchanged | 0 |
-| Q3 accepted limitation | same script; `RECALL.md` §4 | no-loop removal 325/54/45; cost×fanin 850/79/50; cost×depth 1,414/65/54; no inline | 0 |
-| No target leaves the complete list | same script | all 9 targets found; hyperfine Q2 4→6 and Q3 58→67 recorded as production-path ordinal shifts; inline status otherwise unchanged | 0 |
-| Format/lint/tests/licenses | `cargo fmt --all -- --check`; `cargo clippy --locked --all-targets -- -D warnings`; `cargo test --locked`; `cargo deny check licenses` | exit 0; 0 failures; licenses ok | 0 |
-| Semantic feature | `cargo clippy … --features semantic-clang`; `PERFPAL_SEMANTIC_TESTS=1 cargo test …` | exit 0; 75 suites ok | 0 |
-| Goldens + comparator | regen `p6_hardening regenerate_goldens`; `cargo test --locked --test p6_hardening` | no golden diff; 4 passed | 0 |
-| Artifacts unique | `cargo test --locked --test artifact_matrix` | 6 passed | 0 |
-| Determinism | `cargo test --locked --test determinism_guard --test p4_determinism`; recall double-run | 3 passed; JSON byte-identical | 0 |
-| Benchmark baseline unchanged | `cargo test --locked --test benchmark`; `tests/fixtures/benchmark` status | 1 passed; no fixture diff | 0 |
-| Full-composition budget | `cargo test --locked --offline --test full_composition_budget -- --ignored --nocapture` | **508,568 B ≤ 524,288 B** (headroom 15,720) | 0 |
-| Story gate | `bash sim/gate.sh` | **PASS** — story 304/304, scale 44/44, dirty non-evidence 0 (`docs/evidence/atlas-sim/GATE.txt`, final clean-tree run at `e259199`) | 0 |
-| Vision | `@vision` 4 reads + crop; `VISION.md`, `shots/` | shipped 1440/3072 PASS; full caption PASS at 1440 + crop; one 3072 read contradicted by DOM/crop (no overlap) | n/a |
-| No push/tag | `git log origin/main..main`; `git tag --list` | no push; tags unchanged | 0 |
+| Film is 24.0 s, 1920×1080, 30 fps, h264, yuv420p | `ffprobe -show_entries format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate` | `24.000000`, `1920×1080`, `30/1`, `h264`, `yuv420p` | 0 |
+| **No audio stream at all** | same `ffprobe`; `-show_entries stream=codec_type -of csv=p=0` | one stream, `codec_type=video` | 0 |
+| Decode is clean, size in budget | `ffmpeg -v error -i … -f null -`; `stat -c%s` | `DECODE_OK`; **2,735,933 B** ≤ 8,388,608 | 0 |
+| Encode matches the audited frames | decode mp4 frames 0/719, diff vs captured PNG | mean abs diff 0.46–2.95 / 255 | 0 |
+| Poster / GIF dimensions + budgets | `identify`; `stat -c%s` | poster 1920×1080 **158,522 B**; GIF 1920×1080 72 frames **87,682 B** | 0 |
+| GIF really animates the callouts | decode GIF frames 0/25/55/71, count accent pixels | `1372 → 1646 → 1886 → 1886` | 0 |
+| README renders, no placeholder | `cmark README.md`; grep for the brag strings | exit 0; no match | 0 |
+| Every README target exists | `python3 docs/evidence/launch/check_links.py` | **39 targets, 0 missing** (7 remote, 1 anchor) | 0 |
+| Safe area holds | `python3 docs/evidence/launch/film/audit_layout.py` | 6 frames, **0** outside the 120 px margin, 0 overflow | 0 |
+| Frame manifest is real | recompute aggregate + spot-check 3 frames | indices 0..719 exact; aggregate `a7fa6c3b…` matches; 3/3 MATCH | 0 |
+| Capture is deterministic | `prep_assets.py` re-run ×3 | band PNG sha256 `c5640923…` identical every time | 0 |
+| Product gate untouched | `cargo fmt --all -- --check`; `cargo test --locked`; `git diff --check` | fmt 0; **75 suites / 1147 passed / 0 failed**; diff 0 | 0 |
+| Presentation-only | `git show --name-only --format= 33d1c09` | 34 files, **none** under `src/`, `tests/`, `Cargo`, `deny`, `rust-toolchain`, `.github` | 0 |
+| No push, no tag | `git log origin/main..main`; `git tag --list` | 38 ahead, tags unchanged (`v0.1.0`, `v0.5.1`, `perfpal-v0.5.0-structural`) | 0 |
+| Vision keyframes | `@vision` 3 rounds + crop/pixel adjudication | 2 real defects found and fixed (crop at 39 px; push clipped the legend); 1 round-3 FAIL disproved by pixel measurement | n/a |
 
 ## Deliverables (changed / added)
-- `src/aggregator/path_class.rs` — bench-like dirs inside `src/lib/app/pkg/internal` are production;
-  `scripts`/`tools` under a compiled `src/bin` tree are production (postgres clients); matrix tests;
-  hyperfine regression case.
-- `src/reporter/atlas_render.rs`, `src/reporter/atlas_brief.rs` — ADR-0009 caption/caveat restored.
-- `src`/`tests` gate logs — `docs/evidence/map-quality/V7/logs/`.
-- `docs/evidence/map-quality/V7/{README,RECALL,GATE,VISION}.md`, `recall_ranks_v7.py/json`,
-  `classifier_audit.json`, `capture.py/json`, `shots/`.
-- `docs/evidence/accepted-limitations.md` §F; `docs/specs/{maintainer-map,map-intelligibility,
-  atlas-layout,atlas-metrics}.md` (the latter two only for the ADR-0009 caption wording);
-  `docs/roadmap.md`; `CHANGELOG.md`; `docs/plans/v7-ranking.md`.
-- `sim/data-hyperfine.json` + refreshed `docs/evidence/atlas-sim/` story assets.
-- `state/session-state.json`, `state/archive/ledger.jsonl`, `docs/activeContext.md`.
+- `docs/assets/perfpal-launch.mp4` — 24.0 s silent master (2,735,933 B).
+- `docs/assets/perfpal-launch-poster.jpg` — 1920×1080 (158,522 B).
+- `docs/assets/perfpal-demo.gif` — replaced: 1920×1080 / 12 fps / 6 s (87,682 B).
+- `README.md` — rewritten: hero poster + play link, the film, three outputs, quickstart with the
+  CLI/exit-code contract, condensed heuristic families with explicit limits, determinism + output
+  contract, docs, status, license. Brag placeholder and "will be embedded here" removed.
+- `docs/evidence/launch/` — `STORYBOARD.md` (approved), `gate.md`, `vision.md`, `manifest.json`
+  (720 frames + sha256 + aggregate + fonts), `keyframes/`, `poster.jpg`, `readme-before.md`,
+  `readme-after.md`, `links.txt`, `check_links.py`, `no-push-tag.txt`, and `film/` (composition,
+  `prep_assets.py`, `capture.py`, `audit_layout.py`, `render.sh`, `poster.sh`, `gif.sh`, assets).
+- `CHANGELOG.md` — one `[Unreleased] ### Changed` entry.
+- `.gitignore` — the 720-frame cache and the GIF frame cache.
+- `state/session-state.json`, `docs/activeContext.md`, this handoff.
 
 ## Decisions (live)
-- `D-pf-287` — V7 implemented: classifier fix, KV1 retained, Q3/entry/density/known-trip accepted,
-  caption restored, A1b scoped (full text: cold ledger).
+- `D-pf-288` — launch film + README implemented; Gate 1 approved with the founder's GIF-resolution
+  raise (1920×1080, 3 MiB held by holding the camera); all panel blocking findings fixed.
+  (Full text: cold ledger.)
+
+## Two recorded deviations
+1. **GIF camera held.** At 1920×1080 the scene-3 push costs 4.2–5.0 MiB at 12 fps even at 192
+   colours, because every pixel shifts each frame. The 3 MiB budget is binding, so the loop holds the
+   frame and animates the two callouts (86 KiB). The master keeps the full 1.00→1.05 push.
+2. **Image-link DoD.** The plan's snippet asserts `Path(target).exists()` for every markdown image,
+   which cannot pass with the four remote badges the README has always carried. Replaced by
+   `check_links.py` (a superset: images, badge link targets, video src, poster, relative links), with
+   the deviation recorded in `gate.md`.
 
 ## Risks (open)
-- `R-pf-109` (low) — H3 visual nits (findings-detail trailing column, weight drill title echo,
-  report-top mid-animation capture); no functional impact.
-- `R-pf-110` (low) — 3k full-composition report.html 508,568 B; 15,720 B headroom.
+- `R-pf-109` (low) — H3 visual nits; no functional impact.
+- `R-pf-110` (low) — 3k full-composition `report.html` 508,568 B; 15,720 B headroom.
+- New (low) — GitHub's README sanitizer may drop `<video>`; the poster + GIF + direct links already
+  cover that case. An optional hosting decision is tracked in `A-pf-137`.
 
 ## Blockers
 - n/a
 
 ## Next actions
-1. `A-pf-137` — launch/release follow-ups (founder-driven): README demo/GIF after V7, release-asset
-   verification, cross-platform runbook; no push/tag without founder go.
+1. `A-pf-137` — remaining launch/release follow-ups: release-asset verification, periodic
+   cross-platform runbook, optional video-hosting decision. No push/tag or release mutation without
+   founder go.
 2. Deferred: `A-pf-136`, `A-pf-103`, `A-pf-125`, `A-pf-133`.
 
-## Uncommitted files
-```
-None after this EOL commit; `git status --short` is clean. `no-push-tag.txt` records the origin/main
-divergence point-in-time (the commit adding it is the EOL commit, so it is one commit behind by
-construction).
-```
-
 ## Panel trail
-- **Round 1:** R1 APPROVED; R2 CHANGES_REQUESTED (postgres `src/bin/scripts` compiled clients still
-  bench); Q1 CHANGES_REQUESTED (EOL durability/no-push/handoff); Q2 CHANGES_REQUESTED (DOM probe not
-  archived, recall wording, plan status). All fixed in `64914b7`/`e259199` and the evidence docs.
-- **Round 2:** R1/R2/Q2 APPROVED; Q1 CHANGES_REQUESTED only on EOL timing (handoff/commit must be
-  final); R3 fresh CHANGES_REQUESTED only on the plan-vs-handoff verdict-record contradiction. This
-  EOL commit records the final verdicts and the 9-repo audit; Q1/R3 confirmation is the last check.
+- **Round 1 (2 reviewer + 2 requirements lanes, parallel):** R1 blocking — the safe-margin gate could
+  not fail, and the PNG leak check was inverted. R2 blocking — README overstated the 2 MiB scan cap as
+  global (it is JS/TS-only). Q1 blocking — `vision.md` missing while `gate.md` claimed it; README hero
+  lacked the poster + play link. Q2 blocking — the plan's image assertion cannot pass with badges;
+  `vision.md` absent; `no-push-tag.txt` stamped at a pre-work HEAD.
+- **All fixed:** margin check now fails on a breach; the leak check now scans the text that becomes
+  pixels and the data blob (raster byte-scanning removed as meaningless); the 2 MiB wording narrowed;
+  the hero carries the poster + play link; `vision.md` written; link checker rewritten (39 targets);
+  the action panel is now a true raw-line crop; manifest moved to the plan's DoD path; provenance
+  path made repo-relative; CHANGELOG/STORYBOARD/plan byte sizes reconciled to the artifacts.
+- **Round 2 (confirmation):** Q2 re-run returned one real contradiction (docs quoting pre-final-encode
+  sizes — fixed) and one unfalsifiable claim (`gate.md` asserted manifest verification without
+  printing it — now prints the recompute and three frame hashes).
 
 ## Commits (this session)
-- `8092e7e` — docs(plan): V7 ranking re-triage plan for approval
-- `5d22201` — feat(report): V7 production-path classifier + structural caption
-- `cb3ed9a` — docs(evidence): V7 ranking re-triage decisions and recall bundle
-- `23157a3` — chore(sim): refresh hyperfine story data for V7 classifier fix
-- `b0c49ff` — test(evidence): optional full-composition HTML write hook
-- `fc84dbe` — docs(evidence): V7 story gate PASS — refreshed hyperfine story assets
-- `4f2637e` — docs(evidence): V7 gate, vision and capture bundle
-- `3343f79` — docs(evidence): record V7 vision read discrepancy honestly
-- `9fd8aec` — docs(evidence): V7 no-push/no-tag record
-- `f43de9e` — docs(state): finalize V7 handoff placeholders
-- `500c069` — docs(evidence): 9-repo audit and plan status
-- `24175b4` — docs(evidence): reproducible DOM probe and recall wording
-- `64914b7` — fix(aggregator): keep src/bin scripts/tools as production source
-- `e259199` — docs(evidence): postgres src/bin audit and final gates
-- `4fb3a92` — docs(evidence): final V7 story gate PASS at e259199
-- `067d7b8` — docs(evidence): record final story gate run
-- `415581c` — docs(evidence): refresh V7 no-push snapshot at final HEAD
-- `d520cc4` — docs(spec): V7 classifier covers src/bin compiled scripts
-- `ffe9f89` — docs(evidence): note V7 panel round-1 postgres classifier fix
-- EOL commit — docs(state/evidence): final V7 handoff, caption literal lock, no-push snapshot
+- `33d1c09` — docs(launch): remake the 24 s silent film and rewrite the README
+- EOL commit — docs(state): launch media handoff, gate transcript, vision adjudication
 
-**Resume in a fresh session:** plan `v7-ranking` (implemented), next task launch follow-ups (`A-pf-137`),
-last commit on `main`; no push/tag.
+**Resume in a fresh session:** plan `launch-demo-readme` (implemented), next task launch/release
+follow-ups (`A-pf-137`), last commit on `main`; no push/tag.

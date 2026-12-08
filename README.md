@@ -19,7 +19,7 @@ A silent 24-second tour of one real scan: the terminal summary, the three output
 
 ![Perfpal Atlas: the answer strip reads "Open first: src/output/report.rs:144"](docs/assets/perfpal-demo.gif)
 
-[MP4](docs/assets/perfpal-launch.mp4) · [poster](docs/assets/perfpal-launch-poster.jpg) · [GIF preview](docs/assets/perfpal-demo.gif) · every frame and script under [`docs/evidence/launch/`](docs/evidence/launch/).
+[MP4](docs/assets/perfpal-launch.mp4) · [poster](docs/assets/perfpal-launch-poster.jpg) · [GIF preview](docs/assets/perfpal-demo.gif) · the per-frame hashes and every script under [`docs/evidence/launch/`](docs/evidence/launch/).
 
 ## What Perfpal does
 

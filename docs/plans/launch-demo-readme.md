@@ -210,7 +210,7 @@ production and should be scoped separately; it is not this plan.
   `ui-sans-serif, system-ui, …`; the still is captured with that stack rendered as Cantarell so it
   matches the Atlas type contract. DOM, layout and every string remain the shipped page's.
 - **2026-12-09 — GIF camera held.** At 1920×1080 the scene-3 push costs 4.2–5.0 MiB at 12 fps even
-  at 192 colours (every pixel shifts per frame); holding the camera costs 197 KiB. The 3 MiB budget
+  at 192 colours (every pixel shifts per frame); holding the camera costs 86 KiB. The 3 MiB budget
   stands, so the GIF holds the frame and animates only the two callouts. Master film unchanged.
 - **2026-12-09 — safe area.** Vision round 1 flagged the product crop sitting 39 px from the frame
   edge. The crop is now inset to the full 120 px safe area on all four sides and ends on paper, not
@@ -224,4 +224,4 @@ production and should be scoped separately; it is not this plan.
   - A compact CLI flag table and the exit-code contract are kept as a `###` inside Quickstart. Not
     listed in the structure above, but dropping the documented CLI/exit-code surface from the front
     page would be a user-facing regression; they document only shipped behaviour and add no claim.
-  - CHANGELOG quotes exact byte sizes (173,927 B poster; 200,467 B GIF) rather than rounded KB.
+  - CHANGELOG quotes exact byte sizes (158,522 B poster; 87,682 B GIF) rather than rounded KB.
