@@ -77,6 +77,37 @@ The schema artifact was re-emitted as `metrics.schema.v1.2.json` (the v1.1 and v
 
 The schema artifact was re-emitted as `metrics.schema.v1.3.json` (the v1.2, v1.1 and v1.0 copies are kept as history); the bundled artifact shipped in `perfpal-report/` carries the full v1.3 name.
 
+**Minor bump v1.3 → v1.4 (2026-10-15, plan `divergence-revamp` steps 1–2).** Eight additive OPTIONAL `stats.functions[]` fields; no `required` list grew, so every v1.3 document still validates (field set):
+
+1. **`stats.functions[].call_fanout`** — distinct direct-callee count (integer ≥ 0).
+2. **`stats.functions[].call_fanin`** — distinct caller count.
+3. **`stats.functions[].call_depth`** — longest-path layer index over the cycle-broken call DAG (0 = no in-graph callers). Items 1–3 are the per-function call-shape set, omitted when uncomputed.
+
+4. **`stats.functions[].is_recursive`** — true when the function can reach itself statically (self-loop or directed cycle).
+5. **`stats.functions[].idiom_hash`** — token-normalized idiom hash of the function body (comment-strip + whitespace-collapse, FNV-1a hex; clone/idiom-rate bucketing).
+6. **`stats.functions[].error_path`** — true when the body contains an error-handling path (try/except, ?/Err-return, do-while(0), #if 0 / cfg(test) gating, error-branch free).
+7. **`stats.functions[].alloc_family`** — dominant allocation family, closed tags `real_alloc | empty_ctor | serialize`; majority over alloc-family call sites, ties toward the lexicographically smallest tag; omitted when no alloc sites.
+8. **`stats.functions[].cfg_gated`** — precision-gate flag: true only when defined inside a provably-dead region (C `#if 0`); omitted when uncomputed or live. This eighth field landed 2026-10-16 in the precision FP-class fix within the v1.4 minor, before v1.5.
+
+`stats.distributions[]` existed in the v1.3 schema; v1.4 step 1 first POPULATED the `cyclomatic_complexity` + `max_loop_depth` histograms (fixed buckets per `docs/schema/stats-distributions-proposal.md`, `(metric,bucket)` sort) — producer population, not a schema-shape change.
+
+The schema artifact was re-emitted as `metrics.schema.v1.4.json` (v1.3 and earlier kept as history); the bundled artifact shipped in `perfpal-report/` carries the full v1.4 name.
+
+**Minor bump v1.4 → v1.5 (2026-10-17, plan `map-build` I1a C + I1b Rust + I1c Python).** Three OPTIONAL fields, no `required` list grew, v1.4 documents still validate:
+
+1. **`stats.functions[].entry_kind`** — closed enum `main | script | handler | lib-root | unknown-entry` (`main` = C/Rust HIGH; `script` = Python guarded `<module>` HIGH; `handler` = name heuristic MEDIUM; `lib-root` = exported in a main-less/guard-less file MEDIUM; `unknown-entry` = honest stub when the per-language corpus yields zero entries LOW). Omitted when the function is not an entry.
+2. **`stats.functions[].entry_confidence`** — closed enum `HIGH | MEDIUM | LOW` matching `entry_kind`; present exactly when `entry_kind` is.
+3. **`stats.functions[].reachable_from_entry`** — true when reachable from an entry of its own language over RESOLVED call edges only (MEDIUM+, LOW name-based excluded); populated for every C/Rust/Python function.
+
+The schema artifact was re-emitted as `metrics.schema.v1.5.json` (the v1.4 copy is kept as history); the bundled artifact shipped in `perfpal-report/` carries the full v1.5 name.
+
+**Minor bump v1.5 → v1.6 (2026-10-21, plan `map-build` I2 cost-v2).** Two fields, no `required` list grew, v1.5 documents still validate:
+
+1. **`stats.functions[].function_cost_v2`** — integer ≥ 0, per-iteration weighted cost from the aggregator: v1 base (cyclomatic + cognitive + 2*max_loop_depth + 3*alloc_site_count + `call_fanout` + `call_fanin` + `call_depth` + 2 if recursive + 1 if `error_path` + 1 if `alloc_family` present) plus per loop `min(trip,1_000_000)*(1+loop_depth)` for a known trip or `1*(1+loop_depth)` when unknown; saturating u64; omitted only for pre-I2/parser-free documents; heat consumers prefer it over the retained v1 cost.
+2. **`stats.functions[].unknown_trip_loops`** — integer ≥ 0, loops with a genuinely unknown trip count; always emitted (0 = loop-free/fully counted). Known: C canonical counted `for`, Rust canonical literal ranges, Python canonical literal `range()`; honestly unknown otherwise.
+
+The schema artifact was re-emitted as `metrics.schema.v1.6.json` (the v1.5 copy is kept as history); the bundled artifact shipped in `perfpal-report/` carries the full v1.6 name.
+
 **Minor bump v1.6 → v1.7 (2026-10-22, plan `map-intelligibility` V4).** Three additive OPTIONAL fields; every v1.6 document still validates unchanged (no `required` list grew, `additionalProperties: false` stays):
 
 1. **`files[].path_class`** — closed enum `production | test | example | bench | fixture | generated | vendor | unknown`. Computed deterministically by the aggregator from the repo-relative POSIX path (case-insensitive; first match wins: test → example → bench → fixture → generated → vendor → production). `bench` also covers repo tooling/harness roots (`scripts/`, `tools/`, `ci/`, `.github/`); `compat/` is `production`. Absent ⇒ `unknown`; the classifier itself never emits `unknown`.

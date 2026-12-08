@@ -70,11 +70,13 @@ use crate::ir::{IncludeCounts, LocCounts, ParseStatus, ResolverHealth, ResolverT
 /// enum ["c","rust","python"] (language addition; v1.2 documents still
 /// validate).
 ///
-/// v1.3 → v1.4 (minor/additive, plan `divergence-revamp` step 1): seven
+/// v1.3 → v1.4 (minor/additive, plan `divergence-revamp` step 1): eight
 /// OPTIONAL `stats.functions[]` instrument fields (`call_fanout`,
 /// `call_fanin`, `call_depth`, `is_recursive`, `idiom_hash`, `error_path`,
-/// `alloc_family`) plus the first populated `stats.distributions[]`
-/// histograms; v1.3 documents still validate.
+/// `alloc_family`, `cfg_gated` — the eighth field, landed 2026-10-16 in the
+/// precision FP-class fix within v1.4); `stats.distributions[]` pre-existed
+/// in v1.3 and v1.4 first populated its histograms; v1.3 documents still
+/// validate.
 ///
 /// v1.4 → v1.5 (minor/additive, plan `map-build` I1a C + I1b Rust + I1c
 /// Python): three OPTIONAL `stats.functions[]` entry/reachability fields
@@ -101,9 +103,10 @@ use crate::ir::{IncludeCounts, LocCounts, ParseStatus, ResolverHealth, ResolverT
 /// was removed or retyped — every v1.7 document still validates once
 /// re-marked `"1.8"`.
 ///
-/// v1.8 → v1.9 (minor/additive, structural suite v1): three OPTIONAL
-/// function-level fields — `loop_count`, `loop_body_loc`, and the
-/// `parse_health` object (`status` + `overlapping_error_regions`). No
+/// v1.8 → v1.9 (minor/additive, structural suite v1): seven OPTIONAL
+/// function-level fields — `loop_count`, `loop_body_loc`, `parse_health`
+/// (`status` + `overlapping_error_regions`), `alloc_sites_in_loops`,
+/// `io_site_count`, `io_sites_in_loops`, and `resource_sites[]`. No
 /// required list grew, no field was removed or retyped — every v1.8 document
 /// still validates once re-marked `"1.9"`.
 pub const SCHEMA_VERSION: &str = "1.9";
