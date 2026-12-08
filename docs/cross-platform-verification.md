@@ -107,3 +107,4 @@ before a tag). This runbook adds the periodic **runtime** half.
 | Date | Commit | Result | Notes |
 |---|---|---|---|
 | 2026-10-12 | `cccd91c` | ✅ PASS | exe built (PE32+); `--all-targets` green after M1; Wine 11.19: `src` 49 files/463 findings, `examples` 13/83, `examples-python` 20/29 — `metrics.json` byte-identical to Linux modulo provenance; usage exits `1`/`1`; output-dir swap OK. Not covered: `semantic-clang` tier. |
+| 2026-12-09 | `aa2b76a` | ✅ PASS | Periodic re-run (last 2026-10-12; OS-facing scanner/resolver changes since). `cargo check --all-targets` + release build for `x86_64-pc-windows-gnu` (PE32+); Wine 11.23 on `examples-python`: 20 files/29 findings, schema 1.9; `metrics.json` identical to Linux modulo provenance; usage-error exits `1`/`1`. Not covered: `semantic-clang` tier and the MSVC release artifact (see release evidence `v0.5.1`). ([transcript](evidence/cross-platform/2026-12-09-run.txt)) |

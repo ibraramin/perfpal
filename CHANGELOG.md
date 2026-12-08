@@ -8,6 +8,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Release-asset verification recorded for v0.5.1 (verification/docs only; no release mutation).**
+  All **18** published assets are present and consistent: GitHub's per-asset `sha256:` digests match the
+  downloaded bytes (18/18), `SHA256SUMS` verifies (6/6), every per-file `.sha256` verifies (6/6), and
+  `EULA.md` / `PRIVACY.md` / `LICENSE` are byte-identical to the tag. The SPDX 2.3 SBOM covers **57**
+  packages with **0** unlicensed and **0** GPL/copyleft; the only three `Cargo.lock` entries absent are
+  tree-sitter's build-only `cc` chain (still covered by `cargo deny`). The published Linux x86_64
+  binaries report `perfpal 0.5.1 (metrics schema 1.9)`, and the musl binary completed a real scan
+  (20 files / 29 findings). Evidence: `docs/evidence/release/v0.5.1/VERIFY.md`. The periodic
+  cross-platform runbook also re-ran green at `aa2b76a` (windows-gnu all-targets + release build,
+  Wine 11.23, `metrics.json` identical to Linux modulo provenance) — see
+  `docs/cross-platform-verification.md` run log. No push/tag.
 - **Launch film remade and README rewritten (presentation only; no product change).** Replaced the
   placeholder launch video and the old 8-frame GIF with a **silent, deterministic 24.0 s film**
   (1920×1080, 30 fps, H.264 High, yuv420p, **no audio stream**) built only from real product material:

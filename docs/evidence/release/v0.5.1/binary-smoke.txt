@@ -1,0 +1,16 @@
+=== file types ===
+perfpal-0.5.1.spdx.json:                   JSON text data
+perfpal-aarch64-apple-darwin:              Mach-O 64-bit arm64 executable, flags:<NOUNDEFS|DYLDLINK|TWOLEVEL|NO_REEXPORTED_DYLIBS|PIE|HAS_TLV_DESCRIPTORS>
+perfpal-aarch64-unknown-linux-musl:        ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped
+perfpal-x86_64-apple-darwin:               Mach-O 64-bit x86_64 executable, flags:<NOUNDEFS|DYLDLINK|TWOLEVEL|NO_REEXPORTED_DYLIBS|PIE|HAS_TLV_DESCRIPTORS>
+perfpal-x86_64-pc-windows-msvc.exe:        PE32+ executable for MS Windows 6.00 (console), x86-64, 6 sections
+perfpal-x86_64-unknown-linux-gnu:          ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped
+perfpal-x86_64-unknown-linux-musl:         ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped
+
+=== Linux smoke (published bytes) ===
+perfpal 0.5.1 (metrics schema 1.9)
+musl --version exit=0
+perfpal 0.5.1 (metrics schema 1.9)
+gnu --version exit=0
+musl --help exit=0
+musl --bogus-flag exit=1

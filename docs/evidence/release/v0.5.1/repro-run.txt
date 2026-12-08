@@ -1,0 +1,22 @@
+perfpal-x86_64-unknown-linux-musl: OK
+perfpal-aarch64-unknown-linux-musl: OK
+perfpal-x86_64-unknown-linux-gnu: OK
+perfpal-x86_64-apple-darwin: OK
+perfpal-aarch64-apple-darwin: OK
+perfpal-x86_64-pc-windows-msvc.exe: OK
+perfpal-aarch64-apple-darwin: OK
+perfpal-aarch64-unknown-linux-musl: OK
+perfpal-x86_64-apple-darwin: OK
+perfpal-x86_64-pc-windows-msvc.exe: OK
+perfpal-x86_64-unknown-linux-gnu: OK
+perfpal-x86_64-unknown-linux-musl: OK
+18/18 API digests match
+EULA.md: MATCH
+PRIVACY.md: MATCH
+LICENSE: MATCH
+SBOM OK
+notices: no GPL/copyleft
+perfpal 0.5.1 (metrics schema 1.9)
+perfpal 0.5.1 (metrics schema 1.9)
+scanned 20 files (20 ok, 0 partial, 0 failed) · 29 findings (0 hot, 12 warn, 17 info)
+report: /var/tmp/perfpal-release-UdwWQO/scan-out

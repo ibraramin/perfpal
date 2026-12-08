@@ -1,0 +1,52 @@
+# Cross-platform runbook run — 2026-12-09
+# Commit: aa2b76a
+# Command: scripts/verify-windows-compat.sh
+# Wine: wine-11.23
+# Corpus: examples-python — Linux 20 files/29 findings, Wine 20 files/29 findings (schema 1.9)
+# Note: this header was added by the runner; body repo paths are redacted to <repo>.
+# The raw log is /var/tmp/opencode/perfpal-windows-run-20261209.log (ephemeral).
+
+== [1/4] cargo check --all-targets (x86_64-pc-windows-gnu)  [catches unix-only APIs in src/ + tests] ==
+   Compiling find-msvc-tools v0.1.11
+   Compiling shlex v2.0.1
+   Compiling unicode-ident v1.0.24
+   Compiling indexmap v2.14.0
+   Compiling zmij v1.0.23
+   Compiling serde_core v1.0.229
+   Compiling heck v0.5.0
+   Compiling proc-macro2 v1.0.107
+   Compiling cc v1.4.4
+   Compiling quote v1.0.47
+   Compiling syn v3.0.3
+   Compiling syn v2.0.119
+   Compiling tree-sitter-c v0.24.2
+   Compiling tree-sitter-rust v0.24.2
+   Compiling tree-sitter-javascript v0.25.0
+   Compiling tree-sitter-typescript v0.23.2
+   Compiling tree-sitter-python v0.25.0
+   Compiling serde_json v1.0.151
+   Compiling thiserror-impl v2.0.20
+   Compiling serde_derive v1.0.229
+   Compiling tree-sitter v0.26.13
+   Compiling clap_derive v4.6.1
+    Checking thiserror v2.0.20
+    Checking clap v4.6.1
+    Checking serde v1.0.229
+    Checking perfpal v0.5.1 (<repo>)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 14.07s
+== [2/4] release build (x86_64-pc-windows-gnu) ==
+   Compiling tree-sitter-typescript v0.23.2
+   Compiling tree-sitter-javascript v0.25.0
+   Compiling perfpal v0.5.1 (<repo>)
+    Finished `release` profile [optimized] target(s) in 1m 18s
+target/x86_64-pc-windows-gnu/release/perfpal.exe: PE32+ executable for MS Windows 5.02 (console), x86-64 (stripped to external PDB), 11 sections
+== [3/4] Wine staging ==
+== [4/4] Wine runtime + Linux-equivalence ==
+perfpal 0.5.1 (metrics schema 1.9)
+  usage-error (bad path) exit=1 OK
+  usage-error (bad flag) exit=1 OK
+  scanning 'examples-python' under Wine and on Linux…
+   Compiling perfpal v0.5.1 (<repo>)
+    Finished `release` profile [optimized] target(s) in 1m 14s
+  metrics.json identical to Linux (modulo provenance): True
+PASS — Windows build + Wine runtime verified. (semantic-clang tier NOT covered; see docs/cross-platform-verification.md)

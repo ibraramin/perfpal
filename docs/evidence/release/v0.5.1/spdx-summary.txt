@@ -1,0 +1,21 @@
+SPDX version: SPDX-2.3
+Document name: perfpal
+Document namespace: https://spdx.org/spdxdocs/perfpal-9bd19eec-cf4d-4cf1-a0c7-537d4fe10cfa
+Packages: 57
+Root package: perfpal 0.5.1 | license: LicenseRef-PolyForm-Strict-1.0.0
+Packages with no licenseDeclared/licenseConcluded: 0
+License tokens:
+   1  (MIT OR Apache-2.0) AND Unicode-3.0
+   1  Apache-2.0
+   3  Apache-2.0 OR MIT
+   1  ISC
+   1  LicenseRef-PolyForm-Strict-1.0.0
+   9  MIT
+  38  MIT OR Apache-2.0
+   2  Unlicense OR MIT
+   1  Zlib
+GPL/copyleft matches: []
+Cargo.lock entries at v0.5.1: 60 | SBOM packages: 57
+In lock, not SBOM: [('cc', '1.4.4'), ('find-msvc-tools', '0.1.11'), ('shlex', '2.0.1')]
+In SBOM, not lock: []
+Note: cc/find-msvc-tools/shlex are tree-sitter build-dependencies (build-only, not shipped).

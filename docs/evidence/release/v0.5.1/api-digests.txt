@@ -1,0 +1,20 @@
+asset                                                  size  api_digest==download
+EULA.md                                                4303  YES
+LICENSE                                                3623  YES
+PRIVACY.md                                              996  YES
+SHA256SUMS                                              590  YES
+THIRD-PARTY-NOTICES.md                                71955  YES
+perfpal-0.5.1.spdx.json                               50330  YES
+perfpal-aarch64-apple-darwin                        9555440  YES
+perfpal-aarch64-apple-darwin.sha256                      95  YES
+perfpal-aarch64-unknown-linux-musl                  9226992  YES
+perfpal-aarch64-unknown-linux-musl.sha256               101  YES
+perfpal-x86_64-apple-darwin                        10334592  YES
+perfpal-x86_64-apple-darwin.sha256                       94  YES
+perfpal-x86_64-pc-windows-msvc.exe                 11249664  YES
+perfpal-x86_64-pc-windows-msvc.sha256                   102  YES
+perfpal-x86_64-unknown-linux-gnu                   10647544  YES
+perfpal-x86_64-unknown-linux-gnu.sha256                  99  YES
+perfpal-x86_64-unknown-linux-musl                  10221576  YES
+perfpal-x86_64-unknown-linux-musl.sha256                100  YES
+ALL 18 API digests and sizes match the downloaded bytes: True

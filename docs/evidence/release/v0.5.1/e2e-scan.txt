@@ -1,0 +1,33 @@
+command: ./perfpal-x86_64-unknown-linux-musl --output <tmp> examples-python
+observed:
+scanned 20 files (20 ok, 0 partial, 0 failed) · 29 findings (0 hot, 12 warn, 17 info)
+exit=0
+--- artifacts ---
+total 500
+-rw-r--r-- 1 user user  70937 Dec  9 03:36 agent-actions.json
+-rw-r--r-- 1 user user  26971 Dec  9 03:36 agent-report.md
+-rw-r--r-- 1 user user   3305 Dec  9 03:36 atlas-q2.html
+-rw-r--r-- 1 user user   9374 Dec  9 03:36 atlas-weight.html
+drwxr-xr-x 1 user user    376 Dec  9 03:36 charts
+-rw-r--r-- 1 user user  44508 Dec  9 03:36 findings-detail.html
+-rw-r--r-- 1 user user 111897 Dec  9 03:36 metrics.json
+-rw-r--r-- 1 user user  26491 Dec  9 03:36 metrics.schema.v1.9.json
+-rw-r--r-- 1 user user  26614 Dec  9 03:36 profile-queue.html
+-rw-r--r-- 1 user user  10447 Dec  9 03:36 profile-queue.md
+-rw-r--r-- 1 user user 137214 Dec  9 03:36 report.html
+-rw-r--r-- 1 user user  20506 Dec  9 03:36 report.md
+--- charts ---
+component-01-root.svg
+component-02-pkg.svg
+component-coupling.svg
+graph.dot
+hot-components.svg
+include-graph.svg
+layer-bands.svg
+layer-entry.svg
+layer-file.svg
+layer-findings.svg
+layer-workspace.svg
+--- metrics ---
+schema_version: 1.9
+files: 20 findings: 29
