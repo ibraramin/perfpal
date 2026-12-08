@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   longer straddle or leave dashed group hulls (hyperfine DOM: 29/49 labels spilling → 0/49; payload-drop
   count unchanged). Round-1 review removed a categorical margin exclusion that could drop a payload despite
   a collision-free top-margin placement. Goldens and atlas-sim evidence regenerated; 3k full-composition
-  is 511,459 B (12,829 B headroom). No schema/CLI/static-canvas change; committed locally, not pushed.
+  is 511,459 B (12,829 B headroom). No schema/CLI/static-canvas change; pushed to origin main (no tag).
 - **Founder-approved push landed; remote divergence reconciled (A-pf-137 complete; D-pf-291).** Fetch
   showed remote `main` (`227cbaa`) had diverged at `f016b7f` with three founder commits adding a
   `brag.*` placeholder film; merge `7228a5f` (founder-chosen: favour local film) preserves those commits

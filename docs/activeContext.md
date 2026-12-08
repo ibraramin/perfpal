@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Task
-**Atlas label nits fixed locally (2026-12-09, D-pf-292; Plan A, panel APPROVED, committed locally — not pushed, no tag).**
+**Atlas label nits fixed and pushed (2026-12-09, D-pf-292/293; Plan A, panel APPROVED; pushed FF `33f1170..6736381`, main only, no tag).**
 Founder judged the hyperfine Atlas report and flagged two genuine nits: PATH label truncation
 (`3 steps · rep…`) and edge-label spill outside group bounds. Vision confirmed both on both
 screenshots; root causes were the `#key-path` nowrap/ellipsis override in
@@ -15,7 +15,8 @@ cargo test 1147/0/2, fmt/clippy/node-check exit 0, sim verify 304/304, 3k budget
 `atlas-nits-spill.log`; screenshots `/var/tmp/opencode/shots/perfpal-hyperfine-atlas-{top,full}-postfix2-20261209.png`.
 
 ## Recent Decisions
-- **D-pf-292 (live, 2026-12-09):** Atlas PATH-wrap + hull-contained edge labels (Plan A); local commit only, no push/tag.
+- **D-pf-293 (live, 2026-12-09):** founder-approved push of D-pf-292 (FF, main only, no tag).
+- **D-pf-292 (live, 2026-12-09):** Atlas PATH-wrap + hull-contained edge labels (Plan A); pushed per D-pf-293.
 - **D-pf-291 (live, 2026-12-09):** founder-approved push + remote reconcile; A-pf-137 complete.
 - **D-pf-290 (live, 2026-12-09):** film embedded via user-attachment asset `21b08792…` (uploaded once,
   do not re-upload); CLI table kept unchanged. Now visible on github.com post-push.
@@ -27,7 +28,7 @@ cargo test 1147/0/2, fmt/clippy/node-check exit 0, sim verify 304/304, 3k budget
 - Earlier decisions are in `state/archive/ledger.jsonl`.
 
 ## In Progress
-- Nothing in flight. D-pf-292 committed locally (not pushed — push only on explicit founder go).
+- Nothing in flight. D-pf-292 pushed to origin main; no tag.
 
 ## Next
 1. Deferred: A-pf-136 (metrics-doc v1.4–v1.6 backfill), A-pf-103 (semantic-tier goldens),

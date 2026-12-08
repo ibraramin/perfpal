@@ -1,7 +1,7 @@
 # Handoff — Atlas label nits fixed (Plan A minimal containment, D-pf-292) (2026-12-09)
 
 **Updated:** 2026-12-09
-**Repo:** `Perfpal` (repo root; `main` @ `33f1170` + this local commit, **not pushed**)
+**Repo:** `Perfpal` (repo root; `main` — D-pf-292 `6736381` pushed FF on founder go, this closeout pushed after it; no tag)
 **Session:** founder-judged hyperfine Atlas nits (PATH truncation + edge-label spill) → Plan A fix → panel → local commit
 **Verdicts:** Panel round 1: R2 APPROVED, R1/Q1/Q2 CHANGES_REQUESTED (1 major + procedural/evidence only) →
 fixes → round 2: R1/Q1/Q2 APPROVED + fresh confirmation APPROVED. Vision FIXED both nits ×2 rounds.
@@ -11,7 +11,7 @@ fixes → round 2: R1/Q1/Q2 APPROVED + fresh confirmation APPROVED. Vision FIXED
 Fix the two genuine nits the founder flagged on the hyperfine Atlas report
 (`/var/tmp/opencode/perfpal-hyperfine-20261209/report.html`): PATH label truncation and edge-label
 spill outside group bounds. Founder chose Plan A (minimal containment) at the decision gate.
-No push/tag without explicit founder go — this work is committed locally only.
+No push/tag without explicit founder go — pushed later on founder go (D-pf-293, main only, no tag).
 
 ## Phase / plan
 
@@ -78,7 +78,7 @@ Raw evidence: `/var/tmp/opencode/atlas-nits2-{test,verify,budget,clippy,fmt-node
 
 ## Blockers
 
-- n/a (push of this commit awaits explicit founder go)
+- n/a (D-pf-292 pushed on founder go, D-pf-293)
 
 ## Next actions
 
@@ -98,8 +98,9 @@ Raw evidence: `/var/tmp/opencode/atlas-nits2-{test,verify,budget,clippy,fmt-node
 
 ## Commits (this session)
 
-- Local commit — fix(atlas): wrap PATH label and contain edge labels within hulls (D-pf-292);
-  **not pushed, no tag** (push awaits explicit founder go).
+- `6736381` — fix(atlas): wrap PATH label and contain edge labels within hulls (D-pf-292);
+  pushed FF `33f1170..6736381` on founder go (main only, no tag) — D-pf-293.
+- This state closeout commit — pushed FF after `6736381` as main tip.
 
-**Resume in a fresh session:** D-pf-292 is committed locally; pick from deferred
-`A-pf-136/103/125/133`, or push D-pf-292 on founder go.
+**Resume in a fresh session:** D-pf-292/293 pushed; pick from deferred `A-pf-136/103/125/133`.
+Nothing awaiting push.
