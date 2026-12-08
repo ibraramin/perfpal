@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Semantic-tier topology regression lock added (A-pf-103; D-pf-296; closes R-pf-103).**
+  `semantic_topology_projection_is_pinned` (`tests/resolver_health.rs`, `semantic-clang` feature +
+  `PERFPAL_SEMANTIC_TESTS=1`, skips gracefully without libclang) pins the semantic build's chart/report topology
+  for the `e2e` and `e2e-mixed` trees as a projection — ARCH-003 tuples, call-graph edges, per-C-file resolver
+  states, component finding counts, `graph.dot` edges, component page set — instead of a byte-exact golden set
+  (byte goldens are brittle across libclang versions; the comparator stays default-build-only). Test-only;
+  no product/schema/golden change; local commit, no push/tag.
 - **Metrics-doc delta history backfilled (v1.3→v1.4→v1.5→v1.6) and schema docstring corrected (A-pf-136; D-pf-294).**
   `docs/schema/metrics-json-v1.md` §5 gains the three missing minor-bump entries, derived from consecutive
   schema-file diffs: v1.4's eight OPTIONAL instrument fields (incl. `cfg_gated`, landed with the 2026-10-16
