@@ -40,7 +40,8 @@ re-golden and record evidence without changing precision/benchmark baselines or 
 - `docs/evidence/map-quality/V7/{README,RECALL,GATE,VISION}.md`, `recall_ranks_v7.py/json`,
   `classifier_audit.json`, `capture.py/json`, `shots/`.
 - `docs/evidence/accepted-limitations.md` §F; `docs/specs/{maintainer-map,map-intelligibility,
-  atlas-layout,atlas-metrics}.md`; `docs/roadmap.md`; `CHANGELOG.md`; `docs/plans/v7-ranking.md`.
+  atlas-layout,atlas-metrics}.md` (the latter two only for the ADR-0009 caption wording);
+  `docs/roadmap.md`; `CHANGELOG.md`; `docs/plans/v7-ranking.md`.
 - `sim/data-hyperfine.json` + refreshed `docs/evidence/atlas-sim/` story assets.
 - `state/session-state.json`, `state/archive/ledger.jsonl`, `docs/activeContext.md`.
 

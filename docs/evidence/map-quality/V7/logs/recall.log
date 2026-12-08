@@ -11,4 +11,3 @@ cJSON:Q3            60/1055      60/1055    False
 
 classifier: {'tmux': 0, 'hyperfine': 8, 'cJSON': 0}
 PASS: baseline reproduced; every target remains listed; inline status unchanged except hyperfine Q1 (now inline).
-recall_exit=0

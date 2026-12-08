@@ -1,0 +1,4 @@
+replica validation: {'tmux': {'files': 216, 'replica_mismatches': 0}, 'hyperfine': {'files': 53, 'replica_mismatches': 0}, 'cJSON': {'files': 101, 'replica_mismatches': 0}}
+changed paths across 9 repos: 5
+hyperfine [{'path': 'src/benchmark/benchmark_result.rs', 'old': 'bench', 'new': 'production'}, {'path': 'src/benchmark/executor.rs', 'old': 'bench', 'new': 'production'}, {'path': 'src/benchmark/measurement.rs', 'old': 'bench', 'new': 'production'}, {'path': 'src/benchmark/mod.rs', 'old': 'bench', 'new': 'production'}, {'path': 'src/benchmark/scheduler.rs', 'old': 'bench', 'new': 'production'}]
+PASS: replica matches all three Rust scans; audit written.

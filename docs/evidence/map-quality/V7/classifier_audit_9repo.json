@@ -1,0 +1,130 @@
+{
+  "_comment": "V7 9-repo path-class audit. Old vs new bench-inside-source-root rule.",
+  "audit": {
+    "alacritty": {
+      "bench_under_source_root_after": [],
+      "changes": [],
+      "files": 88
+    },
+    "bat": {
+      "bench_under_source_root_after": [],
+      "changes": [],
+      "files": 78
+    },
+    "cJSON": {
+      "bench_under_source_root_after": [],
+      "changes": [],
+      "files": 101
+    },
+    "click": {
+      "bench_under_source_root_after": [],
+      "changes": [],
+      "files": 91
+    },
+    "django": {
+      "bench_under_source_root_after": [],
+      "changes": [],
+      "files": 2932
+    },
+    "hyperfine": {
+      "bench_under_source_root_after": [],
+      "changes": [
+        {
+          "new": "production",
+          "old": "bench",
+          "path": "src/benchmark/benchmark_result.rs"
+        },
+        {
+          "new": "production",
+          "old": "bench",
+          "path": "src/benchmark/executor.rs"
+        },
+        {
+          "new": "production",
+          "old": "bench",
+          "path": "src/benchmark/measurement.rs"
+        },
+        {
+          "new": "production",
+          "old": "bench",
+          "path": "src/benchmark/mod.rs"
+        },
+        {
+          "new": "production",
+          "old": "bench",
+          "path": "src/benchmark/scheduler.rs"
+        }
+      ],
+      "files": 53
+    },
+    "postgres": {
+      "bench_under_source_root_after": [
+        "src/bin/scripts/clusterdb.c",
+        "src/bin/scripts/common.c",
+        "src/bin/scripts/common.h",
+        "src/bin/scripts/createdb.c",
+        "src/bin/scripts/createuser.c",
+        "src/bin/scripts/dropdb.c",
+        "src/bin/scripts/dropuser.c",
+        "src/bin/scripts/pg_isready.c",
+        "src/bin/scripts/reindexdb.c",
+        "src/bin/scripts/vacuumdb.c",
+        "src/bin/scripts/vacuuming.c",
+        "src/bin/scripts/vacuuming.h",
+        "src/tools/ci/gha_ccache_decide.py",
+        "src/tools/generate_editorconfig.py",
+        "src/tools/pg_bsd_indent/args.c",
+        "src/tools/pg_bsd_indent/err.c",
+        "src/tools/pg_bsd_indent/err.h",
+        "src/tools/pg_bsd_indent/indent.c",
+        "src/tools/pg_bsd_indent/indent.h",
+        "src/tools/pg_bsd_indent/indent_codes.h",
+        "src/tools/pg_bsd_indent/indent_globs.h",
+        "src/tools/pg_bsd_indent/io.c",
+        "src/tools/pg_bsd_indent/lexi.c",
+        "src/tools/pg_bsd_indent/parse.c",
+        "src/tools/pg_bsd_indent/pr_comment.c"
+      ],
+      "changes": [],
+      "files": 2566
+    },
+    "rich": {
+      "bench_under_source_root_after": [],
+      "changes": [],
+      "files": 213
+    },
+    "tmux": {
+      "bench_under_source_root_after": [],
+      "changes": [],
+      "files": 216
+    }
+  },
+  "failures": [],
+  "generated": "2026-12-08",
+  "repos": [
+    "alacritty",
+    "bat",
+    "cJSON",
+    "click",
+    "django",
+    "hyperfine",
+    "postgres",
+    "rich",
+    "tmux"
+  ],
+  "total_changes": 5,
+  "validation_against_post_v7_rust_scans": {
+    "cJSON": {
+      "files": 101,
+      "replica_mismatches": 0
+    },
+    "hyperfine": {
+      "files": 53,
+      "replica_mismatches": 0
+    },
+    "tmux": {
+      "files": 216,
+      "replica_mismatches": 0
+    }
+  }
+}

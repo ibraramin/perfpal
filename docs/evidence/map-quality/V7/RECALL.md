@@ -37,6 +37,12 @@ The eight remaining `bench` files are `scripts/plot_*.py` / `scripts/welch_ttest
 intentionally demoted). tmux/cJSON have no bench-classified files; `tests/` stays `test`; no file
 under `src`, `lib`, `app`, `pkg` or `internal` is classified `bench`.
 
+**9-repo audit (old vs new rule, no rescan).** `classifier_audit_9repo.py` applies both classifiers to
+every path in the nine I5 snapshots (alacritty/bat/cJSON/click/django/hyperfine/postgres/rich/tmux);
+the Python replica is cross-checked against all files in the three post-V7 Rust scans (0 mismatches).
+Exactly **5** of 6,338 paths change, all in hyperfine `src/benchmark/*`; the other eight repos have no
+bench-under-source-root path. The >5% misclassification revert trigger is therefore not near.
+
 ## 3. KV1 candidate-key table (post; source of the retention decision)
 
 | Key (after classifier fix) | tmux Q1 | hyperfine Q1 | cJSON Q1 | Verdict |

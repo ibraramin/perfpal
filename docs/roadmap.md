@@ -135,7 +135,7 @@ golden comparator passed with no visual delta.
 
 ### V7 — Map/ranking quality (1–2 sessions; new track)
 
-Plan: `docs/plans/v7-ranking.md` (2026-12-08, pending approval).
+Plan: `docs/plans/v7-ranking.md` (implemented 2026-12-08, D-pf-287).
 
 A-pf-108 (V7): re-triage the shipped ranking keys — KV1 rank key (R-pf-105), call-weighted/per-iteration
 Q3 ranking (R-pf-106); fix or explicitly accept A-pf-098/099/100 (R-pf-098/099/100); resolve R-pf-108

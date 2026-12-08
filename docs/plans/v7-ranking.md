@@ -1,13 +1,15 @@
 ---
 plan name: v7-ranking
 plan description: Re-triage the shipped ranking keys and resolve the I5 map-quality findings
-plan status: active
+plan status: done
 ---
 
-> **Status 2026-12-08:** plan written for founder approval; **not implemented**. Predecessors:
-> `map-intelligibility` V0–V8 (V5 falsifier shipped), `polish-report` H1–H5 (closed, D-pf-285).
-> This plan is the roadmap's **V7 — Map/ranking quality** (`docs/roadmap.md:136-142`, A-pf-108).
-> H4/H5 are **not** redone; their evidence is cited below. No push/tag.
+> **Status 2026-12-08:** **implemented as V7-A (D-pf-287)** — classifier fix, KV1 retained, Q3/entry/
+> density/known-trip accepted, caption restored, A1b scoped; full gate + story gate + vision; review
+> panel verdicts in `state/handoff/latest.md`. Predecessors: `map-intelligibility` V0–V8 (V5 falsifier
+> shipped), `polish-report` H1–H5 (closed, D-pf-285). This plan is the roadmap's **V7 — Map/ranking
+> quality** (`docs/roadmap.md:136-155`, A-pf-108). H4/H5 are **not** redone; their evidence is cited
+> below. No push/tag.
 
 ## North-star alignment
 
