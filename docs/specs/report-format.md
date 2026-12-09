@@ -339,3 +339,128 @@ may cost / How sure / Confirm with a profiler) with rule IDs secondary. `metrics
 catalogue; R3 owns the Plain|Technical toggle seams (wordsy default, no-JS mechanism preferred,
 print default wordsy); R4 owns graph legibility fixes. No phase may re-rank, drop a cap disclosure,
 or restate the caveat per block.
+
+## 11. Wordsy style contract (R2, 2026-12-09)
+
+Research: `docs/evidence/v0.6-r2/r2-research.md` (per-surface viewer/question/format analysis building
+on R1). This section is normative for the wordsy default surfaces: shipped `report.html` answer strip
+and story-shell chrome text, `findings-detail.html` primary list, and the sim inspector. Technical
+surfaces (`metrics.json`, `agent-report.md`, the findings-detail technical appendix, and the R3
+Technical mode) are exempt from §11.2 bans. §10 invariants hold verbatim (schema 1.9, KV1/KV3, caps,
+filenames, byte-determinism, ADR-0014 script bans, type floors, 524,288 B ceiling); R2 adds no data
+field and re-ranks nothing.
+
+### 11.1 Principles
+
+1. Sentence first, table second, graph third (R1 research). A primary-surface fact is stated as a
+   plain sentence a newcomer can act on without opening a table or the graph.
+2. Every number in a primary sentence carries its unit and, where the data has one, its anchor in
+   plain words ("about N× a typical function"), never a bare ratio or unexplained token.
+3. One honesty caveat per narrative surface, stated once prominently ("static inference — profile
+   to confirm"), never restated per block. Collapsed technical detail and on-demand panel footers
+   are hived off as technical and keep their own line (§10.3 orders the inspector honesty line last).
+4. Definitions inline at first use (§11.3 glossary); never below-the-fold microtext for a term the
+   primary sentence needs.
+
+### 11.2 Banned-jargon list (primary surfaces)
+
+Banned unless immediately glossed in plain words on the same surface. "R4" marks terms whose
+primary-surface occurrences live on the story canvas/legend/key values, which R4 owns (§10.4);
+R2 lists them here so R4 inherits the ban explicitly, and R2 changes none of those renderings.
+
+| Banned term | Plain replacement (R2 surfaces) | Allowed in |
+|---|---|---|
+| `KV1 order`, `KV1` | "in the order to check them" (+ the order explained once in prose) | appendix, metrics, docs |
+| `finding_id` | (no identifier in the primary sentence; anchor link instead) | appendix |
+| `PERF-…` rule codes as primary text | rule title; code is secondary text after the title | appendix, inspector secondary line |
+| `resolver`, resolver tiers | "how the call target was found" (appendix header gloss) | appendix |
+| `evidence k=v`, `threshold name=value` | "measured values recorded for this finding" (appendix only) | appendix |
+| `macro_suspect`, `error_node_overlap` (snake_case flags) | "may sit inside a macro, so treat the location with extra care" / "overlaps an error-handling path" | appendix (verbatim flag names) |
+| `fan-out` (inspector header) | "calls out" = distinct functions this one calls | inspector data gloss |
+| `trip` / `loop trip` unglossed | "loop count" + basis stated ("unknown" = the count could not be determined) | data gloss |
+| `annotation` (inspector meta label) | "map badge" | key-definitions |
+| `static cost units (v1|v2)`, `× median function`, `top N%` | "estimated cost N units"; "about N× a typical function" | appendix, metrics (`cost_anchor` stays technical) |
+| `BFS-derived`, `scene (root)`, `structural edges`, `UNREACHED`, `depth 0 · ENTRY` (R4) | plain verbs/labels per §10.4 | R4 scope until then |
+| severity/confidence raw tokens (`HOT/HIGH/…`) as primary words | §11.4 word maps (high/medium/low priority; strong/moderate/weak evidence) | appendix, metrics, shell chips |
+
+### 11.3 Glossary (plain definitions; on-page copy on findings-detail, inline in inspector)
+
+- **Priority** (severity): how soon to check this finding. High / medium / low — a triage order, not a certainty.
+- **Evidence strength** (confidence): strong / moderate / weak — how sure the static check is. A static
+  check is a candidate, not a measurement; profile the program to confirm.
+- **Estimated cost units**: Perfpal's relative estimate of where time may plausibly go, inferred from
+  the code shape. Not measured time. "About N× a typical function" compares against the median function.
+- **Loop depth**: how deeply nested the hottest loop is. **Loop count**: how many times a loop was
+  determined to run; "unknown" means it could not be determined from the code.
+- **Calls out**: the distinct functions one function calls (fan-out).
+- **Production / test or tooling code**: shipping code vs test, benchmark or script code (`path class`, appendix term).
+- **Map badge**: the dominant finding type in a file (`WARN ×N` = N warning-severity findings of the
+  dominant rule), not a file total (pre-existing key-definition, kept).
+- **Profile queue**: the ordered list of functions/files most worth profiling first.
+
+### 11.4 Sentence-pattern catalogue (deterministic; pure functions of existing fields)
+
+Escaping, ordering, and caps are unchanged; patterns only rephrase fields already rendered.
+
+- **P1 — answer strip (shipped `report.html`, sole primary).**
+  `Start here: {location} — {title}. {PriorityWord} priority, {EvidenceWord} evidence{, in function {name} if known}.`
+  followed by the single caveat span `Static inference — profile to confirm before changing code.`
+  Fallback (no ranked actions): `No function-level findings in this scan. Start with the profile
+  queue — the files most worth profiling first.` + the same caveat span (the once).
+  Word maps: HOT→high, WARN→medium, INFO→low; HIGH→strong, MEDIUM→moderate, LOW→weak.
+- **P2 — ranked finding sentence (`findings-detail.html` primary list, KV1 order, `#ranked-actions`).**
+  Section intro (once): the order explained in prose ("higher-priority findings first, stronger
+  evidence before weaker, then higher estimated cost") + the confirm clause
+  ("These are static checks, not measurements — profile the program to confirm where time actually goes.").
+  Per finding, one list item:
+  `{rank}. {title} — {path}:{line}{ in function {name}}{ (test or tooling code) if non-production}. {message-first-sentence} {PriorityWord} priority, {EvidenceWord} evidence.{flag clauses}{ Estimated cost of the containing function: {cost} units.}`
+  Flag clauses (§11.2 wording) appear only when the flag is set. "Why" = first sentence of the
+  rule-authored `message`; if the message is empty the clause is omitted, never fabricated.
+  Each item ends with a link to its technical-appendix row (anchor contract unchanged; the
+  appendix row keeps the `#finding-…` id, items carry distinct ids). Empty state:
+  `No function-level findings in this scan.`
+- **P3 — inspector (sim panel, §10.3 order).** Why first:
+  `Why this file: {rank phrase} by estimated cost ({cost} units{, about {ratio}× a typical function}), with {n} findings recorded here.`
+  built only from node fields already in hand (`median` wording replaced by `typical function` in
+  this sentence only; canvas wording is R4). Then plain meta labels (`Kind`, `Estimated cost`,
+  `Rank`, `Group`, `Map badge`), finding sentences `{title} — line {n}` with the rule code as
+  secondary text (cap 8 and its `Showing the first 8 of {n}` disclosure unchanged), a functions
+  section headed `Most costly functions in this file` with columns `Function | Line | Est. cost |
+  Calls out | Loop depth | Loop count` and a one-line gloss, then the technical
+  data/calls sections (headings `Data this file touches` / `Calls whose target we could not
+  resolve`; rows stay technical), and the honesty footer line last:
+  `These numbers are inferred from the code, not measured at runtime — profile the program to confirm.`
+- **P4 — appendix framing.** `Technical appendix` heading + one prose line ("the sentences above are
+  the complete list; the tables below repeat the same findings with rule codes and recorded
+  values"). Per-rule tables, headings, and counts keep their technical wording and numbers.
+- **P5 — glossary block.** A collapsed "Words we use" `<details>` on findings-detail carrying §11.3
+  definitions; inspector terms are glossed inline (P3), so no panel glossary is added.
+
+### 11.5 Dispositions and budgets
+
+- **Cost anchor:** the plain estimated-cost number rides in P2/P3 when a containing function exists
+  (unit + glossary anchor). The `cost_anchor` ratio/top-% string is not rendered in HTML by R2; it
+  remains in `metrics.json` untouched. Recorded here so the omission is a decision, not drift;
+  R3's Technical mode may surface it, judged at the R3 audit.
+- **Caveat-once:** P1's span is the shipped page's one prominent statement. Story-shell trims:
+  brand subline drops its caveat clause; the honesty strip shortens to one clause
+  (`Static estimate, not measured time`); the key-definitions structural line keeps its definitional
+  content without the imperative restatement. Whole-repo `<details>` and JS canvas-footer text are
+  on-demand technical copies (exempt per §11.1.3) and are not primary flow.
+- **Key labels:** ENTRY→Start, HOTTEST→Most costly, PATH→Likely path, START→Start here (visible
+  label text only; ids, meta keys, and values unchanged — values are R4). CAPS label is unchanged
+  in R2 (its value phrasing is R4 key-value work).
+- **Budgets:** R-pf-110 still binds (516,030 B ≤ 524,288 B at R2 start). P1/P3 shell text changes are
+  byte-neutral-to-negative except glossary/gloss additions, which are small and counted by the 3k
+  budget test at the implementation gate. R-pf-109 is discharged by P2 removing the wide primary
+  table plus dropping `#findings table{min-width:72rem}`; appendix tables keep `.table-scroll`.
+
+### 11.6 Gates (R2 exit, per plan §5)
+
+Style-contract conformance is checked by: updated template tests asserting P1/P2/P3 strings, banned
+tokens absent from primary surfaces (appendix/`metrics.json` exempt), anchors resolving; goldens
+regenerated for the six trees; `cargo fmt/clippy/test`, `sim/verify.py` (with a new Why-position
+check), and the 3k budget test; screenshots + `@vision` audit of every touched surface/state;
+parallel review panel (≥2 reviewer + ≥2 requirements lanes); founder approval before R3.
+Schema 1.9 / KV1-KV3 / caps / filenames / determinism unchanged — any golden diff outside
+`report.html` / `findings-detail.html` / `story.html` surfaces is a stop-and-investigate.

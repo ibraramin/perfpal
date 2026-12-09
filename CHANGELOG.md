@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **v0.6 R2 step 1 — wordsy style contract (research-first; docs-only, local, no push/tag).**
+  Per-surface viewer/question/format research in `docs/evidence/v0.6-r2/r2-research.md`; normative
+  banned-jargon list, glossary, and deterministic sentence-pattern catalogue (P1 answer strip, P2
+  ranked findings sentences, P3 inspector Why-first, P4 appendix framing, P5 glossary block) frozen
+  as `report-format.md` §11. Cost-anchor disposition, caveat-once scope, R-pf-109 fix plan, and the
+  R4-owned deferrals recorded there. No product code, schema, or golden change; template
+  implementation follows in later R2 commits.
 - **v0.6 R1 — research-first baseline + presentation-schema freeze (D-pf-304; docs-only, local, no push/tag).**
   Viewer-type/format research and a `@vision`-audited baseline (jargon inventory, clutter, Story-graph and
   inspector defects, six committed screenshots) in `docs/evidence/v0.6-r1/r1-research.md`; frozen surface
