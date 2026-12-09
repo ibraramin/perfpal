@@ -571,7 +571,7 @@
       "ok": true
     },
     {
-      "check": "server answers on :8768",
+      "check": "server answers on :8770",
       "detail": "",
       "ok": true
     },
@@ -653,6 +653,11 @@
     {
       "check": "hyperfine: A-pf-138 aggregate boxes match the payload",
       "detail": "0/0 boxes",
+      "ok": true
+    },
+    {
+      "check": "hyperfine: A-pf-138 aggregate rects within stage bounds",
+      "detail": "stage={'h': 718, 'w': 1400} rects=[]",
       "ok": true
     },
     {
@@ -767,7 +772,7 @@
     },
     {
       "check": "hyperfine: S3 trust keyframe",
-      "detail": "275275 bytes",
+      "detail": "275315 bytes",
       "ok": true
     },
     {
@@ -782,7 +787,7 @@
     },
     {
       "check": "hyperfine: S3 stores keyframe",
-      "detail": "266746 bytes",
+      "detail": "267314 bytes",
       "ok": true
     },
     {
@@ -1041,6 +1046,11 @@
       "ok": true
     },
     {
+      "check": "cjson: A-pf-138 aggregate rects within stage bounds",
+      "detail": "stage={'h': 718, 'w': 1400} rects=[]",
+      "ok": true
+    },
+    {
       "check": "cjson: F2 DOM labels every drawn edge",
       "detail": "{'paths': 5, 'labels': 5, 'unresolved': 1, 'unresolvedLabels': 1, 'badLabel': 0, 'badEdge': 0}",
       "ok": true
@@ -1147,7 +1157,7 @@
     },
     {
       "check": "cjson: S3 trust keyframe",
-      "detail": "149169 bytes",
+      "detail": "149159 bytes",
       "ok": true
     },
     {
@@ -1162,7 +1172,7 @@
     },
     {
       "check": "cjson: S3 stores keyframe",
-      "detail": "143537 bytes",
+      "detail": "143521 bytes",
       "ok": true
     },
     {
@@ -1187,7 +1197,7 @@
     },
     {
       "check": "cjson: S3 inspector keyframe",
-      "detail": "218982 bytes",
+      "detail": "218972 bytes",
       "ok": true
     },
     {
@@ -1227,7 +1237,7 @@
     },
     {
       "check": "cjson: loop keyframe",
-      "detail": "136833 bytes",
+      "detail": "136829 bytes",
       "ok": true
     },
     {
@@ -1342,7 +1352,7 @@
     },
     {
       "check": "cjson: mid keyframe",
-      "detail": "151352 bytes",
+      "detail": "151355 bytes",
       "ok": true
     },
     {
@@ -1447,7 +1457,7 @@
     },
     {
       "check": "empty: state keyframe",
-      "detail": "65869 bytes",
+      "detail": "65867 bytes",
       "ok": true
     },
     {
@@ -1477,7 +1487,12 @@
     },
     {
       "check": "capped: A-pf-138 aggregate boxes match the payload",
-      "detail": "2/2 boxes: [{'texts': ['+3 more', '0 calls in'], 'role': None, 'ariaHidden': 'true'}, {'texts': ['+4 more', '2 calls in'], 'role': None, 'ariaHidden': 'true'}]",
+      "detail": "2/2 boxes: [{'texts': ['+3 more', '0 calls in'], 'role': None, 'ariaHidden': 'true', 'pointerEvents': 'none', 'rect': {'x': 210, 'y': 240, 'width': 180, 'height': 44}}, {'texts': ['+4 more', '2 calls in'], 'role': None, 'ariaHidden': 'true', 'pointerEvents': 'none', 'rect': {'x': 610, 'y': 240, 'width': 180, 'height': 44}}]",
+      "ok": true
+    },
+    {
+      "check": "capped: A-pf-138 aggregate rects within stage bounds",
+      "detail": "stage={'h': 718, 'w': 1400} rects=[{'x': 210, 'y': 240, 'width': 180, 'height': 44}, {'x': 610, 'y': 240, 'width': 180, 'height': 44}]",
       "ok": true
     },
     {
@@ -1568,7 +1583,7 @@
   ],
   "date": "2026-12-09",
   "failed": 0,
-  "passed": 313,
-  "total": 313,
+  "passed": 316,
+  "total": 316,
   "viewport": "1440x900"
 }
