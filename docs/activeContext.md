@@ -1,9 +1,10 @@
 # Active Context
 
 ## Current Task
-**v0.6 R4 COMPLETE + founder-approved locally (2026-12-09, D-pf-310/D-pf-311, no push/tag): Atlas Story graph revamp per `report-format.md` §13 — plain canvas/legend/key/narration wording from the story payload projection only (estimated-cost units, verbatim `about N× a typical function`, plain columns/badges, legend/key-defs as sentences, CAPS→Files drawn, plain edge payloads), standalone JS-off noscript narrative, h-adaptive node stat lines + edge-leader lines + opacity/type legibility (identical both modes); `@vision` APPROVED round 3, panel PASSED (R1/R2/Q1/Q2/fresh all APPROVED after fix rounds). Evidence `docs/evidence/v0.6-r4/` (20 screenshots). R5 unblocked in a fresh session.**
+**v0.6 R5 FINALIZE evidence complete locally (2026-12-10, D-pf-312, no push/tag): gates PASS (budget 523,471/524,288 first-checked; test 1176/0/2; sim gate PASS 348/348+45/45), goldens scoped clean, README text-only refresh; founder-delegated `@vision` timed read on bat (proxy: strip PASS both lanes, diagram NO) + `@vision` audit CHANGES_REQUESTED carried with dispositions. Panel R1/R2 APPROVED, Q1/Q2 rechecks closed/carried. Founder go/no-go on v0.6.0 form PENDING. Evidence `docs/evidence/v0.6-r5/`.**
 
 ## Recent Decisions
+- **D-pf-312 (live, 2026-12-10):** v0.6 R5 finalize evidence complete (docs/evidence only; gates/budget/goldens PASS; delegated vision timed-read proxy + vision audit CHANGES_REQUESTED carried to go/no-go). Founder go/no-go on v0.6.0 form pending; no push/tag.
 - **D-pf-310 (live, 2026-12-09):** v0.6 R4 Atlas Story graph revamp implemented per §13 (payload-projection plain transforms; schema 1.9/KV/caps numbers/`atlas-layout.json`/static SVG untouched; 1176/0/2, verify 348/348, scale 45/45, full sim gate PASS, budget 523,471 B — R-pf-110 headroom 817 B). Founder approval pending before R5.
 - **D-pf-308 (live, 2026-12-09):** v0.6 R3 developer mode implemented per §12 (radio-pair `:has()` CSS toggle, atlas-pause precedent; schema 1.9/KV/caps/payload untouched, no script added; 1169/0/2, verify 338/338, scale 44/44, full sim gate PASS, budget 518,362 B; R-pf-110 updated). Founder approval pending before R4.
 - **D-pf-306 (live, 2026-12-09):** v0.6 R2 wordsy default view implemented per §11 (P1/P2/P3 sentence templates, caveat-once, plain header counts/labels, §10.1 nav order; schema 1.9/KV/caps untouched, metrics/agent technical; 1165/0/2, verify 326/326, budget 516,398 B; R-pf-109 closed, R-pf-110 updated). Founder approval pending before R3.
@@ -14,10 +15,10 @@
 - Earlier decisions are in `state/archive/ledger.jsonl`.
 
 ## In Progress
-- Nothing in flight after R4 closeout + founder approval (D-pf-310/D-pf-311).
+- Nothing in flight after R5 closeout (D-pf-312); fresh confirmation on closeout tree to follow.
 
 ## Next
-1. v0.6 R5 finalize in a fresh session (goldens/gates/budget recheck, founder timed read, README, v0.6.0 go/no-go).
+1. Founder go/no-go on v0.6.0 release form (accept delegated-proxy timed read + vision dispositions vs hold for legibility phase); no push/tag without separate go.
 2. Named-trigger residuals only: A1b inline recall, F3, F5, founder A2 eye-test (fresh holdout), F8/A2 story read.
 
 ## Blockers

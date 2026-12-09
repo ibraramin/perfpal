@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **v0.6 R5 — finalize evidence complete (D-pf-312; local, no push/tag; founder go/no-go pending).**
+  Docs/evidence only — no product, schema, version, or golden change. Full gates PASS at `ecf6a3f`
+  (fmt/clippy/test 1176/0/2/deny all exit 0; sim gate PASS verify 348/348 scale 45/45, transcript
+  committed; first FAIL runs were the gate counting its own in-tree transcript, disclosed in
+  `gates.txt`); 3k budget rechecked first at 523,471/524,288 B (817 B headroom, R-pf-110);
+  goldens scoped diff = R4's six `report.html` only. README text-only refresh (plain-default +
+  Plain|Technical wording, honest 0.5.1-film flag; links 38/0). Founder-delegated `@vision`
+  timed read on `bat` (screenshots-only proxy, not the founder's eye-test): answer strip carried
+  both lanes' three actions; diagram legibility at bat scale recorded as blocker-class evidence.
+  `@vision` surface audit CHANGES_REQUESTED (toggle/findings/narrow-wrap pass; bat-scale graph
+  density, unglossed jargon, truncated narrow caveat carried) — carried to the founder's v0.6.0
+  go/no-go, not self-certified. Evidence: `docs/evidence/v0.6-r5/`.
 - **v0.6 R4 — Atlas Story graph revamp (D-pf-310; local, no push/tag; panel PASSED, `@vision`
   APPROVED; founder approval pending before R5).** Plain canvas/legend/key/narration wording per
   `report-format.md` §13 (discharges the §11.5/§12.3 deferrals): story payload projection only —
