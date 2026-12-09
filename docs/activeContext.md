@@ -1,13 +1,10 @@
 # Active Context
 
 ## Current Task
-**Deferred queue cleared and pushed (2026-12-09): A-pf-103/125/133/138 done, D-pf-296..300, pushed FF main only (`4e97e3b..36c30c8`, no tag). Housekeeping plan committed (`docs/plans/housekeeping-2026-12-09.md`) for the next fresh session.**
-Stack above pushed `4e97e3b`: semantic topology lock `4719bc9`; F=keep-W1 + memchr cap `14d7a1a`;
-`--story-html` `549f7df`; A-pf-138 aggregates `59fd73e` + fold `b370009` (canvas bottom 859px @1440×900
-python+hyperfine, ENTRY in frame; §8 boundary recorded; vision FIXED aggregates / ACCEPTABLE fold).
-Suite 1157/0/2, sim verify 313/313. Panels APPROVED per item (A-pf-138b fresh seat model-unavailable ×2, documented).
+**Housekeeping H1–H5 complete locally (2026-12-09, D-pf-301, no push/tag): H1 header functions count + M-02 canvas-footer-only `a5ad70c`; H2 test hardening `de09473` (verify 313→316); H3 explicit print CSS `7ecc617` (vision FIXED); H4 fresh gate transcript PASS `be4b3fa` (first run F5 flake 315/316, re-run PASS — see handoff); H5 budget 516,030 ≤ 524,288 (headroom 8,258 B). Closeout is the D-pf-301 commit. Panel R1/R2/Q2 APPROVED; Q1 H5-recording finding discharged by closeout (recheck + fresh confirmation follow).**
 
 ## Recent Decisions
+- **D-pf-301 (live, 2026-12-09):** housekeeping H1–H5 complete locally (M-17/M-02, test hardening, print CSS, gate transcript, budget recheck); no push/tag.
 - **D-pf-300 (live, 2026-12-09):** founder-approved push of D-pf-296..299 stack + housekeeping plan (FF, main only, no tag).
 - **D-pf-299 (live, 2026-12-09):** A-pf-138 closeout — aggregates drawn + fold discharged per §8 boundary; pushed per D-pf-300.
 - **D-pf-298 (live, 2026-12-09):** A-pf-133 `--story-html` entry point; local `549f7df`.
@@ -25,10 +22,10 @@ Suite 1157/0/2, sim verify 313/313. Panels APPROVED per item (A-pf-138b fresh se
 - Earlier decisions are in `state/archive/ledger.jsonl`.
 
 ## In Progress
-- Nothing in flight. Stack pushed to origin main; no tag.
+- Nothing in flight. Housekeeping stack (`e9fe45b..HEAD`) is local only; no push/tag this session.
 
 ## Next
-1. Execute housekeeping plan `docs/plans/housekeeping-2026-12-09.md` (H1–H5) in a fresh session.
+1. Push housekeeping stack on founder go (main only, no tag unless separately approved).
 2. Named-trigger residuals only: A1b inline recall, F3, F5, founder A2 eye-test (fresh holdout), F8/A2 story read.
 
 ## Blockers

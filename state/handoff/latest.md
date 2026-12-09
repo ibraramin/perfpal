@@ -1,47 +1,51 @@
-# Handoff — A-pf-138 complete; deferred queue cleared locally (D-pf-299) (2026-12-09)
+# Handoff — Housekeeping H1–H5 complete locally (D-pf-301) (2026-12-09)
 
 **Updated:** 2026-12-09
-**Repo:** `Perfpal` (root; `main` — A-pf-103/125/133/138 stack + housekeeping plan pushed FF `4e97e3b..36c30c8` on founder go (D-pf-300), this closeout pushed after it; no tag)
-**Session:** founder: continue deferred sequentially → A-pf-103, A-pf-125 (decision gate), A-pf-133 (decision gate), A-pf-138 ("start it here")
-**Verdicts:** every item ≥1 APPROVE/family, zero unresolved blocking. A-pf-138b fresh-confirmation seat model-unavailable ×2 (documented; R1/R2/Q1-recheck/Q2 APPROVED cover).
+**Repo:** `Perfpal` (root; `main` @ `e9fe45b` + 4 housekeeping commits + this closeout, all LOCAL — no push/tag this session)
+**Session:** founder signpost → execute `docs/plans/housekeeping-2026-12-09.md` (H1 M-17/M-02, H2 test hardening, H3 print CSS, H4 gate transcript, H5 budget recheck), one commit per item, panel before done
+**Verdicts:** R1/R2/Q2 APPROVED round 1; Q1 CHANGES_REQUESTED (H5 recording only — the closeout-last step) → discharged by this closeout, Q1 recheck + fresh confirmation lane dispatched (results amend this file if they differ)
 
-## Objective (A-pf-138)
+## Objective
 
-Story-surface residual from D-pf-297 vision gate: (1) project aggregates into story + draw `+N more` boxes;
-(2) shipped-page first-screen fold. Split executed part 1 (fixer) then part 2 (designer), vision-gated each.
+Clear every small open residual needing no external trigger, per the housekeeping plan: M-17/M-02 spec
+reconciliation, panel-suggested test hardening, print-CSS explicitness, fresh sim gate transcript, budget recheck.
 
 ## Verification (claim → evidence)
 
 | Claim | Command | Observed result | Exit |
 |---|---|---|---|
-| Aggregates projected+drawn both lanes | Rust payload tests + `python3 sim/verify.py` (fixer) | Nested `columns[].aggregates` omit-when-empty; verify 313/313 (+9 A-pf-138 checks) | 0 |
-| Aggregate boxes render legibly | `@vision` python-full + capped.png (orchestrator shots) | FIXED both (+11 more box; capped both boxes after modal-dismiss capture) | 0 |
-| Fold ≤900 @1440×900 | designer DOM rects + `@vision` fold/fold2 shots | report canvas bottom 859.2px, ENTRY 861–883 in frame (python+hyperfine); story.html 873px; scale 85.6% shipped / 100% standalone | 0 |
-| Full suite + gates | `cargo test --locked`; fmt/clippy ×2 (designer/fixer) | 1157/0/2; all exit 0 | 0 |
-| Goldens scoped | regen + diff inspection | 6 report.html: aggregates part (payload+sim.js), fold part (CSS-only) | 0 |
-| Screenshot gate | shots `/var/tmp/opencode/shots/perfpal-a138-*.png` + vision reads ×3 rounds | Done (see above) | 0 |
+| H1 header carries functions count; goldens header-only | `PERFPAL_REGEN_GOLDEN=1 cargo test --test p6_hardening regenerate_goldens`; `git diff` inspected | 12 goldens (6 trees × report.html+findings-detail.html), 1 header line each (`20 files · 68 functions · 29 findings` python) | 0 |
+| H1 header legible, answer-first intact | `@vision` shot `/var/tmp/opencode/shots/perfpal-hk-h1-header.png` | FIXED — meta line verbatim as required, single line, no wrap/clip | 0 |
+| H2 test-only hardening (5 items) | `cargo test --locked`; `SIM_EVIDENCE=/var/tmp/opencode/hk-h2-evidence python3 sim/verify.py` | 1159 passed/0 failed/2 ignored (baseline 1157, +2 new tests); verify 316/316 (baseline 313, +3) | 0 |
+| H3 print deliberate (caption-below, clamp reset) | `@vision` print shot `/var/tmp/opencode/shots/perfpal-hk-h3-print.png` (+ screen compare) | FIXED — canvas full-width legible, transport hidden, caption order intentional; paper pagination = watch item | 0 |
+| H4 gate transcript PASS post-commit | `bash sim/gate.sh` (see flake note below) | verdict=PASS at `7ecc617`, dirty=0, §1–§6 green, verify 316/316, scale PASS (44/44) | 0 |
+| H5 budget under ceiling | `cargo test --locked --test full_composition_budget -- --ignored --nocapture` | FULLCOMP_BYTES=516030 CEILING=524288 HEADROOM=8258 (was 511,459; R-pf-110 updated) | 0 |
+| Session DoD gates | `cargo fmt --all -- --check`; `cargo clippy --locked --all-targets -- -D warnings`; GATE.txt §1 | fmt 0, clippy 0, cargo test exit 0 (≥1157 floor) | 0 |
+| Screenshot gate | H1 header + H3 print shots above, `@vision` reads | Done (FIXED ×2) | 0 |
 
-## Deliverables (A-pf-138)
+## Deliverables (per-item commits, local only)
 
-- Part 1 `59fd73e`: `atlas_story.rs` nested aggregates, `sim/sim.js` dashed boxes + header fix + label scoring, `from-layout.py` parity, `data-capped.json` fixture, `verify.py` +9, goldens, capped evidence.
-- Part 2 `b370009`: `STORY_FLUID_CSS` fold levers (key-strip below canvas, shipped trims, 85% clamp), goldens, §8/§D scoped discharge + caps_line disposition, comment fix.
-- State closeout: D-pf-299, A-pf-138 done, this handoff, activeContext, CHANGELOG.
+- H1 `a5ad70c`: `src/reporter/mod.rs` html_header functions count via `format_count` (files/functions/findings); `atlas-metrics.md` M-02 → canvas-footer-only + §4 Below-graph reconciliation; `atlas-build.md:38` follow-up closed; 12 goldens.
+- H2 `de09473`: `tests/artifact_matrix.rs` story.html link resolution (story-html pipeline) + combined-flags set-once test; `tests/pipeline_e2e.rs` story.html double-scan byte-equality; `atlas_story_render.rs` tests `url(` banned (both loops); `sim/verify.py` pointerEvents + rect-in-stage-bounds (both aggregate sites).
+- H3 `7ecc617`: `@media print` block in `STORY_FLUID_CSS` (canvas width 100% off the 100vh clamp; canvas order 3 / key-strip order 4 pinned; duplicate story head deliberately hidden, restated) + doc comment + test asserts; 6 report.html goldens.
+- H4 `be4b3fa`: regenerated `docs/evidence/atlas-sim/` (GATE.txt, checks.json, PNGs as-is; 10 files).
+- H5: budget recheck above — informational, recorded here + R-pf-110; no code action (ceiling not breached).
+- Closeout (this commit): D-pf-301, this handoff, activeContext, CHANGELOG, plan status.
 
 ## Decisions (live)
 
-- `D-pf-299` — A-pf-138 CLOSEOUT 2026-12-09 (aggregates + fold per §8 boundary; local, no push).
+- `D-pf-301` — Housekeeping H1–H5 complete 2026-12-09 (local, no push/tag).
 
 ## Observations (non-blocking)
 
-1. HOTTEST/PATH caption lines straddle the 900px fold as ordinary continuation (ENTRY fully in frame; ~17px margin — brittle at shorter viewports by design, 85% floor yields).
-2. `caps_line` aggregated = reachable-only by definition (disposition recorded §8/§D; wording unchanged).
-3. Print inherits relocation/clamp (no @media print reset) — assessed not-broken by R2; explicit print reset is a future polish candidate.
-4. Edge-label↔aggregate displacement has no joint fixture (capped has no edges) — scoring verified by inspection.
-5. Fresh-confirmation reviewer seat errored (model unavailable ×2) on part 2; four-lane panel + Q1 recheck APPROVED stand.
+1. **H4 F5 flake (transparency):** first `sim/gate.sh` run failed verify 315/316 — hyperfine F5 final-frame DOM hash mismatch after the preceding scale gate under load. H1–H3 touch no `sim/` files; standalone verify immediately after passed 316/316, and the full gate re-run passed (§5 316/316). Q2 judged the re-run legitimate evidence, not a hidden failure. Committed GATE.txt is from the PASS run at `7ecc617`.
+2. Print at 100% width pushes the key-strip below the 900px print-emulation viewport (pagination on paper, not lost content) — watch item from vision.
+3. Print shot: CASE selector still prints its current value harmlessly; a faint blank band remains where the transport was; median-function sublabels slightly crowd — all pre-existing, not H3 damage.
+4. R1 suggestion (future polish): standalone `story.html` (no `data-report-width`) print isn't covered by the fluid print selector; non-width screen canvas props persist in print by design.
 
 ## Risks (open)
 
-- `R-pf-109`/`R-pf-110` (low) unchanged.
+- `R-pf-109` (low) unchanged. `R-pf-110` (low) updated: 516,030 B, headroom 8,258 B (1.6%).
 
 ## Blockers
 
@@ -49,17 +53,16 @@ Story-surface residual from D-pf-297 vision gate: (1) project aggregates into st
 
 ## Next actions
 
-1. Push stack `4e97e3b..HEAD` on founder go.
-2. Named-trigger residuals only (A1b/F3/F5/A2-holdout/M-17/M-02/F8) — no active deferred items remain.
+1. Push stack `e9fe45b..HEAD` on founder go (no tag).
+2. Named-trigger residuals only (A1b/F3/F5/A2-holdout/F8) — nothing else active.
 
-## Panel trail (A-pf-138)
+## Panel trail (housekeeping session)
 
-- Part 1: R1/R2/Q1/Q2 APPROVED (vision FIXED ×2 surfaces).
-- Part 2: R1/R2/Q2 APPROVED round 1; Q1 CHANGES_REQUESTED (closeout-docs conditions only) → §8/§D/comment amendments → Q1 recheck APPROVED. Fresh seat unavailable ×2 (documented).
+- R1 (correctness) APPROVED; R2 (contract/determinism/budget) APPROVED; Q2 (acceptance/evidence) APPROVED.
+- Q1 (verbatim scope) CHANGES_REQUESTED round 1 — sole finding: H5 headroom not yet recorded (closeout-last step). Discharged by this closeout (H5 row above + R-pf-110); Q1 recheck + fresh confirmation lane follow this commit.
 
 ## Commits (session stack, all unpushed)
 
-- `4719bc9`+`26b718d` A-pf-103 (D-pf-296) · `14d7a1a`+`b134bc8` A-pf-125 (D-pf-297) ·
-  `549f7df`+`246feda` A-pf-133 (D-pf-298) · `59fd73e` aggregates + `b370009` fold (A-pf-138) · this closeout (D-pf-299)
+- `a5ad70c` H1 · `de09473` H2 · `7ecc617` H3 · `be4b3fa` H4 · this closeout (D-pf-301)
 
-**Resume:** fresh session executes `docs/plans/housekeeping-2026-12-09.md` (signpost in plan §5); residuals trigger-only thereafter. Pushed: `4e97e3b..36c30c8` + this closeout (D-pf-300).
+**Resume:** push `e9fe45b..HEAD` on founder go; thereafter named-trigger residuals only.

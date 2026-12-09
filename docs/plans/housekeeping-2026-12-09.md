@@ -1,6 +1,6 @@
 # Housekeeping session — small residuals bundle (2026-12-09)
 
-**Status:** planned (execute in a fresh session via the signpost in §5)
+**Status:** DONE 2026-12-09 (D-pf-301; H1 `a5ad70c`, H2 `de09473`, H3 `7ecc617`, H4 `be4b3fa` + closeout, local only — no push/tag. H5: 516,030 B ≤ 524,288 B, headroom 8,258 B, recorded in handoff/R-pf-110. H4 note: first gate run F5 flake 315/316, standalone 316/316, re-run PASS.)
 **Owner:** orchestrator
 **Risk tier:** R1 — local, reversible. **Blast radius:** shipped `report.html` header meta line (1 line of text), print CSS only, tests, one spec placement amendment. No schema/CLI/exit-code change. **Revert:** `git revert <housekeeping-commit>` per item, or pre-push `git reset --hard 4e97e3b` for the whole stack (local only until founder push go).
 

@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Housekeeping bundle H1–H5 (D-pf-301; local, no push/tag).** Page-header meta line gains the functions
+  count (`N files · N functions · N findings`, thousands-separated; M-17 implemented) and M-02 reachable-files
+  placement is amended to canvas-footer-only (spec §4 reconciled). Test hardening only: `story.html` joins
+  artifact-matrix link resolution, `url(` pinned in CSS banned lists, `story.html` double-scan byte-equality,
+  combined `--story --story-html` set-once assert, verify.py aggregate pointer-events/stage-bounds checks
+  (313→316). Explicit `@media print` for the story fluid CSS (canvas width reset off the 100vh clamp;
+  caption-below order and hidden duplicate story head pinned deliberately). Fresh atlas-sim gate transcript
+  PASS committed as evidence; 3k full-composition budget rechecked at 516,030 B ≤ 524,288 B.
 - **Story aggregates drawn; shipped-page first-screen fold discharged (A-pf-138 complete; D-pf-299).**
   The story payload now carries nested per-column aggregates and the player draws dashed `+N more` boxes
   in both lanes (python parity in `from-layout.py`; verify gate 304→313 checks; goldens regenerated).
