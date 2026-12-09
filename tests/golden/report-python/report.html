@@ -443,6 +443,11 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
 #atlas-story .edge-label.edge-label-unresolved.is-onpath{fill:#595959;
   font-weight:750;}
 #atlas-story .edge-label.is-dim{opacity:.3}
+#atlas-story .edge-leader{stroke:#8a8378;
+  stroke-width:1.2;
+  opacity:.75;
+  pointer-events:none;}
+#atlas-story .edge-leader.is-dim{opacity:.3}
 #atlas-story .edge-note{font-family:var(--mono);
   font-size:8.5px;
   font-weight:600;
@@ -2126,7 +2131,10 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
         'stroke-width': node.strokeWidth,
         'stroke-dasharray': node.dash,
       }));
-      group.append(svg('title', {}, node.badge ? `${node.title} · ${node.badge}` : node.title));
+      const tallNode = node.h >= 64;
+      const nodeTitle = [node.title, node.badge, tallNode ? '' : (node.topText || '')]
+        .filter(Boolean).join(' · ');
+      group.append(svg('title', {}, nodeTitle));
       if (node.badge) {
         // Inside the node's top-right, with a fill-matched halo so a lane
         // boundary never strikes through the text (the cJSON overprint).
@@ -2142,24 +2150,45 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
         }, node.badge));
       }
       const name = midEllipsis(node.name, 24);
+      // Stat baselines adapt to the drawn box height (layout h ranges
+      // 46..80): three lines only fit tall boxes; short boxes draw cost +
+      // ratio inside the card and keep top% in the title (the inspector
+      // Rank row still shows it). Fixed offsets spilled onto the next card.
+      const nameY = node.h < 52 ? 20 : 22;
       group.append(svg('text', {
-        class: 'node-name', x: node.x + node.w / 2, y: node.y + 26, 'text-anchor': 'middle',
+        class: 'node-name', x: node.x + node.w / 2, y: node.y + nameY, 'text-anchor': 'middle',
         ...fitted(name, 6.2, node.badge ? Math.max(node.w - 84, 60) : 138),
       }, name));
+      const costY = nameY + 13;
       group.append(svg('text', {
-        class: 'node-cost', x: node.x + node.w / 2, y: node.y + 41, 'text-anchor': 'middle',
+        class: 'node-cost', x: node.x + node.w / 2, y: node.y + costY, 'text-anchor': 'middle',
         ...fitted(node.costText, 5.4),
       }, node.costText));
-      group.append(svg('text', {
-        class: 'node-ratio', x: node.x + node.w / 2, y: node.y + 56, 'text-anchor': 'middle',
-        ...fitted(node.ratioText, 5.4),
-      }, node.ratioText));
-      const top = svg('text', {
-        class: 'node-top', x: node.x + node.w / 2, y: node.y + 71, 'text-anchor': 'middle',
-        ...fitted(node.topText, 5.4),
-      }, node.topText);
-      group.append(top);
-      dom.nodeTop.set(node.id, { el: top, text: node.topText });
+      const ratioText = node.ratioText || '';
+      let ratioY;
+      let topEl = null;
+      if (tallNode) {
+        const step = node.h >= 76 ? 16 : 13;
+        ratioY = costY + step;
+        group.append(svg('text', {
+          class: 'node-ratio', x: node.x + node.w / 2, y: node.y + ratioY, 'text-anchor': 'middle',
+          ...fitted(ratioText, 5.4),
+        }, ratioText));
+        topEl = svg('text', {
+          class: 'node-top', x: node.x + node.w / 2, y: node.y + ratioY + step, 'text-anchor': 'middle',
+          ...fitted(node.topText, 5.4),
+        }, node.topText);
+        group.append(topEl);
+        dom.nodeTop.set(node.id, { el: topEl, text: node.topText });
+      } else {
+        ratioY = Math.min(node.h - 4, costY + 15);
+        const ratioEl = svg('text', {
+          class: 'node-ratio', x: node.x + node.w / 2, y: node.y + ratioY, 'text-anchor': 'middle',
+          ...fitted(ratioText, 5.4),
+        }, ratioText);
+        group.append(ratioEl);
+        dom.nodeTop.set(node.id, { el: ratioEl, text: ratioText });
+      }
       group.append(svg('circle', {
         class: 'path-dot', cx: node.x + 9, cy: node.y + 9, r: 7.5,
       }));
@@ -2246,6 +2275,20 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
       const label = edge.label || 'inferred';
       const chosen = placeEdgeLabel(edge, label, labelContext, placed);
       placed.push(inflateRect(chosen.box, 2));
+      // Off-path placements (grid/margin) can land far from their edge in
+      // empty canvas; a thin leader back to the edge midpoint keeps the
+      // label attached instead of floating. Path placements sit on the
+      // line already and need none.
+      let leader = null;
+      const edgeOrigin = cubicAt(pathValues(edge.d), 0.5);
+      if (chosen.source !== 'path'
+        && Math.hypot(chosen.x - edgeOrigin.x, chosen.y - edgeOrigin.y) > 24) {
+        leader = svg('line', {
+          class: 'edge-leader',
+          x1: chosen.x, y1: chosen.y - 3, x2: edgeOrigin.x, y2: edgeOrigin.y,
+        });
+        stage.append(leader);
+      }
       const el = svg('text', {
         class: `edge-label${edge.onPath ? ' is-onpath' : ''}${unresolved ? ' edge-label-unresolved' : ''}`,
         x: chosen.x,
@@ -2260,6 +2303,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
       stage.append(el);
       dom.edgeLabels.push({
         el,
+        leader,
         data: edge,
         step: stepIndex.get(edge.from) ?? Number.POSITIVE_INFINITY,
       });
@@ -2424,6 +2468,10 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
       const pendingPath = edge.onPath && !reached;
       entry.el.classList.toggle('is-dim', !full && !edge.onPath && !incident);
       entry.el.style.opacity = pendingPath ? '0.35' : '';
+      if (entry.leader) {
+        entry.leader.classList.toggle('is-dim', !full && !edge.onPath && !incident);
+        entry.leader.style.opacity = pendingPath ? '0.35' : '';
+      }
     }
 
     const focusFunction = focus.fn
