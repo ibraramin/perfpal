@@ -271,6 +271,27 @@ fn sim_answer_strip_escapes_hostile_document_data() {
 // ---------------------------------------------------------------------------
 
 #[test]
+fn sim_page_orders_header_strip_story_nav_footer() {
+    let doc = base_doc();
+    let story = atlas_story::build(&doc, None);
+    let html = render_sim_report_at_width(&doc, &story, ReportWidth::Auto);
+    let header = html.find("<header").expect("header");
+    let strip = html
+        .find("data-atlas-answer=\"sim\"")
+        .expect("answer strip");
+    let story_pos = html.find("id=\"atlas-story\"").expect("story section");
+    let nav = html
+        .find("<nav aria-label=\"Artifacts\">")
+        .expect("drill-links nav");
+    let footer = html.find("<footer>").expect("footer");
+    assert!(
+        header < strip && strip < story_pos && story_pos < nav && nav < footer,
+        "shipped page order must be header → answer strip → story → nav → footer \
+         (header@{header}, strip@{strip}, story@{story_pos}, nav@{nav}, footer@{footer})"
+    );
+}
+
+#[test]
 fn sim_answer_strip_falls_back_without_ranked_actions() {
     let mut doc = base_doc();
     doc.findings.clear();

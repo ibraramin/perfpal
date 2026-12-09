@@ -893,7 +893,7 @@ fn js_off_map_forces_the_final_frame_and_ranked_actions_are_sentences() {
     let ranked = &detail[ranked_start..];
     let ranked = &ranked[..ranked.find("</section>").expect("ranked close")];
     assert!(
-        ranked.contains("<h2>All findings, in the order to check them</h2>"),
+        ranked.contains("<h2>Function-level findings, in the order to check them</h2>"),
         "ranked-actions must carry the P2 heading"
     );
     assert!(

@@ -105,7 +105,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </dl>
 </details>
 <section id="ranked-actions">
-<h2>All findings, in the order to check them</h2>
+<h2>Function-level findings, in the order to check them</h2>
 <p>Most important first: higher-priority findings before lower-priority ones, stronger evidence before weaker evidence, then higher estimated cost. These are static checks, not measurements — profile the program to confirm where time actually goes.</p>
 <ol class="ranked-sentences">
 <li id="finding-PERF-C-ALLOC-001-src-main-c-27-21-ranked"><strong>Heap allocation inside loop</strong> — src/main.c:27 in function <code>c_loop</code>. per-iteration heap allocation via &#39;malloc&#39; at loop depth 1 — allocator churn dominates runtime; hoisting or buffer reuse is a candidate optimization. High priority, strong evidence. Estimated cost of the containing function: 15 units. <a href="#finding-PERF-C-ALLOC-001-src-main-c-27-21">Technical details</a></li>
@@ -120,11 +120,11 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </ol>
 </section>
 <h2>Technical appendix</h2>
-<p>The sentences above are the complete list. The tables below repeat the same findings with rule codes and recorded values, for readers who want them.</p>
+<p>The sentences above are the complete list of function-level findings. The tables below repeat the same findings with rule codes and recorded values, for readers who want them.</p>
 <p>8 rules cover 9 findings (4 high-priority, 4 medium-priority, 1 low-priority).</p>
 <p><a href="report.html">Back to report.html</a>.</p>
 <section id="rule-PERF-C-ALLOC-001">
-<h3><code>PERF-C-ALLOC-001</code> — 1 findings (1 hot, 0 warn, 0 info)</h3>
+<h3><code>PERF-C-ALLOC-001</code> — 1 finding (1 hot, 0 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -135,7 +135,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-C-ALLOC-002">
-<h3><code>PERF-C-ALLOC-002</code> — 1 findings (1 hot, 0 warn, 0 info)</h3>
+<h3><code>PERF-C-ALLOC-002</code> — 1 finding (1 hot, 0 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -146,7 +146,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-C-STR-001">
-<h3><code>PERF-C-STR-001</code> — 1 findings (1 hot, 0 warn, 0 info)</h3>
+<h3><code>PERF-C-STR-001</code> — 1 finding (1 hot, 0 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -157,7 +157,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-RS-ALLOC-003">
-<h3><code>PERF-RS-ALLOC-003</code> — 1 findings (1 hot, 0 warn, 0 info)</h3>
+<h3><code>PERF-RS-ALLOC-003</code> — 1 finding (1 hot, 0 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -180,7 +180,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-C-STR-003">
-<h3><code>PERF-C-STR-003</code> — 1 findings (0 hot, 1 warn, 0 info)</h3>
+<h3><code>PERF-C-STR-003</code> — 1 finding (0 hot, 1 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -191,7 +191,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-RS-MEM-001">
-<h3><code>PERF-RS-MEM-001</code> — 1 findings (0 hot, 1 warn, 0 info)</h3>
+<h3><code>PERF-RS-MEM-001</code> — 1 finding (0 hot, 1 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -202,7 +202,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-C-ARCH-003">
-<h3><code>PERF-C-ARCH-003</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-C-ARCH-003</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>

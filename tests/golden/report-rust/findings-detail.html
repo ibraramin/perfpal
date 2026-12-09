@@ -105,8 +105,8 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </dl>
 </details>
 <section id="ranked-actions">
-<h2>All findings, in the order to check them</h2>
-<p>Most important first: higher-priority findings before lower-priority ones, stronger evidence before weaker evidence, then higher estimated cost. These are static checks, not measurements — profile the program to confirm where time actually goes.</p>
+<h2>Function-level findings, in the order to check them</h2>
+<p>Most important first: higher-priority findings before lower-priority ones, stronger evidence before weaker evidence, then higher estimated cost. These are static checks, not measurements — profile the program to confirm where time actually goes. 1 component-level finding ranks whole components rather than functions; it appears only in the technical appendix below.</p>
 <ol class="ranked-sentences">
 <li id="finding-PERF-RS-ALLOC-001-src-01-alloc-churn-rs-34-5-ranked"><strong>Heap allocation inside loop (Rust)</strong> — src/01_alloc_churn.rs:34 in function <code>build_row_labels</code>. loop performs 3 per-iteration allocation(s) (format, to_string, vec) at loop depth 1 — allocator churn dominates runtime; hoisting the allocation or reusing a buffer is a candidate optimization. High priority, strong evidence. Estimated cost of the containing function: 22 units. <a href="#finding-PERF-RS-ALLOC-001-src-01-alloc-churn-rs-34-5">Technical details</a></li>
 <li id="finding-PERF-RS-ALLOC-001-src-06-memory-ops-rs-27-9-ranked"><strong>Heap allocation inside loop (Rust)</strong> — src/06_memory_ops.rs:27 in function <code>duplicate_rows</code>. loop performs 1 per-iteration allocation(s) (to_vec) at loop depth 2 — allocator churn dominates runtime; hoisting the allocation or reusing a buffer is a candidate optimization. High priority, strong evidence. Estimated cost of the containing function: 22 units. <a href="#finding-PERF-RS-ALLOC-001-src-06-memory-ops-rs-27-9">Technical details</a></li>
@@ -121,11 +121,11 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 <li id="finding-PERF-RS-LOOP-001-src-03-deep-nesting-rs-19-13-ranked"><strong>Deeply nested loops (Rust)</strong> — src/03_deep_nesting.rs:19 in function <code>grid_checksum</code>. loops nest 3 deep here (chain reaches depth 3) — flattening the nesting or using iterator combinators with early exits is a candidate optimization. Medium priority, strong evidence. Estimated cost of the containing function: 25 units. <a href="#finding-PERF-RS-LOOP-001-src-03-deep-nesting-rs-19-13">Technical details</a></li>
 <li id="finding-PERF-RS-STR-002-src-09-membership-scan-rs-15-21-ranked"><strong>Length query recomputed in loop (Rust)</strong> — src/09_membership_scan.rs:15 in function <code>contains_nested</code>. &#39;table.len&#39; recomputes the length of &#39;table&#39; at loop depth 1 without an assignment to it inside the loop; hoisting the length before the loop is a candidate optimization. Medium priority, strong evidence. Estimated cost of the containing function: 19 units. <a href="#finding-PERF-RS-STR-002-src-09-membership-scan-rs-15-21">Technical details</a></li>
 <li id="finding-PERF-RS-STR-002-src-02-string-building-rs-32-18-ranked"><strong>Length query recomputed in loop (Rust)</strong> — src/02_string_building.rs:32 in function <code>scan_lengths</code>. &#39;joined.len&#39; recomputes the length of &#39;joined&#39; at loop depth 1 without an assignment to it inside the loop; hoisting the length before the loop is a candidate optimization. Medium priority, strong evidence. Estimated cost of the containing function: 7 units. <a href="#finding-PERF-RS-STR-002-src-02-string-building-rs-32-18">Technical details</a></li>
-<li id="finding-PERF-RS-STR-003-src-02-string-building-rs-62-5-ranked"><strong>Unbounded unsafe memory operation (Rust)</strong> — src/02_string_building.rs:62 in function <code>unsafe_slice</code>. &#39;std::slice::from_raw_parts&#39; performs an unchecked (unbounded) memory operation — prefer a safe/bounded variant or add an explicit length check; that is a candidate optimization. Medium priority, strong evidence. Estimated cost of the containing function: 1 units. <a href="#finding-PERF-RS-STR-003-src-02-string-building-rs-62-5">Technical details</a></li>
+<li id="finding-PERF-RS-STR-003-src-02-string-building-rs-62-5-ranked"><strong>Unbounded unsafe memory operation (Rust)</strong> — src/02_string_building.rs:62 in function <code>unsafe_slice</code>. &#39;std::slice::from_raw_parts&#39; performs an unchecked (unbounded) memory operation — prefer a safe/bounded variant or add an explicit length check; that is a candidate optimization. Medium priority, strong evidence. Estimated cost of the containing function: 1 unit. <a href="#finding-PERF-RS-STR-003-src-02-string-building-rs-62-5">Technical details</a></li>
 <li id="finding-PERF-RS-ARCH-001-src-cycle-b-rs-6-1-ranked"><strong>Module-graph cycle (Rust)</strong> — src/cycle_b.rs:6. &#39;src/cycle_b.rs&#39; and &#39;src/cycle_a.rs&#39; import each other, forming a module cycle — breaking the lowest-sorted edge (here &#39;src/cycle_b.rs&#39; → &#39;src/cycle_a.rs&#39;) into a shared leaf module is a candidate optimization. Medium priority, strong evidence. <a href="#finding-PERF-RS-ARCH-001-src-cycle-b-rs-6-1">Technical details</a></li>
 <li id="finding-PERF-RS-MEM-002-src-01-alloc-churn-rs-61-13-ranked"><strong>Block copy/clone in loop (Rust)</strong> — src/01_alloc_churn.rs:61 in function <code>grid_reset</code>. &#39;cell.copy_from_slice&#39; copies a block every iteration at loop depth 2 — hoisting the copy, batching the copies, or reusing a buffer is a candidate optimization. Medium priority, moderate evidence. Estimated cost of the containing function: 19 units. <a href="#finding-PERF-RS-MEM-002-src-01-alloc-churn-rs-61-13">Technical details</a></li>
 <li id="finding-PERF-RS-MEM-001-src-06-memory-ops-rs-15-5-ranked"><strong>size_of passed as an element count (Rust)</strong> — src/06_memory_ops.rs:15 in function <code>over_reserve</code>. &#39;Vec::with_capacity&#39; receives a `size_of` byte count where an element COUNT is expected — that over-reserves by a factor of the element size; passing the element count is a candidate optimization. Medium priority, moderate evidence. Estimated cost of the containing function: 5 units. <a href="#finding-PERF-RS-MEM-001-src-06-memory-ops-rs-15-5">Technical details</a></li>
-<li id="finding-PERF-RS-TYPE-001-src-07-struct-by-value-rs-40-1-ranked"><strong>Large struct passed by value (Rust)</strong> — src/07_struct_by_value.rs:40 in function <code>consume_blob</code>. parameters &#39;BigBlob&#39; (struct &#39;BigBlob&#39;, ~32 bytes) are copied by value on every call under the LP64 estimate — taking the structs by reference (`&amp;T`) or `Box`-ing them is a candidate optimization. Medium priority, weak evidence. Estimated cost of the containing function: 1 units. <a href="#finding-PERF-RS-TYPE-001-src-07-struct-by-value-rs-40-1">Technical details</a></li>
+<li id="finding-PERF-RS-TYPE-001-src-07-struct-by-value-rs-40-1-ranked"><strong>Large struct passed by value (Rust)</strong> — src/07_struct_by_value.rs:40 in function <code>consume_blob</code>. parameters &#39;BigBlob&#39; (struct &#39;BigBlob&#39;, ~32 bytes) are copied by value on every call under the LP64 estimate — taking the structs by reference (`&amp;T`) or `Box`-ing them is a candidate optimization. Medium priority, weak evidence. Estimated cost of the containing function: 1 unit. <a href="#finding-PERF-RS-TYPE-001-src-07-struct-by-value-rs-40-1">Technical details</a></li>
 <li id="finding-PERF-RS-CALL-001-src-05-recursion-complexity-rs-14-9-ranked"><strong>Direct recursion (Rust)</strong> — src/05_recursion_complexity.rs:14 in function <code>fib</code>. &#39;fib&#39; calls itself directly at 2 site(s) — recursion keeps stack frames alive; converting to iteration or memoizing is a candidate optimization. Low priority, strong evidence. Estimated cost of the containing function: 7 units. <a href="#finding-PERF-RS-CALL-001-src-05-recursion-complexity-rs-14-9">Technical details</a></li>
 <li id="finding-PERF-RS-LOOP-004-src-03-deep-nesting-rs-22-23-ranked"><strong>Variable-divisor division in innermost loop (Rust)</strong> — src/03_deep_nesting.rs:22 in function <code>grid_checksum</code>. &#39;%&#39; by a non-constant divisor executes in the innermost loop — real integer division runs per iteration; hoisting loop-invariant divisors or precomputing reciprocals is a candidate optimization. Low priority, moderate evidence. Estimated cost of the containing function: 25 units. <a href="#finding-PERF-RS-LOOP-004-src-03-deep-nesting-rs-22-23">Technical details</a></li>
 <li id="finding-PERF-RS-LOOP-003-src-04-stdio-churn-rs-19-9-ranked"><strong>Character-wise processing in loop (Rust)</strong> — src/04_stdio_churn.rs:19 in function <code>count_chars_per_iteration</code>. character/byte-wise processing via &#39;text.chars&#39; as the loop body&#39;s primary statement — processing the input in buffered blocks or chunks is a candidate optimization. Low priority, moderate evidence. Estimated cost of the containing function: 7 units. <a href="#finding-PERF-RS-LOOP-003-src-04-stdio-churn-rs-19-9">Technical details</a></li>
@@ -142,7 +142,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </ol>
 </section>
 <h2>Technical appendix</h2>
-<p>The sentences above are the complete list. The tables below repeat the same findings with rule codes and recorded values, for readers who want them.</p>
+<p>The sentences above are the complete list of function-level findings. The tables below repeat the same findings with rule codes and recorded values, for readers who want them.</p>
 <p>22 rules cover 32 findings (10 high-priority, 9 medium-priority, 13 low-priority).</p>
 <p><a href="report.html">Back to report.html</a>.</p>
 <section id="rule-PERF-RS-ALLOC-001">
@@ -173,7 +173,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-RS-ALLOC-002">
-<h3><code>PERF-RS-ALLOC-002</code> — 1 findings (1 hot, 0 warn, 0 info)</h3>
+<h3><code>PERF-RS-ALLOC-002</code> — 1 finding (1 hot, 0 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -184,7 +184,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-RS-ALLOC-003">
-<h3><code>PERF-RS-ALLOC-003</code> — 1 findings (1 hot, 0 warn, 0 info)</h3>
+<h3><code>PERF-RS-ALLOC-003</code> — 1 finding (1 hot, 0 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -195,7 +195,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-RS-ARCH-002">
-<h3><code>PERF-RS-ARCH-002</code> — 1 findings (1 hot, 0 warn, 0 info)</h3>
+<h3><code>PERF-RS-ARCH-002</code> — 1 finding (1 hot, 0 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -218,7 +218,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-RS-ARCH-001">
-<h3><code>PERF-RS-ARCH-001</code> — 1 findings (0 hot, 1 warn, 0 info)</h3>
+<h3><code>PERF-RS-ARCH-001</code> — 1 finding (0 hot, 1 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -229,7 +229,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-RS-CALL-002">
-<h3><code>PERF-RS-CALL-002</code> — 1 findings (0 hot, 1 warn, 0 info)</h3>
+<h3><code>PERF-RS-CALL-002</code> — 1 finding (0 hot, 1 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -240,7 +240,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-RS-LOOP-001">
-<h3><code>PERF-RS-LOOP-001</code> — 1 findings (0 hot, 1 warn, 0 info)</h3>
+<h3><code>PERF-RS-LOOP-001</code> — 1 finding (0 hot, 1 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -251,7 +251,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-RS-MEM-001">
-<h3><code>PERF-RS-MEM-001</code> — 1 findings (0 hot, 1 warn, 0 info)</h3>
+<h3><code>PERF-RS-MEM-001</code> — 1 finding (0 hot, 1 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -262,7 +262,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-RS-MEM-002">
-<h3><code>PERF-RS-MEM-002</code> — 1 findings (0 hot, 1 warn, 0 info)</h3>
+<h3><code>PERF-RS-MEM-002</code> — 1 finding (0 hot, 1 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -273,7 +273,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-RS-STR-003">
-<h3><code>PERF-RS-STR-003</code> — 1 findings (0 hot, 1 warn, 0 info)</h3>
+<h3><code>PERF-RS-STR-003</code> — 1 finding (0 hot, 1 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -284,7 +284,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-RS-TYPE-001">
-<h3><code>PERF-RS-TYPE-001</code> — 1 findings (0 hot, 1 warn, 0 info)</h3>
+<h3><code>PERF-RS-TYPE-001</code> — 1 finding (0 hot, 1 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -310,7 +310,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-RS-CALL-001">
-<h3><code>PERF-RS-CALL-001</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-RS-CALL-001</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -321,7 +321,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-RS-LOOP-003">
-<h3><code>PERF-RS-LOOP-003</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-RS-LOOP-003</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -332,7 +332,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-RS-LOOP-004">
-<h3><code>PERF-RS-LOOP-004</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-RS-LOOP-004</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -343,7 +343,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-RS-LOOP-005">
-<h3><code>PERF-RS-LOOP-005</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-RS-LOOP-005</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -354,7 +354,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-RS-LOOP-006">
-<h3><code>PERF-RS-LOOP-006</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-RS-LOOP-006</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -365,7 +365,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-RS-LOOP-007">
-<h3><code>PERF-RS-LOOP-007</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-RS-LOOP-007</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -376,7 +376,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-RS-LOOP-008">
-<h3><code>PERF-RS-LOOP-008</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-RS-LOOP-008</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -387,7 +387,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-RS-TYPE-002">
-<h3><code>PERF-RS-TYPE-002</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-RS-TYPE-002</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>

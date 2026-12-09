@@ -105,8 +105,8 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </dl>
 </details>
 <section id="ranked-actions">
-<h2>All findings, in the order to check them</h2>
-<p>Most important first: higher-priority findings before lower-priority ones, stronger evidence before weaker evidence, then higher estimated cost. These are static checks, not measurements — profile the program to confirm where time actually goes.</p>
+<h2>Function-level findings, in the order to check them</h2>
+<p>Most important first: higher-priority findings before lower-priority ones, stronger evidence before weaker evidence, then higher estimated cost. These are static checks, not measurements — profile the program to confirm where time actually goes. 1 component-level finding ranks whole components rather than functions; it appears only in the technical appendix below.</p>
 <ol class="ranked-sentences">
 <li id="finding-PERF-C-ALLOC-001-src-main-c-34-21-ranked"><strong>Heap allocation inside loop</strong> — src/main.c:34 in function <code>process</code>. per-iteration heap allocation via &#39;malloc&#39; at loop depth 1 — allocator churn dominates runtime; hoisting or buffer reuse is a candidate optimization. High priority, strong evidence. Estimated cost of the containing function: 14 units. <a href="#finding-PERF-C-ALLOC-001-src-main-c-34-21">Technical details</a></li>
 <li id="finding-PERF-C-ALLOC-002-src-main-c-37-9-ranked"><strong>Deallocation inside loop</strong> — src/main.c:37 in function <code>process</code>. deallocation via &#39;free&#39; at loop depth 1 — repeated frees per iteration; hoisting the free or restructuring buffer ownership is a candidate optimization. High priority, strong evidence. Estimated cost of the containing function: 14 units. <a href="#finding-PERF-C-ALLOC-002-src-main-c-37-9">Technical details</a></li>
@@ -119,13 +119,13 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 <li id="finding-PERF-C-ALLOC-002-src-main-c-44-9-ranked"><strong>Deallocation inside loop</strong> — src/main.c:44 in function <code>drain</code>. deallocation via &#39;free&#39; at loop depth 1 — repeated frees per iteration; hoisting the free or restructuring buffer ownership is a candidate optimization. Medium priority, strong evidence. Estimated cost of the containing function: 7 units. <a href="#finding-PERF-C-ALLOC-002-src-main-c-44-9">Technical details</a></li>
 <li id="finding-PERF-C-STR-003-src-main-c-52-9-ranked"><strong>Unbounded string operation</strong> — src/main.c:52 in function <code>join</code>. unbounded operation via &#39;strcat&#39; — a bounded variant or explicit length tracking is a candidate optimization. Medium priority, strong evidence. Estimated cost of the containing function: 7 units. <a href="#finding-PERF-C-STR-003-src-main-c-52-9">Technical details</a></li>
 <li id="finding-PERF-C-MEM-001-src-main-c-118-19-ranked"><strong>sizeof misuse in allocation argument</strong> — src/main.c:118 in function <code>clone_row</code>. &#39;malloc&#39; size argument carries a sizeof misuse shape (pointer_param_sizeof) — the allocated byte count likely does not match the element type; sizing by the pointee type is a candidate fix. Medium priority, moderate evidence. Estimated cost of the containing function: 5 units. <a href="#finding-PERF-C-MEM-001-src-main-c-118-19">Technical details</a></li>
-<li id="finding-PERF-C-TYPE-001-src-main-c-113-1-ranked"><strong>Large struct passed by value</strong> — src/main.c:113 in function <code>weigh</code>. parameters &#39;struct Big b&#39; (struct &#39;Big&#39;, ~48 bytes) are copied by value on every call under the LP64 estimate — passing pointers or taking the structs by reference is a candidate optimization. Medium priority, weak evidence. Estimated cost of the containing function: 1 units. <a href="#finding-PERF-C-TYPE-001-src-main-c-113-1">Technical details</a></li>
+<li id="finding-PERF-C-TYPE-001-src-main-c-113-1-ranked"><strong>Large struct passed by value</strong> — src/main.c:113 in function <code>weigh</code>. parameters &#39;struct Big b&#39; (struct &#39;Big&#39;, ~48 bytes) are copied by value on every call under the LP64 estimate — passing pointers or taking the structs by reference is a candidate optimization. Medium priority, weak evidence. Estimated cost of the containing function: 1 unit. <a href="#finding-PERF-C-TYPE-001-src-main-c-113-1">Technical details</a></li>
 <li id="finding-PERF-C-LOOP-004-src-main-c-62-24-ranked"><strong>Variable-divisor division in innermost loop</strong> — src/main.c:62 in function <code>deep_sum</code>. &#39;/&#39; by a non-constant divisor executes in the innermost loop — real integer division runs per iteration; hoisting loop-invariant divisors or precomputing reciprocals is a candidate optimization. Low priority, moderate evidence. Estimated cost of the containing function: 27 units. <a href="#finding-PERF-C-LOOP-004-src-main-c-62-24">Technical details</a></li>
 <li id="finding-PERF-C-ARCH-003-src-main-c-127-20-ranked"><strong>Cross-file call coupling</strong> — src/main.c:127 in function <code>main</code>. call to &#39;util_init&#39; matches a definition in &#39;src/util.c&#39; by name only — LOW-confidence hypothesis pending semantic resolution; confirming the match (or co-locating hot callees) is a candidate optimization. Low priority, weak evidence. Estimated cost of the containing function: 11 units. <a href="#finding-PERF-C-ARCH-003-src-main-c-127-20">Technical details</a></li>
 </ol>
 </section>
 <h2>Technical appendix</h2>
-<p>The sentences above are the complete list. The tables below repeat the same findings with rule codes and recorded values, for readers who want them.</p>
+<p>The sentences above are the complete list of function-level findings. The tables below repeat the same findings with rule codes and recorded values, for readers who want them.</p>
 <p>13 rules cover 15 findings (7 high-priority, 6 medium-priority, 2 low-priority).</p>
 <p><a href="report.html">Back to report.html</a>.</p>
 <section id="rule-PERF-C-ALLOC-001">
@@ -153,7 +153,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-C-ALLOC-003">
-<h3><code>PERF-C-ALLOC-003</code> — 1 findings (1 hot, 0 warn, 0 info)</h3>
+<h3><code>PERF-C-ALLOC-003</code> — 1 finding (1 hot, 0 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -164,7 +164,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-C-ARCH-002">
-<h3><code>PERF-C-ARCH-002</code> — 1 findings (1 hot, 0 warn, 0 info)</h3>
+<h3><code>PERF-C-ARCH-002</code> — 1 finding (1 hot, 0 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -175,7 +175,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-C-LOOP-002">
-<h3><code>PERF-C-LOOP-002</code> — 1 findings (1 hot, 0 warn, 0 info)</h3>
+<h3><code>PERF-C-LOOP-002</code> — 1 finding (1 hot, 0 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -186,7 +186,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-C-STR-001">
-<h3><code>PERF-C-STR-001</code> — 1 findings (1 hot, 0 warn, 0 info)</h3>
+<h3><code>PERF-C-STR-001</code> — 1 finding (1 hot, 0 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -197,7 +197,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-C-CALL-002">
-<h3><code>PERF-C-CALL-002</code> — 1 findings (0 hot, 1 warn, 0 info)</h3>
+<h3><code>PERF-C-CALL-002</code> — 1 finding (0 hot, 1 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -208,7 +208,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-C-LOOP-001">
-<h3><code>PERF-C-LOOP-001</code> — 1 findings (0 hot, 1 warn, 0 info)</h3>
+<h3><code>PERF-C-LOOP-001</code> — 1 finding (0 hot, 1 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -219,7 +219,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-C-MEM-001">
-<h3><code>PERF-C-MEM-001</code> — 1 findings (0 hot, 1 warn, 0 info)</h3>
+<h3><code>PERF-C-MEM-001</code> — 1 finding (0 hot, 1 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -230,7 +230,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-C-STR-003">
-<h3><code>PERF-C-STR-003</code> — 1 findings (0 hot, 1 warn, 0 info)</h3>
+<h3><code>PERF-C-STR-003</code> — 1 finding (0 hot, 1 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -241,7 +241,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-C-TYPE-001">
-<h3><code>PERF-C-TYPE-001</code> — 1 findings (0 hot, 1 warn, 0 info)</h3>
+<h3><code>PERF-C-TYPE-001</code> — 1 finding (0 hot, 1 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -252,7 +252,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-C-ARCH-003">
-<h3><code>PERF-C-ARCH-003</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-C-ARCH-003</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -263,7 +263,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-C-LOOP-004">
-<h3><code>PERF-C-LOOP-004</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-C-LOOP-004</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>

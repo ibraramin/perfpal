@@ -119,7 +119,7 @@ One style contract, shared by every Markdown/HTML artifact (implemented H3, 2026
 - **Empty states:** every artifact renders a named stub (e.g. `no findings recorded`), never a blank
   section or a broken table. `profile-queue.md` gains the `## Complete cost-ranked list` section and
   renders `No functions recorded.` when the queue is empty. `findings-detail.html` always emits the
-  `#ranked-actions` section; on an empty scan it renders `No function-granularity actions.` there,
+  `#ranked-actions` section; on an empty scan it renders `No function-level findings in this scan.` there,
   so `report.html`'s ranked-actions links always resolve.
 - **Section order:** fixed per artifact and asserted by tests. The MD/HTML parity rule applies to
   `profile-queue.md` / `profile-queue.html`; `report.md` and `report.html` each follow their own
@@ -412,8 +412,9 @@ Escaping, ordering, and caps are unchanged; patterns only rephrase fields alread
   Section intro (once): the order explained in prose ("higher-priority findings first, stronger
   evidence before weaker, then higher estimated cost") + the confirm clause
   ("These are static checks, not measurements — profile the program to confirm where time actually goes.").
+  If component-level aggregates exist (excluded from the KV1 ranking), the intro names their count and appendix-only location in plain words; heading and prose claim function-level completeness only.
   Per finding, one list item:
-  `{rank}. {title} — {path}:{line}{ in function {name}}{ (test or tooling code) if non-production}. {message-first-sentence} {PriorityWord} priority, {EvidenceWord} evidence.{flag clauses}{ Estimated cost of the containing function: {cost} units.}`
+  `{title} — {path}:{line}{ in function {name}}{ (test or tooling code) if non-production}. {message-first-sentence} {PriorityWord} priority, {EvidenceWord} evidence.{flag clauses}{ Estimated cost of the containing function: {cost} units.}` (the list numbering supplies the rank; the strong text is the title only)
   Flag clauses (§11.2 wording) appear only when the flag is set. "Why" = first sentence of the
   rule-authored `message`; if the message is empty the clause is omitted, never fabricated.
   Each item ends with a link to its technical-appendix row (anchor contract unchanged; the
@@ -454,6 +455,8 @@ Escaping, ordering, and caps are unchanged; patterns only rephrase fields alread
   byte-neutral-to-negative except glossary/gloss additions, which are small and counted by the 3k
   budget test at the implementation gate. R-pf-109 is discharged by P2 removing the wide primary
   table plus dropping `#findings table{min-width:72rem}`; appendix tables keep `.table-scroll`.
+- **JS-off narrative:** the shipped page's `<noscript>` beat narrative (story-derived static text, incl. key-fact tokens) is R4-owned with the story surface it narrates; R2 does not reword it, and its wording is judged at the R4 audit like the canvas labels.
+- **Shipped-page order** follows §10.1 literally: header → answer strip → story → drill-links nav → footer.
 
 ### 11.6 Gates (R2 exit, per plan §5)
 

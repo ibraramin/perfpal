@@ -710,6 +710,8 @@ pub fn render_sim_report_at_width(
         &format!(" data-report-width=\"{}\"", width.body_marker()),
     );
     html_header(&mut out, doc, false, "Perfpal Atlas");
+    out.push_str(&sim_answer_strip(doc));
+    out.push_str(&atlas_story_render::render_story_section(doc, story));
     out.push_str(
         "<nav aria-label=\"Artifacts\">\n<ul>\n\
          <li><span class=\"nav-current\" aria-current=\"page\">Atlas</span></li>\n\
@@ -722,8 +724,6 @@ pub fn render_sim_report_at_width(
          <li><a href=\"metrics.json\">metrics.json</a></li>\n\
          </ul>\n</nav>\n",
     );
-    out.push_str(&sim_answer_strip(doc));
-    out.push_str(&atlas_story_render::render_story_section(doc, story));
     out.push_str(
         "<footer>\n<p>Generated offline — no network access; the player runs locally on inline data.\n\
          Where this page and <code>metrics.json</code> ever disagree, <code>metrics.json</code> wins.</p>\n\
@@ -869,13 +869,24 @@ pub fn render_findings_detail_html(doc: &MetricsDocument) -> String {
 /// appendix row (`#{anchor}`), so the anchor contract is unchanged.
 fn html_ranked_actions(out: &mut String, doc: &MetricsDocument, anchors: &[String]) {
     out.push_str(
-        "<section id=\"ranked-actions\">\n<h2>All findings, in the order to check them</h2>\n",
+        "<section id=\"ranked-actions\">\n<h2>Function-level findings, in the order to check them</h2>\n",
     );
-    out.push_str(
+    let aggregates = views::kv1(doc).component_findings;
+    let aggregate_clause = match aggregates {
+        0 => String::new(),
+        1 => " 1 component-level finding ranks whole components rather than functions; \
+              it appears only in the technical appendix below."
+            .to_string(),
+        n => format!(
+            " {n} component-level findings rank whole components rather than functions; \
+             they appear only in the technical appendix below."
+        ),
+    };
+    out.push_str(&format!(
         "<p>Most important first: higher-priority findings before lower-priority ones, \
          stronger evidence before weaker evidence, then higher estimated cost. \
-         These are static checks, not measurements — profile the program to confirm where time actually goes.</p>\n",
-    );
+         These are static checks, not measurements — profile the program to confirm where time actually goes.{aggregate_clause}</p>\n",
+    ));
     let actions = views::complete_actions(doc);
     if actions.is_empty() {
         out.push_str("<p>No function-level findings in this scan.</p>\n</section>\n");
@@ -919,10 +930,13 @@ fn html_ranked_actions(out: &mut String, doc: &MetricsDocument, anchors: &[Strin
             sentences.push("It overlaps an error-handling path.".to_string());
         }
         if let Some(cost) = row.cost {
-            sentences.push(format!(
-                "Estimated cost of the containing function: {} units.",
-                atlas_metrics::format_count(cost)
-            ));
+            sentences.push(match cost {
+                1 => "Estimated cost of the containing function: 1 unit.".to_string(),
+                n => format!(
+                    "Estimated cost of the containing function: {} units.",
+                    atlas_metrics::format_count(n)
+                ),
+            });
         }
         sentences.push(format!(
             "<a href=\"#{anchor}\">Technical details</a>",
@@ -958,26 +972,66 @@ fn evidence_word(confidence: Confidence) -> &'static str {
 }
 
 /// First sentence of a rule-authored finding message: text up to and
-/// including the first `.` followed by a space or end-of-string, else the
-/// whole trimmed message. `None` for an empty/whitespace message (the
-/// clause is omitted, never fabricated). Exactly one trailing period.
+/// including the first `.`, `?` or `!` followed by a space or end-of-string,
+/// else the whole trimmed message. A `.` terminator is skipped when the
+/// alphabetic word immediately before it (lowercased) is an abbreviation
+/// (`e`, `eg`, `i`, `ie`, `etc`, `vs`, `approx`, `fig`, `dr`, `mr`, `mrs`,
+/// `prof`) or a single letter, so `e.g. …` does not end the sentence. The
+/// result is trimmed, trailing `[.!?]` stripped, and exactly one `.`
+/// appended. `None` for an empty/whitespace message or text with no
+/// alphanumeric characters (the clause is omitted, never fabricated).
 fn finding_why_sentence(message: &str) -> Option<String> {
     let trimmed = message.trim();
     if trimmed.is_empty() {
         return None;
     }
-    let end = trimmed
-        .char_indices()
-        .find_map(|(i, ch)| {
-            if ch == '.' && (i + 1 == trimmed.len() || trimmed[i + 1..].starts_with(' ')) {
-                Some(i + 1)
-            } else {
-                None
+    let mut end = None;
+    for (i, ch) in trimmed.char_indices() {
+        if !matches!(ch, '.' | '?' | '!') {
+            continue;
+        }
+        if !(i + 1 == trimmed.len() || trimmed[i + 1..].starts_with(' ')) {
+            continue;
+        }
+        if ch == '.' {
+            // Alphabetic run immediately before the dot, lowercased.
+            let word: String = trimmed[..i]
+                .chars()
+                .rev()
+                .take_while(|c| c.is_alphabetic())
+                .collect::<String>()
+                .chars()
+                .rev()
+                .collect::<String>()
+                .to_lowercase();
+            if word.chars().count() == 1
+                || matches!(
+                    word.as_str(),
+                    "e" | "eg"
+                        | "i"
+                        | "ie"
+                        | "etc"
+                        | "vs"
+                        | "approx"
+                        | "fig"
+                        | "dr"
+                        | "mr"
+                        | "mrs"
+                        | "prof"
+                )
+            {
+                continue;
             }
-        })
-        .unwrap_or(trimmed.len());
-    let core = trimmed[..end].trim_end().trim_end_matches('.');
-    if core.trim().is_empty() {
+        }
+        end = Some(i + 1);
+        break;
+    }
+    let end = end.unwrap_or(trimmed.len());
+    let core = trimmed[..end]
+        .trim()
+        .trim_end_matches(['.', '?', '!'])
+        .trim_end();
+    if core.is_empty() || !core.chars().any(|c| c.is_alphanumeric()) {
         return None;
     }
     Some(format!("{core}."))
@@ -2315,14 +2369,17 @@ fn html_detail_findings(out: &mut String, doc: &MetricsDocument) {
     // below as the technical appendix repeating the sentences above.
     out.push_str(
         "<h2>Technical appendix</h2>\n\
-         <p>The sentences above are the complete list. The tables below repeat the same findings with rule codes and recorded values, for readers who want them.</p>\n",
+         <p>The sentences above are the complete list of function-level findings. The tables below repeat the same findings with rule codes and recorded values, for readers who want them.</p>\n",
     );
     let groups = group_findings_by_rule(doc);
     let (hot_count, warn_count, info_count) = severity_counts(doc);
     out.push_str(&format!(
-        "<p>{} rules cover {} findings ({} high-priority, {} medium-priority, {} low-priority).</p>\n",
+        "<p>{} {} {} {} {} ({} high-priority, {} medium-priority, {} low-priority).</p>\n",
         groups.len(),
+        views::plural_word(groups.len(), "rule", "rules"),
+        views::plural_word(groups.len(), "covers", "cover"),
         doc.findings.len(),
+        views::plural_word(doc.findings.len(), "finding", "findings"),
         hot_count,
         warn_count,
         info_count,
@@ -2331,10 +2388,11 @@ fn html_detail_findings(out: &mut String, doc: &MetricsDocument) {
     for group in &groups {
         let group_anchor = format!("rule-{}", group.rule_id);
         out.push_str(&format!(
-            "<section id=\"{group}\">\n<h3><code>{rule}</code> — {n} findings ({h} hot, {w} warn, {i} info)</h3>\n",
+            "<section id=\"{group}\">\n<h3><code>{rule}</code> — {n} {finding_word} ({h} hot, {w} warn, {i} info)</h3>\n",
             group = escape_html(&group_anchor),
             rule = escape_html(group.rule_id),
             n = group.members.len(),
+            finding_word = views::plural_word(group.members.len(), "finding", "findings"),
             h = group.hot,
             w = group.warn,
             i = group.info,
@@ -3029,6 +3087,49 @@ mod tests {
             escape_md("*_{}[]()+-!`\\"),
             "\\*\\_\\{\\}\\[\\]\\(\\)\\+\\-\\!\\`\\\\"
         );
+    }
+
+    #[test]
+    fn finding_why_sentence_extracts_first_sentence() {
+        assert_eq!(finding_why_sentence(""), None);
+        assert_eq!(finding_why_sentence("   \n\t "), None);
+        assert_eq!(
+            finding_why_sentence("No terminator here"),
+            Some("No terminator here.".to_string())
+        );
+        assert_eq!(
+            finding_why_sentence("First sentence. Second one follows."),
+            Some("First sentence.".to_string())
+        );
+        assert_eq!(
+            finding_why_sentence("Use e.g. a map here. More detail follows."),
+            Some("Use e.g. a map here.".to_string())
+        );
+        assert_eq!(
+            finding_why_sentence("Is this costly? It might be."),
+            Some("Is this costly.".to_string())
+        );
+        assert_eq!(finding_why_sentence("..."), None);
+        assert_eq!(finding_why_sentence("One."), Some("One.".to_string()));
+    }
+
+    #[test]
+    fn answer_words_maps_severity_and_confidence_tokens() {
+        assert_eq!(
+            answer_words("HOT · HIGH"),
+            ("high".to_string(), "strong".to_string())
+        );
+        assert_eq!(
+            answer_words("WARN · MEDIUM"),
+            ("medium".to_string(), "moderate".to_string())
+        );
+        assert_eq!(
+            answer_words("WHATEVER · FUZZY"),
+            ("whatever".to_string(), "fuzzy".to_string())
+        );
+        // Single token: severity still maps HOT→"high"; confidence is absent.
+        assert_eq!(answer_words("HOT"), ("high".to_string(), String::new()));
+        assert_eq!(answer_words(""), (String::new(), String::new()));
     }
 
     #[test]

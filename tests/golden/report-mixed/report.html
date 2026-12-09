@@ -82,18 +82,6 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
 <h1>Perfpal Atlas</h1>
 <p>schema_version 1.9 · perfpal 0.5.1 · 4 files · 4 functions · 9 findings (4 high-priority, 4 medium-priority, 1 low-priority) · languages: c, rust</p>
 </header>
-<nav aria-label="Artifacts">
-<ul>
-<li><span class="nav-current" aria-current="page">Atlas</span></li>
-<li><a href="report.md">Full report</a></li>
-<li><a href="findings-detail.html">Findings detail</a></li>
-<li><a href="atlas-weight.html">Weight drill</a></li>
-<li><a href="atlas-q2.html">Blast-radius drill</a></li>
-<li><a href="profile-queue.html">Profile queue</a></li>
-<li><a href="agent-report.md">Agent report</a></li>
-<li><a href="metrics.json">metrics.json</a></li>
-</ul>
-</nav>
 <p class="answer-strip" data-atlas-answer="sim">Start here: <a href="findings-detail.html#finding-PERF-C-ALLOC-001-src-main-c-27-21"><code>src/main.c:27</code></a> — Heap allocation inside loop. High priority, strong evidence, in function <code>c_loop</code>. <span class="answer-caveat">Static inference — profile to confirm before changing code.</span></p>
 <section id="atlas-story" class="atlas-story" data-atlas-block="story" aria-labelledby="atlas-story-title">
 <div class="story-head"><div class="story-kicker">ATLAS STORY</div><h2 id="atlas-story-title">The inferred run, beat by beat</h2><p class="story-sub">entry → stages → loops → I/O → stop</p></div>
@@ -2480,7 +2468,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
     };
     addRow('Kind', `${node.entry ? 'entry · ' : ''}${node.nonproduction ? 'test/bench' : 'production'}${node.hottest ? ' · hottest' : ''}`);
     addRow('Estimated cost', `${fmt(node.cost)} units${ratioDisplay !== null ? ` · about ${ratioDisplay}× a typical function` : ''}`);
-    addRow('Rank', node.topText);
+    addRow('Rank', node.topText || 'not ranked');
     const hull = hullFor(node);
     if (hull) addRow('Group', `${hull.label} (approximate prefix group)`);
     addRow('Map badge', node.badge || 'none recorded');
@@ -2769,6 +2757,18 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
 })();
 </script>
 </section>
+<nav aria-label="Artifacts">
+<ul>
+<li><span class="nav-current" aria-current="page">Atlas</span></li>
+<li><a href="report.md">Full report</a></li>
+<li><a href="findings-detail.html">Findings detail</a></li>
+<li><a href="atlas-weight.html">Weight drill</a></li>
+<li><a href="atlas-q2.html">Blast-radius drill</a></li>
+<li><a href="profile-queue.html">Profile queue</a></li>
+<li><a href="agent-report.md">Agent report</a></li>
+<li><a href="metrics.json">metrics.json</a></li>
+</ul>
+</nav>
 <footer>
 <p>Generated offline — no network access; the player runs locally on inline data.
 Where this page and <code>metrics.json</code> ever disagree, <code>metrics.json</code> wins.</p>

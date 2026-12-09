@@ -105,8 +105,8 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </dl>
 </details>
 <section id="ranked-actions">
-<h2>All findings, in the order to check them</h2>
-<p>Most important first: higher-priority findings before lower-priority ones, stronger evidence before weaker evidence, then higher estimated cost. These are static checks, not measurements — profile the program to confirm where time actually goes.</p>
+<h2>Function-level findings, in the order to check them</h2>
+<p>Most important first: higher-priority findings before lower-priority ones, stronger evidence before weaker evidence, then higher estimated cost. These are static checks, not measurements — profile the program to confirm where time actually goes. 1 component-level finding ranks whole components rather than functions; it appears only in the technical appendix below.</p>
 <ol class="ranked-sentences">
 <li id="finding-PERF-PY-LOOP-002-04-stdio-churn-py-8-14-ranked"><strong>Expensive I/O call inside loop</strong> — 04_stdio_churn.py:8 in function <code>read_each</code>. &#39;open&#39; acquires a file/network/subprocess handle every iteration at loop depth 1 — setup dominates the loop; hoisting the handle out of the loop is a candidate optimization. Medium priority, moderate evidence. Estimated cost of the containing function: 11 units. <a href="#finding-PERF-PY-LOOP-002-04-stdio-churn-py-8-14">Technical details</a></li>
 <li id="finding-PERF-PY-LOOP-007-07-membership-scan-py-19-18-ranked"><strong>Linear index scan of a list inside loop</strong> — 07_membership_scan.py:19 in function <code>index_scan</code>. list &#39;data&#39; is indexed by loop variable &#39;i&#39; at depth 1 — CPython&#39;s list subscript is O(1) per access, but a scan over the whole list re-walks it per outer iteration (O(n²)); iterating directly, using `enumerate`, or building a set/dict lookup is a candidate optimization. Medium priority, moderate evidence. Estimated cost of the containing function: 11 units. <a href="#finding-PERF-PY-LOOP-007-07-membership-scan-py-19-18">Technical details</a></li>
@@ -119,7 +119,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 <li id="finding-PERF-PY-N1-001-12-io-n1-py-8-16-ranked"><strong>DB/HTTP call inside loop (N+1)</strong> — 12_io_n1.py:8 in function <code>fetch_each</code>. &#39;conn.execute&#39; issues a db round-trip every iteration at loop depth 1 — the N+1 pattern (one query/request per element); batching into a single `IN (...)`, JOIN, or bulk request is a candidate optimization. Medium priority, moderate evidence. Estimated cost of the containing function: 7 units. <a href="#finding-PERF-PY-N1-001-12-io-n1-py-8-16">Technical details</a></li>
 <li id="finding-PERF-PY-STR-001-02-string-building-py-8-9-ranked"><strong>String accumulation in loop</strong> — 02_string_building.py:8 in function <code>build_string</code>. string &#39;s&#39; is accumulated with &#39;+=&#39; inside a loop at depth 1 — CPython strings are immutable, so each pass allocates a new string and copies both operands (O(n²)); accumulating pieces in a list and calling `str.join` once is a candidate optimization. Medium priority, moderate evidence. Estimated cost of the containing function: 7 units. <a href="#finding-PERF-PY-STR-001-02-string-building-py-8-9">Technical details</a></li>
 <li id="finding-PERF-PY-ASYNC-001-14-async-blocking-py-10-12-ranked"><strong>Blocking call inside `async def`</strong> — 14_async_blocking.py:10 in function <code>fetch_blocking</code>. &#39;get&#39; blocks inside an `async def` — the synchronous call stalls the single event-loop thread and every other task; using the async equivalent (`asyncio.sleep`, an async HTTP/DB client) is a candidate optimization. Medium priority, moderate evidence. Estimated cost of the containing function: 4 units. <a href="#finding-PERF-PY-ASYNC-001-14-async-blocking-py-10-12">Technical details</a></li>
-<li id="finding-PERF-PY-ASYNC-001-14-async-blocking-py-15-5-ranked"><strong>Blocking call inside `async def`</strong> — 14_async_blocking.py:15 in function <code>pause</code>. &#39;sleep&#39; blocks inside an `async def` — the synchronous call stalls the single event-loop thread and every other task; using the async equivalent (`asyncio.sleep`, an async HTTP/DB client) is a candidate optimization. Medium priority, moderate evidence. Estimated cost of the containing function: 1 units. <a href="#finding-PERF-PY-ASYNC-001-14-async-blocking-py-15-5">Technical details</a></li>
+<li id="finding-PERF-PY-ASYNC-001-14-async-blocking-py-15-5-ranked"><strong>Blocking call inside `async def`</strong> — 14_async_blocking.py:15 in function <code>pause</code>. &#39;sleep&#39; blocks inside an `async def` — the synchronous call stalls the single event-loop thread and every other task; using the async equivalent (`asyncio.sleep`, an async HTTP/DB client) is a candidate optimization. Medium priority, moderate evidence. Estimated cost of the containing function: 1 unit. <a href="#finding-PERF-PY-ASYNC-001-14-async-blocking-py-15-5">Technical details</a></li>
 <li id="finding-PERF-PY-CALL-002-05-recursion-complexity-py-16-1-ranked"><strong>High cyclomatic complexity</strong> — 05_recursion_complexity.py:16 in function <code>branchy</code>. &#39;branchy&#39; branches 17 ways (threshold 15) — complex control flow hides hot paths and resists testing; extracting helpers or table-driving the dispatch is a candidate optimization. Low priority, strong evidence. Estimated cost of the containing function: 33 units. <a href="#finding-PERF-PY-CALL-002-05-recursion-complexity-py-16-1">Technical details</a></li>
 <li id="finding-PERF-PY-LOOP-001-03-deep-nesting-py-9-13-ranked"><strong>Deep loop nesting</strong> — 03_deep_nesting.py:9 in function <code>triple_nested</code>. loops nest 3 deep here (chain reaches depth 3) — CPython runs an interpreted loop body per element, so an O(n^k) nest is the primary hotspot zone; flattening the nesting or using itertools early-exit helpers is a candidate optimization. Low priority, strong evidence. Estimated cost of the containing function: 25 units. <a href="#finding-PERF-PY-LOOP-001-03-deep-nesting-py-9-13">Technical details</a></li>
 <li id="finding-PERF-PY-LOOP-003-08-range-len-py-8-18-ranked"><strong>`range(len(seq))` iteration</strong> — 08_range_len.py:8 in function <code>positional_sum</code>. `range(len(...))` at loop depth 1 indexes the sequence by position and re-runs `len` each pass — iterating the sequence directly or using `enumerate` is a candidate optimization. Low priority, strong evidence. Estimated cost of the containing function: 15 units. <a href="#finding-PERF-PY-LOOP-003-08-range-len-py-8-18">Technical details</a></li>
@@ -132,14 +132,14 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 <li id="finding-PERF-PY-MEM-002-06-memory-ops-py-10-16-ranked"><strong>Container copy inside loop</strong> — 06_memory_ops.py:10 in function <code>copy_each</code>. &#39;deepcopy&#39; copies a whole container every iteration at loop depth 1 — CPython allocates and fills a new object (`deepcopy` also walks the graph with a memo dict); copying once outside the loop or reusing the buffer is a candidate optimization. Low priority, moderate evidence. Estimated cost of the containing function: 7 units. <a href="#finding-PERF-PY-MEM-002-06-memory-ops-py-10-16">Technical details</a></li>
 <li id="finding-PERF-PY-PANDAS-001-13-pandas-py-9-19-ranked"><strong>Row-wise pandas iteration</strong> — 13_pandas.py:9 in function <code>row_wise</code>. &#39;df.iterrows&#39; iterates row by row — pandas materialises a Python object per row (`iterrows` builds a `Series` with dtype coercion), so the per-row overhead dwarfs the vectorised work; column arithmetic or `groupby`/`itertuples`-free vectorisation is a candidate optimization. Low priority, moderate evidence. Estimated cost of the containing function: 7 units. <a href="#finding-PERF-PY-PANDAS-001-13-pandas-py-9-19">Technical details</a></li>
 <li id="finding-PERF-PY-PANDAS-002-13-pandas-py-18-15-ranked"><strong>`concat`/`append` in loop</strong> — 13_pandas.py:18 in function <code>append_frames</code>. &#39;pandas.concat&#39; rebuilds the whole DataFrame every iteration at loop depth 1 — pandas copies the full frame on each `concat`/`append` (O(n²)); collecting rows in a list and concatenating once after the loop is a candidate optimization. Low priority, moderate evidence. Estimated cost of the containing function: 7 units. <a href="#finding-PERF-PY-PANDAS-002-13-pandas-py-18-15">Technical details</a></li>
-<li id="finding-PERF-PY-ARCH-001-pkg-cycle-b-py-3-1-ranked"><strong>Import cycle</strong> — pkg/cycle_b.py:3 in function <code>&lt;module&gt;</code>. &#39;pkg/cycle_b.py&#39; and &#39;pkg/cycle_a.py&#39; import each other, forming a cycle — CPython executes a partially-initialised module during the cycle, and the coupling resists testing; breaking the lowest-sorted edge into a shared leaf module is a candidate optimization. Low priority, moderate evidence. Estimated cost of the containing function: 1 units. <a href="#finding-PERF-PY-ARCH-001-pkg-cycle-b-py-3-1">Technical details</a></li>
+<li id="finding-PERF-PY-ARCH-001-pkg-cycle-b-py-3-1-ranked"><strong>Import cycle</strong> — pkg/cycle_b.py:3 in function <code>&lt;module&gt;</code>. &#39;pkg/cycle_b.py&#39; and &#39;pkg/cycle_a.py&#39; import each other, forming a cycle — CPython executes a partially-initialised module during the cycle, and the coupling resists testing; breaking the lowest-sorted edge into a shared leaf module is a candidate optimization. Low priority, moderate evidence. Estimated cost of the containing function: 1 unit. <a href="#finding-PERF-PY-ARCH-001-pkg-cycle-b-py-3-1">Technical details</a></li>
 <li id="finding-PERF-PY-ARCH-003-pkg-cycle-b-py-9-16-ranked"><strong>Cross-file call coupling</strong> — pkg/cycle_b.py:9 in function <code>ping_b</code>. call to &#39;walk_cycle&#39; matches a definition in &#39;pkg/cycle_a.py&#39; by name only — LOW-confidence hypothesis (Python duck typing makes name coupling noisy); confirming the match or co-locating hot callees is a candidate optimization. Low priority, weak evidence. Estimated cost of the containing function: 8 units. <a href="#finding-PERF-PY-ARCH-003-pkg-cycle-b-py-9-16">Technical details</a></li>
 <li id="finding-PERF-PY-ARCH-003-pkg-cycle-a-py-8-12-ranked"><strong>Cross-file call coupling</strong> — pkg/cycle_a.py:8 in function <code>walk_cycle</code>. call to &#39;ping_b&#39; matches a definition in &#39;pkg/cycle_b.py&#39; by name only — LOW-confidence hypothesis (Python duck typing makes name coupling noisy); confirming the match or co-locating hot callees is a candidate optimization. Low priority, weak evidence. Estimated cost of the containing function: 5 units. <a href="#finding-PERF-PY-ARCH-003-pkg-cycle-a-py-8-12">Technical details</a></li>
 <li id="finding-PERF-PY-ARCH-003-15-cross-file-and-arch-py-8-12-ranked"><strong>Cross-file call coupling</strong> — 15_cross_file_and_arch.py:8 in function <code>use_cross_file</code>. call to &#39;clamp_value&#39; matches a definition in &#39;pkg/arch_helpers.py&#39; by name only — LOW-confidence hypothesis (Python duck typing makes name coupling noisy); confirming the match or co-locating hot callees is a candidate optimization. Low priority, weak evidence. Estimated cost of the containing function: 2 units. <a href="#finding-PERF-PY-ARCH-003-15-cross-file-and-arch-py-8-12">Technical details</a></li>
 </ol>
 </section>
 <h2>Technical appendix</h2>
-<p>The sentences above are the complete list. The tables below repeat the same findings with rule codes and recorded values, for readers who want them.</p>
+<p>The sentences above are the complete list of function-level findings. The tables below repeat the same findings with rule codes and recorded values, for readers who want them.</p>
 <p>22 rules cover 29 findings (0 high-priority, 12 medium-priority, 17 low-priority).</p>
 <p><a href="report.html">Back to report.html</a>.</p>
 <section id="rule-PERF-PY-ALLOC-003">
@@ -181,7 +181,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-PY-ASYNC-002">
-<h3><code>PERF-PY-ASYNC-002</code> — 1 findings (0 hot, 1 warn, 0 info)</h3>
+<h3><code>PERF-PY-ASYNC-002</code> — 1 finding (0 hot, 1 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -192,7 +192,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-PY-LOOP-002">
-<h3><code>PERF-PY-LOOP-002</code> — 1 findings (0 hot, 1 warn, 0 info)</h3>
+<h3><code>PERF-PY-LOOP-002</code> — 1 finding (0 hot, 1 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -203,7 +203,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-PY-N1-001">
-<h3><code>PERF-PY-N1-001</code> — 1 findings (0 hot, 1 warn, 0 info)</h3>
+<h3><code>PERF-PY-N1-001</code> — 1 finding (0 hot, 1 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -214,7 +214,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-PY-STR-001">
-<h3><code>PERF-PY-STR-001</code> — 1 findings (0 hot, 1 warn, 0 info)</h3>
+<h3><code>PERF-PY-STR-001</code> — 1 finding (0 hot, 1 warn, 0 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -238,7 +238,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-PY-ALLOC-001">
-<h3><code>PERF-PY-ALLOC-001</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-PY-ALLOC-001</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -249,7 +249,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-PY-ALLOC-004">
-<h3><code>PERF-PY-ALLOC-004</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-PY-ALLOC-004</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -260,7 +260,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-PY-ARCH-001">
-<h3><code>PERF-PY-ARCH-001</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-PY-ARCH-001</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -271,7 +271,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-PY-ARCH-002">
-<h3><code>PERF-PY-ARCH-002</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-PY-ARCH-002</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -282,7 +282,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-PY-CALL-001">
-<h3><code>PERF-PY-CALL-001</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-PY-CALL-001</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -293,7 +293,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-PY-CALL-002">
-<h3><code>PERF-PY-CALL-002</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-PY-CALL-002</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -304,7 +304,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-PY-COMPREHENSION-001">
-<h3><code>PERF-PY-COMPREHENSION-001</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-PY-COMPREHENSION-001</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -315,7 +315,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-PY-EXECUTOR-001">
-<h3><code>PERF-PY-EXECUTOR-001</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-PY-EXECUTOR-001</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -326,7 +326,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-PY-LOOP-001">
-<h3><code>PERF-PY-LOOP-001</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-PY-LOOP-001</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -337,7 +337,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-PY-LOOP-003">
-<h3><code>PERF-PY-LOOP-003</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-PY-LOOP-003</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -348,7 +348,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-PY-LOOP-009">
-<h3><code>PERF-PY-LOOP-009</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-PY-LOOP-009</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -359,7 +359,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-PY-MEM-002">
-<h3><code>PERF-PY-MEM-002</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-PY-MEM-002</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -370,7 +370,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-PY-PANDAS-001">
-<h3><code>PERF-PY-PANDAS-001</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-PY-PANDAS-001</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>
@@ -381,7 +381,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </div>
 </section>
 <section id="rule-PERF-PY-PANDAS-002">
-<h3><code>PERF-PY-PANDAS-002</code> — 1 findings (0 hot, 0 warn, 1 info)</h3>
+<h3><code>PERF-PY-PANDAS-002</code> — 1 finding (0 hot, 0 warn, 1 info)</h3>
 <div class="table-scroll">
 <table>
 <thead><tr><th>finding_id</th><th>rule</th><th>severity</th><th>confidence</th><th>resolver</th><th>location</th><th>symbol</th><th>message</th><th>evidence</th><th>threshold</th><th>flags</th></tr></thead>

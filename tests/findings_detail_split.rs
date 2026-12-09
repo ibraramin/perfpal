@@ -173,7 +173,12 @@ fn detail_html_contains_every_finding_row() {
     // P2: the primary list is ranked plain-language sentences, one item per
     // finding, each ending in a link to its appendix row.
     let ranked = section(&detail, "<section id=\"ranked-actions\">", "</section>");
-    assert!(ranked.contains("<h2>All findings, in the order to check them</h2>"));
+    assert!(ranked.contains("<h2>Function-level findings, in the order to check them</h2>"));
+    // P4: the appendix prose claims function-level completeness only.
+    assert!(detail.contains(
+        "The sentences above are the complete list of function-level findings. \
+         The tables below repeat the same findings with rule codes and recorded values, for readers who want them."
+    ));
     assert_eq!(ranked.matches("<li id=\"finding-").count(), 3);
     assert!(ranked.contains("-ranked\""));
     assert!(ranked.contains("<strong>"));
@@ -194,6 +199,82 @@ fn detail_html_contains_every_finding_row() {
     assert!(detail.contains("id=\"rule-PERF-C-ALLOC-001\""));
     assert!(detail.contains("id=\"rule-PERF-C-STR-002\""));
     assert!(detail.ends_with('\n') && !detail.contains('\r'));
+}
+
+#[test]
+fn ranked_sentence_carries_flag_and_class_clauses() {
+    let mut doc = multi_doc();
+    doc.files
+        .iter_mut()
+        .for_each(|f| f.path_class = Some("test".to_string()));
+    doc.findings[0].macro_suspect = true;
+    doc.findings[0].error_node_overlap = true;
+    let detail = render_findings_detail_html(&doc);
+    let ranked = section(&detail, "<section id=\"ranked-actions\">", "</section>");
+    let macro_pos = ranked
+        .find("may sit inside a macro")
+        .expect("macro flag clause in P2 sentence");
+    let li_start = ranked[..macro_pos].rfind("<li ").expect("ranked list item");
+    let item = &li_item(&ranked[li_start..]);
+    assert!(
+        item.contains("may sit inside a macro"),
+        "P2 sentence must carry the macro clause:\n{item}"
+    );
+    assert!(
+        item.contains("overlaps an error-handling path"),
+        "P2 sentence must carry the error-overlap clause:\n{item}"
+    );
+    assert!(
+        item.contains("(test or tooling code)"),
+        "P2 sentence must carry the non-production clause:\n{item}"
+    );
+}
+
+fn li_item(ranked_from_li: &str) -> &str {
+    &ranked_from_li[..ranked_from_li.find("</li>").expect("li close")]
+}
+
+#[test]
+fn ranked_intro_names_component_level_aggregates() {
+    // One excluded -ARCH-002 aggregate: singular wording in the intro.
+    let mut doc = multi_doc();
+    doc.findings
+        .push(finding("PERF-C-ARCH-002", Severity::Hot, "a.c"));
+    let detail = render_findings_detail_html(&doc);
+    assert!(detail.contains(
+        "1 component-level finding ranks whole components rather than functions; \
+         it appears only in the technical appendix below."
+    ));
+    // Two aggregates: plural wording.
+    doc.findings
+        .push(finding("PERF-C-ARCH-002", Severity::Hot, "b.c"));
+    let detail = render_findings_detail_html(&doc);
+    assert!(detail.contains(
+        "2 component-level findings rank whole components rather than functions; \
+         they appear only in the technical appendix below."
+    ));
+    // Empty ranked list (aggregates only): the intro clause still appears.
+    let mut only = multi_doc();
+    only.findings = vec![finding("PERF-C-ARCH-002", Severity::Hot, "a.c")];
+    let detail = render_findings_detail_html(&only);
+    assert!(detail.contains("No function-level findings in this scan."));
+    assert!(detail.contains(
+        "1 component-level finding ranks whole components rather than functions; \
+         it appears only in the technical appendix below."
+    ));
+}
+
+#[test]
+fn detail_count_line_and_group_heading_agree_in_number() {
+    let mut doc = multi_doc();
+    doc.findings.truncate(1);
+    let detail = render_findings_detail_html(&doc);
+    assert!(
+        detail.contains(
+            "1 rule covers 1 finding (1 high-priority, 0 medium-priority, 0 low-priority)."
+        )
+    );
+    assert!(detail.contains("<code>PERF-C-ALLOC-001</code> — 1 finding (1 hot, 0 warn, 0 info)"));
 }
 
 // ---------------------------------------------------------------------------

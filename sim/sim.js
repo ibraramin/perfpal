@@ -1344,7 +1344,7 @@
     };
     addRow('Kind', `${node.entry ? 'entry · ' : ''}${node.nonproduction ? 'test/bench' : 'production'}${node.hottest ? ' · hottest' : ''}`);
     addRow('Estimated cost', `${fmt(node.cost)} units${ratioDisplay !== null ? ` · about ${ratioDisplay}× a typical function` : ''}`);
-    addRow('Rank', node.topText);
+    addRow('Rank', node.topText || 'not ranked');
     const hull = hullFor(node);
     if (hull) addRow('Group', `${hull.label} (approximate prefix group)`);
     addRow('Map badge', node.badge || 'none recorded');
