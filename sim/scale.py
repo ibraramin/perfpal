@@ -517,7 +517,7 @@ def main() -> int:
                   f"{narrow_shot.stat().st_size if narrow_shot.exists() else 0} bytes")
 
             # F4: honesty in the data file and the final rendered frame.
-            final_text = evidence_page.inner_text("body")
+            final_text = evidence_page.text_content("body") or ""
             data_text = data_path.read_text()
             data_hits = honesty_hits(data_text)
             final_hits = honesty_hits(final_text)

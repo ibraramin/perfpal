@@ -384,6 +384,25 @@ fn sim_answer_strip_renders_technical_twin_and_mode_css() {
         twin.contains("· production"),
         "twin must carry the production part:\n{twin}"
     );
+    // §12.4 `.t`-only boundary, both ways: raw technical tokens must occur
+    // in the `.t` slice and must NOT occur in the `.w` (plain) slice.
+    let plain = strip
+        .split("<span class=\"w\">")
+        .nth(1)
+        .unwrap_or_else(|| panic!("plain .w span missing:\n{strip}"))
+        .split("</span>")
+        .next()
+        .expect("plain .w close");
+    for token in ["HOT · HIGH", "static cost units", "× median"] {
+        assert!(
+            !plain.contains(token),
+            "technical token {token:?} leaked into the plain .w slice:\n{plain}"
+        );
+        assert!(
+            twin.contains(token),
+            "technical token {token:?} missing from the .t twin slice:\n{twin}"
+        );
+    }
     assert!(
         twin.starts_with("<code>a.c:7 — Title for PERF-C-ALLOC-001 (HOT · HIGH · "),
         "twin shape mismatch:\n{twin}"

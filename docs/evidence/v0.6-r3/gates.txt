@@ -31,3 +31,13 @@ ranked hidden; print emulation with Technical checked forces Plain.
 Screenshots: 13 PNGs, SHA256SUMS verified (sha256sum -c OK); @vision round 1
 CHANGES_REQUESTED (inspector evidence clipped) -> fix round -> APPROVED
 (see r3-vision-audit.md).
+
+Panel round 1 (2 reviewer + 2 requirements lanes): R2 APPROVED, Q1 APPROVED;
+R1/Q2 CHANGES_REQUESTED on §12.4 evidence completeness only (no runtime defect):
+masthead-group + .t-boundary template assertions missing for report/story pages;
+narrow/print shots missing for report.html. Fix round (tests + sim/scale.py
+honesty sweep text_content): atlas_story +2 tests (single-group on shipped AND
+standalone; .w/.t header-token boundary), report_html twin test now asserts
+absence in .w AND presence in .t; 3 shots added (report narrow, report print,
+inspector narrow) -> 16 PNGs. Post-fix firsthand: cargo test 1169/0/2, fmt/clippy
+0; product code unchanged in fix round (budget stands at 518,362).
