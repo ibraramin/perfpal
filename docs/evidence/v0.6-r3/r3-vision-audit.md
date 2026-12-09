@@ -1,7 +1,8 @@
 # v0.6 R3 — `@vision` audit record (2026-12-09)
 
 Auditor: `@vision` (deep visual-model audit, plan §5) against `report-format.md` §12.
-Screenshots: 13 PNGs in this directory (`SHA256SUMS` verified before audit);
+Screenshots: 16 PNGs in this directory (`SHA256SUMS` verified before audit;
+13 in rounds 1–2, +3 in round 3 below);
 fresh debug-binary scans at `f7d098a`+fix round (`--story --story-html`):
 examples-python 20 files/29 findings; examples (C) 13 files/83 findings.
 Playwright Chromium 1440×1000 (390×844 narrow), `file://` pages.
@@ -44,3 +45,17 @@ visible on the linked row. No new defects; blocking list empty.
 Non-blocking observation (accepted): inspector function-row prose still reads
 "Calls out 0 · Loop count unknown" under the raw Technical headers — §12.2
 specifies the header swap only; row wording is unchanged R2 data prose.
+
+## Round 3 — APPROVED (panel evidence-matrix completion)
+
+After panel round 1 (Q2: narrow/print shots existed only for findings-detail),
+3 shots added (`r3-py-report-plain-narrow.png`, `r3-py-report-print.png`,
+`r3-c-inspector-plain-narrow.png`) and confirmed by `@vision`: report at 390px
+shows toggle + wordsy strip usable with no horizontal overflow hiding content;
+report print emulation with Technical checked shows forced Plain (wordsy strip,
+no `.t` twin, no toggle/transport controls); inspector at 390px fits width with
+Why-first readable. No blocking defects. Disposition (fresh-lane suggestion):
+no standalone `story.html` screenshot — the shell is byte-identical to the
+audited `report.html` embedding and its toggle group is asserted by
+`tests/atlas_story.rs::masthead_view_toggle_single_group_on_shipped_and_standalone_pages`;
+visual coverage of the identical shell in `report.html` shots stands as evidence.
