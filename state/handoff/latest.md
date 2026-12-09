@@ -13,7 +13,7 @@ R2 APPROVED; R1 CHANGES_REQUESTED (B1 compact() re-parse) → fix → recheck AP
 Q1 CHANGES_REQUESTED (unrecorded narration-box growth) → §13.4 L8 amendment → recheck APPROVED;
 Q2 CHANGES_REQUESTED (lane execution limits + recording gaps) → firsthand runs + addendum →
 recheck APPROVED; fresh confirmation APPROVED. Zero unresolved blocking findings.
-**Founder approval of this record still required before R5 (fresh session).**
+**Founder APPROVED this record 2026-12-09 (D-pf-311) — R5 unblocked, starts in a fresh session.**
 
 ## Objective
 
@@ -104,8 +104,8 @@ full-composition SVG, and `metrics.json`/`agent-report.md` stay technical.
 
 ## Blockers
 
-- None for closeout. **Founder approval of R4 required before R5** (fresh session after approval).
-  Push/tag still gated on separate founder go.
+- None for closeout. **Founder APPROVED R4 on 2026-12-09** ("R4 approve", recorded as D-pf-311
+  in the state commit after this handoff). Push/tag still gated on separate founder go.
 
 ## Next actions
 

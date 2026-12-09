@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Task
-**v0.6 R4 COMPLETE locally (2026-12-09, D-pf-310, no push/tag; founder approval pending before R5): Atlas Story graph revamp per `report-format.md` §13 — plain canvas/legend/key/narration wording from the story payload projection only (estimated-cost units, verbatim `about N× a typical function`, plain columns/badges, legend/key-defs as sentences, CAPS→Files drawn, plain edge payloads), standalone JS-off noscript narrative, h-adaptive node stat lines + edge-leader lines + opacity/type legibility (identical both modes); `@vision` APPROVED round 3, panel PASSED (R1/R2/Q1/Q2/fresh all APPROVED after fix rounds). Evidence `docs/evidence/v0.6-r4/` (20 screenshots).**
+**v0.6 R4 COMPLETE + founder-approved locally (2026-12-09, D-pf-310/D-pf-311, no push/tag): Atlas Story graph revamp per `report-format.md` §13 — plain canvas/legend/key/narration wording from the story payload projection only (estimated-cost units, verbatim `about N× a typical function`, plain columns/badges, legend/key-defs as sentences, CAPS→Files drawn, plain edge payloads), standalone JS-off noscript narrative, h-adaptive node stat lines + edge-leader lines + opacity/type legibility (identical both modes); `@vision` APPROVED round 3, panel PASSED (R1/R2/Q1/Q2/fresh all APPROVED after fix rounds). Evidence `docs/evidence/v0.6-r4/` (20 screenshots). R5 unblocked in a fresh session.**
 
 ## Recent Decisions
 - **D-pf-310 (live, 2026-12-09):** v0.6 R4 Atlas Story graph revamp implemented per §13 (payload-projection plain transforms; schema 1.9/KV/caps numbers/`atlas-layout.json`/static SVG untouched; 1176/0/2, verify 348/348, scale 45/45, full sim gate PASS, budget 523,471 B — R-pf-110 headroom 817 B). Founder approval pending before R5.
@@ -14,10 +14,10 @@
 - Earlier decisions are in `state/archive/ledger.jsonl`.
 
 ## In Progress
-- Nothing in flight after R4 closeout (D-pf-310); founder approval pending before R5.
+- Nothing in flight after R4 closeout + founder approval (D-pf-310/D-pf-311).
 
 ## Next
-1. Founder approval of R4 record, then v0.6 R5 finalize in a fresh session (goldens/gates/budget recheck, founder timed read, README, v0.6.0 go/no-go).
+1. v0.6 R5 finalize in a fresh session (goldens/gates/budget recheck, founder timed read, README, v0.6.0 go/no-go).
 2. Named-trigger residuals only: A1b inline recall, F3, F5, founder A2 eye-test (fresh holdout), F8/A2 story read.
 
 ## Blockers
