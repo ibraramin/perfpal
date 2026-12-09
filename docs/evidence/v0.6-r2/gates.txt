@@ -27,3 +27,10 @@ templates, caps, filenames — absent from the diff above.
 Screenshots: fresh debug-binary scans at d8dfe42 (--story --story-html):
 examples-python 20 files/29 findings; examples (C) 13 files/83 findings; Playwright Chromium
 1440x1000 (390x844 narrow for findings), served over local HTTP. See SHA256SUMS (sha256sum -c OK).
+
+Fix round (f2fda8d, post-vision): inspector functions table -> stacked .insp-fn list
+(is-fn focus hook preserved); single rank numbering; strip priority capitalized;
+header counts plain words; badge note plain. verify.py 326/326 (6 new .insp-fn checks);
+cargo test 1159/0/2; budget recheck FULLCOMP_BYTES=516402 CEILING=524288 HEADROOM=7886 -> ok.
+Screenshots re-taken at f2fda8d (same 7 + r2-py-story-inspector-bottom.png, panel scrolled
+to honesty footer); SHA256SUMS regenerated.
