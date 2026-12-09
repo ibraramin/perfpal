@@ -1,0 +1,50 @@
+$ cargo fmt --all -- --check
+exit=0
+$ cargo test --locked (tail)
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test_exit=0
+$ cargo clippy --locked --all-targets -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.13s
+clippy_exit=0
+$ git diff --name-only 01d33e0 HEAD
+CHANGELOG.md
+docs/activeContext.md
+docs/evidence/v0.6-r1/r1-c-report-top.png
+docs/evidence/v0.6-r1/r1-py-findings-top.png
+docs/evidence/v0.6-r1/r1-py-report-full.png
+docs/evidence/v0.6-r1/r1-py-report-top.png
+docs/evidence/v0.6-r1/r1-py-story-inspector.png
+docs/evidence/v0.6-r1/r1-py-story-top.png
+docs/evidence/v0.6-r1/r1-research.md
+docs/plans/v0.6-report-finalize.md
+docs/specs/report-format.md
+state/handoff/latest.md
+state/session-state.json
+$ python3 -m json.tool state/session-state.json
+JSON_OK
+$ sha256sum -c docs/evidence/v0.6-r1/SHA256SUMS (run in dir)
+r1-c-report-top.png: OK
+r1-py-findings-top.png: OK
+r1-py-report-full.png: OK
+r1-py-report-top.png: OK
+r1-py-story-inspector.png: OK
+r1-py-story-top.png: OK

@@ -1,0 +1,6 @@
+py1/report.html words= 337 {'median': 1, 'HOT': 1, 'hot': 1, 'WARN': 1, 'confidence': 1, 'production': 2, 'BFS': 1, 'trip': 1, 'unreached': 1, 'entry': 4, 'loop': 3, 'profile to confirm': 4, 'Static inference': 3}
+py1/findings-detail.html words= 2568 {'static cost': 28, 'median': 28, 'hot': 32, 'severity': 23, 'confidence': 26, 'resolver': 22, 'production': 28, 'trip': 3, 'KV1': 1, 'PERF-': 108, 'finding_id': 23, 'hottest': 2, 'loop': 81}
+py1/story.html words= 257 {'median': 1, 'HOT': 1, 'confidence': 1, 'production': 2, 'BFS': 1, 'trip': 1, 'unreached': 1, 'entry': 4, 'loop': 2, 'profile to confirm': 3, 'Static inference': 2}
+py1/profile-queue.html words= 1328 {'static cost': 69, 'median': 68, 'production': 68, 'trip': 27, 'loop': 48}
+c1/report.html words= 336 {'median': 1, 'HOT': 2, 'hot': 1, 'confidence': 1, 'production': 2, 'BFS': 1, 'trip': 1, 'unreached': 1, 'entry': 4, 'loop': 3, 'profile to confirm': 4, 'Static inference': 3}
+c1/findings-detail.html words= 5388 {'static cost': 68, 'median': 68, 'hot': 62, 'severity': 24, 'confidence': 27, 'resolver': 23, 'production': 82, 'trip': 20, 'KV1': 1, 'PERF-': 271, 'finding_id': 24, 'hottest': 2, 'loop': 168}

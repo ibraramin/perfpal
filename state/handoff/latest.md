@@ -3,7 +3,7 @@
 **Updated:** 2026-12-09
 **Repo:** `Perfpal` (root; main @ `01d33e0` pushed, clean before this session; R1 local only, no push/tag)
 **Session:** founder signpost → execute `docs/plans/v0.6-report-finalize.md` **R1 only** (research-first + baseline audit → founder approval → freeze implementation), one commit, panel before done
-**Verdicts:** founder APPROVED proposal ("Approved", 2026-12-09, incl. findings-detail sentences-primary recommendation); `@vision` baseline audit complete (structural defects, template-level); parallel panel (R1/R2/Q1/Q2) dispatched — **all four lanes quota-unavailable** ("Free usage limit reached", incl. one R1 retry; zero verdicts, no approval claimed). Panel must be re-run before R2/push (precedent: roadmap-docs closeout documented quota-unavailable lanes).
+**Verdicts:** founder APPROVED proposal ("Approved", 2026-12-09, incl. findings-detail sentences-primary recommendation); `@vision` baseline audit complete (structural defects, template-level). Panel round 1 (quota): all lanes unavailable, documented below. **Panel round 2 (2026-12-09, founder-requested re-run on `25550dd`): R2 APPROVED; R1 CHANGES_REQUESTED (1 wording fix); Q1/Q2 BLOCKED (panel-gate self-reference + evidence-manifest gaps). All blocking items fixed in the panel-fix commit (wording correction, `SHA256SUMS`, `jargon-counts.txt`, `gates.txt`, EOF newline) — affected lanes (R1/Q1/Q2) + one fresh confirmation lane re-dispatched; this file amended with their verdicts at closeout.**
 
 ## Objective
 
@@ -46,13 +46,13 @@ Deliverable: frozen structure + baseline evidence. No product code, schema, or g
 
 ## Panel trail (R1)
 
-- Dispatched in one parallel batch: R1 reviewer (correctness), R2 reviewer (contract), Q1 requirements (verbatim scope), Q2 requirements (acceptance/evidence).
-- Result: all four errored `Free usage limit reached` with no verdict; R1 retry errored identically. **No lane approved; panel NOT passed.** Reason recorded here per the smaller-panel/quota rule — re-dispatch required before R2 and before any push.
-- Independent evidence already in hand: `@vision` baseline audit (6 shots), explorer lanes (templates/specs/sim), fmt/test/clippy exit 0 — none of which substitutes for the panel.
+- Round 1 (quota): R1/R2/Q1/Q2 all errored `Free usage limit reached`, no verdicts; documented, no approval claimed.
+- Round 2 (re-run on `25550dd`, founder-requested): **R2 APPROVED** (contract clean). **R1 CHANGES_REQUESTED** — sole blocker: §3.1 overstatement ("cannot tell which single file to open first" contradicted by the explicit answer strip; `mod.rs:745-750`) → corrected to competing-cues wording. **Q1 BLOCKED** — sole gap: panel-not-yet-passed at commit time (all scope items ✓); remedied by this re-run + affected-lane rechecks. **Q2 BLOCKED** — panel gate + two evidence gaps (abbreviated hashes only; no diff-name-list/transcript) → fixed via `SHA256SUMS` (full, `sha256sum -c` OK), `jargon-counts.txt` (reproducible extraction matching §3 counts), `gates.txt` (fmt/test/clippy exit 0 + `git diff --name-only 01d33e0 HEAD` = 13 docs/evidence/state paths only + JSON_OK + checksum OK); `report-format.md` EOF newline added (R2 note).
+- Round 3: affected lanes R1/Q1/Q2 + one fresh confirmation reviewer re-dispatched on the panel-fix diff; verdicts amend this file at closeout. R2 not re-run (§10 text unchanged except EOF newline).
 
 ## Blockers
 
-- Panel re-run blocked on subagent quota (free-usage limit); R2/push gated until then. Otherwise n/a.
+- Affected-lane rechecks pending (round 3); R2/push gated until they pass and founder gives the post-implementation go for R2. Otherwise n/a.
 
 ## Next actions
 

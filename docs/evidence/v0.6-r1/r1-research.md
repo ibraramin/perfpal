@@ -46,8 +46,9 @@ Vision's ranked cross-surface top 5, confirmed identical in shape on the Python 
    `01_allocator_churn.c:66` C) conflicts with the graph's ENTRY (py `arch_helpers.py` / C
    `03_deep_nesting.c`) and HOTTEST (py `01_alloc_churn.py` / C `09_membership_scan.c`). The hero
    visual is mostly the UNREACHED stack: py "1 of 20 source files reachable (5.0%) · 0 of 0 file
-   pairs drawn", aggregates `+11 more`, no visible connecting edges on frame 1. A first-time viewer
-   cannot tell which single file to open first.
+   pairs drawn", aggregates `+11 more`, no visible connecting edges on frame 1. The answer strip
+   does name a first file explicitly, but the graph's ENTRY/HOTTEST cues present two rival
+   "start here" signals that weaken that single primary (panel R1 correction, 2026-12-09).
 2. **Unglossed jargon in primary views.** Graph/node/legend: `static cost units (v2)`,
    `× median function`, `BFS-derived`, `scene (root)`, `structural edges`, `type-only /
    literal-observed / unresolved`, `depth 0 · ENTRY`, `UNREACHED`. Inspector (§sim below): `fan-out`,
@@ -122,3 +123,6 @@ re-opened here: PATH ellipsis, hull-spill containment (0/49 DOM spill), sim veri
 
 Corpora: `examples-python` (20 files · 68 functions · 29 findings) and `examples` (13 files,
 83 findings), `perfpal 0.5.1` debug binary at `01d33e0`, `--story --story-html`, 1440×1000.
+
+Full hashes: `SHA256SUMS` in this directory (`sha256sum -c SHA256SUMS`, panel fix). Reproducible
+visible-text jargon extraction: `jargon-counts.txt`. Gate/diff transcript: `gates.txt`.
