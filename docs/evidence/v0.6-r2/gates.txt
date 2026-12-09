@@ -34,3 +34,13 @@ header counts plain words; badge note plain. verify.py 326/326 (6 new .insp-fn c
 cargo test 1159/0/2; budget recheck FULLCOMP_BYTES=516402 CEILING=524288 HEADROOM=7886 -> ok.
 Screenshots re-taken at f2fda8d (same 7 + r2-py-story-inspector-bottom.png, panel scrolled
 to honesty footer); SHA256SUMS regenerated.
+
+Panel-fix round (ae43973): nav below story per §10.1 (DOM order test added); function-level
+completeness wording + aggregate intro note; finding_why_sentence abbreviation/terminator
+robustness (+ unit tests); singulars; Rank 'not ranked' fallback; §11 JS-off R4 deferral +
+§4/§11.4 wording amendments. Firsthand re-runs by orchestrator on ae43973:
+cargo fmt --check 0; clippy 0; cargo test 1165 passed / 0 failed / 2 ignored;
+FULLCOMP_BYTES=516418 CEILING=524288 HEADROOM=7870; node --check 0; sha256sum -c OK (9/9 after
+re-shoot). sim gate (fixer, identical tree pre-commit): verify 326/326, scale 44/44.
+Screenshots re-taken at ae43973: same 8 + r2-py-story-inspector-empty.png (9 total);
+@vision confirmation APPROVED (see r2-vision-audit.md).

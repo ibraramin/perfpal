@@ -48,3 +48,15 @@ priority, plain header counts, plain badge note. Screenshots re-taken at `f2fda8
 
 Founder approval of this audit + the R2 implementation is the remaining gate before R3
 (plan §5); it is requested at the session summary, not self-recorded.
+
+## Panel-fix confirmation — APPROVED (`ae43973`, 3 shots + empty state)
+
+Panel round 1 (R1/R2 APPROVED; Q1/Q2 CHANGES_REQUESTED on docs/evidence mechanics) produced the
+`ae43973` fix commit (§10.1 nav order, function-level completeness wording + aggregate note,
+why-sentence robustness, singulars — see gates.txt). Re-shoots at `ae43973` (9 PNGs now):
+answer strip is the first block under the header on py+C tops (drill nav below the story, out of
+viewport — DOM order pinned by `sim_page_orders_header_strip_story_nav_footer`; no duplication);
+findings heading/intro verified verbatim incl. "1 component-level finding ranks whole components
+rather than functions; it appears only in the technical appendix below."; new
+`r2-py-story-inspector-empty.png` shows the zero-findings inspector state (Why first, plain empty
+state, honesty footer visible). Verdict: APPROVED, no new blocking defect.
