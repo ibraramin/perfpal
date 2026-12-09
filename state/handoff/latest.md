@@ -17,7 +17,10 @@ Q1/Q2 CHANGES_REQUESTED on recording gaps → fixes (`78ac6f4`, `8419765`, `a52a
 Q1/Q2 rechecks: G1/G4 closed, G2 accepted as carried founder evidence; Q1 one-line
 residual fixed (`a52adbd`, firsthand-verified). Fresh confirmation on the closeout tree
 to follow this commit.
-**Founder go/no-go on v0.6.0 release form is PENDING — the next gate. No push/tag.**
+**Founder GO recorded 2026-12-10 (D-pf-313): v0.6.0 Pre-release form approved** (proxy +
+audit dispositions accepted as known limitations; Latest stays v0.1.0). Fresh confirmation
+APPROVED on closeout tree `8d9eb55`. Version bump/tag/push/release assets still need the next
+separate founder go — none executed.
 
 ## Objective
 
@@ -55,6 +58,8 @@ caps, CLI, version (0.5.1) untouched; zero product change.
 
 ## Decisions (live)
 
+- `D-pf-313` — founder GO 2026-12-10: v0.6.0 Pre-release approved; proxy + audit
+  dispositions accepted as known limitations. Bump/tag/push under separate next go.
 - `D-pf-312` — v0.6 R5 finalize evidence complete 2026-12-10 (gates PASS; delegated
   vision timed-read + vision audit CHANGES_REQUESTED carried honestly; panel R1/R2
   APPROVED, Q1/Q2 rechecks closed/carried). Founder go/no-go on v0.6.0 form pending.
@@ -97,21 +102,23 @@ caps, CLI, version (0.5.1) untouched; zero product change.
   Fresh confirmation (pre-closeout snapshot): CHANGES_REQUESTED on the same residual
   line (fixed `a52adbd` mid-review) + closeout absence (this commit) + README-claim
   strength observation (dispositioned above, observation 2/audit record).
-  Fresh confirmation on this closeout tree to follow.
+  Fresh confirmation APPROVED on closeout tree `8d9eb55`.
+  **Panel PASSED: R1/R2 APPROVED, Q1/Q2 rechecks closed/carried, fresh APPROVED; zero
+  unresolved blocking findings (vision CHANGES_REQUESTED = product evidence accepted
+  by the founder for the prerelease, D-pf-313).**
 
 ## Blockers
 
-- None for closeout. **Founder go/no-go on v0.6.0 release form is the pending gate**
-  (options: prerelease vs Latest, accept proxy + audit dispositions vs hold for a
-  legibility phase). Push/tag still gated on that separate go.
+- None. **Founder GO recorded (D-pf-313): v0.6.0 Pre-release.** Push/tag/bump still
+  gated on the next separate founder go — nothing executed.
 
 ## Next actions
 
-1. Founder go/no-go (this session presentation follows): release form + whether the
-   delegated timed-read proxy and vision-audit dispositions are accepted for v0.6.0.
-2. Fresh confirmation lane on the closeout tree; record verdict in a follow-up commit.
-3. On go: version bump 0.5.1→0.6.0 + release steps under separate founder go
-   (no push/tag authorized by R5).
+1. DONE: founder GO for v0.6.0 Pre-release (D-pf-313); fresh confirmation APPROVED.
+2. Next session under separate go: version bump 0.5.1→0.6.0 (Cargo.toml/lock +
+   README status/quickstart + CHANGELOG release entry), re-run gates/goldens
+   (version strings in goldens!), tag `v0.6.0`, push, GitHub Pre-release assets.
+   None authorized by R5 itself.
 
 **Resume:** R5 commits are local on main (base `ecf6a3f` pushed); do not push/tag
 without founder go. Evidence: `docs/evidence/v0.6-r5/`.

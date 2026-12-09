@@ -1,9 +1,10 @@
 # Active Context
 
 ## Current Task
-**v0.6 R5 FINALIZE evidence complete locally (2026-12-10, D-pf-312, no push/tag): gates PASS (budget 523,471/524,288 first-checked; test 1176/0/2; sim gate PASS 348/348+45/45), goldens scoped clean, README text-only refresh; founder-delegated `@vision` timed read on bat (proxy: strip PASS both lanes, diagram NO) + `@vision` audit CHANGES_REQUESTED carried with dispositions. Panel R1/R2 APPROVED, Q1/Q2 rechecks closed/carried. Founder go/no-go on v0.6.0 form PENDING. Evidence `docs/evidence/v0.6-r5/`.**
+**v0.6 R5 COMPLETE + founder GO locally (2026-12-10, D-pf-312/D-pf-313, no push/tag): gates PASS (budget 523,471/524,288; test 1176/0/2; sim gate PASS), goldens scoped clean, README text-only refresh; delegated `@vision` timed-read proxy (strip PASS, diagram NO) + `@vision` audit CHANGES_REQUESTED accepted by founder as prerelease limitations. Panel PASSED incl. fresh confirmation APPROVED. Founder GO: v0.6.0 Pre-release (Latest stays v0.1.0); bump/tag/push need next separate go. Evidence `docs/evidence/v0.6-r5/`.**
 
 ## Recent Decisions
+- **D-pf-313 (live, 2026-12-10):** founder GO — v0.6.0 Pre-release approved (proxy + audit dispositions accepted as known limitations; Latest stays v0.1.0). Bump/tag/push under next separate go.
 - **D-pf-312 (live, 2026-12-10):** v0.6 R5 finalize evidence complete (docs/evidence only; gates/budget/goldens PASS; delegated vision timed-read proxy + vision audit CHANGES_REQUESTED carried to go/no-go). Founder go/no-go on v0.6.0 form pending; no push/tag.
 - **D-pf-310 (live, 2026-12-09):** v0.6 R4 Atlas Story graph revamp implemented per §13 (payload-projection plain transforms; schema 1.9/KV/caps numbers/`atlas-layout.json`/static SVG untouched; 1176/0/2, verify 348/348, scale 45/45, full sim gate PASS, budget 523,471 B — R-pf-110 headroom 817 B). Founder approval pending before R5.
 - **D-pf-308 (live, 2026-12-09):** v0.6 R3 developer mode implemented per §12 (radio-pair `:has()` CSS toggle, atlas-pause precedent; schema 1.9/KV/caps/payload untouched, no script added; 1169/0/2, verify 338/338, scale 44/44, full sim gate PASS, budget 518,362 B; R-pf-110 updated). Founder approval pending before R4.
@@ -18,7 +19,7 @@
 - Nothing in flight after R5 closeout (D-pf-312); fresh confirmation on closeout tree to follow.
 
 ## Next
-1. Founder go/no-go on v0.6.0 release form (accept delegated-proxy timed read + vision dispositions vs hold for legibility phase); no push/tag without separate go.
+1. v0.6.0 release execution under separate founder go: bump 0.5.1→0.6.0, re-gate (goldens carry version strings), tag v0.6.0 Pre-release, push. None executed in R5.
 2. Named-trigger residuals only: A1b inline recall, F3, F5, founder A2 eye-test (fresh holdout), F8/A2 story read.
 
 ## Blockers
