@@ -10,11 +10,10 @@ cargo test --locked                                         -> 1176 passed, 0 fa
 node --check sim/sim.js                                     -> exit 0
 cargo test --locked --test full_composition_budget -- --ignored --nocapture
   FULLCOMP_BYTES=523471 CEILING=524288 HEADROOM=817 -> ok (R-pf-110; was 518362/5926 at R3 close)
-bash sim/gate.sh (clean tree at 2c30a57, docs-only evidence commit directly on
-1fcffa5; HEAD 693577f adds only the saved transcript) -> verdict PASS
+bash sim/gate.sh (clean tree at 022a1e4; transcript re-saved post panel-fix) -> verdict PASS
   (saved verbatim as sim-gate.txt in this directory; gate-generated atlas-sim
   evidence churn restored after the run, per R3 disposition)
-  verify.py 346/346; scale gate 45/45 (F2-F7 pass)
+  verify.py 348/348; scale gate 45/45 (F2-F7 pass)
 
 Goldens: PERFPAL_REGEN_GOLDEN=1 cargo test --test p6_hardening regenerate_goldens
   scoped to report.html x6 trees only (no other artifact changed; no golden tree
