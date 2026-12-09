@@ -28,6 +28,12 @@ LLM-consumable quantified metrics (structured JSON + a human-readable Markdown r
   by `@vision` against the maintainer-map methodology before it is claimed done. Key views must be
   answer-first and plain-language; dense explorer/info-dump stems are allowed only when labelled. See
   `docs/specs/map-intelligibility.md`.
+- **v0.6 hard rules (founder directive 2026-12-09):** (1) *Research-first* — before implementing any
+  visual or textual item, run a full research session on what content/formats best serve each viewer
+  type and their questions; implementation follows the findings. (2) *Audit + approval gate* — after
+  every step, a deep visual-model audit (`@vision`, all touched surfaces/states, screenshots as
+  evidence) **and explicit founder approval** are required before the next step; no step
+  self-certifies. Applies to all v0.6 report work (`docs/plans/v0.6-report-finalize.md`).
 
 ## Verify (runnable commands)
 - Format: `cargo fmt --all -- --check`

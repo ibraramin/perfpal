@@ -168,6 +168,61 @@ new features. The full composition is frozen except the shared-CSS pass and the 
 program; V7 changes ranking content, not composition, so it re-goldens independently; launch assets
 come last so the demo shows the final surface and ranking.
 
+## v0.6 — Report finalize program (founder-directed 2026-12-09)
+
+> Founder direction 2026-12-09. Immediate priority above all deferred items below. The report's design
+> and data are close (post-revision page is far less cluttered), but the surface needs one major,
+> deliberate revision pass: freeze the presentation schema, make the default view plain-language,
+> add a technical developer view, and revamp the Atlas Story graph. **All v0.6 tasks are high priority.**
+> Plan: `docs/plans/v0.6-report-finalize.md`.
+
+**Hard rules for every v0.6 step (R0, codified in project `AGENTS.md`):**
+
+1. **Research-first:** before implementing any visual or textual item, run a full research session —
+   what content and formats best serve each viewer type (e.g. newcomer vs experienced vs AI-assisted
+   developer) and the questions each type brings. Implementation follows the research findings.
+2. **Visual-audit + founder approval:** after every step, a deep visual-model audit (`@vision`, all
+   touched surfaces/states, screenshots as evidence) **and explicit founder approval** are required
+   before the next step. No step self-certifies.
+
+**Phases (one session/work-burst each; research → implement → audit → founder approval):**
+
+- **R1 — Baseline audit + presentation-schema freeze.** Inventory today's report (jargon density,
+  clutter, broken/cluttered story graph) as before-evidence. Decide and freeze the final presentation
+  structure of `report.html` + drills (`docs/specs/report-format.md` amendment). **Presentation only —
+  `metrics.json` schema 1.9 untouched** (metrics rework is post-v0.6, see R6).
+- **R2 — Wordsy default view.** Plain-language rendering of the same data on `report.html`,
+  `findings-detail.html` (file explorer), and the story sim inspector panel (node-click window —
+  powerful but data-bombarding today). Deterministic shipped pattern templates (regex/feature
+  patterns → intuitive sentences; styled by a wordsy style contract: banned-jargon list, glossary,
+  sentence-pattern catalogue). Technical artifacts (`metrics.json`, `agent-report.md`) unchanged.
+- **R3 — Developer mode.** Global in-page **Plain language | Technical** toggle (wordsy = default),
+  same data both views. Preferred mechanism: no-JS (checkbox + CSS), preserving the JS-off contract
+  and byte-determinism; a `--technical` CLI flag is deferred unless a sharing use case appears.
+  Print default (to confirm at the R3 audit): paper/PDF shows wordsy.
+- **R4 — Atlas Story graph revamp.** The story works but its graph is partly broken/cluttered;
+  redesign the graph rendering for legibility (research-first, per R0). Includes the inspector
+  panel's data density where it belongs to the graph view.
+- **R5 — Finalize.** Goldens re-cut, full gates + budget + gate transcript, founder timed read on an
+  unfamiliar repo (A2-style), README/screenshot refresh, then founder go/no-go on a v0.6.0 release
+  (prerelease vs Latest is a founder call).
+
+**Post-v0.6 (documented now, touched later):**
+
+- **R6 — Metrics rework.** More metrics; schema version decision (MINOR vs 2.0) made then. R1's
+  presentation freeze must leave clean seams for this.
+- **R7 — Shipped-model spike.** Test a shipped neural model for pattern diagnosis behind a decision
+  gate (determinism exception? offline/size/license criteria?). Until then, R2's templates carry the
+  wordsy layer.
+
+**Long-term agenda (founder-ordered 2026-12-09; all below v0.6):**
+
+1. **C++ backend** — on the agenda, explicitly *not* the priority atm.
+2. **Cross-language linking** — "a big deal"; second item.
+3. **Runtime-profile ingestion** — third item.
+4. **Divergence paper track** — running in parallel under a separate session (not this roadmap's queue).
+5. **Optional / not priority:** GA + paid licensing, T1 signing, T2 packaging channels, website repo.
+
 ## Status snapshot (2026-12-08, post-v0.5.1)
 
 | Item | Value |
@@ -305,7 +360,10 @@ ranking-quality items are **V7** in the revised roadmap above.
 - **Release at M5** — the already-built beta simply waits behind the gate; nothing is discarded.
 - **Website is orthogonal** — its own repo, parallelizable without touching the product.
 
-## Deferred (unchanged priority, not cancelled)
+## Deferred (founder-ordered 2026-12-09 — see v0.6 section above; not cancelled)
+- **Long-term agenda order:** #1 C++ backend (deprioritized atm) · #2 cross-language linking ("a big
+  deal") · #3 runtime-profile ingestion · divergence paper track in parallel (separate session) ·
+  GA/paid licensing, T1 signing, T2 packaging, and the website repo are optional / not priority atm.
 - **C++ backend** — sequenced M6+ (ADR-0003); **JS + TS are shipped/merged**, so the remaining
   backend work is C++. Cross-language linking stays its own milestone (ADR-0004).
 - **T1 code signing / notarization** — deferred to GA (ADR-0006).
