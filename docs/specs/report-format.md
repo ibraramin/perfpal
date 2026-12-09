@@ -544,3 +544,188 @@ screenshots of both modes on both pages (desktop, narrow, print emulation) + `@v
 every touched surface/state; parallel review panel (≥2 reviewer + ≥2 requirements lanes); founder
 approval before R4. Any golden diff outside `report.html` / `findings-detail.html` / `story.html`
 surfaces is a stop-and-investigate. Schema 1.9 / KV1-KV3 / caps / filenames / determinism unchanged.
+
+## 13. Atlas Story graph revamp (R4, 2026-12-09)
+
+Research: `docs/evidence/v0.6-r4/r4-research.md` (R1 graph findings re-verified at `228fd94` by
+fresh baseline screenshots + `@vision` describe-first audit + surface inventory). This section is
+normative for the story canvas, legend, key strip, narration, S4/trust panels, and the JS-off
+narrative; it discharges the deferrals named in §11.5 (canvas/key values/CAPS/JS-off) and §12.3
+(story canvas, key values, legend, edge payloads, noscript). §10/§11/§12 invariants hold verbatim:
+schema 1.9, KV1-KV3 orders, cap numbers (words only change), filenames, byte-determinism, ADR-0014
+script bans, JS-off scoped fallback, HTML type floors, 524,288 B ceiling. No payload field is
+added, removed, or renamed; `atlas-layout.json` (geometry, field names, `layout_version` 1) and
+the static full-composition SVG are unchanged; `metrics.json`/`agent-report.md`/profile-queue stay
+technical (§12.2).
+
+### 13.1 Seam and mode disposition
+
+- Plain strings are produced once in the Rust story payload projection (`atlas_story.rs`:
+  meta/node/column projections over the layout JSON) and in the Rust shell/noscript templates
+  (`atlas_story_render.rs`); display-layer plain mapping lives in `sim/sim.js` (scene-key display
+  names, edge-label display texts, narration/purpose/stop templates, S4/trust wording). Payload
+  data keys (scene ids, edge `label` classes, `path_class`) stay raw — keys raw, labels plain at
+  render. `sim/index.html` mirrors the shell text and changes in lockstep with `STORY_SHELL`.
+- The canvas, legend, key strip, and narration are **identical in Plain and Technical modes**
+  (the graph is a support view, §10.4). Canvas `.t` twins are rejected: they would require JS
+  re-rendering on toggle, breaking the CSS-only mechanism (§12.1). Technical tokens remain in
+  `metrics.json`, the findings appendix, and the inspector's Technical sections; the inspector
+  `Rank`/`Map badge` rows inherit the plain payload strings in both modes (§12.2 otherwise
+  unchanged). Print behaviour is unchanged.
+
+### 13.2 Plain mappings (normative; `{n}`/`{m}` are the existing formatted numbers)
+
+Node lines (payload `costText`/`ratioText`/`topText`/`badge`):
+
+| From | To |
+|---|---|
+| `{n} static cost units (v1\|v2)` | `{n} estimated cost units` |
+| `{m}× median function` | `about {m}× a typical function` |
+| `top {p}% of files` | unchanged (glossed in §13.3; the inspector P3 sentence grammar depends on this form) |
+| badge `ENTRY` / `HOTTEST` | `Start` / `Most costly` |
+| badge finding `{SEV} ×{count}` (HOT/WARN/INFO) | `{high\|medium\|low} priority ×{count}` |
+| badge `unreached` / `partial` | `not reached` / `partly read` (fallback §13.4a may drop both) |
+| badge path-class token | unchanged (glossed via the legend's test/bench sentence) |
+
+Key strip (`meta.*`, all produced in the payload projection):
+
+- `entry`: policy map — `production main` → `production main`; `production script (Python __main__)`
+  → `production script (file run directly)`; `library root (no production main)` →
+  `library file (no main function)`; `no entry` → `no starting file found`. The `{path}:{line}
+  {function}` segment (when present) is unchanged; `confidence HIGH|MEDIUM|LOW|UNKNOWN` →
+  `strong|moderate|weak|unknown evidence`; `{n} alternative(s)` → `{n} other possible start(s)`.
+  Segments joined with ` · ` exactly as today.
+- `hottest`: `{path} · {cost plain} · about {m}× a typical function` (ratio segment omitted when
+  absent); the no-file fallback becomes `no file drawn`.
+- `path`: `{n} step(s) along the likely path (inferred from calls between files, not run)`
+  (singular `step` at 1), replacing `PATH · … (static, BFS-derived)`.
+- `caps`: `{shown} of {total} files reachable from the start are drawn · {agg} grouped into
+  summary boxes`; the key label `CAPS` becomes `Files drawn`.
+- `footer` parts, in order: `{r} of {t} source files can be reached from the start ({p}%)` ·
+  `{a} of {b} file pairs drawn` (unchanged) · `{m} medium-confidence / {l} low-confidence call
+  links` (+ ` / {h} high-confidence` when present) · `not reached from the start — production:
+  {x} · test/other: {y}` · `files read: {ok} fully · {p} partly · {f} not at all` · `{u} of {t}
+  file references could not be resolved` (zero-total fallback wording is the implementer's plain
+  equivalent, asserted by test) · `{n} test/bench files ranked lower`.
+- Columns: label `depth 0 · ENTRY` → `Start file`; `depth {d}` → `{d} step(s) from the start`;
+  `depth {cap}+` → `Steps {cap} and beyond`; `UNREACHED` → `Not reached from the start` with
+  sublabel `no forward path` → `no path from the start file`; count suffix `· {n} aggregated` →
+  `· {n} grouped into summary boxes`.
+
+Scene display (`sim.js`): the scene key `(root)` displays as `top-level directory`; any other
+key displays raw. Applies to start-action suffixes, enter-beat narration, narration chips, and
+S4 scene headings (the raw key stays in `title`/data attributes).
+
+Edge labels (`sim.js` display only; payload `label`/`payload` unchanged): payload present → the
+payload alone (e.g. `int`); class-only fallbacks — `type-only` → `argument type known`,
+`literal-observed` → `literal argument`, `unresolved` → `unknown target`. The `<title>` tooltip
+keeps its full technical text (on-demand copy).
+
+Narration/purpose/stop sentences (`sim.js` templates; `{…}` are existing fields):
+
+- Boot: `{meta.entry}. The story follows the likely path through the code, worked out from calls
+  between files; nothing is run.`
+- Enter: `{costText}{from} · {ratioText} · {topText}.` (segments omitted when absent) +
+  ` Map badge: {badge}.` when a badge exists + scene sentence ` Group: {scene} — {files} files,
+  {production} of them production code.` (or ` Group: {scene}.`) + stores text unchanged.
+- Loop: `{name} (line {line}) has an estimated cost of {cost} units · loops nest {depth} deep ·
+  {unknown} loop(s) have an unknown count · counts are inferred from the code, not measured runs.`
+  The trip-basis fragment, when present, is appended in plain words (no `trip`/`provenance` token).
+- Branch: `{n} call link(s) {leave|leaves} {file} away from the likely path (largest: {detail}).
+  The story does not follow them; they are inferred, not measured.`
+- Hottest: `Most costly file: {name} · {costText} · {ratioText} · {topText}.` + `Most costly
+  function: {name} (line {line}, {path}) · {cost} units.` + `Top finding in this file: {title} —
+  {high|medium|low} priority ({ruleId}), line {line}.` (segments omitted when absent).
+- Purpose subline: readme kind → `{text} · from {source}`; fallback → `{text} · guessed from the
+  file structure` (the `PURPOSE ·` prefix and the `(README claim)`/`(claim filter)` tokens are
+  dropped; withheld-with-source → `A stated purpose was found but is left out.`, withheld without
+  → `No purpose stated in the README.`).
+- Stop reasons (JS mirror and Rust `stop_state`, same sentences): empty → `the scan found no
+  source files`; no entry → `no production starting file was found`; library → `the starting file
+  is a library (it has no main function), so there is no forward path to follow`; capped → `the
+  map reached its drawing limit (too many files to draw at once)`; otherwise → `the likely path
+  ends at a file that calls nothing further we could resolve`. Notes: partial parse → `some files
+  could only be partly read`; all-test → `all scanned files are test or bench code`; single-file
+  → `the scan was a single file`.
+
+S4/trust panel (`sim.js` + shell headings): headings `SCENES` → `File groups`, `TRUST ACCOUNTING`
+→ `How much to trust these figures`; badges `ENTRY`/`HOTTEST` → `Start`/`Most costly`; scene meta
+`{cost} estimated cost units`; caps lines use `up to {n} files shown per group` and `groups/files
+left out`; `unknown-trip` → `loops with unknown count` / trust term `functions with unknown loop
+counts`; trust terms `caps` → `drawing limits`, `scenes` → `groups`, `partial parse` → `any file
+only partly read`; profile caps `production rows ranked lower (start-up code or no loops)`;
+`test/bench` → `test or bench code` in these panel strings.
+
+### 13.3 Legend and key definitions as sentences (§10.4)
+
+Both shell copies carry identical text. Swatches stay; their labels become clauses:
+
+- `production code` · `test or bench code` · `not reached from the start` · `calls forward` ·
+  `calls back (a cycle)` · `the likely path`
+- Edge-label sentence (replaces the `type-only / literal-observed / unresolved` chips):
+  `labels on lines name the argument passed between files when it can be found in the code (for
+  example a type such as int, or a literal value); unknown target means the called function could
+  not be identified.` The group `title` becomes `what the labels on lines mean`.
+
+Key definitions (ids unchanged):
+
+- `about N× a typical function = this file's estimated cost divided by the median function's cost`
+- `badge = the file's most common finding type and how many times it occurs, not a file total`
+- new `top N% = among the N% of files with the highest estimated cost`
+- caveat unchanged: `Edges, costs and loop counts are inferred from the code, not measured.`
+
+### 13.4 Legibility fixes (canvas internals; fixed-scale artboard exemption stands)
+
+- **L1 node-top fitted:** the third node line gets the same `fitted()` width guard as lines 1–2,
+  at creation and on the loop-beat text swap.
+- **L2 badge/name crowding:** shorter badge tokens (§13.2) plus the node name fitted to
+  `node.badge ? max(node.w − 84, 60) : 138`.
+- **L3 edge visibility:** `.edge` stroke-opacity `.34` → `.5`; `.edge.is-dim`/`.edge-label.is-dim`
+  `.18` → `.3`; pending-path inline opacity `.22` → `.35` (edges and labels); `.node.is-dim`
+  `.45` → `.6` (dimmed stat lines stay readable).
+- **L4 edge-label type:** `.edge-label` 7.5px → 9px; `LABEL_CHAR_W` 4.4 → 5.4; `LABEL_MAX_W`
+  150 → 175 (collision scoring must use the new advance).
+- **L5 faded top line:** `.node-top` fill `#5c665f` → `#46524b`.
+- **L6 aggregate boxes:** `0 calls in` → `no calls into these files found`; otherwise
+  `{n} calls into these files`.
+- **L7 narrow transport:** the scrub range shrinks (`min-width:0`, flexible basis) and the
+  masthead may wrap, so at 390px no control overflows horizontally (outcome checked by screenshot;
+  exact rules are the implementer's).
+- Named fallbacks, recorded as §13 amendments if used at the `@vision` audit: (a) badge still
+  unreadable → drop the `not reached`/`partly read` badge tokens (column/footer carry them);
+  (b) the L4 font raise materially increases dropped edge payloads in `sim/verify.py` → revert
+  L4 sizes only, keep L3 opacity raises; (c) 3k budget breach (R-pf-110) → the node ratio line
+  drops `about ` (`{m}× a typical function`), recorded here in advance.
+
+### 13.5 JS-off narrative (Rust template, standalone story.html included)
+
+`narrative()` emits one plain paragraph (same `<noscript>` element, same four drill hrefs):
+
+`The map needs JavaScript, so here is the story in words. Start file: {meta.entry}. Most costly
+file: {meta.hottest}. The likely path has {steps} step(s) through files that call each other
+(inferred from calls between files; the program was not run). {loops} function(s) contain loops;
+{io} call site(s) pass data in or out. Why the story stops there: {stop plain}. {meta.caps}.
+First thing to check: {first action anchor} — {first action title}. See also [files by estimated
+cost](atlas-weight.html), [the reverse drill](atlas-q2.html), [ranked findings]
+(findings-detail.html#ranked-actions), or [the profile queue](profile-queue.html).`
+
+`{steps}` is the leading number of the plain `meta.path` (fallback: trace length); `{stop plain}`
+is the §13.2 stop table. No §11.2 banned token (`BFS-derived`, `scene (root)`, `structural`,
+`UNREACHED`, `depth`, `static cost units`, `× median`, `confidence` raw token) appears in the
+paragraph.
+
+### 13.6 Gates (R4 exit, per plan §5)
+
+Conformance is checked by: Rust unit/template tests asserting the §13.2 plain strings for
+meta/node/column projections, banned tokens absent from `STORY_SHELL` + noscript output and from
+payload meta/node display fields, `stop_state` plain strings, and unchanged `atlas-layout.json`
+(golden/determinism tests untouched); `sim/verify.py` DOM checks (key strip shows `Files drawn`
+and the plain hottest/path strings, legend sentences present, narration + canvas labels free of
+banned tokens, edge-label plain set, inspector Why still derives the ratio from plain
+`ratioText`); goldens regenerated for the six trees scoped to `report.html`/`story.html`;
+`cargo fmt --check`, `clippy -D warnings`, `cargo test --locked`, `node --check sim/sim.js`,
+`sim/verify.py`, the full sim gate, and the 3k budget test; screenshots (py+C report tops, story
+tops, JS-off, narrow, inspector open, print emulation) + `@vision` audit of every touched
+surface/state; parallel review panel (≥2 reviewer + ≥2 requirements lanes); founder approval
+before R5. Any golden diff outside `report.html`/`story.html` surfaces (six trees) is a
+stop-and-investigate.
