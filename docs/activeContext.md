@@ -1,10 +1,12 @@
 # Active Context
 
 ## Current Task
-**Housekeeping H1–H5 complete locally (2026-12-09, D-pf-301, no push/tag): H1 header functions count + M-02 canvas-footer-only `a5ad70c`; H2 test hardening `de09473` (verify 313→316); H3 explicit print CSS `7ecc617` (vision FIXED); H4 fresh gate transcript PASS `be4b3fa` (first run F5 flake 315/316, re-run PASS — see handoff); H5 budget 516,030 ≤ 524,288 (headroom 8,258 B). Closeout is the D-pf-301 commit. Panel R1/R2/Q2 APPROVED; Q1 H5-recording finding discharged by closeout (recheck + fresh confirmation follow).**
+**Housekeeping H1–H5 + v0.6 roadmap complete and PUSHED (2026-12-09, D-pf-301..303, FF main only, no tag): H1 header functions count + M-02 `a5ad70c`; H2 test hardening `de09473` (verify 313→316); H3 explicit print CSS `7ecc617`; H4 gate transcript PASS `be4b3fa`; H5 budget 516,030 ≤ 524,288. v0.6 report-finalize program + agenda reorder documented (`6939fd7`, plan `v0.6-report-finalize.md`); research-first rule also codified globally. Panel: housekeeping R1/R2/Q2 + Q1-recheck + fresh APPROVED; roadmap docs R1/Q1 APPROVED (R2/Q2 quota-unavailable, documented).**
 
 ## Recent Decisions
-- **D-pf-301 (live, 2026-12-09):** housekeeping H1–H5 complete locally (M-17/M-02, test hardening, print CSS, gate transcript, budget recheck); no push/tag.
+- **D-pf-303 (live, 2026-12-09):** founder-approved push FF `e9fe45b..31054de` + closeout tip (main only, no tag); research-first gate codified in global AGENTS.md.
+- **D-pf-302 (live, 2026-12-09):** v0.6 roadmap (R1–R5 + post R6/R7) + long-term agenda reorder (C++ #1 deprioritized, cross-language #2, runtime #3, paper parallel, GA/website optional); visual hard rules in project AGENTS.md.
+- **D-pf-301 (live, 2026-12-09):** housekeeping H1–H5 complete (M-17/M-02, test hardening, print CSS, gate transcript, budget recheck); pushed per D-pf-303.
 - **D-pf-300 (live, 2026-12-09):** founder-approved push of D-pf-296..299 stack + housekeeping plan (FF, main only, no tag).
 - **D-pf-299 (live, 2026-12-09):** A-pf-138 closeout — aggregates drawn + fold discharged per §8 boundary; pushed per D-pf-300.
 - **D-pf-298 (live, 2026-12-09):** A-pf-133 `--story-html` entry point; local `549f7df`.
@@ -22,10 +24,10 @@
 - Earlier decisions are in `state/archive/ledger.jsonl`.
 
 ## In Progress
-- Nothing in flight. Housekeeping stack (`e9fe45b..HEAD`) is local only; no push/tag this session.
+- Nothing in flight. Housekeeping + v0.6-roadmap stacks pushed (FF main only, no tag; D-pf-303 closeout is tip).
 
 ## Next
-1. Push housekeeping stack on founder go (main only, no tag unless separately approved).
+1. v0.6 R1 in a fresh session: research-first baseline audit + presentation-schema freeze (`docs/plans/v0.6-report-finalize.md`), visual audit + founder approval per hard rules.
 2. Named-trigger residuals only: A1b inline recall, F3, F5, founder A2 eye-test (fresh holdout), F8/A2 story read.
 
 ## Blockers

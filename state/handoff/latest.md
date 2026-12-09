@@ -1,7 +1,7 @@
 # Handoff — Housekeeping H1–H5 complete locally (D-pf-301) (2026-12-09)
 
 **Updated:** 2026-12-09
-**Repo:** `Perfpal` (root; `main` @ `e9fe45b` + 4 housekeeping commits + this closeout, all LOCAL — no push/tag this session)
+**Repo:** `Perfpal` (root; housekeeping + v0.6 roadmap stacks pushed FF on founder go 2026-12-09 — `e9fe45b..31054de` + D-pf-303 closeout as tip; main only, no tag)
 **Session:** founder signpost → execute `docs/plans/housekeeping-2026-12-09.md` (H1 M-17/M-02, H2 test hardening, H3 print CSS, H4 gate transcript, H5 budget recheck), one commit per item, panel before done
 **Verdicts:** R1/R2/Q2 APPROVED round 1; Q1 CHANGES_REQUESTED (H5 recording only — the closeout-last step) → discharged by this closeout, Q1 recheck + fresh confirmation lane dispatched (results amend this file if they differ)
 
@@ -53,8 +53,9 @@ reconciliation, panel-suggested test hardening, print-CSS explicitness, fresh si
 
 ## Next actions
 
-1. Push stack `e9fe45b..HEAD` on founder go (no tag).
-2. Named-trigger residuals only (A1b/F3/F5/A2-holdout/F8) — nothing else active.
+1. DONE 2026-12-09: pushed `e9fe45b..31054de` + D-pf-303 closeout (main only, no tag).
+2. Next session: v0.6 R1 (research-first baseline + schema freeze) per `docs/plans/v0.6-report-finalize.md`.
+3. Named-trigger residuals only (A1b/F3/F5/A2-holdout/F8) — nothing else active.
 
 ## Panel trail (housekeeping session)
 
