@@ -777,7 +777,7 @@ fn shipped_atlas_surface_and_type_scale_contract() {
         "the D2 answer strip must render"
     );
     assert!(
-        report.contains("Static inference, profile to confirm."),
+        report.contains("Static inference — profile to confirm before changing code."),
         "the answer strip must carry the static caveat"
     );
     assert!(

@@ -736,31 +736,63 @@ pub fn render_sim_report_at_width(
     out
 }
 
-/// D2 one-line answer strip for the shipped Atlas page: the single first
-/// ranked action (where to look first) plus the explicit static-inference
+/// D2 one-line answer strip for the shipped Atlas page, in plain sentences
+/// (pattern P1, `docs/specs/report-format.md` §11.4): the single first
+/// ranked action (where to look first) plus the single static-inference
 /// caveat. Reuses the shipped KV1 order and the detail-page anchors; pure
 /// function of `doc`, no Atlas view build, no clock.
 fn sim_answer_strip(doc: &MetricsDocument) -> String {
     let mut out = String::new();
     out.push_str("<p class=\"answer-strip\" data-atlas-answer=\"sim\">");
     if let Some(action) = atlas_brief::start_actions(doc).first() {
+        let (priority, evidence) = answer_words(&action.severity_confidence);
+        let function_clause = match &action.function {
+            Some(function) => format!(", in function <code>{}</code>", escape_html(function)),
+            None => String::new(),
+        };
         out.push_str(&format!(
-            "Open first: <a href=\"{href}\"><code>{location}</code></a> — {rule} ({severity}). \
-             <span class=\"answer-caveat\">Static inference, profile to confirm.</span>",
+            "Start here: <a href=\"{href}\"><code>{location}</code></a> — {title}. \
+             {priority} priority, {evidence} evidence{function_clause}. \
+             <span class=\"answer-caveat\">Static inference — profile to confirm before changing code.</span>",
             href = escape_html(&action.href),
             location = escape_html(&action.location),
-            rule = escape_html(&action.rule),
-            severity = escape_html(&action.severity_confidence),
+            title = escape_html(&action.rule),
+            priority = escape_html(&priority),
+            evidence = escape_html(&evidence),
+            function_clause = function_clause,
         ));
     } else {
         out.push_str(
-            "No function-granularity actions in this scan — start from the \
-             <a href=\"profile-queue.html\">profile queue</a>. \
-             <span class=\"answer-caveat\">Static inference, profile to confirm.</span>",
+            "No function-level findings in this scan. Start with the \
+             <a href=\"profile-queue.html\">profile queue</a> — the files most worth profiling first. \
+             <span class=\"answer-caveat\">Static inference — profile to confirm before changing code.</span>",
         );
     }
     out.push_str("</p>\n");
     out
+}
+
+/// Word maps for pattern P1 (`docs/specs/report-format.md` §11.4): parse the
+/// `HOT · HIGH` severity/confidence chip on `" · "` and map severity to a
+/// priority word and confidence to an evidence word. An unrecognized token
+/// falls back to the raw token lowercased (deterministic, never panics).
+fn answer_words(severity_confidence: &str) -> (String, String) {
+    let mut tokens = severity_confidence.split(" · ");
+    let severity = tokens.next().unwrap_or("");
+    let confidence = tokens.next().unwrap_or("");
+    let priority = match severity {
+        "HOT" => "high".to_string(),
+        "WARN" => "medium".to_string(),
+        "INFO" => "low".to_string(),
+        other => other.to_lowercase(),
+    };
+    let evidence = match confidence {
+        "HIGH" => "strong".to_string(),
+        "MEDIUM" => "moderate".to_string(),
+        "LOW" => "weak".to_string(),
+        other => other.to_lowercase(),
+    };
+    (priority, evidence)
 }
 
 /// Render the full `report.md` content (output-contract §5 template).

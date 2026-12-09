@@ -1234,7 +1234,7 @@ def main() -> int:
                 )
                 check(f"{case_id}: final frame shows every node", visible)
                 check(f"{case_id}: final frame keeps the honesty label",
-                      "STATIC, INFERRED" in page.inner_text("#honesty"))
+                      "Static estimate, not measured time" in page.inner_text("#honesty"))
 
             # ---- F5: final-frame DOM determinism -----------------------
             for case_id in REAL_CASES:

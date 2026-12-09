@@ -278,14 +278,17 @@ fn sim_answer_strip_falls_back_without_ranked_actions() {
     let story = atlas_story::build(&doc, None);
     let html = render_sim_report_at_width(&doc, &story, ReportWidth::Auto);
     assert!(
-        html.contains("No function-granularity actions in this scan"),
+        html.contains("No function-level findings in this scan"),
         "empty-scan fallback missing"
     );
     assert!(
         html.contains("href=\"profile-queue.html\""),
         "empty-scan fallback must link the profile queue"
     );
-    assert!(html.contains("Static inference, profile to confirm."));
+    assert!(
+        html.contains("Static inference — profile to confirm before changing code."),
+        "empty-scan fallback must carry the P1 caveat"
+    );
 }
 
 // ---------------------------------------------------------------------------

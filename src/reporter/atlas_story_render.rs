@@ -170,7 +170,7 @@ pub fn render_story_section(doc: &MetricsDocument, bundle: &StoryBundle) -> Stri
     let mut out = String::with_capacity(STORY_CSS.len() + STORY_SCRIPT.len() + inline.len() + 4096);
     out.push_str("<section id=\"atlas-story\" class=\"atlas-story\" data-atlas-block=\"story\" aria-labelledby=\"atlas-story-title\">\n");
     // Visible story heading; the player's duplicate brand is hidden in-report.
-    out.push_str("<div class=\"story-head\"><div class=\"story-kicker\">ATLAS STORY</div><h2 id=\"atlas-story-title\">The inferred run, beat by beat</h2><p class=\"story-sub\">Static inference · profile to confirm · entry → stages → loops → I/O → stop</p></div>\n");
+    out.push_str("<div class=\"story-head\"><div class=\"story-kicker\">ATLAS STORY</div><h2 id=\"atlas-story-title\">The inferred run, beat by beat</h2><p class=\"story-sub\">entry → stages → loops → I/O → stop</p></div>\n");
     out.push_str("<noscript><style>#atlas-story .page,#atlas-story #s4-detail{display:none!important}</style></noscript>\n");
     out.push_str("<style>\n");
     out.push_str(STORY_CSS);
@@ -356,7 +356,7 @@ const STORY_SHELL: &str = r##"<div class="page">
     <div class="brand">
       <div class="kicker" id="brand-kicker">PERFPAL · ATLAS</div>
       <div class="wordmark" id="brand-wordmark">Atlas</div>
-      <div class="subline" id="brand-subline">entry-flow map · static, profile to confirm</div>
+      <div class="subline" id="brand-subline">entry-flow map</div>
     </div>
 
     <div class="transport" role="group" aria-label="Run story transport">
@@ -376,7 +376,7 @@ const STORY_SHELL: &str = r##"<div class="page">
   </header>
 
   <div class="honesty" id="honesty" role="note">
-    <span class="honesty-label">STATIC, INFERRED · not a runtime trace · profile to confirm</span>
+    <span class="honesty-label">Static estimate, not measured time</span>
     <label class="case-wrap" for="case-select">case
       <select id="case-select" aria-label="Choose a case"></select>
     </label>
@@ -386,15 +386,15 @@ const STORY_SHELL: &str = r##"<div class="page">
   <section class="key-strip" aria-label="Atlas key facts">
     <div class="key-row key-top">
       <div class="key key-entry">
-        <span class="key-label">ENTRY</span>
+        <span class="key-label">Start</span>
         <span id="key-entry" class="key-value mono">—</span>
       </div>
       <div class="key key-hottest">
-        <span class="key-label">HOTTEST</span>
+        <span class="key-label">Most costly</span>
         <span id="key-hottest" class="key-value mono"><span id="key-hottest-path"></span><span id="key-hottest-meta"></span></span>
       </div>
       <div class="key key-path">
-        <span class="key-label">PATH</span>
+        <span class="key-label">Likely path</span>
         <span id="key-path" class="key-value mono">0 steps</span>
       </div>
       <div class="key key-caps-key">
@@ -404,7 +404,7 @@ const STORY_SHELL: &str = r##"<div class="page">
     </div>
     <div class="key-row key-mid">
       <div class="starts">
-        <span class="key-label">START</span>
+        <span class="key-label">Start here</span>
         <span id="start-actions" class="start-actions"></span>
       </div>
       <div class="legend" id="legend" aria-label="Map legend">
@@ -426,7 +426,7 @@ const STORY_SHELL: &str = r##"<div class="page">
       <div class="key-defs">
         <span class="definition" id="median-def">ratio × = file cost ÷ repo-wide median function cost</span>
         <span class="definition" id="badge-def">badge ×N = dominant rule annotation, not a file total</span>
-        <span class="caveat" id="structural-caveat">Structural inference only — no edge, cost or trip is measured; confirm with a profiler.</span>
+        <span class="caveat" id="structural-caveat">Edges, costs and loop counts are inferred from the code, not measured.</span>
       </div>
     </div>
   </section>
