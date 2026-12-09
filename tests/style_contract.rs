@@ -863,13 +863,20 @@ fn js_off_map_forces_the_final_frame_and_ranked_actions_are_sentences() {
         "#atlas-story .key-label{font-size:var(--story-fs-8)}",
         "#atlas-story .insp-path",
         "#atlas-story .s4-caveat",
-        "#atlas-story .insp-table th",
+        // The inspector function rows and honesty footer sit in the fs-8
+        // selector list (after .insp-why), so the shipped page floors their
+        // 11px/10px sim.css base sizes at 13px.
+        "#atlas-story .insp-fn-name,#atlas-story .insp-fn-meta,#atlas-story .insp-honesty",
     ] {
         assert!(
             report.contains(selector),
             "story floor override missing: {selector}"
         );
     }
+    assert!(
+        !report.contains(".insp-table"),
+        "the dead .insp-table floor overrides must stay removed from STORY_FLUID_CSS"
+    );
     // P2 (R-pf-109): the ranked primary list is plain-language sentences in
     // #ranked-actions, not a wide table — the old `#ranked-actions td.wrap`
     // and `#findings table{min-width:72rem}` rules must stay gone so long

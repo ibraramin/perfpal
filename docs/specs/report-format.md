@@ -424,7 +424,7 @@ Escaping, ordering, and caps are unchanged; patterns only rephrase fields alread
   `Why this file: {rank phrase} by estimated cost ({cost} units{, about {ratio}× a typical function}), with {n} findings recorded here.`
   built only from node fields already in hand (`median` wording replaced by `typical function` in
   this sentence only; canvas wording is R4). Then plain meta labels (`Kind`, `Estimated cost`,
-  `Rank`, `Group`, `Map badge`), finding sentences `{title} — line {n}` with the rule code as
+  `Rank`, `Group`, `Map badge`), finding sentences `{title} · line {n}` with the rule code as
   secondary text (cap 8 and its `Showing the first 8 of {n}` disclosure unchanged), a functions
   section headed `Most costly functions in this file` with columns `Function | Line | Est. cost |
   Calls out | Loop depth | Loop count` and a one-line gloss, then the technical
@@ -436,6 +436,7 @@ Escaping, ordering, and caps are unchanged; patterns only rephrase fields alread
   values"). Per-rule tables, headings, and counts keep their technical wording and numbers.
 - **P5 — glossary block.** A collapsed "Words we use" `<details>` on findings-detail carrying §11.3
   definitions; inspector terms are glossed inline (P3), so no panel glossary is added.
+  The on-page glossary carries the §11.3 definitions for terms used on this page; inspector-only terms (loop depth/count, calls out, map badge) are glossed inline under P3.
 
 ### 11.5 Dispositions and budgets
 

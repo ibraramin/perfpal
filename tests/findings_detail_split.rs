@@ -160,7 +160,15 @@ fn collect_hrefs(html: &str) -> Vec<String> {
 
 #[test]
 fn detail_html_contains_every_finding_row() {
-    let doc = multi_doc();
+    let mut doc = multi_doc();
+    // Plain titles/messages for this test: the shared fixture embeds the rule
+    // id in both, which the ranked sentences would legitimately echo. With
+    // plain wording, any KV1/finding_id/PERF- token in the visible ranked
+    // text below can only be a production leak.
+    for f in &mut doc.findings {
+        f.title = "A plain finding title".to_string();
+        f.message = "A plain explanation.".to_string();
+    }
     let detail = render_findings_detail_html(&doc);
     assert_eq!(
         detail.matches("<tr id=\"finding-").count(),
@@ -188,6 +196,31 @@ fn detail_html_contains_every_finding_row() {
     );
     assert!(ranked.contains("High priority, strong evidence."));
     assert_eq!(ranked.matches(">Technical details</a>").count(), 3);
+    // The primary ranked slice (from id="ranked-actions" to the appendix
+    // heading) carries no internal codes in its visible text. Tags are
+    // stripped first: the li id/href anchors legitimately embed the finding
+    // slug in attributes, which is not rendered text.
+    let primary = section(
+        &detail,
+        "id=\"ranked-actions\"",
+        "<h2>Technical appendix</h2>",
+    );
+    let mut visible = String::with_capacity(primary.len());
+    let mut in_tag = false;
+    for c in primary.chars() {
+        match c {
+            '<' => in_tag = true,
+            '>' => in_tag = false,
+            _ if !in_tag => visible.push(c),
+            _ => {}
+        }
+    }
+    for banned in ["KV1", "finding_id", "PERF-"] {
+        assert!(
+            !visible.contains(banned),
+            "primary ranked text must not carry {banned}:\n{visible}"
+        );
+    }
     for f in &doc.findings {
         assert!(
             detail.contains(&perfpal::reporter::escape_html(&f.finding_id)),

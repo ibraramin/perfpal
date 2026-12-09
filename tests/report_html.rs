@@ -264,6 +264,15 @@ fn sim_answer_strip_escapes_hostile_document_data() {
         strip.contains("&lt;img src=x onerror=alert(1)&gt;"),
         "hostile path is not escaped in the shipped answer strip"
     );
+    // P1 exact sentence (docs/specs/report-format.md §11.4): this fixture has
+    // no containing function (stats.functions is empty), so the no-function
+    // form applies — Hot/High map to High/strong.
+    assert!(
+        strip.contains(
+            "Start here: <a href=\"findings-detail.html#finding-PERF-C-STR-003-a---img-src-x-onerror-alert-1---c-7-9\"><code>a&quot;&gt;&lt;img src=x onerror=alert(1)&gt;.c:7</code></a> — &lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;. High priority, strong evidence."
+        ),
+        "exact P1 answer-strip sentence missing:\n{strip}"
+    );
 }
 
 // ---------------------------------------------------------------------------
