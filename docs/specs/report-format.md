@@ -468,3 +468,77 @@ check), and the 3k budget test; screenshots + `@vision` audit of every touched s
 parallel review panel (≥2 reviewer + ≥2 requirements lanes); founder approval before R3.
 Schema 1.9 / KV1-KV3 / caps / filenames / determinism unchanged — any golden diff outside
 `report.html` / `findings-detail.html` / `story.html` surfaces is a stop-and-investigate.
+
+## 12. Developer mode (R3, 2026-12-09)
+
+Research: `docs/evidence/v0.6-r3/r3-research.md` (per-surface viewer/question/format analysis building
+on R1/R2; mechanism comparison). This section is normative for the Plain|Technical toggle seams.
+§10/§11 invariants hold verbatim (schema 1.9, KV1-KV3, caps, filenames, byte-determinism, ADR-0014
+script bans, JS-off scoped fallback, type floors, 524,288 B ceiling); R3 adds no data field, no
+payload field, and re-ranks nothing. Technical-mode containers are exempt from §11.2 bans (§11
+preamble); Plain mode is exactly the R2 wordsy surfaces plus the toggle control and the
+findings-appendix visibility rule in §12.2.
+
+### 12.1 Mechanism (one global toggle per page, no JS)
+
+- One radio group per toggled page: `name="perfpal-view"`, ids `perfpal-view-plain` (carrying the
+  `checked` attribute in markup, so the no-CSS/no-JS default is Plain) and
+  `perfpal-view-technical`; visible labels `Plain` / `Technical` inside a `View` fieldset. Inputs are
+  visually hidden but focusable — never `display:none` — with a `:focus-visible` outline on the label.
+- Switching is pure CSS via `body:has(#perfpal-view-technical:checked)` (in-report inspector rules may
+  scope to `#atlas-story:has(#perfpal-view-technical:checked)`; the strip and findings rules use the
+  body form). Precedent: the `#atlas-pause` control (`atlas_render.rs`). Default rules are separate
+  and unconditional (`.t {display:none}`), so a browser without `:has()` degrades to Plain with an
+  inert control — never to Technical.
+- Classes: `.t` = technical-only block (hidden in Plain, shown in Technical); `.w` = plain-only block
+  (shown in Plain, hidden in Technical). No other mode classes.
+- Placement: shared story-shell masthead on `report.html`/`story.html` (identical in shipped,
+  full-composition, and standalone pages — story-section parity preserved); top of the findings
+  section on `findings-detail.html`. State is per-page: without JS there is no cross-page persistence
+  and every page defaults to Plain (recorded disposition).
+- Print: `@media print` forces Plain on every toggled page regardless of the checked radio —
+  toggle control hidden, `.t` blocks hidden, `.w` blocks shown. The inspector stays print-hidden.
+- Script counts unchanged (shipped `report.html` 2, full composition 3, `story.html` 2,
+  `findings-detail.html` 0).
+
+### 12.2 Surface deltas (Technical mode; everything not listed is identical in both modes)
+
+| Surface | Plain (default) | Technical |
+|---|---|---|
+| `report.html` answer strip (shipped page) | P1 `.w` sentence + caveat span as R2 | `.w` sentence hidden; `.t` twin shown: location — title (`severity · confidence`{`, cost_anchor` if present}{`, production` / `non-production (path_class)`}), built only from `StartAction` fields already in hand. Caveat span visible in both modes. Empty-scan fallback has no twin |
+| Sim inspector (all compositions) | Why-first P3 as R2; plain function-table gloss shown; data-stores/unresolved sections hidden | §10.3 order unchanged; gloss hidden; raw function-table headers (`fan-out`, `trip`) shown instead of the plain header row; data-stores/unresolved sections shown; honesty line still last |
+| `findings-detail.html` | P2 ranked sentences primary; glossary shown; the appendix block hidden **unless** it contains the `:target` row (deep links and "Technical details" links keep working) | `#ranked-actions` hidden; appendix block shown as the primary complete list; glossary shown |
+
+- The findings appendix block (P4 framing line through the per-rule tables) is wrapped in one
+  Technical container (`<div class="t" id="technical-appendix">` or equivalent single wrapper);
+  existing anchor ids (`#finding-…`, `#rule-…`) and the `#ranked-actions` id do not change.
+- `cost_anchor` is **not** added as an appendix column: the appendix renderer has no per-finding
+  anchor in hand (it is a KV1-row computation). It is surfaced on the strip twin above and stays in
+  `metrics.json` (§11.5; judged at the R3 audit as recorded there).
+- "File explorer" (plan §3): no such shipped component exists; the shipped file-exploration surface
+  is the sim canvas + inspector, included above. Full-composition-only `#files`/`#components`/`#map`
+  are already fully technical audit surfaces and are unchanged (§10.1).
+
+### 12.3 Out of scope (named deferrals)
+
+Story canvas / key values / legend wording, edge payloads, and the JS-off `<noscript>` narrative
+(R4, §10.4/§11.5); `metrics.json` / `agent-report.md` wording (technical already); cross-page toggle
+persistence (impossible without JS — §12.1 disposition). Named fallbacks, decided at the `@vision`
+audit gate with evidence and recorded as §12 amendments if used: (a) if the `:has(:target)` appendix
+reveal does not scroll the target row into view, the appendix stays visible in Plain (exact R2
+behaviour) and Technical hides only the ranked sentences; (b) if hiding the inspector data sections
+in Plain misleads, they return to visible-in-both-modes.
+
+### 12.4 Gates (R3 exit, per plan §5)
+
+Toggle conformance is checked by: template tests asserting exactly one `perfpal-view` group per
+toggled page with Plain `checked` in markup, banned tokens occurring only inside `.t` containers on
+primary surfaces (appendix/`metrics.json` exempt as before), anchors resolving, script counts
+unchanged; `sim/verify.py` mode checks (Technical reveals inspector technical blocks and hides the
+plain gloss; Plain restores); goldens regenerated for the six trees scoped to
+`report.html`/`findings-detail.html`/`story.html`; `cargo fmt --check`, `clippy -D warnings`,
+`cargo test --locked`, `node --check sim/sim.js`, `sim/verify.py`, and the 3k budget test;
+screenshots of both modes on both pages (desktop, narrow, print emulation) + `@vision` audit of
+every touched surface/state; parallel review panel (≥2 reviewer + ≥2 requirements lanes); founder
+approval before R4. Any golden diff outside `report.html` / `findings-detail.html` / `story.html`
+surfaces is a stop-and-investigate. Schema 1.9 / KV1-KV3 / caps / filenames / determinism unchanged.
