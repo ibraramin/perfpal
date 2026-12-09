@@ -517,7 +517,12 @@ def main() -> int:
                   f"{narrow_shot.stat().st_size if narrow_shot.exists() else 0} bytes")
 
             # F4: honesty in the data file and the final rendered frame.
-            final_text = evidence_page.text_content("body") or ""
+            # inner_text (visible text) is deliberate here: the sweep judges the
+            # shipped Plain frame as rendered; hidden Technical-mode (.t) blocks
+            # and the closed inspector's own honesty line are not rendered frame
+            # text (R3 panel disposition — text_content false-positives on the
+            # inspector caveat's "runtime").
+            final_text = evidence_page.inner_text("body")
             data_text = data_path.read_text()
             data_hits = honesty_hits(data_text)
             final_hits = honesty_hits(final_text)
