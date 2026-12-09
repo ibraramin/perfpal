@@ -9,8 +9,9 @@ cargo clippy --locked --all-targets -- -D warnings          -> exit 0
 cargo test --locked                                         -> 1176 passed, 0 failed, 2 ignored
 node --check sim/sim.js                                     -> exit 0
 cargo test --locked --test full_composition_budget -- --ignored --nocapture
-  FULLCOMP_BYTES=523669 CEILING=524288 HEADROOM=619 -> ok (R-pf-110; was 518362/5926 at R3 close)
-bash sim/gate.sh (clean tree at 1fcffa5 + evidence commits) -> verdict PASS
+  FULLCOMP_BYTES=523471 CEILING=524288 HEADROOM=817 -> ok (R-pf-110; was 518362/5926 at R3 close)
+bash sim/gate.sh (clean tree at 2c30a57, docs-only evidence commit directly on
+1fcffa5; HEAD 693577f adds only the saved transcript) -> verdict PASS
   (saved verbatim as sim-gate.txt in this directory; gate-generated atlas-sim
   evidence churn restored after the run, per R3 disposition)
   verify.py 346/346; scale gate 45/45 (F2-F7 pass)
@@ -48,7 +49,33 @@ Screenshots: 20 PNGs (5 baseline + 15 final), SHA256SUMS verified (sha256sum -c 
 evidence gaps) -> fix rounds -> round 2 CHANGES_REQUESTED (leaders indiscernible)
 -> bold leaders -> round 3 APPROVED (see r4-vision-audit.md).
 
-Budget watch (R-pf-110): 523,669/524,288 B — passes with 619 B headroom; R4 growth
-(+5,307 B vs R3) is plain payload/shell text + embedded sim.js/CSS. Any further
+Budget watch (R-pf-110): 523,471/524,288 B — passes with 817 B headroom; R4 growth
+(+5,109 B vs R3) is plain payload/shell text + embedded sim.js/CSS. Any further
 growth needs a budget check; §13.4 fallback (c) (drop "about " in node ratio line)
 remains available if a future change breaches.
+
+Panel addendum (2026-12-09, round 1):
+- R2 APPROVED: determinism/script-counts/security verified in-lane; its no-shell
+  diff-scope items verified firsthand by orchestrator: git diff 228fd94..HEAD over
+  src/schema, views.rs, atlas_layout.rs, atlas_render.rs, atlas_metrics.rs,
+  Cargo.toml/lock, docs/schema = EMPTY; golden diff scoped to report.html x6 only.
+- Q1 CHANGES_REQUESTED (recording only): narration-box growth 44px->59px unrecorded
+  in §13 -> discharged by §13.4 L8 amendment (0c1f5d2; verify.py S3 clipping checks
+  at :1013/:1039 guard it; rounds 2-3 vision approved the layout). Leader wording
+  aligned to 2px solid in the same commit; noscript test now bans bare "confidence".
+- Q2 CHANGES_REQUESTED (evidence-execution only; no artifact contradictions):
+  G1 spot-runs executed firsthand at 0c1f5d2: fmt exit 0, clippy -D warnings exit 0,
+  atlas_story 3 passed, FULLCOMP_BYTES=523471 HEADROOM=817 post-panel-fix (was 523669/619 pre-fix);
+  G2 sha256sum -c SHA256SUMS re-run -> OK (20 files); G4 wording corrected above;
+  G3 disposition: narrow/print shots are py-only (C covered by tops/story/nojs/
+  inspector/midbeat) — same distribution as the R3 matrix; §13.6 list is template-
+  level states, vision rounds approved the matrix as shot.
+- R1 CHANGES_REQUESTED (B1 blocking): key-strip/inspector re-parsed ratioText
+  through compact() (1,000,234x -> 1.0Mx; 5.0x -> 5x), violating §13.2 existing-
+  formatted-numbers -> fixed in 2532c3c (verbatim ratioText + fmt() grouped cost
+  in renderMeta and inspector; verify hottest-meta check now exact-equality;
+  dead compact_number mirror removed). Same commit: short-box loop-swap verify
+  check accepts .node-ratio.is-fn (+ CSS rule), off-path leader DOM audit added
+  (348/348), stopText priority aligned to Rust stop_state order. Non-blocking
+  mirror-drift notes (from-layout fallback supersets, unreachable today) recorded
+  as accepted dispositions in the closeout handoff.
