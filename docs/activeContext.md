@@ -1,18 +1,16 @@
 # Active Context
 
 ## Current Task
-**A-pf-103 complete locally (2026-12-09, D-pf-296; commit `4719bc9`, not pushed).**
-New `semantic_topology_projection_is_pinned` test (tests/resolver_health.rs, +255) locks semantic-build
-chart/report topology for `e2e`+`e2e-mixed` as a pinned projection (ARCH-003 tuples, call edges, C resolver
-states, component finding_counts, graph.dot edges, page set) instead of byte-exact golden files — byte
-goldens are brittle across libclang versions (documented 22.1→23.1 drift; comparator remains
-default-build-only). Gated by existing `semantic_ready()` (feature + `PERFPAL_SEMANTIC_TESTS=1` + loadable
-libclang; skips, never fails). Real run on libclang 23.1.5: default 1147/0/2, feature 1150/0/2,
-fmt/clippy (both builds) exit 0, determinism rerun + orchestrator `--nocapture` run ok (no skip note).
-Panel R1/R2/Q1/Q2 all APPROVED. R-pf-103 closed; projection rationale recorded in D-pf-296.
+**A-pf-103 + A-pf-125 complete locally, unpushed (2026-12-09, D-pf-296/297; `4719bc9`, `14d7a1a` + closeouts).**
+A-pf-125: F treemap DECIDED keep-W1 permanently (prototype archived, plan done); memchr fold cap landed —
+UNREACHED column top-8 + `+N more` aggregate (canvas ≤718px nominal, totals preserved, D-pf-256 discharged
+for column height only); page-fit NOT claimed (shipped story chrome residual → A-pf-138). Plan hygiene:
+map-build superseded, map-intelligibility done. Blocked residuals keep named triggers (A1b/F3/F5/founder-A2).
+Gates: 1151/0/2, fmt/clippy ×2; vision ACCEPTABLE-WITH-NOTE full-page both surfaces. Panel all APPROVED (Q2 path-b).
 
 ## Recent Decisions
-- **D-pf-296 (live, 2026-12-09):** A-pf-103 semantic topology lock (projection over byte goldens); local `4719bc9`, no push/tag.
+- **D-pf-297 (live, 2026-12-09):** A-pf-125 closeout — F=keep W1 permanently; memchr cap N=8; plans reconciled; local `14d7a1a`.
+- **D-pf-296 (live, 2026-12-09):** A-pf-103 semantic topology lock (projection over byte goldens); local `4719bc9`.
 - **D-pf-295 (live, 2026-12-09):** founder-approved push of D-pf-294 (FF `5c31b90..2c0026e`, main only, no tag).
 - **D-pf-294 (live, 2026-12-09):** A-pf-136 metrics-doc backfill + schema docstring fix; pushed per D-pf-295.
 - **D-pf-293 (live, 2026-12-09):** founder-approved push of D-pf-292 (FF, main only, no tag).
@@ -28,13 +26,12 @@ Panel R1/R2/Q1/Q2 all APPROVED. R-pf-103 closed; projection rationale recorded i
 - Earlier decisions are in `state/archive/ledger.jsonl`.
 
 ## In Progress
-- Nothing in flight. D-pf-296 committed locally (`4719bc9` + this state closeout); **not pushed** — awaits founder go.
+- Nothing in flight. A-pf-103+A-pf-125 committed locally, **not pushed** (4+ commits above `4e97e3b`) — awaits founder go. A-pf-133 next sequentially.
 
 ## Next
-1. Deferred: A-pf-125 (F treemap, memchr fold, map follow-ups — needs scoping decision gate),
-   A-pf-133 (Atlas Story `perfpal story` entry point). Optional founder calls: Plan B label declutter,
-   bottom `mod.rs` card placement.
+1. A-pf-133 (Atlas Story `perfpal story <repo>` entry point).
+2. A-pf-138 (story aggregate projection + shipped-page first-screen fold; vision-gated).
+3. Deferred triggers: A1b inline recall, F3, F5, founder A2 eye-test (fresh holdout), M-17/M-02 doc reconciliation.
 
 ## Blockers
-- None. R-pf-109 (H3 visual nits) and R-pf-110 (3k size headroom, 12,829 B) remain open as low risks.
-  R-pf-103 closed by D-pf-296.
+- None. R-pf-109/R-pf-110 (low) open. R-pf-103 closed (D-pf-296); D-pf-256 discharged for column height (D-pf-297).

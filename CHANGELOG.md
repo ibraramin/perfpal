@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **F treemap decided (keep W1); memchr UNREACHED-column cap landed (A-pf-125; D-pf-297).**
+  Founder decision 2026-12-09: the F weight treemap will not be built — W1 bars stay permanent, the
+  prototype is archived as evidence, and `map-f-treemap` is closed (reopening needs a new founder
+  decision). The D-pf-256 memchr fold trigger is discharged for column height: the Atlas UNREACHED
+  column draws at most 8 cost-ordered files (mandatory HOTTEST swapped in on an exact tie) plus one
+  counted `+N more` aggregate box, global unreached totals unchanged, canvas bounded at 718px nominal.
+  Page-level first-screen fit is explicitly NOT claimed (shipped story chrome is far taller than older
+  captures assumed) — tracked as A-pf-138 with the story aggregate projection. Plan hygiene:
+  `map-build` superseded, `map-intelligibility` done. Regenerated goldens (rust/js/python/ts);
+  local commit, no push/tag.
 - **Semantic-tier topology regression lock added (A-pf-103; D-pf-296; closes R-pf-103).**
   `semantic_topology_projection_is_pinned` (`tests/resolver_health.rs`, `semantic-clang` feature +
   `PERFPAL_SEMANTIC_TESTS=1`, skips gracefully without libclang) pins the semantic build's chart/report topology
