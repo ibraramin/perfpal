@@ -20,6 +20,10 @@
 //! The section is scoped under `#atlas-story` by `sim/sim.report.css`, which is
 //! generated from `sim/sim.css` by `sim/scope-story-css.py`. The stylesheet is
 //! a fixed repository constant, never generated per scan.
+//!
+//! [`render_standalone_story_html`] (A-pf-133 option c) wraps that same
+//! section verbatim in a standalone `story.html` document whose head carries
+//! the unscoped `sim/sim.css`; emitted only with `--story-html`.
 
 use std::path::Path;
 
@@ -34,6 +38,12 @@ pub const STORY_SCRIPT: &str = include_str!("../../sim/sim.js");
 
 /// The scoped story stylesheet (generated from `sim/sim.css`).
 const STORY_CSS: &str = include_str!("../../sim/sim.report.css");
+
+/// The unscoped standalone stylesheet: the exact file `sim/index.html`
+/// links (`<link rel="stylesheet" href="sim.css">`). Used only as the head
+/// `<style>` of the standalone `story.html` page (A-pf-133 option c), where
+/// no report chrome surrounds the player.
+const STANDALONE_STORY_CSS: &str = include_str!("../../sim/sim.css");
 
 /// Report-only fluid overrides layered AFTER [`STORY_CSS`] (same `<style>`
 /// element — no extra script). `sim/sim.css` / `sim/sim.report.css` are
@@ -122,6 +132,55 @@ pub fn render_story_section(doc: &MetricsDocument, bundle: &StoryBundle) -> Stri
     out.push_str(&format!("<script id=\"{STORY_SCRIPT_ID}\">\n"));
     out.push_str(STORY_SCRIPT.trim_end_matches('\n'));
     out.push_str("\n</script>\n</section>\n");
+    out
+}
+
+/// Render the standalone, self-contained `story.html` page (A-pf-133
+/// option c): a minimal `file://`-openable document carrying the SAME
+/// story section the shipped `report.html` embeds — [`render_story_section`]
+/// verbatim (shell, `<noscript>` narrative, the one inline
+/// `<script type="application/json">` payload block, and the one fixed
+/// [`STORY_SCRIPT`] player; exactly two script elements, no fetch adapter,
+/// no external references). The head `<style>` is the unscoped
+/// `sim/sim.css` (the stylesheet `sim/index.html` links); the section's own
+/// scoped stylesheet + fluid overrides still ride along inside the section,
+/// exactly as in `report.html`.
+///
+/// `doc` is threaded through to [`render_story_section`] so its narrative
+/// fallback matches the in-report page byte-for-byte. Pure function of
+/// `(doc, bundle)`: generic title, no timestamps, no absolute scan path —
+/// byte-deterministic across runs and machines. Doc comment at module level
+/// states the offline/`file://` contract.
+#[must_use]
+pub fn render_standalone_story_html(doc: &MetricsDocument, bundle: &StoryBundle) -> String {
+    debug_assert!(
+        !STANDALONE_STORY_CSS.contains("</style"),
+        "standalone story CSS closes its tag"
+    );
+    debug_assert!(
+        !STANDALONE_STORY_CSS.contains("http://") && !STANDALONE_STORY_CSS.contains("https://"),
+        "standalone story CSS has an HTTP URL"
+    );
+    debug_assert!(
+        !STANDALONE_STORY_CSS.contains("@import"),
+        "standalone story CSS imports"
+    );
+
+    let mut out = String::with_capacity(
+        STANDALONE_STORY_CSS.len() + STORY_SCRIPT.len() + bundle.payload_json.len() + 4096,
+    );
+    out.push_str("<!doctype html>\n<html lang=\"en\">\n<head>\n");
+    out.push_str("<meta charset=\"utf-8\">\n");
+    out.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
+    out.push_str("<title>Perfpal Atlas Story</title>\n");
+    out.push_str("<style>\n");
+    out.push_str(STANDALONE_STORY_CSS);
+    if !STANDALONE_STORY_CSS.ends_with('\n') {
+        out.push('\n');
+    }
+    out.push_str("</style>\n</head>\n<body>\n");
+    out.push_str(&render_story_section(doc, bundle));
+    out.push_str("</body>\n</html>\n");
     out
 }
 
@@ -489,6 +548,20 @@ mod tests {
         assert!(STORY_FLUID_CSS.contains("#atlas-story .page{max-width:min(100%,var(--report-max"));
         assert!(STORY_FLUID_CSS.contains("#atlas-story .canvas-shell{max-width:100%"));
         assert!(!STORY_FLUID_CSS.contains("<script"));
+    }
+
+    #[test]
+    fn standalone_css_is_the_unscoped_offline_sim_stylesheet() {
+        // Unscoped (standalone page) markers from `sim/sim.css` itself.
+        assert!(STANDALONE_STORY_CSS.contains(":root{"));
+        assert!(STANDALONE_STORY_CSS.contains("--paper:#f4f1ea"));
+        assert!(!STANDALONE_STORY_CSS.contains("#atlas-story"));
+        for banned in ["</style", "http://", "https://", "@import", "fetch("] {
+            assert!(
+                !STANDALONE_STORY_CSS.contains(banned),
+                "banned string {banned:?} in the standalone story CSS"
+            );
+        }
     }
 
     #[test]

@@ -100,6 +100,7 @@ perfpal-report/
 | `-o`, `--output` | `DIR` | `perfpal-report` | Report directory; the internal layout is fixed |
 | `--force` | — | off | Replace an existing directory that contains no `metrics.json` |
 | `--story` | — | off | Also emit `atlas-layout.json`, the opt-in geometry/flow payload for the standalone Atlas companion |
+| `--story-html` | — | off | Also emit a standalone self-contained `story.html` (implies `--story`) |
 | `--report-width` | `auto\|1280\|1440\|1920\|2560\|3072` | `auto` | Layout-only width hint for `report.html`; never changes data or scripts |
 | `--version` | — | — | Print `perfpal <version> (metrics schema <schema_version>)`, exit 0 |
 | `-h`, `--help` | — | — | Usage text, exit 0 |

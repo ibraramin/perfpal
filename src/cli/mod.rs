@@ -77,6 +77,9 @@ pub struct Args {
     /// Also emit `atlas-layout.json`: the Atlas story geometry the SVG draws.
     #[arg(long)]
     pub story: bool,
+    /// Also emit a standalone story.html (implies --story).
+    #[arg(long)]
+    pub story_html: bool,
     /// Layout width hint for `report.html`: auto (default), 1280, 1440, 1920,
     /// 2560, or 3072. Changes layout only — never data, scripts, or other
     /// artifacts.
@@ -258,7 +261,9 @@ fn run_pipeline(args: &Args) -> Result<RunSummary, PipelineError> {
     // ADR-0014: build the story bundle ONCE (layout JSON + player payload,
     // including the story-only flow/README probes) and thread it into the
     // report. `--story` only decides whether `layout_json` is written; it must
-    // change no shared artifact.
+    // change no shared artifact. `--story-html` (implies `--story`) also
+    // renders the standalone `story.html` from the same bundle — likewise
+    // changing no shared artifact.
     let story = crate::reporter::atlas_story::build(
         &document,
         Some(std::path::Path::new(&document.scan.root_path)),
@@ -293,6 +298,13 @@ fn run_pipeline(args: &Args) -> Result<RunSummary, PipelineError> {
     let agent_md = crate::reporter::agent_report::render_markdown(&document);
     let agent_json = crate::reporter::agent_report::render_actions_json(&document);
     let dot = crate::charts::dot::render_dot(&document);
+    // A-pf-133 (c): standalone story page, only when opted in. Pure function
+    // of the already-built `(document, story)` pair — no provenance surfaces.
+    let standalone_story_html = if args.story_html {
+        Some(crate::reporter::atlas_story_render::render_standalone_story_html(&document, &story))
+    } else {
+        None
+    };
 
     // writer: atomic directory swap (all writer failures are output errors).
     // rel paths use forward slashes; nested entries land in subdirectories.
@@ -313,8 +325,11 @@ fn run_pipeline(args: &Args) -> Result<RunSummary, PipelineError> {
         Artifact::text("agent-actions.json", agent_json),
         Artifact::text("charts/graph.dot", dot),
     ];
-    if args.story {
+    if args.story || args.story_html {
         artifacts.push(Artifact::text("atlas-layout.json", story.layout_json));
+    }
+    if let Some(standalone) = standalone_story_html {
+        artifacts.push(Artifact::text("story.html", standalone));
     }
     for (name, bytes) in &charts {
         artifacts.push(Artifact {
@@ -499,6 +514,26 @@ mod tests {
         assert!(
             long.contains("Changes layout only"),
             "help must state the layout-only contract"
+        );
+    }
+
+    #[test]
+    fn story_html_flag_defaults_off_parses_and_is_named_in_help() {
+        let default =
+            <Args as clap::Parser>::try_parse_from(["perfpal", "src"]).expect("default args parse");
+        assert!(!default.story_html, "--story-html must default off");
+        assert!(!default.story, "--story must default off");
+
+        let opted = <Args as clap::Parser>::try_parse_from(["perfpal", "--story-html", "src"])
+            .expect("--story-html parses");
+        assert!(opted.story_html);
+
+        use clap::CommandFactory;
+        let long = Args::command().render_long_help().to_string();
+        assert!(long.contains("--story-html"), "help must name the flag");
+        assert!(
+            long.contains("Also emit a standalone story.html (implies --story)"),
+            "help must state the standalone + implies---story contract"
         );
     }
 

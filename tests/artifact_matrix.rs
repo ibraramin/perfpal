@@ -187,6 +187,18 @@ const MATRIX: &[Row] = &[
         kind: Kind::Exact,
     },
     Row {
+        file: "story.html",
+        format: "html",
+        audience: "human",
+        consumer: "browser",
+        action: "open the standalone Atlas story on its own from file://",
+        role: "standalone self-contained Atlas story page (implies --story)",
+        uniqueness: "story-standalone-html",
+        canonical: false,
+        opt_in: true,
+        kind: Kind::Exact,
+    },
+    Row {
         file: "charts/graph.dot",
         format: "dot",
         audience: "tooling",
@@ -293,6 +305,22 @@ fn run_pipeline_story(tag: &str) -> PathBuf {
     out
 }
 
+fn run_pipeline_story_html(tag: &str) -> PathBuf {
+    let root = temp_dir(tag);
+    let out = root.join("perfpal-report");
+    let argv: Vec<OsString> = [
+        OsString::from("perfpal"),
+        OsString::from("--story-html"),
+        OsString::from("--output"),
+        out.clone().into_os_string(),
+        fixture_root().into_os_string(),
+    ]
+    .into_iter()
+    .collect();
+    assert_eq!(run_with(argv), 0, "story-html pipeline run must succeed");
+    out
+}
+
 fn emitted_files(root: &Path) -> BTreeSet<String> {
     fn walk(base: &Path, dir: &Path, out: &mut BTreeSet<String>) {
         for entry in fs::read_dir(dir).expect("artifact directory readable") {
@@ -354,7 +382,8 @@ fn matrix_matches_emitted_artifact_set_exactly() {
         );
     }
     // Every non-opt-in matrix row is emitted (patterns must match at least
-    // one file); opt-in rows are covered by the --story test below.
+    // one file); opt-in rows are covered by the --story / --story-html
+    // tests below.
     for row in MATRIX.iter().filter(|r| !r.opt_in) {
         let present = match row.kind {
             Kind::Exact => emitted.contains(row.file),
@@ -431,6 +460,40 @@ fn story_geometry_is_opt_in_only() {
     assert!(!row.canonical);
     assert!(!row.action.is_empty());
     assert_eq!(exact_rows("atlas-layout.json"), 1);
+}
+
+#[test]
+fn story_html_is_opt_in_and_implies_atlas_layout_only() {
+    let default_out = run_pipeline("no-story-html");
+    let default_set = emitted_files(&default_out);
+    assert!(!default_set.contains("story.html"));
+    assert!(!default_set.contains("atlas-layout.json"));
+
+    // --story-html alone (no --story) implies the layout artifact too.
+    let html_out = run_pipeline_story_html("story-html");
+    let html_set = emitted_files(&html_out);
+    assert!(html_set.contains("story.html"));
+    assert!(html_set.contains("atlas-layout.json"));
+
+    // --story-html adds exactly story.html + atlas-layout.json (nothing else).
+    let mut expected = default_set;
+    expected.insert("atlas-layout.json".to_string());
+    expected.insert("story.html".to_string());
+    assert_eq!(
+        html_set, expected,
+        "--story-html must add only story.html and atlas-layout.json"
+    );
+
+    let row = MATRIX
+        .iter()
+        .find(|r| r.file == "story.html")
+        .expect("story.html matrix row");
+    assert!(row.opt_in, "story.html row must be opt-in");
+    assert_eq!(row.uniqueness, "story-standalone-html");
+    assert_eq!(row.format, "html");
+    assert!(!row.canonical);
+    assert!(!row.action.is_empty());
+    assert_eq!(exact_rows("story.html"), 1);
 }
 
 #[test]

@@ -1002,6 +1002,167 @@ fn report_width_changes_only_report_html() {
     assert!(!fixed.join("atlas-layout.json").exists());
 }
 
+/// A-pf-133 (c): `--story-html` emits a standalone self-contained
+/// `story.html` (and implies `atlas-layout.json`) while changing NO shared
+/// artifact — the F6a contract extended to the new flag.
+#[test]
+fn story_html_flag_emits_standalone_story_and_changes_no_shared_artifact() {
+    let plain = temp_dir("story-html-off").join("perfpal-report");
+    let standalone = temp_dir("story-html-on").join("perfpal-report");
+
+    let plain_code = run_with(argv(&[
+        "--output",
+        plain.to_string_lossy().as_ref(),
+        fixture_root().to_string_lossy().as_ref(),
+    ]));
+    let standalone_code = run_with(argv(&[
+        "--output",
+        standalone.to_string_lossy().as_ref(),
+        "--story-html",
+        fixture_root().to_string_lossy().as_ref(),
+    ]));
+    assert_eq!(plain_code, 0);
+    assert_eq!(standalone_code, 0);
+
+    assert!(
+        !plain.join("story.html").exists(),
+        "story.html must not be emitted without --story-html"
+    );
+    assert!(
+        !plain.join("atlas-layout.json").exists(),
+        "atlas-layout.json must not be emitted without --story/--story-html"
+    );
+    assert!(
+        standalone.join("story.html").is_file(),
+        "story.html missing with --story-html"
+    );
+    assert!(
+        standalone.join("atlas-layout.json").is_file(),
+        "--story-html must imply --story (atlas-layout.json)"
+    );
+
+    // F6a extended: every shared artifact byte-identical (provenance masked
+    // exactly like the --story test), and the set grows by exactly two.
+    let plain_artifacts = artifact_bytes(&plain);
+    let standalone_artifacts = artifact_bytes(&standalone);
+    assert!(!plain_artifacts.contains_key("story.html"));
+    assert!(!plain_artifacts.contains_key("atlas-layout.json"));
+    assert!(standalone_artifacts.contains_key("story.html"));
+    assert!(standalone_artifacts.contains_key("atlas-layout.json"));
+    for (name, expected) in &plain_artifacts {
+        let actual = standalone_artifacts
+            .get(name)
+            .unwrap_or_else(|| panic!("{name} missing from the --story-html run"));
+        if name == "metrics.json" {
+            let expected = String::from_utf8(expected.clone()).expect("metrics UTF-8");
+            let actual = String::from_utf8(actual.clone()).expect("metrics UTF-8");
+            assert_eq!(
+                common::mask_metrics_provenance(&expected),
+                common::mask_metrics_provenance(&actual),
+                "metrics.json changed beyond provenance when --story-html was passed"
+            );
+        } else if name == "report.md" {
+            let expected = String::from_utf8(expected.clone()).expect("report.md UTF-8");
+            let actual = String::from_utf8(actual.clone()).expect("report.md UTF-8");
+            assert_eq!(
+                common::mask_report_provenance(&expected),
+                common::mask_report_provenance(&actual),
+                "report.md changed beyond provenance when --story-html was passed"
+            );
+        } else {
+            assert_eq!(
+                expected, actual,
+                "{name} changed when --story-html was passed (F6a)"
+            );
+        }
+    }
+    assert_eq!(
+        standalone_artifacts.len(),
+        plain_artifacts.len() + 2,
+        "--story-html must add only story.html and atlas-layout.json"
+    );
+
+    // Standalone page shape: generic title, unscoped sim.css in the head,
+    // the SAME story section markup as the shipped report, exactly two
+    // script elements (inline data + fixed player — counted like the
+    // report_html tests), no fetch anywhere (STORY_SCRIPT itself carries
+    // none, so the whole-file assert is meaningful), no external refs.
+    let story_html = fs::read_to_string(standalone.join("story.html")).expect("story.html");
+    assert!(story_html.starts_with("<!doctype html>"));
+    assert!(story_html.contains("<title>Perfpal Atlas Story</title>"));
+    assert!(
+        story_html.contains("--paper:#f4f1ea"),
+        "story.html head must carry the unscoped sim.css"
+    );
+    assert!(
+        story_html.contains(
+            "<section id=\"atlas-story\" class=\"atlas-story\" data-atlas-block=\"story\""
+        ),
+        "story section markup missing from story.html"
+    );
+    assert_eq!(
+        story_html.matches("<script").count(),
+        2,
+        "story.html must carry exactly two script elements"
+    );
+    assert!(
+        !story_html.contains("fetch("),
+        "story.html must not fetch (no fetch adapter, no server needed)"
+    );
+    for banned in [
+        "<script src",
+        "src=\"http",
+        "href=\"http",
+        "src='http",
+        "href='http",
+        "<link rel=\"stylesheet\"",
+    ] {
+        assert!(
+            !story_html.contains(banned),
+            "story.html must have no external reference {banned:?}"
+        );
+    }
+    // No absolute scan path (the argv root is absolute) and no timestamps:
+    // the standalone page is byte-deterministic across machines.
+    let root = fixture_root().to_string_lossy().into_owned();
+    assert!(
+        !story_html.contains(root.as_str()),
+        "story.html must not embed the absolute scan path"
+    );
+
+    // Same payload as the shipped report's inline block (verbatim reuse,
+    // not a fork), and F6c fingerprint agreement with the emitted layout.
+    let report_html = fs::read_to_string(standalone.join("report.html")).expect("report.html");
+    assert_eq!(
+        inline_story_json(&story_html),
+        inline_story_json(&report_html),
+        "standalone payload must be the shipped report's inline payload"
+    );
+    let inline: serde_json::Value =
+        serde_json::from_str(inline_story_json(&story_html)).expect("story.html JSON parses");
+    assert_eq!(inline["index"]["cases"][0]["id"], "scan");
+    let payload = &inline["cases"]["scan"];
+    let layout: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(standalone.join("atlas-layout.json")).unwrap())
+            .expect("layout JSON parses");
+    assert_eq!(
+        payload["nodes"].as_array().expect("payload nodes").len(),
+        layout["nodes"].as_array().expect("layout nodes").len(),
+        "story.html nodes must mirror the emitted layout"
+    );
+    let layout_bytes = fs::read(standalone.join("atlas-layout.json")).expect("emitted layout");
+    let mut hash = 0xcbf2_9ce4_8422_2325u64;
+    for byte in &layout_bytes {
+        hash ^= u64::from(*byte);
+        hash = hash.wrapping_mul(0x0000_0100_0000_01b3);
+    }
+    assert_eq!(
+        payload["source"]["layoutFingerprint"].as_str(),
+        Some(format!("{hash:016x}").as_str()),
+        "story.html layoutFingerprint must match the emitted atlas-layout.json bytes"
+    );
+}
+
 /// S4/P6: the story-only purpose block reads the scan-root README, and adding
 /// it changes nothing outside `atlas-layout.json` (F6).
 #[test]
