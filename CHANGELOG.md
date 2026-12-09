@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Story aggregates drawn; shipped-page first-screen fold discharged (A-pf-138 complete; D-pf-299).**
+  The story payload now carries nested per-column aggregates and the player draws dashed `+N more` boxes
+  in both lanes (python parity in `from-layout.py`; verify gate 304→313 checks; goldens regenerated).
+  Shipped-page fold levers (key strip relocated below the canvas as a named intent change, shipped-only
+  chrome trims, 85%-floor canvas cap) bring the canvas bottom to 859px at 1440×900 on python+hyperfine
+  with the ENTRY line in frame; `atlas-layout` §8 + accepted-limitations §D record the precise boundary
+  (remaining caption lines continue below the fold) and the `caps_line` reachable-only disposition.
 - **Standalone `story.html` entry point via `--story-html` (A-pf-133; D-pf-298).**
   New opt-in flag (implies `--story`): the scan additionally writes a self-contained `story.html` —
   Atlas Story player with inline data and the unscoped sim stylesheet, openable from `file://` with no
