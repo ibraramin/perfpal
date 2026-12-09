@@ -1,0 +1,29 @@
+# v0.6 R2 — gate transcript (2026-12-09)
+HEAD: d8dfe42 (feat(v0.6): R2 step4 sim inspector Why-first) + this evidence commit
+Base for scope diff: 53530b1 (R1 closeout)
+
+cargo fmt --all -- --check            -> exit 0
+cargo clippy --locked --all-targets -- -D warnings -> exit 0
+cargo test --locked                   -> 1159 passed, 0 failed, 2 ignored (re-run firsthand post-commit)
+cargo test --locked --test full_composition_budget -- --ignored
+  FULLCOMP_BYTES=517117 CEILING=524288 HEADROOM=7171 -> ok (R-pf-110; was 516030/8258 at R1)
+node --check sim/sim.js               -> exit 0
+bash sim/gate.sh (step4, pre-commit on identical tree)
+  verify.py 320/320 (172 static-site checks -> 174 with new Why-order + honesty-last checks);
+  scale gate pass after sim/scale.py heading assert update;
+  only failure: worktree_dirty_zero (uncommitted step-4 files at run time, expected)
+Goldens: PERFPAL_REGEN_GOLDEN=1 cargo test --test p6_hardening regenerate_goldens
+  step2: report.html x6 only; step3: findings-detail.html x6 only; step4: report.html x6 only
+
+Scope: git diff --name-only 53530b1..HEAD (28 files, pre-evidence)
+CHANGELOG.md, docs/evidence/v0.6-r2/r2-research.md, docs/plans/v0.6-report-finalize.md,
+docs/specs/report-format.md, sim/{index.html,scale.py,sim.css,sim.js,sim.report.css,verify.py},
+src/reporter/{atlas_story_render.rs,mod.rs}, tests/{findings_detail_split.rs,report_html.rs,
+reporter_render.rs,style_contract.rs}, tests/golden/{report,report-js,report-mixed,report-python,
+report-rust,report-ts}/{report.html,findings-detail.html}
+Invariants untouched: src/schema/*, src/reporter/views.rs (KV1), metrics.json/agent-report.md
+templates, caps, filenames — absent from the diff above.
+
+Screenshots: fresh debug-binary scans at d8dfe42 (--story --story-html):
+examples-python 20 files/29 findings; examples (C) 13 files/83 findings; Playwright Chromium
+1440x1000 (390x844 narrow for findings), served over local HTTP. See SHA256SUMS (sha256sum -c OK).
