@@ -3,7 +3,7 @@
 **Updated:** 2026-12-09
 **Repo:** `Perfpal` (root; main @ `7b0e07b` pushed base; R3 local commits only, no push/tag)
 **Session:** founder signpost → execute `docs/plans/v0.6-report-finalize.md` **R3 only** (developer mode: one global in-page Plain|Technical toggle, wordsy default, no-JS mechanism preferred, inspector + findings included, print default wordsy; research-first, `@vision` audit, panel, founder gate before R4)
-**Verdicts:** `@vision` APPROVED (3 rounds: CHANGES_REQUESTED on clipped inspector evidence → fixes → APPROVED; matrix-shot confirmation APPROVED). Panel PASSED: round 1 R2/Q1 APPROVED, R1/Q2 CHANGES_REQUESTED on §12.4 test-evidence completeness only (no runtime defect) → fix round → R1 recheck APPROVED, Q2 recheck APPROVED, fresh confirmation APPROVED (a11y/standalone/full-comp/print paths). Zero unresolved blocking findings. **Founder approval of this record is the remaining gate before R4 (not self-recorded).**
+**Verdicts:** `@vision` APPROVED (3 rounds: CHANGES_REQUESTED on clipped inspector evidence → fixes → APPROVED; matrix-shot confirmation APPROVED). Panel PASSED: round 1 R2/Q1 APPROVED, R1/Q2 CHANGES_REQUESTED on §12.4 test-evidence completeness only (no runtime defect) → fix round → R1 recheck APPROVED, Q2 recheck APPROVED, fresh confirmation APPROVED (a11y/standalone/full-comp/print paths). Zero unresolved blocking findings. **Founder APPROVED this record 2026-12-09 (D-pf-309) — R4 unblocked, starts in a fresh session.**
 
 ## Objective
 
@@ -39,6 +39,7 @@ findings-detail included; print defaults to wordsy regardless of toggle state. R
 ## Decisions (live)
 
 - `D-pf-308` — v0.6 R3 complete 2026-12-09 (panel PASSED, vision APPROVED; founder approval pending before R4). R-pf-110 updated to 518,362 B.
+- `D-pf-309` — founder APPROVED v0.6 R3 2026-12-09; R4 unblocked for a fresh session. No push/tag authorized.
 
 ## Observations (non-blocking, carried forward)
 
@@ -62,11 +63,11 @@ findings-detail included; print defaults to wordsy regardless of toggle state. R
 
 ## Blockers
 
-- None for closeout. **Founder approval of this R3 record gates R4** (not self-recorded). Push/tag still gated on separate founder go.
+- None for closeout. **Founder APPROVED R3 on 2026-12-09** ("approved", recorded as D-pf-309 in the state commit after this handoff). Push/tag still gated on separate founder go.
 
 ## Next actions
 
-1. Founder: approve (or amend) R3 record → R4 Atlas Story graph revamp in a fresh session.
+1. R4 Atlas Story graph revamp in a fresh session (research-first note first, per plan §5).
 2. R4 inherits: canvas/legend/key-value plain wording, JS-off `<noscript>` narrative, graph legibility (all §11.5/§12.3 deferrals).
 3. Named-trigger residuals only otherwise (A1b/F3/F5/A2-holdout/F8).
 

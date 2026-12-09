@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Task
-**v0.6 R3 COMPLETE locally (2026-12-09, D-pf-308, no push/tag): developer mode per `report-format.md` §12 — one global Plain|Technical CSS toggle per page (wordsy default, no JS), findings appendix Technical with `:target` reveal, strip raw-token twin, inspector raw headers/data sections Technical-only, print forced Plain; `@vision` APPROVED ×3 rounds, panel PASSED (R1/R2/Q1/Q2/fresh all APPROVED). Evidence `docs/evidence/v0.6-r3/` (16 screenshots). Founder approval pending — gates R4.**
+**v0.6 R3 COMPLETE + founder-approved locally (2026-12-09, D-pf-308/D-pf-309, no push/tag): developer mode per `report-format.md` §12 — one global Plain|Technical CSS toggle per page (wordsy default, no JS), findings appendix Technical with `:target` reveal, strip raw-token twin, inspector raw headers/data sections Technical-only, print forced Plain; `@vision` APPROVED ×3 rounds, panel PASSED (R1/R2/Q1/Q2/fresh all APPROVED). Evidence `docs/evidence/v0.6-r3/` (16 screenshots). R4 unblocked in a fresh session.**
 
 ## Recent Decisions
 - **D-pf-308 (live, 2026-12-09):** v0.6 R3 developer mode implemented per §12 (radio-pair `:has()` CSS toggle, atlas-pause precedent; schema 1.9/KV/caps/payload untouched, no script added; 1169/0/2, verify 338/338, scale 44/44, full sim gate PASS, budget 518,362 B; R-pf-110 updated). Founder approval pending before R4.
@@ -13,10 +13,10 @@
 - Earlier decisions are in `state/archive/ledger.jsonl`.
 
 ## In Progress
-- Nothing in flight after R3 closeout. R4 gated on founder approval of the R3 record.
+- Nothing in flight after R3 closeout + founder approval (D-pf-309).
 
 ## Next
-1. Founder approval → v0.6 R4 Atlas Story graph revamp (fresh session): canvas/legend/key-value plain wording, JS-off `<noscript>` narrative, graph legibility (§11.5/§12.3 deferrals).
+1. v0.6 R4 Atlas Story graph revamp (fresh session): canvas/legend/key-value plain wording, JS-off `<noscript>` narrative, graph legibility (§11.5/§12.3 deferrals).
 2. Named-trigger residuals only: A1b inline recall, F3, F5, founder A2 eye-test (fresh holdout), F8/A2 story read.
 
 ## Blockers
