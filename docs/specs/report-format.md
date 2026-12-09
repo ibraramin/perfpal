@@ -485,9 +485,11 @@ findings-appendix visibility rule in §12.2.
   `checked` attribute in markup, so the no-CSS/no-JS default is Plain) and
   `perfpal-view-technical`; visible labels `Plain` / `Technical` inside a `View` fieldset. Inputs are
   visually hidden but focusable — never `display:none` — with a `:focus-visible` outline on the label.
-- Switching is pure CSS via `body:has(#perfpal-view-technical:checked)` (in-report inspector rules may
-  scope to `#atlas-story:has(#perfpal-view-technical:checked)`; the strip and findings rules use the
-  body form). Precedent: the `#atlas-pause` control (`atlas_render.rs`). Default rules are separate
+- Switching is pure CSS via `body:has(#perfpal-view-technical:checked)` (the strip and findings rules
+  use the body form; in-report inspector rules scope to
+  `#atlas-story .page:has(#perfpal-view-technical:checked)` — the form the scoped-CSS generator
+  passes through, equivalent in standalone `story.html` where `.page` is unscoped). Precedent: the
+  `#atlas-pause` control (`atlas_render.rs`). Default rules are separate
   and unconditional (`.t {display:none}`), so a browser without `:has()` degrades to Plain with an
   inert control — never to Technical.
 - Classes: `.t` = technical-only block (hidden in Plain, shown in Technical); `.w` = plain-only block
