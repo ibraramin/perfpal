@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **v0.6 R1 — research-first baseline + presentation-schema freeze (D-pf-304; docs-only, local, no push/tag).**
+  Viewer-type/format research and a `@vision`-audited baseline (jargon inventory, clutter, Story-graph and
+  inspector defects, six committed screenshots) in `docs/evidence/v0.6-r1/r1-research.md`; frozen surface
+  order and viewer/format contract as `report-format.md` §10 (answer strip sole primary; findings-detail
+  ranked sentences primary + technical appendix; inspector `Why:` first; plain graph labels). Schema 1.9,
+  KV1/KV3, caps, filenames, determinism, and budgets unchanged; no product code or golden change.
 - **Housekeeping bundle H1–H5 (D-pf-301; local, no push/tag).** Page-header meta line gains the functions
   count (`N files · N functions · N findings`, thousands-separated; M-17 implemented) and M-02 reachable-files
   placement is amended to canvas-footer-only (spec §4 reconciled). Test hardening only: `story.html` joins

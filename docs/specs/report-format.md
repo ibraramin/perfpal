@@ -303,3 +303,38 @@ the story boots to the final summary beat, and the JS-off fallback keeps every s
   ≤ 436 px at every width); the document-height budget is re-baselined per fixture at 3072 with
   evidence (`docs/evidence/polish-report/H2/PAGE-HEIGHT.md`), and legacy linked SVG figures are not
   upscaled.
+
+## 10. v0.6 presentation-schema freeze (R1, founder-approved 2026-12-09)
+
+R1 baseline + research: `docs/evidence/v0.6-r1/r1-research.md` (viewer types/questions/formats,
+jargon/clutter/graph defects, six `@vision`-audited baseline screenshots). This section freezes the
+presentation structure for v0.6 R2–R4; it changes no data contract (§7 invariants hold verbatim:
+schema 1.9, KV1/KV3 orders, 25/25 caps + `N of M`, fixed filenames, byte-determinism, ADR-0014
+script bans, JS-off scoped fallback, type floors, 524,288 B ceiling).
+
+Frozen surface order (top-level; within-surface order may be revised only via the phase's
+`@vision` audit gate in `docs/plans/v0.6-report-finalize.md` §5):
+
+1. **`report.html`:** header → answer sentence(s) (the single primary; ENTRY/HOTTEST are labelled
+   graph facts, never competing headlines) → Atlas Story (key facts → canvas → journey/key-path →
+   inspector) → drill links → provenance footer. The static-not-ground-truth caveat appears once,
+   prominently, not restated per block.
+2. **`findings-detail.html`:** ranked plain-language sentences are the primary complete list (KV1
+   order and complete-list role unchanged); the per-rule technical tables are retained below as a
+   clearly labelled technical appendix (rule IDs, `evidence`/`threshold`/flags — the R3 Technical
+   mode target). No finding is dropped; the appendix is a re-presentation, not a second list owner.
+3. **Sim inspector:** `Why:` sentence first → plain-language meta → finding sentences (cap 8
+   unchanged) → TOP FUNCTIONS with renamed, glossed columns (`fan-out`/`trip` banned unglossed) →
+   data-stores/unresolved technical section → honesty line.
+4. **Atlas Story graph:** plain key labels (Start / Most costly / Likely path), legend rendered as
+   sentences, edge payloads as plain verbs; dense stems are labelled explorer-only and are never the
+   only path to an answer (`map-intelligibility.md`).
+
+Viewer/format contract (frozen): newcomer/returning maintainer = answer sentence + ≤3 answer-first
+views, plain language; experienced developer = ranked evidence with unit+anchor on every number,
+technical detail on demand; AI-assisted developer = finding sentence packets (What / Where / Why it
+may cost / How sure / Confirm with a profiler) with rule IDs secondary. `metrics.json` and
+`agent-report.md` stay technical in R2. R2 owns the banned-jargon list, glossary, and sentence-pattern
+catalogue; R3 owns the Plain|Technical toggle seams (wordsy default, no-JS mechanism preferred,
+print default wordsy); R4 owns graph legibility fixes. No phase may re-rank, drop a cap disclosure,
+or restate the caveat per block.

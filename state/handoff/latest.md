@@ -1,69 +1,63 @@
-# Handoff — Housekeeping H1–H5 complete locally (D-pf-301) (2026-12-09)
+# Handoff — v0.6 R1 research-first + baseline + freeze (D-pf-304) (2026-12-09)
 
 **Updated:** 2026-12-09
-**Repo:** `Perfpal` (root; housekeeping + v0.6 roadmap stacks pushed FF on founder go 2026-12-09 — `e9fe45b..31054de` + D-pf-303 closeout as tip; main only, no tag)
-**Session:** founder signpost → execute `docs/plans/housekeeping-2026-12-09.md` (H1 M-17/M-02, H2 test hardening, H3 print CSS, H4 gate transcript, H5 budget recheck), one commit per item, panel before done
-**Verdicts:** R1/R2/Q2 APPROVED round 1; Q1 CHANGES_REQUESTED (H5 recording only — the closeout-last step) → discharged by this closeout, Q1 recheck + fresh confirmation lane dispatched (results amend this file if they differ)
+**Repo:** `Perfpal` (root; main @ `01d33e0` pushed, clean before this session; R1 local only, no push/tag)
+**Session:** founder signpost → execute `docs/plans/v0.6-report-finalize.md` **R1 only** (research-first + baseline audit → founder approval → freeze implementation), one commit, panel before done
+**Verdicts:** founder APPROVED proposal ("Approved", 2026-12-09, incl. findings-detail sentences-primary recommendation); `@vision` baseline audit complete (structural defects, template-level); parallel panel (R1/R2/Q1/Q2) dispatched — **all four lanes quota-unavailable** ("Free usage limit reached", incl. one R1 retry; zero verdicts, no approval claimed). Panel must be re-run before R2/push (precedent: roadmap-docs closeout documented quota-unavailable lanes).
 
 ## Objective
 
-Clear every small open residual needing no external trigger, per the housekeeping plan: M-17/M-02 spec
-reconciliation, panel-suggested test hardening, print-CSS explicitness, fresh sim gate transcript, budget recheck.
+R1 per plan §3: audit current `report.html` / `findings-detail.html` / sim inspector / Atlas Story
+graph (jargon, clutter, graph defects) with screenshot evidence; research viewer types → questions →
+best formats first; freeze the final presentation structure as a `report-format` spec amendment.
+Deliverable: frozen structure + baseline evidence. No product code, schema, or golden change.
 
 ## Verification (claim → evidence)
 
 | Claim | Command | Observed result | Exit |
 |---|---|---|---|
-| H1 header carries functions count; goldens header-only | `PERFPAL_REGEN_GOLDEN=1 cargo test --test p6_hardening regenerate_goldens`; `git diff` inspected | 12 goldens (6 trees × report.html+findings-detail.html), 1 header line each (`20 files · 68 functions · 29 findings` python) | 0 |
-| H1 header legible, answer-first intact | `@vision` shot `/var/tmp/opencode/shots/perfpal-hk-h1-header.png` | FIXED — meta line verbatim as required, single line, no wrap/clip | 0 |
-| H2 test-only hardening (5 items) | `cargo test --locked`; `SIM_EVIDENCE=/var/tmp/opencode/hk-h2-evidence python3 sim/verify.py` | 1159 passed/0 failed/2 ignored (baseline 1157, +2 new tests); verify 316/316 (baseline 313, +3) | 0 |
-| H3 print deliberate (caption-below, clamp reset) | `@vision` print shot `/var/tmp/opencode/shots/perfpal-hk-h3-print.png` (+ screen compare) | FIXED — canvas full-width legible, transport hidden, caption order intentional; paper pagination = watch item | 0 |
-| H4 gate transcript PASS post-commit | `bash sim/gate.sh` (see flake note below) | verdict=PASS at `7ecc617`, dirty=0, §1–§6 green, verify 316/316, scale PASS (44/44) | 0 |
-| H5 budget under ceiling | `cargo test --locked --test full_composition_budget -- --ignored --nocapture` | FULLCOMP_BYTES=516030 CEILING=524288 HEADROOM=8258 (was 511,459; R-pf-110 updated) | 0 |
-| Session DoD gates | `cargo fmt --all -- --check`; `cargo clippy --locked --all-targets -- -D warnings`; GATE.txt §1 | fmt 0, clippy 0, cargo test exit 0 (≥1157 floor) | 0 |
-| Screenshot gate | H1 header + H3 print shots above, `@vision` reads | Done (FIXED ×2) | 0 |
+| Research-first note + baseline audit recorded | `docs/evidence/v0.6-r1/r1-research.md` (this commit) | Viewer/format research (§1), method (§2), defects (§3), freeze summary (§4), evidence inventory (§5) | 0 |
+| Screenshot gate (baseline, pre-change surfaces) | Playwright 1440×1000 of fresh py+C scans; `@vision` reads of the 6 committed PNGs in `docs/evidence/v0.6-r1/` | Vision: competing primaries, unglossed jargon, border-crossing/tiny type, clipping, duplication — structural, identical py+C. No visual delta in R1 (docs-only), so no post-change shot applies | 0 |
+| Freeze is docs-only; tree scope | `git diff --stat` + `git status --porcelain` | Only `report-format.md` §10, plan status, CHANGELOG, state/handoff/activeContext, `docs/evidence/v0.6-r1/`; zero `src/`/`sim/`/schema/golden paths | 0 |
+| Invariants untouched | `git diff` inspected vs `report-format.md` §7 | Schema 1.9, KV1/KV3, caps, filenames, determinism, script bans, budget all restated unchanged in §10 | 0 |
+| Gates (code unchanged; run per plan §5) | `cargo fmt --all -- --check`; `cargo test --locked`; `cargo clippy --locked --all-targets -- -D warnings` | fmt 0, test 0, clippy 0 (sim-verify not run: no `sim/` surface touched) | 0 |
+| State JSON valid | `python3 -m json.tool state/session-state.json` | JSON_OK; D-pf-304 appended (append-only preserved) | 0 |
 
-## Deliverables (per-item commits, local only)
+## Deliverables (one commit, local only)
 
-- H1 `a5ad70c`: `src/reporter/mod.rs` html_header functions count via `format_count` (files/functions/findings); `atlas-metrics.md` M-02 → canvas-footer-only + §4 Below-graph reconciliation; `atlas-build.md:38` follow-up closed; 12 goldens.
-- H2 `de09473`: `tests/artifact_matrix.rs` story.html link resolution (story-html pipeline) + combined-flags set-once test; `tests/pipeline_e2e.rs` story.html double-scan byte-equality; `atlas_story_render.rs` tests `url(` banned (both loops); `sim/verify.py` pointerEvents + rect-in-stage-bounds (both aggregate sites).
-- H3 `7ecc617`: `@media print` block in `STORY_FLUID_CSS` (canvas width 100% off the 100vh clamp; canvas order 3 / key-strip order 4 pinned; duplicate story head deliberately hidden, restated) + doc comment + test asserts; 6 report.html goldens.
-- H4 `be4b3fa`: regenerated `docs/evidence/atlas-sim/` (GATE.txt, checks.json, PNGs as-is; 10 files).
-- H5: budget recheck above — informational, recorded here + R-pf-110; no code action (ceiling not breached).
-- Closeout (this commit): D-pf-301, this handoff, activeContext, CHANGELOG, plan status.
+- `docs/evidence/v0.6-r1/r1-research.md` — research (§1), baseline method (§2), evidence-backed defects (§3), freeze summary (§4), screenshot inventory with sha256 prefixes (§5).
+- `docs/evidence/v0.6-r1/r1-*.png` ×6 — py report top/full, py findings-detail top, py story top, py story inspector (open), C report top @1440. Generated from shipped `--story --story-html` scans of `examples-python` + `examples` at `01d33e0`.
+- `docs/specs/report-format.md` §10 — normative freeze (surface order, viewer/format contract, invariants restated).
+- `docs/plans/v0.6-report-finalize.md` status, `CHANGELOG.md` [Unreleased], `state/session-state.json` (D-pf-304), `docs/activeContext.md`, this handoff.
 
 ## Decisions (live)
 
-- `D-pf-301` — Housekeeping H1–H5 complete 2026-12-09 (local, no push/tag).
+- `D-pf-304` — v0.6 R1 complete 2026-12-09 (docs-only; founder-approved proposal incl. findings-detail ranked-sentences-primary + technical appendix). No schema/code/golden change; no push/tag.
 
-## Observations (non-blocking)
+## Observations (non-blocking, carried into R2–R4)
 
-1. **H4 F5 flake (transparency):** first `sim/gate.sh` run failed verify 315/316 — hyperfine F5 final-frame DOM hash mismatch after the preceding scale gate under load. H1–H3 touch no `sim/` files; standalone verify immediately after passed 316/316, and the full gate re-run passed (§5 316/316). Q2 judged the re-run legitimate evidence, not a hidden failure. Committed GATE.txt is from the PASS run at `7ecc617`.
-2. Print at 100% width pushes the key-strip below the 900px print-emulation viewport (pagination on paper, not lost content) — watch item from vision.
-3. Print shot: CASE selector still prints its current value harmlessly; a faint blank band remains where the transport was; median-function sublabels slightly crowd — all pre-existing, not H3 damage.
-4. R1 suggestion (future polish): standalone `story.html` (no `data-report-width`) print isn't covered by the fluid print selector; non-width screen canvas props persist in print by design.
+1. Weakest-assumption guard recorded in §10: within-surface order may be revised only via the owning phase's `@vision` audit gate — the freeze locks top-level order + invariants, not every row layout.
+2. The unglossed-jargon quantification (py findings-detail: `PERF-` ×108 etc.) is from visible-text stripping of the generated HTML; template inventory lanes cite `file:line` in the research note.
+3. R-pf-109 (findings-detail trailing-column clip) and R-pf-110 (516,030/524,288 B) remain open and bind R2/R4 fixes; both are baseline defects §3 items 4–5 above, not worsened by R1.
 
 ## Risks (open)
 
-- `R-pf-109` (low) unchanged. `R-pf-110` (low) updated: 516,030 B, headroom 8,258 B (1.6%).
+- `R-pf-109` (low), `R-pf-110` (low) unchanged.
+
+## Panel trail (R1)
+
+- Dispatched in one parallel batch: R1 reviewer (correctness), R2 reviewer (contract), Q1 requirements (verbatim scope), Q2 requirements (acceptance/evidence).
+- Result: all four errored `Free usage limit reached` with no verdict; R1 retry errored identically. **No lane approved; panel NOT passed.** Reason recorded here per the smaller-panel/quota rule — re-dispatch required before R2 and before any push.
+- Independent evidence already in hand: `@vision` baseline audit (6 shots), explorer lanes (templates/specs/sim), fmt/test/clippy exit 0 — none of which substitutes for the panel.
 
 ## Blockers
 
-- n/a (local stack; push awaits founder go)
+- Panel re-run blocked on subagent quota (free-usage limit); R2/push gated until then. Otherwise n/a.
 
 ## Next actions
 
-1. DONE 2026-12-09: pushed `e9fe45b..31054de` + D-pf-303 closeout (main only, no tag).
-2. Next session: v0.6 R1 (research-first baseline + schema freeze) per `docs/plans/v0.6-report-finalize.md`.
-3. Named-trigger residuals only (A1b/F3/F5/A2-holdout/F8) — nothing else active.
+1. Panel (≥2 reviewer + ≥2 requirements lanes) on this diff; fix blockers; fresh confirmation lane.
+2. Next session: v0.6 R2 — style contract first (banned-jargon list, glossary, sentence-pattern catalogue), then wordsy default view on `report.html` + `findings-detail.html` + sim inspector.
+3. Named-trigger residuals only otherwise (A1b/F3/F5/A2-holdout/F8).
 
-## Panel trail (housekeeping session)
-
-- R1 (correctness) APPROVED; R2 (contract/determinism/budget) APPROVED; Q2 (acceptance/evidence) APPROVED.
-- Q1 (verbatim scope) CHANGES_REQUESTED round 1 — sole finding: H5 headroom not yet recorded (closeout-last step). Discharged by this closeout (H5 row above + R-pf-110); Q1 recheck + fresh confirmation lane follow this commit.
-
-## Commits (session stack, all unpushed)
-
-- `a5ad70c` H1 · `de09473` H2 · `7ecc617` H3 · `be4b3fa` H4 · this closeout (D-pf-301)
-
-**Resume:** push `e9fe45b..HEAD` on founder go; thereafter named-trigger residuals only.
+**Resume:** R1 commit is the single phase commit; do not push/tag without founder go. R2 starts with its own research-first session on the §10 freeze seams.
