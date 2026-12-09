@@ -7,7 +7,7 @@
       ],
       "countText": "4 files",
       "depth": 0,
-      "label": "depth 0 · ENTRY",
+      "label": "Start file",
       "order": 0,
       "unreached": false,
       "x": 300
@@ -18,7 +18,7 @@
       ],
       "countText": "4 files",
       "depth": 1,
-      "label": "UNREACHED",
+      "label": "Not reached from the start",
       "order": 1,
       "unreached": true,
       "x": 700
@@ -42,7 +42,7 @@
     "path": "0 steps",
     "repo": "state demo",
     "stub": {
-      "body": "In a capped scan, the canvas draws the top-cost files per depth plus aggregated boxes. This state demo draws no files; it carries two illustrative aggregated boxes (+3 more / 0 calls in on the entry lane, +4 more / 2 calls in on the unreached lane) so the aggregate rendering can be checked. The counts are synthetic, not a scan.",
+      "body": "In a capped scan, the canvas draws the top-cost files per depth plus aggregated boxes. This state demo draws no files; it carries two illustrative aggregated boxes (+3 more / no calls into these files found on the start lane, +4 more / 2 calls into these files on the not-reached lane) so the aggregate rendering can be checked. The counts are synthetic, not a scan.",
       "caps": "state demo · capped, no canvas nodes",
       "entry": "capped · state demo",
       "footer": "state demo · synthetic state, not a scan",
