@@ -170,12 +170,12 @@
 
   function stopText(data) {
     const parts = [];
-    if (data.state.library) {
-      parts.push('the starting file is a library (it has no main function), so there is no forward path to follow');
-    } else if (data.state.empty) {
+    if (data.state.empty) {
       parts.push('the scan found no source files');
     } else if (data.state.noEntry) {
       parts.push('no production starting file was found');
+    } else if (data.state.library) {
+      parts.push('the starting file is a library (it has no main function), so there is no forward path to follow');
     } else if (data.state.capped) {
       parts.push('the map reached its drawing limit (too many files to draw at once)');
     } else {
@@ -792,12 +792,11 @@
     setText('#key-caps', meta.caps);
     const hottest = (state.data.nodes || []).find((node) => node.hottest);
     if (hottest) {
-      const ratio = String(hottest.ratioText || '').match(/([\d,]+(?:\.\d+)?)\s*×/);
-      const ratioValue = ratio
-        ? `about ${compact(Number(ratio[1].replace(/,/g, '')))}× a typical function`
-        : null;
+      // §13.2: existing formatted numbers verbatim — never re-parse/compact
+      // ratioText (compacting turns 1,000,234× into 1.0M×; panel R1 B1).
+      const ratioValue = hottest.ratioText || '';
       setText('#key-hottest-path', midEllipsis(hottest.name, 30));
-      setText('#key-hottest-meta', `· ${compact(hottest.cost)} estimated cost${ratioValue ? ` · ${ratioValue}` : ''}`);
+      setText('#key-hottest-meta', `· ${fmt(hottest.cost)} estimated cost${ratioValue ? ` · ${ratioValue}` : ''}`);
       $('#key-hottest').title = meta.hottest;
     } else {
       setText('#key-hottest-path', meta.hottest);
@@ -1396,13 +1395,8 @@
     const findings = [...state.data.findings]
       .filter((finding) => finding.path === node.id)
       .sort((a, b) => (SEVERITY[a.severity] ?? 9) - (SEVERITY[b.severity] ?? 9) || a.line - b.line);
-    const ratioMatch = String(node.ratioText || '').match(/([\d,]+(?:\.\d+)?)\s*×/);
-    const ratioDisplay = ratioMatch
-      ? compact(Number(ratioMatch[1].replace(/,/g, '')))
-      : null;
-    const ratioClause = ratioDisplay !== null
-      ? `, about ${ratioDisplay}× a typical function`
-      : '';
+    const ratioText = node.ratioText || '';
+    const ratioClause = ratioText ? `, ${ratioText}` : '';
     const findingCountText = findings.length === 1
       ? '1 finding'
       : `${findings.length} findings`;
@@ -1421,7 +1415,7 @@
       meta.append(row);
     };
     addRow('Kind', `${node.entry ? 'entry · ' : ''}${node.nonproduction ? 'test/bench' : 'production'}${node.hottest ? ' · hottest' : ''}`);
-    addRow('Estimated cost', `${fmt(node.cost)} units${ratioDisplay !== null ? ` · about ${ratioDisplay}× a typical function` : ''}`);
+    addRow('Estimated cost', `${fmt(node.cost)} units${ratioText ? ` · ${ratioText}` : ''}`);
     addRow('Rank', node.topText || 'not ranked');
     const hull = hullFor(node);
     if (hull) addRow('Group', `${hull.label} (approximate prefix group)`);

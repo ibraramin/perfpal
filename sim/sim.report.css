@@ -883,6 +883,7 @@
 #atlas-story #key-hottest-path{min-width:0;overflow:hidden;white-space:nowrap}
 #atlas-story #key-hottest-meta{flex:0 0 auto;color:var(--muted);white-space:nowrap}
 #atlas-story .node-top.is-fn{fill:var(--hot);font-weight:800}
+#atlas-story .node-ratio.is-fn{fill:var(--hot);font-weight:800}
 #atlas-story .insp-fn.is-fn{background:#fdf0e8}
 
 /* Embed overrides: the report section is not a full-viewport page. */

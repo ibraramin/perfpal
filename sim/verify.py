@@ -86,17 +86,6 @@ def unnegated_hits(text: str, patterns: list[str]) -> list[str]:
     return hits
 
 
-def compact_number(value: float) -> str:
-    """Mirror sim.js compact() for the key-strip ratio assertion."""
-    if value >= 1e6:
-        return f"{value / 1e6:.1f}M"
-    if value >= 1e4:
-        return f"{value / 1e3:.0f}k"
-    if value >= 1e3:
-        return f"{value / 1e3:.1f}k"
-    return f"{value:g}"
-
-
 def stage_dom(page) -> str:
     """Canonical render DOM: #stage geometry plus the below-fold S4 panels."""
     return page.evaluate(
@@ -803,6 +792,39 @@ def main() -> int:
                                 text: el.textContent,
                                 dropped: el.getAttribute('data-dropped'),
                             })),
+                            // §13.4 leaders: off-path labels far from their
+                            // edge midpoint (>24 units) must carry a leader
+                            // line starting at the glyph (panel R1).
+                            leaderAudit: (() => {
+                                const leaders = [...document.querySelectorAll('#stage line.edge-leader')]
+                                    .map((el) => ({ x1: +el.getAttribute('x1'), y1: +el.getAttribute('y1') }));
+                                let offpath = 0, withLeader = 0, near = 0;
+                                for (const el of labels) {
+                                    if (el.getAttribute('data-source') === 'path') continue;
+                                    offpath += 1;
+                                    const lx = +el.getAttribute('x'), ly = +el.getAttribute('y');
+                                    if (leaders.some((l) => Math.abs(l.x1 - lx) <= 2 && Math.abs(l.y1 - (ly - 3)) <= 2)) {
+                                        withLeader += 1;
+                                        continue;
+                                    }
+                                    const path = document.querySelector(
+                                        `#stage path.edge[data-edge="${el.getAttribute('data-edge')}"]`);
+                                    if (path) {
+                                        // Attached means on/near the path itself
+                                        // (the placer measures from the cubic
+                                        // t=0.5 point; sampling the rendered
+                                        // path is the audit-side equivalent).
+                                        const len = path.getTotalLength();
+                                        let minDist = Infinity;
+                                        for (let i = 0; i <= 40; i += 1) {
+                                            const pt = path.getPointAtLength(len * i / 40);
+                                            minDist = Math.min(minDist, Math.hypot(lx - pt.x, ly - pt.y));
+                                        }
+                                        if (minDist <= 24) near += 1;
+                                    }
+                                }
+                                return { leaders: leaders.length, offpath, withLeader, near };
+                            })(),
                         };
                     }"""
                 )
@@ -844,6 +866,11 @@ def main() -> int:
                       and plain_labels_ok,
                       plain_labels_detail or str({k: v for k, v in dom_counts.items()
                                                   if k != "labelDetails"}))
+                leader_audit = dom_counts.get("leaderAudit") or {}
+                check(f"{case_id}: R4 off-path labels carry leader lines",
+                      leader_audit.get("withLeader", 0) + leader_audit.get("near", 0)
+                      == leader_audit.get("offpath", 0),
+                      str(leader_audit))
                 check(f"{case_id}: F2 unresolved edges stay visibly distinct",
                       dom_counts["unresolved"] == unresolved_total
                       and dom_counts["unresolvedLabels"] == unresolved_total,
@@ -893,18 +920,17 @@ def main() -> int:
                 hottest_node = next(
                     (node for node in expected["nodes"] if node["hottest"]), None)
                 if hottest_node:
-                    ratio_match = re.search(
-                        r"([\d,]+(?:\.\d+)?)\s*×", hottest_node.get("ratioText") or "")
-                    if ratio_match:
-                        expected_ratio = (
-                            f'about {compact_number(float(ratio_match.group(1).replace(",", "")))}'
-                            "× a typical function")
-                        key_meta = page.inner_text("#key-hottest-meta")
-                        check(f"{case_id}: hottest ratio keeps its precision (plain phrase)",
-                              expected_ratio in key_meta
-                              and "estimated cost" in key_meta
-                              and "× median" not in key_meta,
-                              f"{expected_ratio} · {key_meta}")
+                    # §13.2 exact: existing formatted numbers verbatim (no
+                    # compact() re-parse — panel R1 B1: 1,000,234 must not
+                    # render as 1.0M). JS fmt() is en-US grouping = f"{n:,}".
+                    key_meta = page.inner_text("#key-hottest-meta")
+                    ratio_text = hottest_node.get("ratioText") or ""
+                    expected_meta = f"· {int(hottest_node['cost']):,} estimated cost"
+                    if ratio_text:
+                        expected_meta += f" · {ratio_text}"
+                    check(f"{case_id}: hottest meta exact plain numbers",
+                          key_meta == expected_meta and "× median" not in key_meta,
+                          f"expected={expected_meta!r} got={key_meta!r}")
 
                 text = page.inner_text("body")
                 time_claim = re.search(r"\b\d+(?:\.\d+)?\s?(?:ms|µs|μs|milliseconds?|seconds?)\b", text, re.I)
@@ -1194,9 +1220,16 @@ def main() -> int:
                       "counts are inferred from the code, not measured runs"
                       in loop_text.lower(), loop_text[:90])
                 focus = page.evaluate("() => window.__sim.state().focus")
+                # Short boxes (h<64) register the ratio line for the swap;
+                # tall boxes use .node-top (§13.4 L1 amendment).
                 fn_label = page.evaluate(
-                    "(sel) => { const el = document.querySelector(sel); return el ? el.textContent : ''; }",
-                    f'#stage g[data-node="{focus["node"]}"] .node-top',
+                    """(nodeId) => {
+                      const g = document.querySelector(`#stage g[data-node="${nodeId}"]`);
+                      if (!g) return '';
+                      const el = g.querySelector('.node-top.is-fn, .node-ratio.is-fn');
+                      return el ? el.textContent : '';
+                    }""",
+                    focus["node"],
                 )
                 check(f"{case_id}: function highlight rendered",
                       bool(focus.get("fn")) and fn_label.startswith("▶") and "· L" in fn_label,

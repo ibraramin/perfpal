@@ -1188,4 +1188,5 @@ button,select,input{font:inherit;color:inherit}
 
 /* Function-level highlight inside the focused file node. */
 .node-top.is-fn{fill:var(--hot);font-weight:800}
+.node-ratio.is-fn{fill:var(--hot);font-weight:800}
 .insp-fn.is-fn{background:#fdf0e8}
