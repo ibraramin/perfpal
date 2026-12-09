@@ -3,7 +3,7 @@
 **Updated:** 2026-12-09
 **Repo:** `Perfpal` (root; main @ `01d33e0` pushed, clean before this session; R1 local only, no push/tag)
 **Session:** founder signpost → execute `docs/plans/v0.6-report-finalize.md` **R1 only** (research-first + baseline audit → founder approval → freeze implementation), one commit, panel before done
-**Verdicts:** founder APPROVED proposal ("Approved", 2026-12-09, incl. findings-detail sentences-primary recommendation); `@vision` baseline audit complete (structural defects, template-level). Panel complete (rounds 2–4, after round-1 quota failure): reviewer family R1+R2+fresh all **APPROVED**; requirements family Q2 **APPROVED** (round 4), Q1 scope verified with its two recording items discharged by this amendment (round-4 verdicts now recorded below; founder post-implementation go is the remaining R2-start gate, to be recorded on founder's word — not self-recorded). Zero unresolved *substantive* blocking findings; Q1 final mini-recheck on this commit dispatched.
+**Verdicts:** founder APPROVED proposal ("Approved", 2026-12-09, incl. findings-detail sentences-primary recommendation); `@vision` baseline audit complete (structural defects, template-level). Panel complete (rounds 2–4, after round-1 quota failure): reviewer family R1+R2+fresh all **APPROVED**; requirements family Q2 **APPROVED** (round 4), Q1 scope verified with its two recording items discharged by this amendment (round-4 verdicts now recorded below; founder post-implementation go is the remaining R2-start gate, to be recorded on founder's word — not self-recorded). Zero unresolved *substantive* blocking findings; Q1 final mini-recheck **APPROVED** (scope evidenced; founder go tracked as R2-start gate). **Panel PASSED: all lanes APPROVED, zero unresolved blocking findings.**
 
 ## Objective
 
@@ -58,7 +58,7 @@ Deliverable: frozen structure + baseline evidence. No product code, schema, or g
 | R1 reviewer (correctness) | CHANGES_REQUESTED (wording) | CHANGES_REQUESTED (meta ×2) | **APPROVED** |
 | R2 reviewer (contract) | **APPROVED** | — (not re-run) | — |
 | Fresh reviewer (confirmation) | — | **APPROVED** | — |
-| Q1 requirements (scope) | BLOCKED (panel-gate) | BLOCKED-conditional | BLOCKED (recording-lag + founder-go-for-R2) → recording discharged by this amendment; final mini-recheck dispatched |
+| Q1 requirements (scope) | BLOCKED (panel-gate) | BLOCKED-conditional | BLOCKED (recording) → **APPROVED** on final mini-recheck of amendment `f52a8f1` (founder go = R2-start gate) |
 | Q2 requirements (evidence) | BLOCKED (panel+evidence) | BLOCKED (fix-scope list) | **APPROVED** |
 
 ## Blockers
