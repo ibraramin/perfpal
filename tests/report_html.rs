@@ -763,9 +763,10 @@ fn colliding_slugs_yield_unique_anchors_and_all_hrefs_resolve() {
         ids.iter().any(|id| id == "file-a-b-c-2"),
         "disambiguator suffix missing: {ids:?}"
     );
+    // Appendix rows only: the P2 ranked items carry `{anchor}-ranked` ids.
     let finding_ids: Vec<&String> = detail_ids
         .iter()
-        .filter(|id| id.starts_with("finding-"))
+        .filter(|id| id.starts_with("finding-") && !id.ends_with("-ranked"))
         .collect();
     assert_eq!(
         finding_ids.len(),
@@ -1652,19 +1653,19 @@ fn findings_fold_into_per_rule_details_with_honest_summary() {
     let detail = render_findings_detail_html(&doc);
     let findings = section(&html, "<section id=\"findings\">", "</section>");
 
-    // Honest header: 2 rules, 3 of 3 total — mirrored in the detail page.
-    for (page_section, name) in [
-        (&findings, "report"),
-        (
-            &section_nested(&detail, "<section id=\"findings\">"),
-            "detail",
+    // Honest header: the report page keeps its technical count line; the
+    // detail page plain-ifies the same numbers (P4).
+    assert!(
+        findings.contains("<p>2 rules: 3 of 3 total findings (2 hot, 1 warn, 0 info).</p>"),
+        "honest-counts header missing in report:\n{findings}"
+    );
+    let detail_findings_section = section_nested(&detail, "<section id=\"findings\">");
+    assert!(
+        detail_findings_section.contains(
+            "<p>2 rules cover 3 findings (2 high-priority, 1 medium-priority, 0 low-priority).</p>"
         ),
-    ] {
-        assert!(
-            page_section.contains("<p>2 rules: 3 of 3 total findings (2 hot, 1 warn, 0 info).</p>"),
-            "honest-counts header missing in {name}:\n{page_section}"
-        );
-    }
+        "honest-counts header missing in detail:\n{detail_findings_section}"
+    );
     // One <details> group per firing rule, hottest group first.
     assert_eq!(
         findings.matches("<details>").count(),

@@ -32,14 +32,13 @@ img{max-width:100%;height:auto}
 nav ul{list-style:none;padding:0;margin:.5rem 0;display:flex;gap:1rem;flex-wrap:wrap}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 body{max-width:72rem;margin:2rem auto;padding:0 1rem}
-#findings table{min-width:72rem}
 #findings tbody td{white-space:nowrap}
 #findings td.wrap{white-space:normal;overflow-wrap:anywhere;min-width:22rem;max-width:38rem}
-#ranked-actions td.wrap{white-space:normal;overflow-wrap:anywhere;min-width:10rem;max-width:28rem}
 #findings summary{cursor:pointer;list-style:none}
 #findings summary::-webkit-details-marker{display:none}
 #findings summary::before{content:"▸";display:inline-block;margin-right:.35em}
 #findings details[open]>summary::before{transform:rotate(90deg)}
+.ranked-sentences li{margin:0 0 .75rem}
 .kv{margin:1.25rem 0 1.75rem}
 .kv h3{margin:.25rem 0 .35rem;font-size:1.05rem}
 .kv-action{margin:.15rem 0 .75rem;color:#444}
@@ -90,26 +89,39 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </nav>
 <section id="findings">
 <h2>Findings detail</h2>
+<details class="words-we-use">
+<summary>Words we use</summary>
+<dl>
+<dt>Priority</dt>
+<dd>How soon to check this finding: high, medium or low. It is a triage order, not a certainty.</dd>
+<dt>Evidence strength</dt>
+<dd>Strong, moderate or weak — how sure the static check is. A static check is a candidate, not a measurement; profile the program to confirm.</dd>
+<dt>Estimated cost units</dt>
+<dd>Perfpal's relative estimate of where time may plausibly go, inferred from the code shape. It is not measured time.</dd>
+<dt>Production code / test or tooling code</dt>
+<dd>Production code is shipping code; test or tooling code is test, benchmark or script code.</dd>
+<dt>Profile queue</dt>
+<dd>The ordered list of functions and files most worth profiling first.</dd>
+</dl>
+</details>
 <section id="ranked-actions">
-<h2>Complete ranked action list (KV1 order)</h2>
-<div class="table-scroll">
-<table>
-<thead><tr><th>rank</th><th>finding_id</th><th>title</th><th>location</th><th>function</th><th>severity</th><th>confidence</th><th>path class</th><th>cost anchor</th></tr></thead>
-<tbody>
-<tr><td>1</td><td><a href="#finding-PERF-C-ALLOC-001-src-main-c-27-21">PERF-C-ALLOC-001:src/main.c:27:21</a></td><td class="wrap">Heap allocation inside loop</td><td class="wrap">src/main.c:27</td><td class="wrap">c_loop</td><td>hot</td><td>HIGH</td><td>production</td><td class="wrap">15 static cost units (v2) · 5.0× median · top 50%</td></tr>
-<tr><td>2</td><td><a href="#finding-PERF-C-ALLOC-002-src-main-c-29-9">PERF-C-ALLOC-002:src/main.c:29:9</a></td><td class="wrap">Deallocation inside loop</td><td class="wrap">src/main.c:29</td><td class="wrap">c_loop</td><td>hot</td><td>HIGH</td><td>production</td><td class="wrap">15 static cost units (v2) · 5.0× median · top 50%</td></tr>
-<tr><td>3</td><td><a href="#finding-PERF-C-STR-001-src-main-c-28-9">PERF-C-STR-001:src/main.c:28:9</a></td><td class="wrap">String accumulation in loop</td><td class="wrap">src/main.c:28</td><td class="wrap">c_loop</td><td>hot</td><td>HIGH</td><td>production</td><td class="wrap">15 static cost units (v2) · 5.0× median · top 50%</td></tr>
-<tr><td>4</td><td><a href="#finding-PERF-RS-ALLOC-003-src-lib-rs-20-9">PERF-RS-ALLOC-003:src/lib.rs:20:9</a></td><td class="wrap">Growable-buffer additive growth in loop (Rust)</td><td class="wrap">src/lib.rs:20</td><td class="wrap">build</td><td>hot</td><td>MEDIUM</td><td>production</td><td class="wrap">20 static cost units (v2) · 6.7× median · top 25%</td></tr>
-<tr><td>5</td><td><a href="#finding-PERF-RS-STR-002-src-lib-rs-22-17">PERF-RS-STR-002:src/lib.rs:22:17</a></td><td class="wrap">Length query recomputed in loop (Rust)</td><td class="wrap">src/lib.rs:22</td><td class="wrap">build</td><td>warn</td><td>HIGH</td><td>production</td><td class="wrap">20 static cost units (v2) · 6.7× median · top 25%</td></tr>
-<tr><td>6</td><td><a href="#finding-PERF-RS-STR-002-src-lib-rs-23-17">PERF-RS-STR-002:src/lib.rs:23:17</a></td><td class="wrap">Length query recomputed in loop (Rust)</td><td class="wrap">src/lib.rs:23</td><td class="wrap">build</td><td>warn</td><td>HIGH</td><td>production</td><td class="wrap">20 static cost units (v2) · 6.7× median · top 25%</td></tr>
-<tr><td>7</td><td><a href="#finding-PERF-C-STR-003-src-main-c-28-9">PERF-C-STR-003:src/main.c:28:9</a></td><td class="wrap">Unbounded string operation</td><td class="wrap">src/main.c:28</td><td class="wrap">c_loop</td><td>warn</td><td>HIGH</td><td>production</td><td class="wrap">15 static cost units (v2) · 5.0× median · top 50%</td></tr>
-<tr><td>8</td><td><a href="#finding-PERF-RS-MEM-001-src-lib-rs-25-22">PERF-RS-MEM-001:src/lib.rs:25:22</a></td><td class="wrap">size_of passed as an element count (Rust)</td><td class="wrap">src/lib.rs:25</td><td class="wrap">build</td><td>warn</td><td>MEDIUM</td><td>production</td><td class="wrap">20 static cost units (v2) · 6.7× median · top 25%</td></tr>
-<tr><td>9</td><td><a href="#finding-PERF-C-ARCH-003-src-main-c-32-12">PERF-C-ARCH-003:src/main.c:32:12</a></td><td class="wrap">Cross-file call coupling</td><td class="wrap">src/main.c:32</td><td class="wrap">c_loop</td><td>info</td><td>LOW</td><td>production</td><td class="wrap">15 static cost units (v2) · 5.0× median · top 50%</td></tr>
-</tbody>
-</table>
-</div>
+<h2>All findings, in the order to check them</h2>
+<p>Most important first: higher-priority findings before lower-priority ones, stronger evidence before weaker evidence, then higher estimated cost. These are static checks, not measurements — profile the program to confirm where time actually goes.</p>
+<ol class="ranked-sentences">
+<li id="finding-PERF-C-ALLOC-001-src-main-c-27-21-ranked"><strong>1. Heap allocation inside loop</strong> — src/main.c:27 in function <code>c_loop</code>. per-iteration heap allocation via &#39;malloc&#39; at loop depth 1 — allocator churn dominates runtime; hoisting or buffer reuse is a candidate optimization. High priority, strong evidence. Estimated cost of the containing function: 15 units. <a href="#finding-PERF-C-ALLOC-001-src-main-c-27-21">Technical details</a></li>
+<li id="finding-PERF-C-ALLOC-002-src-main-c-29-9-ranked"><strong>2. Deallocation inside loop</strong> — src/main.c:29 in function <code>c_loop</code>. deallocation via &#39;free&#39; at loop depth 1 — repeated frees per iteration; hoisting the free or restructuring buffer ownership is a candidate optimization. High priority, strong evidence. Estimated cost of the containing function: 15 units. <a href="#finding-PERF-C-ALLOC-002-src-main-c-29-9">Technical details</a></li>
+<li id="finding-PERF-C-STR-001-src-main-c-28-9-ranked"><strong>3. String accumulation in loop</strong> — src/main.c:28 in function <code>c_loop</code>. &#39;strcat&#39; accumulates into &#39;acc&#39; at loop depth 1 — each call rescans the destination from the start; tracking the running length or sizing the buffer up front is a candidate optimization. High priority, strong evidence. Estimated cost of the containing function: 15 units. <a href="#finding-PERF-C-STR-001-src-main-c-28-9">Technical details</a></li>
+<li id="finding-PERF-RS-ALLOC-003-src-lib-rs-20-9-ranked"><strong>4. Growable-buffer additive growth in loop (Rust)</strong> — src/lib.rs:20 in function <code>build</code>. &#39;out.reserve&#39; grows a buffer by addition inside a loop at depth 1 — each reserve may reallocate and copy the whole buffer; reserving a larger capacity once up front is a candidate optimization. High priority, moderate evidence. Estimated cost of the containing function: 20 units. <a href="#finding-PERF-RS-ALLOC-003-src-lib-rs-20-9">Technical details</a></li>
+<li id="finding-PERF-RS-STR-002-src-lib-rs-22-17-ranked"><strong>5. Length query recomputed in loop (Rust)</strong> — src/lib.rs:22 in function <code>build</code>. &#39;s.len&#39; recomputes the length of &#39;s&#39; at loop depth 1 without an assignment to it inside the loop; hoisting the length before the loop is a candidate optimization. Medium priority, strong evidence. Estimated cost of the containing function: 20 units. <a href="#finding-PERF-RS-STR-002-src-lib-rs-22-17">Technical details</a></li>
+<li id="finding-PERF-RS-STR-002-src-lib-rs-23-17-ranked"><strong>6. Length query recomputed in loop (Rust)</strong> — src/lib.rs:23 in function <code>build</code>. &#39;tmp.len&#39; recomputes the length of &#39;tmp&#39; at loop depth 1 without an assignment to it inside the loop; hoisting the length before the loop is a candidate optimization. Medium priority, strong evidence. Estimated cost of the containing function: 20 units. <a href="#finding-PERF-RS-STR-002-src-lib-rs-23-17">Technical details</a></li>
+<li id="finding-PERF-C-STR-003-src-main-c-28-9-ranked"><strong>7. Unbounded string operation</strong> — src/main.c:28 in function <code>c_loop</code>. unbounded operation via &#39;strcat&#39; — a bounded variant or explicit length tracking is a candidate optimization. Medium priority, strong evidence. Estimated cost of the containing function: 15 units. <a href="#finding-PERF-C-STR-003-src-main-c-28-9">Technical details</a></li>
+<li id="finding-PERF-RS-MEM-001-src-lib-rs-25-22-ranked"><strong>8. size_of passed as an element count (Rust)</strong> — src/lib.rs:25 in function <code>build</code>. &#39;Vec::with_capacity&#39; receives a `size_of` byte count where an element COUNT is expected — that over-reserves by a factor of the element size; passing the element count is a candidate optimization. Medium priority, moderate evidence. Estimated cost of the containing function: 20 units. <a href="#finding-PERF-RS-MEM-001-src-lib-rs-25-22">Technical details</a></li>
+<li id="finding-PERF-C-ARCH-003-src-main-c-32-12-ranked"><strong>9. Cross-file call coupling</strong> — src/main.c:32 in function <code>c_loop</code>. call to &#39;util_init&#39; matches a definition in &#39;src/util.c&#39; by name only — LOW-confidence hypothesis pending semantic resolution; confirming the match (or co-locating hot callees) is a candidate optimization. Low priority, weak evidence. Estimated cost of the containing function: 15 units. <a href="#finding-PERF-C-ARCH-003-src-main-c-32-12">Technical details</a></li>
+</ol>
 </section>
-<p>8 rules: 9 of 9 total findings (4 hot, 4 warn, 1 info).</p>
+<h2>Technical appendix</h2>
+<p>The sentences above are the complete list. The tables below repeat the same findings with rule codes and recorded values, for readers who want them.</p>
+<p>8 rules cover 9 findings (4 high-priority, 4 medium-priority, 1 low-priority).</p>
 <p><a href="report.html">Back to report.html</a>.</p>
 <section id="rule-PERF-C-ALLOC-001">
 <h3><code>PERF-C-ALLOC-001</code> — 1 findings (1 hot, 0 warn, 0 info)</h3>

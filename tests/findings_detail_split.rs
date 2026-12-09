@@ -167,7 +167,18 @@ fn detail_html_contains_every_finding_row() {
         doc.findings.len(),
         "findings-detail.html must render every finding row:\n{detail}"
     );
-    assert!(detail.contains("2 rules: 3 of 3 total findings (2 hot, 1 warn, 0 info)."));
+    assert!(detail.contains(
+        "2 rules cover 3 findings (2 high-priority, 1 medium-priority, 0 low-priority)."
+    ));
+    // P2: the primary list is ranked plain-language sentences, one item per
+    // finding, each ending in a link to its appendix row.
+    let ranked = section(&detail, "<section id=\"ranked-actions\">", "</section>");
+    assert!(ranked.contains("<h2>All findings, in the order to check them</h2>"));
+    assert_eq!(ranked.matches("<li id=\"finding-").count(), 3);
+    assert!(ranked.contains("-ranked\""));
+    assert!(ranked.contains("<strong>1."));
+    assert!(ranked.contains("High priority, strong evidence."));
+    assert_eq!(ranked.matches(">Technical details</a>").count(), 3);
     for f in &doc.findings {
         assert!(
             detail.contains(&perfpal::reporter::escape_html(&f.finding_id)),
@@ -253,7 +264,7 @@ fn empty_scan_renders_no_findings_everywhere() {
             "<section id=\"ranked-actions\">",
             "</section>"
         )
-        .contains("No function-granularity actions.")
+        .contains("No function-level findings in this scan.")
     );
 }
 
@@ -330,9 +341,11 @@ fn every_human_link_resolves_to_a_detail_anchor() {
         }
     }
     // The exemplar + file drill-down links point at REAL finding rows.
+    // (The P2 ranked items carry distinct `{anchor}-ranked` ids and are not
+    // appendix rows.)
     let row_ids: Vec<&String> = detail_ids
         .iter()
-        .filter(|id| id.starts_with("finding-"))
+        .filter(|id| id.starts_with("finding-") && !id.ends_with("-ranked"))
         .collect();
     assert_eq!(row_ids.len(), 3, "all three finding rows need anchors");
     for href in collect_hrefs(&html) {

@@ -824,7 +824,7 @@ fn shipped_atlas_surface_and_type_scale_contract() {
 }
 
 #[test]
-fn js_off_map_forces_the_final_frame_and_ranked_actions_wrap() {
+fn js_off_map_forces_the_final_frame_and_ranked_actions_are_sentences() {
     let out = run_pipeline("js-off-final-frame");
     let report = fs::read_to_string(out.join("report.html")).expect("report.html");
     // v0.5.1: the CLI report.html is the sim-only page — there is no static
@@ -870,12 +870,22 @@ fn js_off_map_forces_the_final_frame_and_ranked_actions_wrap() {
             "story floor override missing: {selector}"
         );
     }
-    // The ranked-action table lives in #ranked-actions (not #findings), so the
-    // wrap rule must be scoped there too or long function names clip.
+    // P2 (R-pf-109): the ranked primary list is plain-language sentences in
+    // #ranked-actions, not a wide table — the old `#ranked-actions td.wrap`
+    // and `#findings table{min-width:72rem}` rules must stay gone so long
+    // titles/locations cannot clip at the page edge.
     let detail = fs::read_to_string(out.join("findings-detail.html")).expect("detail html");
     assert!(
-        detail.contains("#ranked-actions td.wrap"),
-        "the detail page must scope the wrap rule to #ranked-actions"
+        !detail.contains("#ranked-actions td.wrap"),
+        "the ranked td.wrap rule must be gone with the ranked table"
+    );
+    assert!(
+        !detail.contains("#findings table{min-width:72rem}"),
+        "R-pf-109: the 72rem min-width table rule must stay removed"
+    );
+    assert!(
+        detail.contains(".ranked-sentences li{margin:0 0 .75rem}"),
+        "the detail page must space the ranked sentences"
     );
     let ranked_start = detail
         .find("id=\"ranked-actions\"")
@@ -883,7 +893,15 @@ fn js_off_map_forces_the_final_frame_and_ranked_actions_wrap() {
     let ranked = &detail[ranked_start..];
     let ranked = &ranked[..ranked.find("</section>").expect("ranked close")];
     assert!(
-        ranked.contains("<td class=\"wrap\">"),
-        "ranked-action cells must carry the wrap class (scoped to #ranked-actions)"
+        ranked.contains("<h2>All findings, in the order to check them</h2>"),
+        "ranked-actions must carry the P2 heading"
+    );
+    assert!(
+        ranked.contains("<ol class=\"ranked-sentences\">"),
+        "ranked-actions must carry the P2 sentence list"
+    );
+    assert!(
+        ranked.contains(">Technical details</a>"),
+        "ranked sentences must link to their technical appendix rows"
     );
 }

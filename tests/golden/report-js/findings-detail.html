@@ -32,14 +32,13 @@ img{max-width:100%;height:auto}
 nav ul{list-style:none;padding:0;margin:.5rem 0;display:flex;gap:1rem;flex-wrap:wrap}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 body{max-width:72rem;margin:2rem auto;padding:0 1rem}
-#findings table{min-width:72rem}
 #findings tbody td{white-space:nowrap}
 #findings td.wrap{white-space:normal;overflow-wrap:anywhere;min-width:22rem;max-width:38rem}
-#ranked-actions td.wrap{white-space:normal;overflow-wrap:anywhere;min-width:10rem;max-width:28rem}
 #findings summary{cursor:pointer;list-style:none}
 #findings summary::-webkit-details-marker{display:none}
 #findings summary::before{content:"▸";display:inline-block;margin-right:.35em}
 #findings details[open]>summary::before{transform:rotate(90deg)}
+.ranked-sentences li{margin:0 0 .75rem}
 .kv{margin:1.25rem 0 1.75rem}
 .kv h3{margin:.25rem 0 .35rem;font-size:1.05rem}
 .kv-action{margin:.15rem 0 .75rem;color:#444}
@@ -90,28 +89,41 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </nav>
 <section id="findings">
 <h2>Findings detail</h2>
+<details class="words-we-use">
+<summary>Words we use</summary>
+<dl>
+<dt>Priority</dt>
+<dd>How soon to check this finding: high, medium or low. It is a triage order, not a certainty.</dd>
+<dt>Evidence strength</dt>
+<dd>Strong, moderate or weak — how sure the static check is. A static check is a candidate, not a measurement; profile the program to confirm.</dd>
+<dt>Estimated cost units</dt>
+<dd>Perfpal's relative estimate of where time may plausibly go, inferred from the code shape. It is not measured time.</dd>
+<dt>Production code / test or tooling code</dt>
+<dd>Production code is shipping code; test or tooling code is test, benchmark or script code.</dd>
+<dt>Profile queue</dt>
+<dd>The ordered list of functions and files most worth profiling first.</dd>
+</dl>
+</details>
 <section id="ranked-actions">
-<h2>Complete ranked action list (KV1 order)</h2>
-<div class="table-scroll">
-<table>
-<thead><tr><th>rank</th><th>finding_id</th><th>title</th><th>location</th><th>function</th><th>severity</th><th>confidence</th><th>path class</th><th>cost anchor</th></tr></thead>
-<tbody>
-<tr><td>1</td><td><a href="#finding-PERF-JS-LOOP-007-06-membership-scan-js-8-9">PERF-JS-LOOP-007:06_membership_scan.js:8:9</a></td><td class="wrap">Linear membership scan inside loop</td><td class="wrap">06_membership_scan.js:8</td><td class="wrap">intersect</td><td>warn</td><td>MEDIUM</td><td>production</td><td class="wrap">13 static cost units (v2) · 6.5× median · top 17%</td></tr>
-<tr><td>2</td><td><a href="#finding-PERF-JS-ASYNC-001-07-async-await-js-11-19">PERF-JS-ASYNC-001:07_async_await.js:11:19</a></td><td class="wrap">`await` inside a loop</td><td class="wrap">07_async_await.js:11</td><td class="wrap">loadAll</td><td>warn</td><td>MEDIUM</td><td>production</td><td class="wrap">11 static cost units (v2) · 5.5× median · top 19%</td></tr>
-<tr><td>3</td><td><a href="#finding-PERF-JS-LOOP-002-05-sync-io-loop-js-9-17">PERF-JS-LOOP-002:05_sync_io_loop.js:9:17</a></td><td class="wrap">Synchronous blocking I/O inside loop</td><td class="wrap">05_sync_io_loop.js:9</td><td class="wrap">loadAll</td><td>warn</td><td>MEDIUM</td><td>production</td><td class="wrap">10 static cost units (v2) · 5.0× median · top 23%</td></tr>
-<tr><td>4</td><td><a href="#finding-PERF-JS-STR-001-03-string-build-js-8-5">PERF-JS-STR-001:03_string_build.js:8:5</a></td><td class="wrap">String accumulation with `+=` inside loop</td><td class="wrap">03_string_build.js:8</td><td class="wrap">render</td><td>warn</td><td>MEDIUM</td><td>production</td><td class="wrap">7 static cost units (v2) · 3.5× median · top 27%</td></tr>
-<tr><td>5</td><td><a href="#finding-PERF-JS-ASYNC-002-08-async-blocking-js-7-10">PERF-JS-ASYNC-002:08_async_blocking.js:7:10</a></td><td class="wrap">Synchronous blocking call inside `async` function</td><td class="wrap">08_async_blocking.js:7</td><td class="wrap">readConfig</td><td>warn</td><td>MEDIUM</td><td>production</td><td class="wrap">1 static cost units (v2) · 0.5× median · top 79%</td></tr>
-<tr><td>6</td><td><a href="#finding-PERF-JS-LOOP-001-04-deep-nesting-js-7-5">PERF-JS-LOOP-001:04_deep_nesting.js:7:5</a></td><td class="wrap">Nested loop depth ≥ 2</td><td class="wrap">04_deep_nesting.js:7</td><td class="wrap">score</td><td>info</td><td>MEDIUM</td><td>production</td><td class="wrap">18 static cost units (v2) · 9.0× median · top 4%</td></tr>
-<tr><td>7</td><td><a href="#finding-PERF-JS-ALLOC-001-01-alloc-churn-js-9-20">PERF-JS-ALLOC-001:01_alloc_churn.js:9:20</a></td><td class="wrap">Loop-invariant object/array literal inside loop</td><td class="wrap">01_alloc_churn.js:9</td><td class="wrap">buildEnvelopes</td><td>info</td><td>MEDIUM</td><td>production</td><td class="wrap">13 static cost units (v2) · 6.5× median · top 8%</td></tr>
-<tr><td>8</td><td><a href="#finding-PERF-JS-ALLOC-003-02-array-accumulation-js-8-11">PERF-JS-ALLOC-003:02_array_accumulation.js:8:11</a></td><td class="wrap">Superlinear spread accumulation in loop</td><td class="wrap">02_array_accumulation.js:8</td><td class="wrap">flatten</td><td>info</td><td>MEDIUM</td><td>production</td><td class="wrap">13 static cost units (v2) · 6.5× median · top 15%</td></tr>
-<tr><td>9</td><td><a href="#finding-PERF-JS-CALL-001-09-recursion-js-6-10">PERF-JS-CALL-001:09_recursion.js:6:10</a></td><td class="wrap">Direct recursion without a visible base case</td><td class="wrap">09_recursion.js:6</td><td class="wrap">descend</td><td>info</td><td>MEDIUM</td><td>production</td><td class="wrap">5 static cost units (v2) · 2.5× median · top 38%</td></tr>
-<tr><td>10</td><td><a href="#finding-PERF-JS-ARCH-001-11-cycle-b-js-3-1">PERF-JS-ARCH-001:11_cycle_b.js:3:1</a></td><td class="wrap">Import cycle</td><td class="wrap">11_cycle_b.js:3</td><td class="wrap">&lt;module&gt;</td><td>info</td><td>MEDIUM</td><td>production</td><td class="wrap">1 static cost units (v2) · 0.5× median · top 88%</td></tr>
-<tr><td>11</td><td><a href="#finding-PERF-JS-TYPE-001-12-delete-js-6-3">PERF-JS-TYPE-001:12_delete.js:6:3</a></td><td class="wrap">`delete` on an object property</td><td class="wrap">12_delete.js:6</td><td class="wrap">dropField</td><td>info</td><td>MEDIUM</td><td>production</td><td class="wrap">1 static cost units (v2) · 0.5× median · top 92%</td></tr>
-</tbody>
-</table>
-</div>
+<h2>All findings, in the order to check them</h2>
+<p>Most important first: higher-priority findings before lower-priority ones, stronger evidence before weaker evidence, then higher estimated cost. These are static checks, not measurements — profile the program to confirm where time actually goes.</p>
+<ol class="ranked-sentences">
+<li id="finding-PERF-JS-LOOP-007-06-membership-scan-js-8-9-ranked"><strong>1. Linear membership scan inside loop</strong> — 06_membership_scan.js:8 in function <code>intersect</code>. &#39;seen.includes&#39; scans the collection linearly on every iteration at loop depth 1 — the nested linear scan makes the loop O(n²); building a `Set`/`Map` once and doing a keyed lookup is a candidate optimization. Medium priority, moderate evidence. Estimated cost of the containing function: 13 units. <a href="#finding-PERF-JS-LOOP-007-06-membership-scan-js-8-9">Technical details</a></li>
+<li id="finding-PERF-JS-ASYNC-001-07-async-await-js-11-19-ranked"><strong>2. `await` inside a loop</strong> — 07_async_await.js:11 in function <code>loadAll</code>. an `await` runs inside a loop at depth 1 — awaiting each item sequentially serialises one microtask round-trip per iteration; collecting the promises and awaiting `Promise.all(items.map(...))` is a candidate optimization. Medium priority, moderate evidence. Estimated cost of the containing function: 11 units. <a href="#finding-PERF-JS-ASYNC-001-07-async-await-js-11-19">Technical details</a></li>
+<li id="finding-PERF-JS-LOOP-002-05-sync-io-loop-js-9-17-ranked"><strong>3. Synchronous blocking I/O inside loop</strong> — 05_sync_io_loop.js:9 in function <code>loadAll</code>. synchronous &#39;readFileSync&#39; runs inside a loop at depth 1 — each iteration performs a blocking syscall/serialization on the single event-loop thread; batching the work, using the async API (`fs/promises`, async `exec`), or making one call outside the loop is a candidate optimization. Medium priority, moderate evidence. Estimated cost of the containing function: 10 units. <a href="#finding-PERF-JS-LOOP-002-05-sync-io-loop-js-9-17">Technical details</a></li>
+<li id="finding-PERF-JS-STR-001-03-string-build-js-8-5-ranked"><strong>4. String accumulation with `+=` inside loop</strong> — 03_string_build.js:8 in function <code>render</code>. &#39;out&#39; accumulates a string with &#39;+=&#39; or &#39;out = out + ...&#39; inside a loop at depth 1 — this builds a cons-string chain; V8 ropes mitigate short chains, but flattening the rope at first use is linear and repeated concatenation is quadratic; collecting parts into an array and joining once (`parts.join(&quot;&quot;)`) is a candidate optimization. Medium priority, moderate evidence. Estimated cost of the containing function: 7 units. <a href="#finding-PERF-JS-STR-001-03-string-build-js-8-5">Technical details</a></li>
+<li id="finding-PERF-JS-ASYNC-002-08-async-blocking-js-7-10-ranked"><strong>5. Synchronous blocking call inside `async` function</strong> — 08_async_blocking.js:7 in function <code>readConfig</code>. synchronous &#39;readFileSync&#39; is called inside an `async` function — the blocking call stalls the single event-loop thread for every concurrent task; using the async equivalent (`fs/promises`, async `exec`/`spawn`) is a candidate optimization. Medium priority, moderate evidence. Estimated cost of the containing function: 1 units. <a href="#finding-PERF-JS-ASYNC-002-08-async-blocking-js-7-10">Technical details</a></li>
+<li id="finding-PERF-JS-LOOP-001-04-deep-nesting-js-7-5-ranked"><strong>6. Nested loop depth ≥ 2</strong> — 04_deep_nesting.js:7 in function <code>score</code>. loops nest 2 deep here (chain reaches depth 2) — every extra level multiplies the iteration count, so the body runs superlinearly; flattening the nesting, hoisting invariant work, or adding an early exit is a candidate optimization. Low priority, moderate evidence. Estimated cost of the containing function: 18 units. <a href="#finding-PERF-JS-LOOP-001-04-deep-nesting-js-7-5">Technical details</a></li>
+<li id="finding-PERF-JS-ALLOC-001-01-alloc-churn-js-9-20-ranked"><strong>7. Loop-invariant object/array literal inside loop</strong> — 01_alloc_churn.js:9 in function <code>buildEnvelopes</code>. an object literal is constructed on every iteration at loop depth 1 — V8 allocates it in the young generation and escape analysis rarely elides a per-iteration literal; hoisting the loop-invariant construction (or reusing one object) is a candidate optimization. Low priority, moderate evidence. Estimated cost of the containing function: 13 units. <a href="#finding-PERF-JS-ALLOC-001-01-alloc-churn-js-9-20">Technical details</a></li>
+<li id="finding-PERF-JS-ALLOC-003-02-array-accumulation-js-8-11-ranked"><strong>8. Superlinear spread accumulation in loop</strong> — 02_array_accumulation.js:8 in function <code>flatten</code>. &#39;acc = [...acc, ...]&#39; copies n elements per iteration at loop depth 1 — the spread materialises a fresh array each pass, making the loop O(n²); pushing into one array (`acc.push(x)`) or spreading once after the loop is a candidate optimization. Low priority, moderate evidence. Estimated cost of the containing function: 13 units. <a href="#finding-PERF-JS-ALLOC-003-02-array-accumulation-js-8-11">Technical details</a></li>
+<li id="finding-PERF-JS-CALL-001-09-recursion-js-6-10-ranked"><strong>9. Direct recursion without a visible base case</strong> — 09_recursion.js:6 in function <code>descend</code>. &#39;descend&#39; calls itself directly with no visible base-case guard — each recursive frame grows the stack and repeats frame-setup cost; converting to a loop with an accumulator, or adding an explicit base-case guard, is a candidate optimization. Low priority, moderate evidence. Estimated cost of the containing function: 5 units. <a href="#finding-PERF-JS-CALL-001-09-recursion-js-6-10">Technical details</a></li>
+<li id="finding-PERF-JS-ARCH-001-11-cycle-b-js-3-1-ranked"><strong>10. Import cycle</strong> — 11_cycle_b.js:3 in function <code>&lt;module&gt;</code>. &#39;11_cycle_b.js&#39; and &#39;10_cycle_a.js&#39; import each other, forming a cycle — module initialisation order becomes observable and bundlers cannot tree-shake the cycle cleanly; breaking the lowest-sorted edge into a shared leaf module is a candidate optimization. Low priority, moderate evidence. Estimated cost of the containing function: 1 units. <a href="#finding-PERF-JS-ARCH-001-11-cycle-b-js-3-1">Technical details</a></li>
+<li id="finding-PERF-JS-TYPE-001-12-delete-js-6-3-ranked"><strong>11. `delete` on an object property</strong> — 12_delete.js:6 in function <code>dropField</code>. &#39;delete&#39; removes a property from a long-lived object (&#39;prop&#39;), forcing a V8 hidden-class → dictionary-mode transition that slows every later access; setting the property to `undefined` on a fresh per-call copy or rebuilding the object is a candidate optimization. Low priority, moderate evidence. Estimated cost of the containing function: 1 units. <a href="#finding-PERF-JS-TYPE-001-12-delete-js-6-3">Technical details</a></li>
+</ol>
 </section>
-<p>11 rules: 11 of 11 total findings (0 hot, 5 warn, 6 info).</p>
+<h2>Technical appendix</h2>
+<p>The sentences above are the complete list. The tables below repeat the same findings with rule codes and recorded values, for readers who want them.</p>
+<p>11 rules cover 11 findings (0 high-priority, 5 medium-priority, 6 low-priority).</p>
 <p><a href="report.html">Back to report.html</a>.</p>
 <section id="rule-PERF-JS-ASYNC-001">
 <h3><code>PERF-JS-ASYNC-001</code> — 1 findings (0 hot, 1 warn, 0 info)</h3>

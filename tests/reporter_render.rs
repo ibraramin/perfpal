@@ -432,7 +432,9 @@ fn group_counts_sum_to_total_and_match_detail_html() {
         6,
         "findings-detail.html must render every finding row:\n{detail}"
     );
-    assert!(detail.contains("6 of 6 total findings ("));
+    assert!(detail.contains(
+        "5 rules cover 6 findings (3 high-priority, 2 medium-priority, 1 low-priority)."
+    ));
     for id in [
         "PERF-C-ALLOC-001:a.c:7:9",
         "PERF-C-LOOP-002:b.c:7:9",

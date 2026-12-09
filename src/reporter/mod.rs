@@ -852,42 +852,126 @@ pub fn render_findings_detail_html(doc: &MetricsDocument) -> String {
     out
 }
 
-/// Ranked-action table emitted at the top of `findings-detail.html`.
+/// Ranked plain-language sentences (pattern P2, `docs/specs/report-format.md`
+/// §11.4) emitted at the top of `findings-detail.html`: the primary complete
+/// list, in KV1 order (`views::complete_actions`). Each item carries a
+/// distinct `{anchor}-ranked` id and ends with a link to its technical
+/// appendix row (`#{anchor}`), so the anchor contract is unchanged.
 fn html_ranked_actions(out: &mut String, doc: &MetricsDocument, anchors: &[String]) {
     out.push_str(
-        "<section id=\"ranked-actions\">\n<h2>Complete ranked action list (KV1 order)</h2>\n",
+        "<section id=\"ranked-actions\">\n<h2>All findings, in the order to check them</h2>\n",
+    );
+    out.push_str(
+        "<p>Most important first: higher-priority findings before lower-priority ones, \
+         stronger evidence before weaker evidence, then higher estimated cost. \
+         These are static checks, not measurements — profile the program to confirm where time actually goes.</p>\n",
     );
     let actions = views::complete_actions(doc);
     if actions.is_empty() {
-        out.push_str("<p>No function-granularity actions.</p>\n</section>\n");
+        out.push_str("<p>No function-level findings in this scan.</p>\n</section>\n");
         return;
     }
-    out.push_str(
-        "<div class=\"table-scroll\">\n<table>\n<thead><tr><th>rank</th><th>finding_id</th>\
-         <th>title</th><th>location</th><th>function</th><th>severity</th>\
-         <th>confidence</th><th>path class</th><th>cost anchor</th></tr></thead>\n<tbody>\n",
-    );
+    out.push_str("<ol class=\"ranked-sentences\">\n");
     for row in actions {
         let finding = &doc.findings[row.finding_index];
+        let anchor = &anchors[row.finding_index];
         let location = format!("{}:{}", finding.path, finding.span.start_line);
-        out.push_str(&format!(
-            "<tr><td>{rank}</td><td><a href=\"#{anchor}\">{id}</a></td>\
-             <td class=\"wrap\">{title}</td><td class=\"wrap\">{location}</td><td class=\"wrap\">{function}</td>\
-             <td>{severity}</td><td>{confidence}</td><td>{class}</td>\
-             <td class=\"wrap\">{cost}</td></tr>\n",
+        let mut sentences = vec![format!(
+            "<strong>{rank}. {title}</strong> — {location}{function_clause}{class_clause}.",
             rank = row.rank,
-            anchor = escape_html(&anchors[row.finding_index]),
-            id = escape_html(&finding.finding_id),
             title = escape_html(&finding.title),
             location = escape_html(&location),
-            function = escape_html(row.function.as_deref().unwrap_or("—")),
-            severity = severity_token(finding.severity),
-            confidence = confidence_token(finding.confidence),
-            class = escape_html(&row.path_class),
-            cost = escape_html(row.cost_anchor.as_deref().unwrap_or("—")),
+            function_clause = match &row.function {
+                Some(function) => {
+                    format!(" in function <code>{}</code>", escape_html(function))
+                }
+                None => String::new(),
+            },
+            class_clause = if row.production {
+                ""
+            } else {
+                " (test or tooling code)"
+            },
+        )];
+        if let Some(why) = finding_why_sentence(&finding.message) {
+            sentences.push(escape_html(&why));
+        }
+        sentences.push(format!(
+            "{priority} priority, {evidence} evidence.",
+            priority = priority_word(finding.severity),
+            evidence = evidence_word(finding.confidence),
+        ));
+        if finding.macro_suspect {
+            sentences.push(
+                "It may sit inside a macro, so treat the location with extra care.".to_string(),
+            );
+        }
+        if finding.error_node_overlap {
+            sentences.push("It overlaps an error-handling path.".to_string());
+        }
+        if let Some(cost) = row.cost {
+            sentences.push(format!(
+                "Estimated cost of the containing function: {} units.",
+                atlas_metrics::format_count(cost)
+            ));
+        }
+        sentences.push(format!(
+            "<a href=\"#{anchor}\">Technical details</a>",
+            anchor = escape_html(anchor)
+        ));
+        out.push_str(&format!(
+            "<li id=\"{id}\">{body}</li>\n",
+            id = escape_html(&format!("{anchor}-ranked")),
+            body = sentences.join(" "),
         ));
     }
-    out.push_str("</tbody>\n</table>\n</div>\n</section>\n");
+    out.push_str("</ol>\n</section>\n");
+}
+
+/// Priority word for pattern P2 (`docs/specs/report-format.md` §11.4):
+/// maps the [`Severity`] enum directly (never parses token strings).
+fn priority_word(severity: Severity) -> &'static str {
+    match severity {
+        Severity::Hot => "High",
+        Severity::Warn => "Medium",
+        Severity::Info => "Low",
+    }
+}
+
+/// Evidence word for pattern P2 (`docs/specs/report-format.md` §11.4):
+/// maps the [`Confidence`] enum directly (never parses token strings).
+fn evidence_word(confidence: Confidence) -> &'static str {
+    match confidence {
+        Confidence::High => "strong",
+        Confidence::Medium => "moderate",
+        Confidence::Low => "weak",
+    }
+}
+
+/// First sentence of a rule-authored finding message: text up to and
+/// including the first `.` followed by a space or end-of-string, else the
+/// whole trimmed message. `None` for an empty/whitespace message (the
+/// clause is omitted, never fabricated). Exactly one trailing period.
+fn finding_why_sentence(message: &str) -> Option<String> {
+    let trimmed = message.trim();
+    if trimmed.is_empty() {
+        return None;
+    }
+    let end = trimmed
+        .char_indices()
+        .find_map(|(i, ch)| {
+            if ch == '.' && (i + 1 == trimmed.len() || trimmed[i + 1..].starts_with(' ')) {
+                Some(i + 1)
+            } else {
+                None
+            }
+        })
+        .unwrap_or(trimmed.len());
+    let core = trimmed[..end].trim_end().trim_end_matches('.');
+    if core.trim().is_empty() {
+        return None;
+    }
+    Some(format!("{core}."))
 }
 
 /// Render the standalone `profile-queue.md` artifact: the complete
@@ -1686,12 +1770,15 @@ fn render_appendix_b(out: &mut String, semantic: bool) {
 // ---------------------------------------------------------------------------
 
 /// Shared `#findings` table sizing (report + detail pages; one source so the
-/// two dense-table page shells cannot drift).
+/// two dense-table page shells cannot drift). The former
+/// `#findings table{min-width:72rem}` rule is gone (R-pf-109: it forced
+/// page-edge overflow); the `.table-scroll` wrapper guards narrow widths.
+/// The former `#ranked-actions td.wrap` rule went with the ranked table,
+/// replaced by pattern-P2 sentences (`.ranked-sentences` in
+/// [`DETAIL_PAGE_CSS`]).
 const FINDINGS_TABLE_CSS: &str = "\
-#findings table{min-width:72rem}\n\
 #findings tbody td{white-space:nowrap}\n\
-#findings td.wrap{white-space:normal;overflow-wrap:anywhere;min-width:22rem;max-width:38rem}\n\
-#ranked-actions td.wrap{white-space:normal;overflow-wrap:anywhere;min-width:10rem;max-width:28rem}\n";
+#findings td.wrap{white-space:normal;overflow-wrap:anywhere;min-width:22rem;max-width:38rem}\n";
 
 /// Report-only page CSS (findings table sizing comes from
 /// [`FINDINGS_TABLE_CSS`]).
@@ -2183,8 +2270,29 @@ fn html_findings(out: &mut String, doc: &MetricsDocument) {
 /// from the SAME [`finding_anchor_assignments`] map as `report.html`, so
 /// every `findings-detail.html#…` link resolves here. The `#findings`
 /// section id is reused so the shared shell and anchor contract stay stable.
+/// On-page glossary (pattern P5, `docs/specs/report-format.md` §11.4):
+/// a collapsed "Words we use" block carrying the §11.3 plain definitions
+/// for the terms the ranked sentences use. Deterministic static text.
+fn html_words_we_use(out: &mut String) {
+    out.push_str(
+        "<details class=\"words-we-use\">\n<summary>Words we use</summary>\n<dl>\n\
+         <dt>Priority</dt>\n\
+         <dd>How soon to check this finding: high, medium or low. It is a triage order, not a certainty.</dd>\n\
+         <dt>Evidence strength</dt>\n\
+         <dd>Strong, moderate or weak — how sure the static check is. A static check is a candidate, not a measurement; profile the program to confirm.</dd>\n\
+         <dt>Estimated cost units</dt>\n\
+         <dd>Perfpal's relative estimate of where time may plausibly go, inferred from the code shape. It is not measured time.</dd>\n\
+         <dt>Production code / test or tooling code</dt>\n\
+         <dd>Production code is shipping code; test or tooling code is test, benchmark or script code.</dd>\n\
+         <dt>Profile queue</dt>\n\
+         <dd>The ordered list of functions and files most worth profiling first.</dd>\n\
+         </dl>\n</details>\n",
+    );
+}
+
 fn html_detail_findings(out: &mut String, doc: &MetricsDocument) {
     out.push_str("<section id=\"findings\">\n<h2>Findings detail</h2>\n");
+    html_words_we_use(out);
     // `#ranked-actions` is a cross-artifact link target from the Atlas
     // actions/links/charts/story, so it MUST exist on EVERY scan (including
     // the empty scan, where `html_ranked_actions` emits its own stub).
@@ -2194,12 +2302,17 @@ fn html_detail_findings(out: &mut String, doc: &MetricsDocument) {
         out.push_str("<p>No findings.</p>\n</section>\n");
         return;
     }
+    // Pattern P4 (`docs/specs/report-format.md` §11.4): label everything
+    // below as the technical appendix repeating the sentences above.
+    out.push_str(
+        "<h2>Technical appendix</h2>\n\
+         <p>The sentences above are the complete list. The tables below repeat the same findings with rule codes and recorded values, for readers who want them.</p>\n",
+    );
     let groups = group_findings_by_rule(doc);
     let (hot_count, warn_count, info_count) = severity_counts(doc);
     out.push_str(&format!(
-        "<p>{} rules: {} of {} total findings ({} hot, {} warn, {} info).</p>\n",
+        "<p>{} rules cover {} findings ({} high-priority, {} medium-priority, {} low-priority).</p>\n",
         groups.len(),
-        doc.findings.len(),
         doc.findings.len(),
         hot_count,
         warn_count,
@@ -2230,7 +2343,8 @@ const DETAIL_PAGE_CSS: &str = "\
 #findings summary{cursor:pointer;list-style:none}\n\
 #findings summary::-webkit-details-marker{display:none}\n\
 #findings summary::before{content:\"▸\";display:inline-block;margin-right:.35em}\n\
-#findings details[open]>summary::before{transform:rotate(90deg)}\n";
+#findings details[open]>summary::before{transform:rotate(90deg)}\n\
+.ranked-sentences li{margin:0 0 .75rem}\n";
 
 fn html_detail_head(out: &mut String, doc: &MetricsDocument) {
     let title = format!("Perfpal Findings Detail — schema {}", doc.schema_version);
