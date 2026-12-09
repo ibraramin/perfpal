@@ -3,7 +3,7 @@
 **Updated:** 2026-12-09
 **Repo:** `Perfpal` (root; main @ `01d33e0` pushed, clean before this session; R1 local only, no push/tag)
 **Session:** founder signpost → execute `docs/plans/v0.6-report-finalize.md` **R1 only** (research-first + baseline audit → founder approval → freeze implementation), one commit, panel before done
-**Verdicts:** founder APPROVED proposal ("Approved", 2026-12-09, incl. findings-detail sentences-primary recommendation); `@vision` baseline audit complete (structural defects, template-level). Panel round 1 (quota): all lanes unavailable, documented below. **Panel round 2 (2026-12-09, founder-requested re-run on `25550dd`): R2 APPROVED; R1 CHANGES_REQUESTED (1 wording fix); Q1/Q2 BLOCKED (panel-gate self-reference + evidence-manifest gaps). All blocking items fixed in the panel-fix commit (wording correction, `SHA256SUMS`, `jargon-counts.txt`, `gates.txt`, EOF newline) — affected lanes (R1/Q1/Q2) + one fresh confirmation lane re-dispatched; this file amended with their verdicts at closeout.**
+**Verdicts:** founder APPROVED proposal ("Approved", 2026-12-09, incl. findings-detail sentences-primary recommendation); `@vision` baseline audit complete (structural defects, template-level). Panel: round 1 quota-unavailable (documented); round 2 — R2 APPROVED, R1 wording fix, Q1/Q2 gate+evidence gaps, all fixed in `6c33a3b`; round 3 — fresh confirmation APPROVED, R1/Q2 meta/record items fixed in this closeout (`gates.txt` fix-scope appended, handoff grep-clean, §10 clarifier), Q1 conditional. Round-4 targeted rechecks (R1/Q1/Q2) dispatched on this commit; ≥1 APPROVE/family already met in reviewer family (R2 + fresh); requirements-family approval pending round 4. Founder post-implementation go gates R2 start (not yet given).
 
 ## Objective
 
@@ -47,8 +47,19 @@ Deliverable: frozen structure + baseline evidence. No product code, schema, or g
 ## Panel trail (R1)
 
 - Round 1 (quota): R1/R2/Q1/Q2 all errored `Free usage limit reached`, no verdicts; documented, no approval claimed.
-- Round 2 (re-run on `25550dd`, founder-requested): **R2 APPROVED** (contract clean). **R1 CHANGES_REQUESTED** — sole blocker: §3.1 overstatement ("cannot tell which single file to open first" contradicted by the explicit answer strip; `mod.rs:745-750`) → corrected to competing-cues wording. **Q1 BLOCKED** — sole gap: panel-not-yet-passed at commit time (all scope items ✓); remedied by this re-run + affected-lane rechecks. **Q2 BLOCKED** — panel gate + two evidence gaps (abbreviated hashes only; no diff-name-list/transcript) → fixed via `SHA256SUMS` (full, `sha256sum -c` OK), `jargon-counts.txt` (reproducible extraction matching §3 counts), `gates.txt` (fmt/test/clippy exit 0 + `git diff --name-only 01d33e0 HEAD` = 13 docs/evidence/state paths only + JSON_OK + checksum OK); `report-format.md` EOF newline added (R2 note).
-- Round 3: affected lanes R1/Q1/Q2 + one fresh confirmation reviewer re-dispatched on the panel-fix diff; verdicts amend this file at closeout. R2 not re-run (§10 text unchanged except EOF newline).
+- Round 2 (re-run on `25550dd`, founder-requested): **R2 APPROVED** (contract clean). **R1 CHANGES_REQUESTED** — sole blocker: §3.1 which-file overstatement (contradicted by the explicit answer strip; `mod.rs:745-750`) → corrected to competing-cues wording. **Q1 BLOCKED** — sole gap: panel-not-yet-passed at commit time (all scope items ✓); remedied by this re-run + affected-lane rechecks. **Q2 BLOCKED** — panel gate + two evidence gaps (abbreviated hashes only; no diff-name-list/transcript) → fixed via `SHA256SUMS` (full, `sha256sum -c` OK), `jargon-counts.txt` (reproducible extraction matching §3 counts), `gates.txt` (fmt/test/clippy exit 0 + `git diff --name-only 01d33e0 HEAD` = 13 docs/evidence/state paths only + JSON_OK + checksum OK); `report-format.md` EOF newline added (R2 note).
+- Round 3 (rechecks on `6c33a3b`): **fresh confirmation APPROVED** (non-blocking suggestion → §10 shipped-vs-full-composition clarifier added). R1 CHANGES_REQUESTED on two meta items only: the literal round-2 quote surviving in this handoff (now paraphrased — grep-clean) and its session lacking shell access to re-run `sha256sum -c` (recorded pass in `gates.txt`, verified independently by Q2/orchestrator). Q2 BLOCKED solely on fix-commit scope not recorded → now appended to `gates.txt` (`25550dd..6c33a3b` = 6 evidence/docs/handoff paths). Q1 BLOCKED-conditionally-satisfiable (scope/order/no-push ✓; awaiting rechecks + founder post-implementation go for R2).
+- Round 4: targeted rechecks R1/Q1/Q2 dispatched on this closeout commit (housekeeping precedent: closeout completes the record they verify).
+
+## Panel verdicts summary (this session)
+
+| Lane | Round 2 | Round 3 | Round 4 |
+|---|---|---|---|
+| R1 reviewer (correctness) | CHANGES_REQUESTED (wording) | CHANGES_REQUESTED (meta ×2) | pending |
+| R2 reviewer (contract) | **APPROVED** | — (not re-run) | — |
+| Fresh reviewer (confirmation) | — | **APPROVED** | — |
+| Q1 requirements (scope) | BLOCKED (panel-gate) | BLOCKED-conditional | pending |
+| Q2 requirements (evidence) | BLOCKED (panel+evidence) | BLOCKED (fix-scope list) | pending |
 
 ## Blockers
 

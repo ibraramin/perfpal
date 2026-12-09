@@ -318,7 +318,8 @@ Frozen surface order (top-level; within-surface order may be revised only via th
 1. **`report.html`:** header → answer sentence(s) (the single primary; ENTRY/HOTTEST are labelled
    graph facts, never competing headlines) → Atlas Story (key facts → canvas → journey/key-path →
    inspector) → drill links → provenance footer. The static-not-ground-truth caveat appears once,
-   prominently, not restated per block.
+   prominently, not restated per block. This freezes the shipped sim-only page (§5); the
+   library/audit full-composition order in §5 is unchanged, and no section is removed by this freeze.
 2. **`findings-detail.html`:** ranked plain-language sentences are the primary complete list (KV1
    order and complete-list role unchanged); the per-rule technical tables are retained below as a
    clearly labelled technical appendix (rule IDs, `evidence`/`threshold`/flags — the R3 Technical

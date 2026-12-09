@@ -48,3 +48,11 @@ r1-py-report-full.png: OK
 r1-py-report-top.png: OK
 r1-py-story-inspector.png: OK
 r1-py-story-top.png: OK
+$ git diff --name-only 25550dd 6c33a3b (panel-fix commit scope, Q2 round-3 fix)
+docs/evidence/v0.6-r1/SHA256SUMS
+docs/evidence/v0.6-r1/gates.txt
+docs/evidence/v0.6-r1/jargon-counts.txt
+docs/evidence/v0.6-r1/r1-research.md
+docs/specs/report-format.md
+state/handoff/latest.md
+exit=0
