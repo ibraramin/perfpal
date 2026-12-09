@@ -1269,6 +1269,34 @@ fn atlas_layout_json_is_byte_identical_on_double_scan() {
     );
 }
 
+/// `story.html` must be byte-identical across two independent scans.
+#[test]
+fn story_html_is_byte_identical_on_double_scan() {
+    let first = temp_dir("story-html-double-a").join("perfpal-report");
+    let second = temp_dir("story-html-double-b").join("perfpal-report");
+    for out in [&first, &second] {
+        let code = run_with(argv(&[
+            "--output",
+            out.to_string_lossy().as_ref(),
+            "--story-html",
+            "--force",
+            fixture_root().to_string_lossy().as_ref(),
+        ]));
+        assert_eq!(code, 0);
+    }
+
+    let bytes_a = fs::read(first.join("story.html")).expect("first story");
+    let bytes_b = fs::read(second.join("story.html")).expect("second story");
+    assert_eq!(bytes_a, bytes_b, "story.html not byte-stable across scans");
+
+    let layout_a = fs::read(first.join("atlas-layout.json")).expect("first layout");
+    let layout_b = fs::read(second.join("atlas-layout.json")).expect("second layout");
+    assert_eq!(
+        layout_a, layout_b,
+        "atlas-layout.json not byte-stable across scans"
+    );
+}
+
 /// S2/P3: `--story` emits a syntactic signature block whose `id`s join the
 /// metrics function table exactly (canonical IR identity).
 #[test]

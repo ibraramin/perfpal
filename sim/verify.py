@@ -728,18 +728,44 @@ def main() -> int:
                 expected_aggs = [agg for col in expected.get("columns") or []
                                  for agg in col.get("aggregates") or []]
                 dom_aggs = page.evaluate(
-                    """() => [...document.querySelectorAll('#stage g.aggregate')].map((g) => ({
-                        texts: [...g.querySelectorAll('text')].map((t) => t.textContent),
-                        role: g.getAttribute('role'),
-                        ariaHidden: g.getAttribute('aria-hidden'),
-                    }))"""
+                    """() => [...document.querySelectorAll('#stage g.aggregate')].map((g) => {
+                        const r = g.querySelector('rect');
+                        return {
+                            texts: [...g.querySelectorAll('text')].map((t) => t.textContent),
+                            role: g.getAttribute('role'),
+                            ariaHidden: g.getAttribute('aria-hidden'),
+                            pointerEvents: g.getAttribute('pointer-events'),
+                            rect: r ? {
+                                x: +r.getAttribute('x'),
+                                y: +r.getAttribute('y'),
+                                width: +r.getAttribute('width'),
+                                height: +r.getAttribute('height'),
+                            } : null,
+                        };
+                    })"""
                 )
                 check(f"{case_id}: A-pf-138 aggregate boxes match the payload",
                       [d["texts"] for d in dom_aggs]
                       == [[f'+{a["count"]:,} more', f'{a["incomingCalls"]:,} calls in']
                           for a in expected_aggs]
-                      and all(d["role"] is None and d["ariaHidden"] == "true" for d in dom_aggs),
+                      and all(d["role"] is None and d["ariaHidden"] == "true"
+                              and d["pointerEvents"] == "none" for d in dom_aggs),
                       f'{len(dom_aggs)}/{len(expected_aggs)} boxes')
+                stage = expected.get("stage")
+                if dom_aggs and stage is None:
+                    rects_in_bounds = False
+                elif stage is None:
+                    rects_in_bounds = True
+                else:
+                    rects_in_bounds = all(
+                        d["rect"] is not None
+                        and d["rect"]["x"] >= 0 and d["rect"]["y"] >= 0
+                        and d["rect"]["x"] + d["rect"]["width"] <= stage["w"]
+                        and d["rect"]["y"] + d["rect"]["height"] <= stage["h"]
+                        for d in dom_aggs)
+                check(f"{case_id}: A-pf-138 aggregate rects within stage bounds",
+                      rects_in_bounds,
+                      f'stage={stage} rects={[d["rect"] for d in dom_aggs]}')
 
                 # ---- F2: DOM label coverage -----------------------------
                 dom_counts = page.evaluate(
@@ -1257,19 +1283,45 @@ def main() -> int:
                              for agg in col.get("aggregates") or []]
                 if demo_aggs:
                     dom_demo_aggs = page.evaluate(
-                        """() => [...document.querySelectorAll('#stage g.aggregate')].map((g) => ({
-                            texts: [...g.querySelectorAll('text')].map((t) => t.textContent),
-                            role: g.getAttribute('role'),
-                            ariaHidden: g.getAttribute('aria-hidden'),
-                        }))"""
+                        """() => [...document.querySelectorAll('#stage g.aggregate')].map((g) => {
+                            const r = g.querySelector('rect');
+                            return {
+                                texts: [...g.querySelectorAll('text')].map((t) => t.textContent),
+                                role: g.getAttribute('role'),
+                                ariaHidden: g.getAttribute('aria-hidden'),
+                                pointerEvents: g.getAttribute('pointer-events'),
+                                rect: r ? {
+                                    x: +r.getAttribute('x'),
+                                    y: +r.getAttribute('y'),
+                                    width: +r.getAttribute('width'),
+                                    height: +r.getAttribute('height'),
+                                } : null,
+                            };
+                        })"""
                     )
                     check(f"{case_id}: A-pf-138 aggregate boxes match the payload",
                           [d["texts"] for d in dom_demo_aggs]
                           == [[f'+{a["count"]:,} more', f'{a["incomingCalls"]:,} calls in']
                               for a in demo_aggs]
                           and all(d["role"] is None and d["ariaHidden"] == "true"
+                                  and d["pointerEvents"] == "none"
                                   for d in dom_demo_aggs),
                           f'{len(dom_demo_aggs)}/{len(demo_aggs)} boxes: {dom_demo_aggs}')
+                    stage = demo_payload.get("stage")
+                    if dom_demo_aggs and stage is None:
+                        rects_in_bounds = False
+                    elif stage is None:
+                        rects_in_bounds = True
+                    else:
+                        rects_in_bounds = all(
+                            d["rect"] is not None
+                            and d["rect"]["x"] >= 0 and d["rect"]["y"] >= 0
+                            and d["rect"]["x"] + d["rect"]["width"] <= stage["w"]
+                            and d["rect"]["y"] + d["rect"]["height"] <= stage["h"]
+                            for d in dom_demo_aggs)
+                    check(f"{case_id}: A-pf-138 aggregate rects within stage bounds",
+                          rects_in_bounds,
+                          f'stage={stage} rects={[d["rect"] for d in dom_demo_aggs]}')
                     check(f"{case_id}: A-pf-138 aggregates are not buttons",
                           page.evaluate(
                               "() => document.querySelectorAll('#stage g[role=\"button\"]').length")

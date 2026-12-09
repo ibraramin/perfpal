@@ -580,7 +580,7 @@ mod tests {
     #[test]
     fn story_css_is_scoped_and_offline() {
         assert!(STORY_CSS.contains("#atlas-story"));
-        for banned in ["</style", "http://", "https://", "@import"] {
+        for banned in ["</style", "http://", "https://", "@import", "url("] {
             assert!(
                 !STORY_CSS.contains(banned),
                 "banned string {banned:?} in the scoped story CSS"
@@ -610,7 +610,9 @@ mod tests {
         assert!(STANDALONE_STORY_CSS.contains(":root{"));
         assert!(STANDALONE_STORY_CSS.contains("--paper:#f4f1ea"));
         assert!(!STANDALONE_STORY_CSS.contains("#atlas-story"));
-        for banned in ["</style", "http://", "https://", "@import", "fetch("] {
+        for banned in [
+            "</style", "http://", "https://", "@import", "fetch(", "url(",
+        ] {
             assert!(
                 !STANDALONE_STORY_CSS.contains(banned),
                 "banned string {banned:?} in the standalone story CSS"

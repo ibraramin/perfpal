@@ -497,6 +497,67 @@ fn story_html_is_opt_in_and_implies_atlas_layout_only() {
 }
 
 #[test]
+fn story_and_story_html_together_emit_layout_exactly_once() {
+    let default_out = run_pipeline("combined-default");
+    let default_set = emitted_files(&default_out);
+    assert!(!default_set.contains("story.html"));
+    assert!(!default_set.contains("atlas-layout.json"));
+
+    // Both flags together: --story-html implies --story, so the combined run
+    // must emit the same set as --story-html alone (layout exactly once).
+    let root = temp_dir("combined-story-html");
+    let out = root.join("perfpal-report");
+    let argv: Vec<OsString> = [
+        OsString::from("perfpal"),
+        OsString::from("--story"),
+        OsString::from("--story-html"),
+        OsString::from("--output"),
+        out.clone().into_os_string(),
+        fixture_root().into_os_string(),
+    ]
+    .into_iter()
+    .collect();
+    assert_eq!(
+        run_with(argv),
+        0,
+        "combined --story --story-html run must succeed"
+    );
+
+    let combined_set = emitted_files(&out);
+    let mut expected = default_set;
+    expected.insert("atlas-layout.json".to_string());
+    expected.insert("story.html".to_string());
+    assert_eq!(
+        combined_set, expected,
+        "--story --story-html together must add only story.html and atlas-layout.json"
+    );
+
+    // Vec walk: each opt-in artifact appears exactly once on disk.
+    fn collect(dir: &Path, acc: &mut Vec<String>) {
+        for entry in fs::read_dir(dir).expect("output directory readable") {
+            let path = entry.expect("output entry readable").path();
+            if path.is_dir() {
+                collect(&path, acc);
+            } else if let Some(name) = path.file_name().map(|n| n.to_string_lossy().into_owned()) {
+                acc.push(name);
+            }
+        }
+    }
+    let mut names = Vec::new();
+    collect(&out, &mut names);
+    assert_eq!(
+        names.iter().filter(|n| *n == "atlas-layout.json").count(),
+        1,
+        "atlas-layout.json must be emitted exactly once"
+    );
+    assert_eq!(
+        names.iter().filter(|n| *n == "story.html").count(),
+        1,
+        "story.html must be emitted exactly once"
+    );
+}
+
+#[test]
 fn invalid_report_width_exits_one() {
     let root = temp_dir("bad-width");
     let out = root.join("perfpal-report");
@@ -690,7 +751,8 @@ fn target_ids(emitted: &BTreeSet<String>, target: &str, root: &Path) -> BTreeSet
 
 #[test]
 fn every_relative_link_resolves_and_no_md_detail_reference_survives() {
-    let root = run_pipeline("links");
+    // --story-html so story.html exists and its links are exercised too.
+    let root = run_pipeline_story_html("links-story-html");
     let emitted = emitted_files(&root);
     let pages = [
         "report.md",
@@ -701,6 +763,7 @@ fn every_relative_link_resolves_and_no_md_detail_reference_survives() {
         "agent-report.md",
         "atlas-weight.html",
         "atlas-q2.html",
+        "story.html",
     ];
     for page in pages {
         let text = fs::read_to_string(root.join(page)).expect("page is UTF-8");
