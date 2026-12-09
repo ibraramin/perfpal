@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **v0.6 R3 — developer mode (D-pf-308; local, no push/tag; panel PASSED, `@vision` APPROVED;
+  founder approval pending before R4).** One global in-page Plain|Technical toggle per toggled page
+  (wordsy Plain checked in markup; pure-CSS radio + `:has()` switching — no JS added, script counts
+  unchanged; per-page state, every page defaults Plain): `findings-detail.html` ranked sentences
+  ↔ technical appendix (appendix revealed in Plain only via `:target` for deep links); shipped
+  `report.html` answer strip gains a Technical twin (raw severity/confidence, `cost_anchor`,
+  path class — existing fields only); sim inspector shows raw `fan-out`/`trip` headers and
+  data/unresolved sections in Technical only (§10.3 order intact). `@media print` forces Plain on
+  every toggled page. Schema 1.9/KV1-KV3/caps/payload unchanged; `metrics.json`/`agent-report.md`
+  stay technical. Gates: 1169/0/2 tests, sim verify 338/338, scale 44/44, full sim gate PASS,
+  3k budget 518,362/524,288 B. Evidence: `docs/evidence/v0.6-r3/` (16 screenshots in both modes,
+  gate transcripts, audit record); freeze as `report-format.md` §12.
 - **v0.6 R2 step 1 — wordsy style contract (research-first; docs-only, local, no push/tag).**
   Per-surface viewer/question/format research in `docs/evidence/v0.6-r2/r2-research.md`; normative
   banned-jargon list, glossary, and deterministic sentence-pattern catalogue (P1 answer strip, P2
