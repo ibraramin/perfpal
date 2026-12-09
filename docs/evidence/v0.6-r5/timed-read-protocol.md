@@ -1,5 +1,10 @@
 # R5 founder timed read — protocol (bat)
 
+> **Delegation (2026-12-10):** founder instructed "use a vision model for it instead."
+> Executed as two fresh-context `@vision` lanes on screenshots only (A2 §1 proxy
+> discipline): this does **not** claim the founder's own eye was applied. Elapsed
+> times are not human-meaningful. Results: `timed-read-results.md`.
+
 **Open this file:** `~/Opencode/perfpal-test/out-r5-bat/report.html` (double-click / `file://`).
 Rendered page only. Do not open source, docs, other repo files, or page source during the read.
 
