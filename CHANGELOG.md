@@ -8,6 +8,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **v0.6 R4 — Atlas Story graph revamp (D-pf-310; local, no push/tag; panel PASSED, `@vision`
+  APPROVED; founder approval pending before R5).** Plain canvas/legend/key/narration wording per
+  `report-format.md` §13 (discharges the §11.5/§12.3 deferrals): story payload projection only —
+  `estimated cost units`, `about N× a typical function` (existing formatted numbers verbatim
+  everywhere, incl. key strip + inspector), `Start`/`Most costly` badges, plain columns
+  (`Start file`, `N steps from the start`, `Not reached from the start`), legend + key definitions
+  as sentences (`CAPS` → `Files drawn`), plain edge payloads, standalone JS-off `<noscript>`
+  narrative (§13.5). Legibility: height-adaptive node stat lines (three lines only at `h ≥ 64`;
+  the `h=51` border spill fixed), 2px leader lines for off-path edge labels, raised edge
+  opacity/label size, narration box 59px/clamp-3 (recorded §13.4 L8). Identical in Plain and
+  Technical modes (no canvas twins). `atlas-layout.json`, static full-composition SVG, and
+  `metrics.json`/`agent-report.md` stay technical; schema 1.9/KV1-KV3/caps numbers unchanged.
+  Gates: 1176/0/2 tests, sim verify 348/348, scale 45/45, full sim gate PASS, 3k budget
+  523,471/524,288 B (817 B headroom). Evidence: `docs/evidence/v0.6-r4/` (20 screenshots, gate
+  transcripts, audit record); freeze as `report-format.md` §13.
 - **v0.6 R3 — developer mode (D-pf-308; local, no push/tag; panel PASSED, `@vision` APPROVED;
   founder approval pending before R4).** One global in-page Plain|Technical toggle per toggled page
   (wordsy Plain checked in markup; pure-CSS radio + `:has()` switching — no JS added, script counts

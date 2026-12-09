@@ -59,12 +59,13 @@ Panel addendum (2026-12-09, round 1):
   src/schema, views.rs, atlas_layout.rs, atlas_render.rs, atlas_metrics.rs,
   Cargo.toml/lock, docs/schema = EMPTY; golden diff scoped to report.html x6 only.
 - Q1 CHANGES_REQUESTED (recording only): narration-box growth 44px->59px unrecorded
-  in §13 -> discharged by §13.4 L8 amendment (0c1f5d2; verify.py S3 clipping checks
-  at :1013/:1039 guard it; rounds 2-3 vision approved the layout). Leader wording
+  in §13 -> discharged by §13.4 L8 amendment (0c1f5d2; verify.py S3 clipping probe
+  at :1036-1042 guards it; rounds 2-3 vision approved the layout). Leader wording
   aligned to 2px solid in the same commit; noscript test now bans bare "confidence".
 - Q2 CHANGES_REQUESTED (evidence-execution only; no artifact contradictions):
   G1 spot-runs executed firsthand at 0c1f5d2: fmt exit 0, clippy -D warnings exit 0,
-  atlas_story 3 passed, FULLCOMP_BYTES=523471 HEADROOM=817 post-panel-fix (was 523669/619 pre-fix);
+  atlas_story 3 passed, FULLCOMP_BYTES=523471 HEADROOM=817 (measured at 2532c3c,
+  re-confirmed firsthand at a031155 2026-12-09; was 523669/619 pre-panel-fix);
   G2 sha256sum -c SHA256SUMS re-run -> OK (20 files); G4 wording corrected above;
   G3 disposition: narrow/print shots are py-only (C covered by tops/story/nojs/
   inspector/midbeat) — same distribution as the R3 matrix; §13.6 list is template-
