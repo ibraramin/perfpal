@@ -48,7 +48,7 @@ invite invalid comparison.
 | ID | Metric | Definition / source | Unit | Anchor | Format | Placement |
 |---|---|---|---|---|---|---|
 | **M-01** | Entry | Elected entry function + policy. Source `stats.functions[].entry_kind`, `entry_confidence`. Values: `production main`, `production script (Python __main__)`, `library root (no production main)`, `no entry`. | policy label + confidence label | alternatives count (`N alternatives`) | `ENTRY · production main · confidence HIGH · 0 alternatives` | canvas badge + answer line |
-| **M-02** | Estimated reachable files | Source files reachable from the elected entry over the **full structural edge set (pre-cap)**. Not `reachable_from_entry` (resolved-only). | files | `N of M source files` + `% of source files` | `19 of 53 source files reachable (36%)` | canvas footer + answer line |
+| **M-02** | Estimated reachable files | Source files reachable from the elected entry over the **full structural edge set (pre-cap)**. Not `reachable_from_entry` (resolved-only). | files | `N of M source files` + `% of source files` | `19 of 53 source files reachable (36%)` | canvas footer only (answer strip stays one-line action per D-pf-284) |
 | **M-03** | Depth | BFS depth from the elected entry (ordinal). | depth | none (ordinal) | `depth 0` … `depth 5` | canvas columns/rings |
 | **M-04** | File cost | Σ `function_cost_v2` for the file's functions. Unit v2; v1-fallback rows read v1 and anchor within the v1 set. | `static cost units (v2)` / `(v1)` | `× median function` + `top P% of files` | `file total 611 static cost units (v2) · 87× median function · top 4% of files` | canvas node + file cards |
 | **M-05** | Function cost | `function_cost_v2` for one function. | `static cost units (v2)` / `(v1)` | `× median function` + `top P% of functions` | `611 static cost units (v2) · 87× median function · top 4% of functions` | below actions/cards + drill |
@@ -71,7 +71,7 @@ invite invalid comparison.
 | Surface | Allowed metrics | Forbidden |
 |---|---|---|
 | **Canvas** | M-01, M-02 (canvas footer), M-03, M-04 (text label), M-10, M-13 (caps/coverage subset), M-14, M-16, M-17 (header), M-18 (node annotation); legend with the cost unit, depth key, edge style, production/test style, unreached key | cards, tables, bars, metric panels, metric selectors, a second map, severity colour/size, time |
-| **Below graph** | M-01, M-02, M-04, M-05, M-06, M-07, M-08, M-09, M-11, M-12, M-13, M-15 | a second full map; a duplicate of a canvas label with no added denominator/share |
+| **Below graph** | M-01, M-04, M-05, M-06, M-07, M-08, M-09, M-11, M-12, M-13, M-15 | a second full map; a duplicate of a canvas label with no added denominator/share |
 | **Drill** | Complete M-05 ranked list; complete M-08 dependents; M-07 detail; M-04 component multiples (Explorer) | claims the drill cannot support (e.g. resolved-call blast radius in the default tier) |
 | **Explorer** | Legacy stems; the `weight-treemap` candidate is deferred (F undecided, D-pf-251); component multiples with denominator printed | answer claims; key-view status |
 

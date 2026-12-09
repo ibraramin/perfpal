@@ -1710,12 +1710,13 @@ fn html_header(out: &mut String, doc: &MetricsDocument, breadcrumb: bool, title:
     }
     out.push_str("<p>");
     out.push_str(&format!(
-        "schema_version {} · {} {} · {} files · {} findings ({} hot, {} warn, {} info)",
+        "schema_version {} · {} {} · {} files · {} functions · {} findings ({} hot, {} warn, {} info)",
         escape_html(&doc.schema_version),
         escape_html(&doc.tool.name),
         escape_html(&doc.tool.version),
-        doc.scan.file_count,
-        doc.findings.len(),
+        atlas_metrics::format_count(u64::from(doc.scan.file_count)),
+        atlas_metrics::format_count(doc.stats.functions.len() as u64),
+        atlas_metrics::format_count(doc.findings.len() as u64),
         hot,
         warn_count,
         info_count,
