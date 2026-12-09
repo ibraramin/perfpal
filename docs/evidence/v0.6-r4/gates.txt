@@ -1,0 +1,54 @@
+# v0.6 R4 — gate transcript (2026-12-09)
+Base: 228fd94 (R3 founder approval). Freeze: 10ca60a (docs §13). Implementation:
+f78fb1c (feat), 8da93e7 + 9311fdf (test/fixture phrase reconcile), 2911f63 (vision
+round-1 fix: h-adaptive stat lines + edge leaders), 1fcffa5 (vision round-2 fix:
+bold leaders + §13.4 amendment).
+
+cargo fmt --all -- --check                                  -> exit 0
+cargo clippy --locked --all-targets -- -D warnings          -> exit 0
+cargo test --locked                                         -> 1176 passed, 0 failed, 2 ignored
+node --check sim/sim.js                                     -> exit 0
+cargo test --locked --test full_composition_budget -- --ignored --nocapture
+  FULLCOMP_BYTES=523669 CEILING=524288 HEADROOM=619 -> ok (R-pf-110; was 518362/5926 at R3 close)
+bash sim/gate.sh (clean tree at 1fcffa5 + evidence commits) -> verdict PASS
+  (saved verbatim as sim-gate.txt in this directory; gate-generated atlas-sim
+  evidence churn restored after the run, per R3 disposition)
+  verify.py 346/346; scale gate 45/45 (F2-F7 pass)
+
+Goldens: PERFPAL_REGEN_GOLDEN=1 cargo test --test p6_hardening regenerate_goldens
+  scoped to report.html x6 trees only (no other artifact changed; no golden tree
+  carries a standalone story.html — covered by tests/atlas_story.rs + sim gates).
+
+Scope: git diff --name-only 228fd94..HEAD (pre-evidence) — src/reporter/
+{atlas_story.rs, atlas_story_render.rs}, sim/{sim.js, sim.css, sim.report.css,
+index.html, verify.py, scale.py, from-layout.py, report_check.py, data-cjson.json,
+data-hyperfine.json, data-capped.json}, tests/{atlas_story.rs, pipeline_e2e.rs,
+report_html.rs, style_contract.rs}, tests/golden/{report,report-js,report-mixed,
+report-python,report-rust,report-ts}/report.html, docs/specs/report-format.md (§13),
+docs/plans/, docs/evidence/v0.6-r4/ (baseline shots in freeze commit).
+Invariants untouched: src/schema/*, views.rs (KV1/KV3), atlas_layout.rs/atlas_render.rs/
+atlas_metrics.rs (atlas-layout.json + static SVG + format_cost unchanged), metrics.json/
+agent-report.md templates, caps numbers, filenames, Cargo.toml/lock — absent from diff.
+
+Reconcile fixes (orchestrator, post-writer): noscript grammar by count
+("1 function contains loops; 1 call site passes data in or out") in
+atlas_story_render.rs + tests; old-phrase assertions updated in
+tests/{pipeline_e2e.rs:1525, report_html.rs:1747, style_contract.rs:851} and
+sim/report_check.py:104 (same-strength assertions, new §13.5 phrase);
+sim/data-capped.json synthetic fixture plain column labels.
+
+Firsthand checks (Playwright, fresh py/C scans at final binary): JS-off noscript
+paragraph plain + complete on both corpora; inspector open (Why-first, Rank
+"top 60% of files", Map badge "Start · low priority ×4", functions table gloss +
+honesty last); mid-beat narration plain ("Most costly file: … about 14× a typical
+function … Top finding in this file: … medium priority (PERF-C-LOOP-001)"); narrow
+transport contained; print with Technical previously checked forces Plain.
+Screenshots: 20 PNGs (5 baseline + 15 final), SHA256SUMS verified (sha256sum -c OK);
+@vision round 1 CHANGES_REQUESTED (node-line spill at h=51, detached C labels,
+evidence gaps) -> fix rounds -> round 2 CHANGES_REQUESTED (leaders indiscernible)
+-> bold leaders -> round 3 APPROVED (see r4-vision-audit.md).
+
+Budget watch (R-pf-110): 523,669/524,288 B — passes with 619 B headroom; R4 growth
+(+5,307 B vs R3) is plain payload/shell text + embedded sim.js/CSS. Any further
+growth needs a budget check; §13.4 fallback (c) (drop "about " in node ratio line)
+remains available if a future change breaches.
