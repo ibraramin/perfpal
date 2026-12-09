@@ -1,7 +1,7 @@
 # Handoff — A-pf-138 complete; deferred queue cleared locally (D-pf-299) (2026-12-09)
 
 **Updated:** 2026-12-09
-**Repo:** `Perfpal` (root; `main` — local unpushed stack above `4e97e3b`: A-pf-103/125/133/138 + closeouts; no tag)
+**Repo:** `Perfpal` (root; `main` — A-pf-103/125/133/138 stack + housekeeping plan pushed FF `4e97e3b..36c30c8` on founder go (D-pf-300), this closeout pushed after it; no tag)
 **Session:** founder: continue deferred sequentially → A-pf-103, A-pf-125 (decision gate), A-pf-133 (decision gate), A-pf-138 ("start it here")
 **Verdicts:** every item ≥1 APPROVE/family, zero unresolved blocking. A-pf-138b fresh-confirmation seat model-unavailable ×2 (documented; R1/R2/Q1-recheck/Q2 APPROVED cover).
 
@@ -62,4 +62,4 @@ Story-surface residual from D-pf-297 vision gate: (1) project aggregates into st
 - `4719bc9`+`26b718d` A-pf-103 (D-pf-296) · `14d7a1a`+`b134bc8` A-pf-125 (D-pf-297) ·
   `549f7df`+`246feda` A-pf-133 (D-pf-298) · `59fd73e` aggregates + `b370009` fold (A-pf-138) · this closeout (D-pf-299)
 
-**Resume:** push on founder go (`git push origin main`, no tag unless directed); fresh session for any triggered residual.
+**Resume:** fresh session executes `docs/plans/housekeeping-2026-12-09.md` (signpost in plan §5); residuals trigger-only thereafter. Pushed: `4e97e3b..36c30c8` + this closeout (D-pf-300).
