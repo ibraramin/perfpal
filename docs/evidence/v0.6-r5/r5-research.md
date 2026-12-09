@@ -32,7 +32,7 @@ technical nouns glossed where they first appear. No new claims beyond the frozen
 ## 3. Timed-read packet research (A2 protocol, adapted)
 
 - Repo: `bat` @ `62b439da` (founder-chosen; unfamiliar, Rust, mid-size) — scan setup only,
-  page unread by any agent before the founder's read (A2 §1/§3 discipline; copy in
+  page unread by any agent before the timed read (delegated to vision lanes; A2 §1/§3 discipline; copy in
   `timed-read-protocol.md`, provenance in `setup.txt`).
 - Adaptations for the v0.6 report vs A2: default Plain mode (wordsy) is the read surface;
   no `#map` anchor / Explorer (retired in H4); the answer strip is the sole primary.
