@@ -87,14 +87,17 @@ container init (aider `linter.py:283`); a `+=` whose target is reset each pass (
   counted `+N more` aggregate box; global unreached totals in the footer/chip are unchanged and the
   global `NODE_CAP=20` budget is untouched (see `docs/specs/atlas-layout.md` §8 for the derivation).
   Code + unit/render tests landed with the fix (canvas bounded at 718px nominal); golden regeneration
-  was run, churn cap-only. **Vision gate (2026-12-09):** ACCEPTABLE-WITH-NOTE full-page on both
-  shipped surfaces (8 drawn; footer totals disclose the remainder; story surface draws no aggregate
-  box — pre-existing projection gap), NOT FIXED on first-screen tops because shipped-page chrome
-  above the canvas is far taller than older captures assumed. This entry is therefore discharged
-  **only** for the bounded-canvas-height claim and is explicitly **not vision-verified for
-  page-level ≤900px fit**; the story aggregate projection + first-screen fold residual is tracked
-  as A-pf-138. ~~Revisit at the first post-beta layout pass or when a real user reports
-  the fold as a blocker.~~ (Trigger discharged for column height by the landed fix above.)
+  was run, churn cap-only. **Vision gates (2026-12-09):** D-pf-297 round read ACCEPTABLE-WITH-NOTE
+  full-page (story then drew no aggregate box) / NOT FIXED tops (chrome fold). **A-pf-138 closed both
+  residuals:** story aggregates are now projected and drawn (`+N more` boxes, vision FIXED on
+  python-full + capped fixture), and the shipped-page fold is discharged **as bounded in
+  `atlas-layout.md` §8** (canvas-shell bottom 859px + ENTRY line in frame at 1440×900 on
+  examples-python and hyperfine; story.html 873px; remaining caption lines continue below the fold;
+  key strip relocated below canvas as a named intent change; `caps_line` "aggregated" is
+  reachable-only by definition with unreached disclosed via the column box + footer). Vision
+  ACCEPTABLE-WITH-NOTE on the fold change. ~~Revisit at the first post-beta layout pass or when a real
+  user reports the fold as a blocker.~~ (Trigger discharged for column height by the landed fix
+  above; page-fit boundary discharged by A-pf-138 as scoped in §8.)
 - **Evidence:** `docs/evidence/map-vision/v8/a2.md` §8; `docs/evidence/atlas-visual/v2/STEP15.md`.
 
 ## E. Disposition

@@ -234,14 +234,21 @@ Per `map-animation` (mandatory) and the pending ADR-0010:
   keeps its pre-cap meaning). Derivation: at the renderer's minimum 58px row pitch
   (46px node + 12px gap) with 72px top + 16px bottom chrome, the capped column is
   8 nodes + 1 aggregate row + 1 global-chip row = 10 rows (668px at the floor pitch, 718px at
-  the nominal-canvas pitch). **Scope of discharge (2026-12-09):** this bounds the *canvas* height
-  (the D-pf-256 column-driven overflow); it does not by itself establish page-level first-screen
-  fit — on the shipped story page the masthead/story chrome above the canvas consumes far more
-  than the ~120px strip older captures assumed, so the whole-page ≤900px claim remains a separate
-  pre-existing residual (tracked with the story aggregate projection as A-pf-138), and page-fit is
-  **not** claimed vision-verified. The 2026-12-09 vision gate read both shipped surfaces
-  ACCEPTABLE-WITH-NOTE full-page (8 drawn, footer totals disclose) and NOT FIXED on first-screen
-  tops for the chrome reason. The global `NODE_CAP=20` budget and reached-column
+  the nominal-canvas pitch). **Scope of discharge (2026-12-09; D-pf-297 column cap, then A-pf-138
+  story aggregates + fold):** story aggregates are now projected and drawn (`+N more` boxes in both
+  story lanes), and page-fit is discharged **as measured with this boundary**: at 1440×900 the shipped
+  `report.html` canvas-shell bottom including preceding chrome is **859px** with the ENTRY caption line
+  fully in frame (861–883px), on both examples-python and hyperfine scans; standalone `story.html`
+  ends at **873px** (same two scans; the fixed 1400/718 stage aspect makes the bottom scan-invariant
+  given the chrome). The claim covers canvas-shell bottom + ENTRY line above the fold — the remaining
+  caption lines (HOTTEST/PATH/CAPS/START/legend, in the relocated strip below the canvas) continue
+  below the fold as ordinary scroll continuation, so this is not a whole-strip-above-fold fit.
+  **Relocation intent change (named):** the story player's key strip now sits below the canvas as a
+  caption block; A8's strip-above-canvas contract refers to the `#map` key-metrics strip
+  (`atlas_render`, untouched), and the shipped answer strip stays above the fold — vision gate
+  ACCEPTABLE-WITH-NOTE both surfaces. `caps_line`'s "aggregated" counts reachable aggregates only by
+  definition; unreached aggregation is disclosed by the in-column `+N more` box and the footer totals
+  (disposition recorded; wording unchanged). The global `NODE_CAP=20` budget and reached-column
   selection are unchanged. No horizontal scroll at 1280×800 remains mandatory.
 - 1440×900 canonical; canvas fills the first viewport (header + canvas ≥ 700px); no horizontal
   scroll at 1280×800 minimum. Long paths wrap or tail-keep with `title`; the below-graph charts are

@@ -60,6 +60,29 @@ const STANDALONE_STORY_CSS: &str = include_str!("../../sim/sim.css");
 /// of clipping. A pinned `--report-width` therefore keeps the pinned page's
 /// type sizes even on a wider monitor. The story stage's fixed-scale SVG
 /// artboard is untouched — its user units already scale with the viewBox.
+///
+/// First-screen fold (A-pf-138 part 2): at 1440×900 the shipped page's canvas
+/// bottom sat at ~1344 px (report chrome ~226 px + story head/masthead/
+/// honesty/key-strip ~403 px + canvas ~715 px). The tail of this stylesheet
+/// pulls the canvas up without shrinking any type below its current size:
+/// the key strip moves below the canvas as its caption block (transport and
+/// honesty stay above it) and its rows stop wasting lines to flex wrapping
+/// (entry/hottest/path/caps get deliberate line breaks instead of narrow
+/// columns); on the shipped report page only (`body[data-report-width]` —
+/// present in both report compositions, absent on the standalone
+/// `story.html`) the duplicated story head is visually hidden (the heading
+/// stays in the accessibility tree for `aria-labelledby`), the block margins
+/// above the section tighten, and the canvas width is capped by viewport
+/// height — but never below 85% of its full width, so the artboard's
+/// effective text size drops by at most ~15%. Standalone `story.html` needs
+/// no cap: with the key strip below the canvas it already ends ~873 px.
+/// Fold polish: the shipped page's generic `header{margin-bottom:1.25rem}`
+/// rule also landed on the player's masthead (20 px dead gap above the
+/// honesty strip) — removing it shipped-only, plus the answer strip's
+/// vertical padding .65rem→.5rem (the body top-margin trim is absorbed by
+/// margin collapsing), lifts the relocated
+/// ENTRY caption line fully above the 900 px fold at the same canvas scale
+/// (standalone `story.html` never had that margin and is untouched).
 const STORY_FLUID_CSS: &str = r#"#atlas-story{--story-fs-8:clamp(13px,calc(4.4704px + .0024512*var(--report-max,100vw)),18px);--story-fs-8-5:clamp(13.5px,calc(4.7498px + .0026044*var(--report-max,100vw)),19.125px);--story-fs-9:clamp(14px,calc(5.0292px + .0027576*var(--report-max,100vw)),20.25px);--story-fs-9-5:clamp(14px,calc(5.3086px + .0029108*var(--report-max,100vw)),21.375px);--story-fs-12:clamp(15px,calc(6.7056px + .0036768*var(--report-max,100vw)),22.5px);--story-fs-16:clamp(16px,calc(8.9408px + .0049024*var(--report-max,100vw)),24px)}
 #atlas-story .page{max-width:min(100%,var(--report-max,100vw));height:auto;min-height:0}
 #atlas-story .canvas-shell{max-width:100%;flex:0 0 auto;aspect-ratio:1400/718;height:auto;min-height:0}
@@ -95,7 +118,31 @@ const STORY_FLUID_CSS: &str = r#"#atlas-story{--story-fs-8:clamp(13px,calc(4.470
 #atlas-story details.s4-detail>summary.s4-summary{font-size:var(--story-fs-8)}
 #atlas-story .insp-table th{white-space:nowrap}
 #atlas-story .stub-kicker,#atlas-story .inspector-kicker{font-size:var(--story-fs-8)}
-#atlas-story .error-card .error-kicker,#atlas-story .error-card p,#atlas-story .error-card pre,#atlas-story .error-card .error-note{font-size:var(--story-fs-8)}"#;
+#atlas-story .error-card .error-kicker,#atlas-story .error-card p,#atlas-story .error-card pre,#atlas-story .error-card .error-note{font-size:var(--story-fs-8)}
+#atlas-story .page>*{order:0}
+#atlas-story .masthead{order:1;min-height:30px}
+#atlas-story .honesty{order:2;min-height:26px}
+#atlas-story .canvas-shell{order:3}
+#atlas-story .key-strip{order:4}
+#atlas-story .narration{order:5}
+#atlas-story .canvas-footer{order:6}
+#atlas-story .page{padding-top:2px}
+#atlas-story .key-entry{flex:1 1 100%}
+#atlas-story .key-hottest{flex:1 1 58%}
+#atlas-story .key-path{flex:0 1 auto}
+#atlas-story .key-caps-key{flex:1 1 auto}
+#atlas-story .key-top .key,#atlas-story .key-mid .starts{flex-wrap:nowrap}
+#atlas-story .key-mid .starts{flex:1 1 100%}
+#atlas-story .key-mid .legend{flex:1 1 auto}
+body[data-report-width]{margin-top:.5rem}
+body[data-report-width]>header{margin-bottom:.5rem}
+body[data-report-width]>nav{margin-bottom:.5rem}
+body[data-report-width] .answer-strip{margin-bottom:.5rem;padding-top:.5rem;padding-bottom:.5rem}
+body[data-report-width] #atlas-story .masthead{margin-bottom:0}
+body[data-report-width] #atlas-story .story-head{padding:0}
+body[data-report-width] #atlas-story .story-kicker,body[data-report-width] #atlas-story .story-sub{display:none}
+body[data-report-width] #atlas-story .story-head h2{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh - 288px)*1400/718),100%)}"#;
 
 /// The inline data block's `id`.
 pub const STORY_DATA_TAG: &str = "perfpal-atlas-story-data";
@@ -547,6 +594,13 @@ mod tests {
         // leaves the generated stylesheet alone.
         assert!(STORY_FLUID_CSS.contains("#atlas-story .page{max-width:min(100%,var(--report-max"));
         assert!(STORY_FLUID_CSS.contains("#atlas-story .canvas-shell{max-width:100%"));
+        // First-screen fold (A-pf-138 part 2): key strip below the canvas,
+        // shipped-only chrome trims, and a canvas cap floored at 85% width.
+        assert!(STORY_FLUID_CSS.contains("#atlas-story .key-strip{order:4}"));
+        assert!(
+            STORY_FLUID_CSS
+                .contains("body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%")
+        );
         assert!(!STORY_FLUID_CSS.contains("<script"));
     }
 

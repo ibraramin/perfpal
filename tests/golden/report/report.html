@@ -984,7 +984,31 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
 #atlas-story details.s4-detail>summary.s4-summary{font-size:var(--story-fs-8)}
 #atlas-story .insp-table th{white-space:nowrap}
 #atlas-story .stub-kicker,#atlas-story .inspector-kicker{font-size:var(--story-fs-8)}
-#atlas-story .error-card .error-kicker,#atlas-story .error-card p,#atlas-story .error-card pre,#atlas-story .error-card .error-note{font-size:var(--story-fs-8)}</style>
+#atlas-story .error-card .error-kicker,#atlas-story .error-card p,#atlas-story .error-card pre,#atlas-story .error-card .error-note{font-size:var(--story-fs-8)}
+#atlas-story .page>*{order:0}
+#atlas-story .masthead{order:1;min-height:30px}
+#atlas-story .honesty{order:2;min-height:26px}
+#atlas-story .canvas-shell{order:3}
+#atlas-story .key-strip{order:4}
+#atlas-story .narration{order:5}
+#atlas-story .canvas-footer{order:6}
+#atlas-story .page{padding-top:2px}
+#atlas-story .key-entry{flex:1 1 100%}
+#atlas-story .key-hottest{flex:1 1 58%}
+#atlas-story .key-path{flex:0 1 auto}
+#atlas-story .key-caps-key{flex:1 1 auto}
+#atlas-story .key-top .key,#atlas-story .key-mid .starts{flex-wrap:nowrap}
+#atlas-story .key-mid .starts{flex:1 1 100%}
+#atlas-story .key-mid .legend{flex:1 1 auto}
+body[data-report-width]{margin-top:.5rem}
+body[data-report-width]>header{margin-bottom:.5rem}
+body[data-report-width]>nav{margin-bottom:.5rem}
+body[data-report-width] .answer-strip{margin-bottom:.5rem;padding-top:.5rem;padding-bottom:.5rem}
+body[data-report-width] #atlas-story .masthead{margin-bottom:0}
+body[data-report-width] #atlas-story .story-head{padding:0}
+body[data-report-width] #atlas-story .story-kicker,body[data-report-width] #atlas-story .story-sub{display:none}
+body[data-report-width] #atlas-story .story-head h2{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh - 288px)*1400/718),100%)}</style>
 <div class="page">
   <header class="masthead">
     <div class="brand">
