@@ -1,8 +1,9 @@
 ---
 plan name: map-intelligibility
 plan description: Make the birdseye map legible
-plan status: active
+plan status: done
 ---
+> Closed 2026-12-09 (A-pf-125 hygiene): shipped via atlas-build (D-pf-258) and V7 ranking (D-pf-287); residual ranking/limitations items remain tracked in docs/evidence/accepted-limitations.md §F, not in this plan.
 
 ## Idea
 Successor to map-build after the I5 human A5 FAIL ("I can't understand anything"). I5 was the last node (I1–I5; no I6). This plan diagnoses whether the problem is missing data (H1) or visuals that do not do the data justice (H2), using a mandatory back-and-forth with @vision, then redesigns the key views so a maintainer unfamiliar with a repo can name 3 concrete actions from the map alone in under 10 minutes. Visual work has two explicit tiers: answer-first key views (must be legible) and explorer/info-dump stems (allowed but labeled). Every visual change is vision-gated before it is claimed done. The plan also folds in the queued map-quality findings R-pf-098/099/100 (degenerate entry strata, test/literal-bound cost ranking, tiny-scope density) and precedes the roadmap's JS/TS + paper nodes.

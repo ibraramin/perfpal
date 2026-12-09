@@ -220,10 +220,29 @@ Per `map-animation` (mandatory) and the pending ADR-0010:
   no hover-only affordances.
 - Reduced motion: identical to print's final frame; the pause control stays.
 - **First-page fit:** at 1440×900 the canvas bottom is ≤ 900 including header/legend/footer for
-  application-class scans. **Beta exception (D-pf-256):** a library-class scan with a large
-  UNREACHED column may exceed the fold (memchr reference 1,282 px); accepted as a documented beta
-  residual with a named fix trigger (`docs/evidence/accepted-limitations.md` §D). No horizontal
-  scroll at 1280×800 remains mandatory.
+  application-class scans. **Memchr fold cap (D-pf-297; successor decision wording: "memchr fold
+  cap approved 2026-12-09"):** this replaces the former D-pf-256 beta exception (memchr reference
+  canvas bottom 1,282 px). The UNREACHED column draws at most the first 8 selected unreached
+  files (`UNREACHED_COLUMN_CAP`), cost-descending with path tie-break (the existing selection
+  order; sole exception: on an exact cost tie at the boundary the mandatory HOTTEST file is
+  swapped in for the displaced equal-cost tail file, so within-tie path order may differ there);
+  any remainder is aggregated into one counted `+N more` box in that column (incoming
+  calls from the drawn set shown as in the reached-column aggregates) and is not drawn as nodes.
+  When nothing is hidden there is no aggregate box, so small corpora are unchanged. Global
+  unreached totals are preserved exactly where they were (canvas footer and the combined
+  unreached chip report the full production/non-production counts; the column `file_count`
+  keeps its pre-cap meaning). Derivation: at the renderer's minimum 58px row pitch
+  (46px node + 12px gap) with 72px top + 16px bottom chrome, the capped column is
+  8 nodes + 1 aggregate row + 1 global-chip row = 10 rows (668px at the floor pitch, 718px at
+  the nominal-canvas pitch). **Scope of discharge (2026-12-09):** this bounds the *canvas* height
+  (the D-pf-256 column-driven overflow); it does not by itself establish page-level first-screen
+  fit — on the shipped story page the masthead/story chrome above the canvas consumes far more
+  than the ~120px strip older captures assumed, so the whole-page ≤900px claim remains a separate
+  pre-existing residual (tracked with the story aggregate projection as A-pf-138), and page-fit is
+  **not** claimed vision-verified. The 2026-12-09 vision gate read both shipped surfaces
+  ACCEPTABLE-WITH-NOTE full-page (8 drawn, footer totals disclose) and NOT FIXED on first-screen
+  tops for the chrome reason. The global `NODE_CAP=20` budget and reached-column
+  selection are unchanged. No horizontal scroll at 1280×800 remains mandatory.
 - 1440×900 canonical; canvas fills the first viewport (header + canvas ≥ 700px); no horizontal
   scroll at 1280×800 minimum. Long paths wrap or tail-keep with `title`; the below-graph charts are
   single-column.

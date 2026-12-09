@@ -66,7 +66,7 @@ container init (aider `linter.py:283`); a `+=` whose target is reset each pass (
 - **Determinism over cleverness.** Every traversal is sorted for byte-identical output; where two
   resolutions are equally plausible the tool reports the conservative one.
 
-## D. Atlas page — first-page-fit limitation (library class, accepted for beta)
+## D. Atlas page — first-page-fit limitation (library class; fix landed 2026-12-09)
 
 - **What:** on a library-class scan with a large UNREACHED column, the Atlas canvas can extend below
   the canonical 1440×900 fold. The reference is the published `memchr` crate payload at
@@ -78,12 +78,23 @@ container init (aider `linter.py:283`); a `+=` whose target is reset each pass (
   `docs/evidence/map-vision/v8/a2.md`). The strip, rail and first scroll carry the actions even when
   the canvas runs past the fold; the page stays truthful and state-unconditional. The approved
   step-13 composition is unchanged.
-- **Explicitly not claimed:** the `atlas-layout` first-page-fit clause (canvas bottom ≤ 900 px) is
-  **not met for this class**. It is a documented beta residual, not a silent omission.
-- **Fix trigger:** a founder-approved layout change that caps/aggregates the UNREACHED column
-  (e.g. top-N by cost with a counted `+N more` chip) — requires code + tests/goldens + a fresh
-  vision/A2 gate; no tuning was done in step 15. Revisit at the first post-beta layout pass or when a
-  real user reports the fold as a blocker.
+- **Explicitly not claimed (historical, at beta acceptance):** the `atlas-layout` first-page-fit
+  clause (canvas bottom ≤ 900 px) was **not met for this class** at that time. It was a documented
+  beta residual, not a silent omission.
+- **Fix trigger — MET for the column-height claim, fix landed (D-pf-297; "memchr fold cap approved
+  2026-12-09"):** the UNREACHED column now caps drawn files at the first 8 (`UNREACHED_COLUMN_CAP`,
+  cost-descending; mandatory HOTTEST swapped in on an exact boundary tie) with the remainder in one
+  counted `+N more` aggregate box; global unreached totals in the footer/chip are unchanged and the
+  global `NODE_CAP=20` budget is untouched (see `docs/specs/atlas-layout.md` §8 for the derivation).
+  Code + unit/render tests landed with the fix (canvas bounded at 718px nominal); golden regeneration
+  was run, churn cap-only. **Vision gate (2026-12-09):** ACCEPTABLE-WITH-NOTE full-page on both
+  shipped surfaces (8 drawn; footer totals disclose the remainder; story surface draws no aggregate
+  box — pre-existing projection gap), NOT FIXED on first-screen tops because shipped-page chrome
+  above the canvas is far taller than older captures assumed. This entry is therefore discharged
+  **only** for the bounded-canvas-height claim and is explicitly **not vision-verified for
+  page-level ≤900px fit**; the story aggregate projection + first-screen fold residual is tracked
+  as A-pf-138. ~~Revisit at the first post-beta layout pass or when a real user reports
+  the fold as a blocker.~~ (Trigger discharged for column height by the landed fix above.)
 - **Evidence:** `docs/evidence/map-vision/v8/a2.md` §8; `docs/evidence/atlas-visual/v2/STEP15.md`.
 
 ## E. Disposition

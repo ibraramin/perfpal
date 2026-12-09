@@ -30,6 +30,23 @@ pub const EDGE_CAP: usize = 55;
 pub const DEPTH_COLUMN_CAP: u32 = 8;
 /// Unreached files are only filled into spare slots up to this depth.
 pub const UNREACHED_COLUMN_MAX_DEPTH: u32 = 2;
+/// Maximum drawn unreached files in the trailing UNREACHED column
+/// (D-pf-297, memchr fold cap approved 2026-12-09).
+///
+/// Derivation from the renderer's fixed geometry (`atlas_render`): the
+/// minimum row pitch is 58px (46px minimum node + 12px gap) and the column
+/// chrome is `TOP` 72px + `BOTTOM` 16px. The capped column draws
+/// `UNREACHED_COLUMN_CAP` nodes + one `+N more` aggregate row + the existing
+/// global-totals chip row, i.e. 10 rows: at the floor pitch that is
+/// 72 + 10*58 + 16 = 668px of canvas, and even when the pitch expands to fill
+/// the nominal 720px canvas (63px rows at 10 rows) it is 718px. This bounds
+/// the CANVAS height only; page-level first-screen fit (canvas bottom incl.
+/// page chrome ≤900px) is NOT claimed — on the shipped story page the chrome
+/// above the canvas is far taller than older captures assumed (tracked
+/// residual A-pf-138). The remainder of the cost-ordered selected unreached files
+/// is aggregated into the counted `+N more` box instead of drawn as nodes;
+/// global unreached totals (coverage/footer/chip) are unchanged.
+pub const UNREACHED_COLUMN_CAP: usize = 8;
 
 /// Entry-election policy (M-01).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -1353,6 +1370,36 @@ pub fn build_atlas_view(doc: &MetricsDocument) -> AtlasView {
     let unreached_depth = last_reached_column + 1;
     let unreachable_production = sorted_unreachable(&files, &depth, true);
     let unreachable_nonproduction = sorted_unreachable(&files, &depth, false);
+    // The non-production count and the column file count are computed against
+    // the pre-cap shown set so both keep their existing meaning after the cap.
+    let nonproduction_unreached_in_column = unreachable_nonproduction
+        .iter()
+        .filter(|path| !shown_unreached.contains(path))
+        .count();
+    let unreached_column_file_count = shown_unreached.len() + nonproduction_unreached_in_column;
+    // D-pf-297 memchr fold cap: keep only the first UNREACHED_COLUMN_CAP
+    // cost-ordered unreached files as drawn nodes; the remainder leaves the
+    // drawn selected set (nodes/edges/caps) and is reported as one counted
+    // aggregate in the unreached column below. Global coverage totals are
+    // derived independently from depth/source paths and are unaffected.
+    let mut unreached_hidden: Vec<String> =
+        shown_unreached.split_off(UNREACHED_COLUMN_CAP.min(shown_unreached.len()));
+    // Mandatory-hottest guard: the hottest file is global cost rank 1, so it
+    // can only land in the hidden tail on an exact cost tie broken by path
+    // (the displaced file then has equal cost, preserving cost order).
+    if let Some(position) = unreached_hidden
+        .iter()
+        .position(|path| Some(path.as_str()) == hottest.as_deref())
+    {
+        let hottest_unreached = unreached_hidden.remove(position);
+        if let Some(displaced) = shown_unreached.pop() {
+            shown_unreached.push(hottest_unreached);
+            unreached_hidden.push(displaced);
+        }
+    }
+    for path in &unreached_hidden {
+        selected.remove(path);
+    }
     let unreached_column_shown =
         !shown_unreached.is_empty() || !unreachable_nonproduction.is_empty();
 
@@ -1466,18 +1513,33 @@ pub fn build_atlas_view(doc: &MetricsDocument) -> AtlasView {
             });
         }
         if unreached_column_shown {
-            let nonproduction_unreached = unreachable_nonproduction
-                .iter()
-                .filter(|path| !shown_unreached.contains(path))
-                .count();
+            // Hidden unreached files aggregate exactly like omitted reached
+            // files: one counted box, incoming calls from the drawn set.
+            let mut aggregated: Vec<AtlasAggregate> = Vec::new();
+            if !unreached_hidden.is_empty() {
+                let hidden: BTreeSet<&str> = unreached_hidden.iter().map(String::as_str).collect();
+                let incoming_calls = structural
+                    .pairs
+                    .iter()
+                    .filter(|((from, to), _)| {
+                        selected.contains(from) && hidden.contains(to.as_str())
+                    })
+                    .map(|(_, count)| *count)
+                    .sum();
+                aggregated.push(AtlasAggregate {
+                    depth: unreached_depth,
+                    count: unreached_hidden.len(),
+                    incoming_calls,
+                });
+            }
             columns.push(AtlasColumn {
                 depth: unreached_depth,
                 folded: false,
                 unreached: true,
-                file_count: shown_unreached.len() + nonproduction_unreached,
+                file_count: unreached_column_file_count,
                 files: shown_unreached.clone(),
-                aggregated: Vec::new(),
-                nonproduction_unreached,
+                aggregated,
+                nonproduction_unreached: nonproduction_unreached_in_column,
             });
         }
     }
@@ -2153,6 +2215,51 @@ pub(crate) mod test_support {
         document(files, functions, Vec::new(), edges, Vec::new())
     }
 
+    /// Library-ish shape for the D-pf-297 fold cap: `main -> a` (depth 1, so
+    /// the unreached fill applies) plus 12 cost-ordered unreached production
+    /// files (`u0` hottest … `u11` cheapest), one shown->hidden call
+    /// (`u0 -> u11`), and one unreached non-production file. All 12 fit the
+    /// global NODE_CAP, so only the per-column cap can hide any of them.
+    pub(crate) fn unreached_cap_fixture() -> MetricsDocument {
+        let mut files = vec![
+            file("src/main.c", "production", 1),
+            file("src/a.c", "production", 1),
+            file("tests/test_u.c", "test", 1),
+        ];
+        let mut functions = vec![
+            function("src/main.c", "main", 1, Some(10), 0, Some("main")),
+            function("src/a.c", "a", 1, Some(50), 0, None),
+            function("tests/test_u.c", "test_u", 1, Some(5), 0, None),
+        ];
+        let mut edges = vec![call_edge(
+            "src/main.c#main#1:1",
+            "a",
+            "src/main.c",
+            Some("src/a.c"),
+            Confidence::Low,
+        )];
+        for index in 0..12_u64 {
+            let path = format!("src/u{index}.c");
+            files.push(file(&path, "production", 1));
+            functions.push(function(
+                &path,
+                &format!("u{index}"),
+                1,
+                Some(1200 - index * 100),
+                0,
+                None,
+            ));
+        }
+        edges.push(call_edge(
+            "src/u0.c#u0#1:1",
+            "u11",
+            "src/u0.c",
+            Some("src/u11.c"),
+            Confidence::Low,
+        ));
+        document(files, functions, Vec::new(), edges, Vec::new())
+    }
+
     /// 21 reachable files with a dense cross-edge set (> EDGE_CAP pairs).
     pub(crate) fn edge_cap_fixture() -> MetricsDocument {
         let mut files = vec![file("src/entry.c", "production", 1)];
@@ -2699,6 +2806,147 @@ mod tests {
         assert!(view.state.capped);
         assert!(node(&view, "src/hot.c").unreached);
         assert!(node(&view, "src/hot.c").hottest);
+    }
+
+    #[test]
+    fn unreached_column_cap_aggregates_hidden_files_and_preserves_totals() {
+        // D-pf-297: 12 selected unreached files, cap 8 -> 4 hidden in one
+        // counted aggregate; shown order stays cost-descending.
+        let view = build_atlas_view(&unreached_cap_fixture());
+        let column = view
+            .columns
+            .iter()
+            .find(|column| column.unreached)
+            .expect("unreached column");
+        let expected_shown: Vec<String> = (0..UNREACHED_COLUMN_CAP)
+            .map(|index| format!("src/u{index}.c"))
+            .collect();
+        assert_eq!(column.files, expected_shown);
+        assert_eq!(column.aggregated.len(), 1);
+        assert_eq!(column.aggregated[0].count, 4);
+        assert_eq!(column.aggregated[0].depth, column.depth);
+        // u0 (drawn) -> u11 (hidden) is the only drawn->hidden pair.
+        assert_eq!(column.aggregated[0].incoming_calls, 1);
+        // file_count/nonproduction keep their pre-cap meaning.
+        assert_eq!(column.file_count, 13);
+        assert_eq!(column.nonproduction_unreached, 1);
+        // Hidden files leave the drawn node set entirely.
+        for index in UNREACHED_COLUMN_CAP..12 {
+            let path = format!("src/u{index}.c");
+            assert!(
+                view.nodes.iter().all(|node| node.path != path),
+                "hidden {path} must not be drawn"
+            );
+        }
+        assert_eq!(view.caps.nodes_shown, view.nodes.len());
+        assert_eq!(view.nodes.len(), 2 + UNREACHED_COLUMN_CAP);
+        // Global totals are unchanged by the cap.
+        assert_eq!(view.coverage.unreached_production, 12);
+        assert_eq!(view.coverage.unreached_nonproduction, 1);
+        assert_eq!(view.unreachable_production.len(), 12);
+        assert_eq!(view.hottest.as_deref(), Some("src/u0.c"));
+        assert!(node(&view, "src/u0.c").hottest);
+    }
+
+    #[test]
+    fn unreached_column_below_cap_is_unchanged() {
+        // Hidden == 0: no aggregate chip and every unreached file drawn
+        // (byte-identical column shape for small corpora).
+        let doc = document(
+            vec![
+                file("src/main.c", "production", 1),
+                file("src/a.c", "production", 1),
+                file("src/u1.c", "production", 1),
+                file("src/u2.c", "production", 1),
+                file("src/u3.c", "production", 1),
+            ],
+            vec![
+                function("src/main.c", "main", 1, Some(10), 0, Some("main")),
+                function("src/a.c", "a", 1, Some(50), 0, None),
+                function("src/u1.c", "u1", 1, Some(300), 0, None),
+                function("src/u2.c", "u2", 1, Some(200), 0, None),
+                function("src/u3.c", "u3", 1, Some(100), 0, None),
+            ],
+            Vec::new(),
+            vec![call_edge(
+                "src/main.c#main#1:1",
+                "a",
+                "src/main.c",
+                Some("src/a.c"),
+                Confidence::Low,
+            )],
+            Vec::new(),
+        );
+        let view = build_atlas_view(&doc);
+        let column = view
+            .columns
+            .iter()
+            .find(|column| column.unreached)
+            .expect("unreached column");
+        assert_eq!(
+            column.files,
+            vec![
+                "src/u1.c".to_string(),
+                "src/u2.c".to_string(),
+                "src/u3.c".to_string()
+            ]
+        );
+        assert!(column.aggregated.is_empty());
+        assert_eq!(column.file_count, 3);
+        assert_eq!(view.nodes.len(), 5);
+        assert_eq!(view.coverage.unreached_production, 3);
+    }
+
+    #[test]
+    fn unreached_cap_keeps_mandatory_hottest_on_cost_tie() {
+        // Nine unreached files at equal cost: path order would hide u8, but
+        // u8 is the mandatory hottest (fan-in tie-break), so it stays drawn
+        // and the equal-cost u7 is the one aggregated.
+        let mut files = vec![
+            file("src/main.c", "production", 1),
+            file("src/a.c", "production", 1),
+        ];
+        let mut functions = vec![
+            function("src/main.c", "main", 1, Some(10), 0, Some("main")),
+            function("src/a.c", "a", 1, Some(50), 0, None),
+        ];
+        for index in 0..9_u32 {
+            let path = format!("src/u{index}.c");
+            files.push(file(&path, "production", 1));
+            functions.push(function(&path, &format!("u{index}"), 1, Some(100), 0, None));
+        }
+        // File fan-in is structural (distinct callers): u0..u6 -> u8 makes
+        // u8 the fan-in tie-break winner at equal cost.
+        let mut edges = vec![call_edge(
+            "src/main.c#main#1:1",
+            "a",
+            "src/main.c",
+            Some("src/a.c"),
+            Confidence::Low,
+        )];
+        for index in 0..7_u32 {
+            edges.push(call_edge(
+                &format!("src/u{index}.c#u{index}#1:1"),
+                "u8",
+                &format!("src/u{index}.c"),
+                Some("src/u8.c"),
+                Confidence::Low,
+            ));
+        }
+        let doc = document(files, functions, Vec::new(), edges, Vec::new());
+        let view = build_atlas_view(&doc);
+        assert_eq!(view.hottest.as_deref(), Some("src/u8.c"));
+        let column = view
+            .columns
+            .iter()
+            .find(|column| column.unreached)
+            .expect("unreached column");
+        assert_eq!(column.files.len(), UNREACHED_COLUMN_CAP);
+        assert_eq!(column.files.last().map(String::as_str), Some("src/u8.c"));
+        assert_eq!(column.aggregated.len(), 1);
+        assert_eq!(column.aggregated[0].count, 1);
+        assert!(node(&view, "src/u8.c").hottest);
+        assert!(view.nodes.iter().all(|node| node.path != "src/u7.c"));
     }
 
     #[test]

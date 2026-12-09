@@ -1,8 +1,8 @@
 # F treemap — candidate prototype (not shipped)
 
-**Status:** candidate prototype, not shipped. **F remains UNDECIDED.** The Explorer treemap is
-untouched. This is evidence for the step-12 below-graph weight-slot decision, not a founder decision.
-This session made no `src/`, `tests/`, schema or Cargo change; no commit; no JavaScript in the
+**Status:** candidate prototype, not shipped. **F DECIDED 2026-12-09: keep W1 permanently**
+(see decision below); prototype retained as archived evidence only. The Explorer treemap is
+untouched. This session made no `src/`, `tests/`, schema or Cargo change; no commit; no JavaScript in the
 artifacts, no network, no new dependency.
 
 ## Founder decision (2026-10-24)
@@ -10,6 +10,15 @@ artifacts, no network, no new dependency.
 **Keep W1; F stays undecided.** No F code ships in step 12. The Explorer treemap and all F data
 remain untouched; this prototype is retained as evidence for a later decision. Signed: founder (via
 the step-12 decision prompt).
+
+## Founder decision (2026-12-09, A-pf-125 decision gate)
+
+**Keep W1 permanently; F treemap will not be built.** The undecided state is closed: no Explorer-only
+treemap stem, no Atlas-page replacement, no M-15/`atlas-layout` §4 amendment. Grounds: production
+legibility unsolved on library-class corpora (cJSON production share ~0.18% unreadable as area),
+treemap fails the inclusion tests on ranked-read questions, and W1 bars give the best exact
+production read. This prototype + renders remain as evidence; `docs/plans/map-f-treemap.md` is
+closed superseded-by-decision. Reopening requires a new founder decision.
 
 ## What this is
 
@@ -130,3 +139,6 @@ but not exercised by these two scans; the V7 renderer's root-file expansion (tmu
 here because both roots are under 0.3%. Tiny cells are hover-only. There is no holdout claim, no
 measured-time claim, and no founder decision: **F remains undecided and the Explorer treemap is
 untouched.**
+
+> Superseded by the founder-decision addendum at the top of this file (2026-12-09, A-pf-125):
+> F decided — keep W1 permanently; the trailing sentences above are the historical record.

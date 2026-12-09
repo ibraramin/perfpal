@@ -1,8 +1,9 @@
 ---
 plan name: map-f-treemap
 plan description: Weight-map treemap candidate
-plan status: active
+plan status: done
 ---
+> Closed 2026-12-09 (A-pf-125 decision gate): founder decided keep W1 permanently; F treemap will not be built. Prototype archived as evidence in docs/evidence/atlas-visual/v2/step12/F-CANDIDATE.md.
 
 ## Idea
 Build the F candidate for Perfpal's human map: a weight map of the whole repository. A deterministic component-level treemap (top-50 components, area = share of static cost, one cost ramp, hottest cells outlined, production-first) is the hero; a KV1 brief strip (3-5 ranked actions with path:line, why, severity/confidence, anchors) is the annotation layer; Q2 ("what breaks") is a component DSM plus focus+1-hop dependents drill, not a first-screen encoding. Add the mandatory declarative animation (spec map-animation): cells reveal in cost-rank order, the hottest cell pulses, and the component-to-file drill transitions; CSS-only pause plus prefers-reduced-motion/print fallbacks, no JS. The static final frame is complete and vision-gated. Prototype from the existing out-v6 metrics on cJSON/hyperfine/tmux (design repos only; holdout vaulted), run two blind @vision reads per repo, A/B against G, then implement the winner in Rust with tests/goldens, the ADR-0002 animation amendment, a fresh vision gate and the founder A2 timed test on the holdout. If F loses, archive the prototype and record the decision; keep the brief/DSM pieces if G wins.

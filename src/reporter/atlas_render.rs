@@ -876,10 +876,21 @@ fn ordered_edges<'a>(view: &'a AtlasView, rows: &BTreeMap<String, NodeRect>) -> 
     edges
 }
 
-fn render_aggregate(aggregate: &crate::reporter::atlas::AtlasAggregate, rect: NodeRect) -> String {
+fn render_aggregate(
+    aggregate: &crate::reporter::atlas::AtlasAggregate,
+    rect: NodeRect,
+    unreached: bool,
+) -> String {
+    // The unreached column's depth is synthetic (last reached + 1), so its
+    // aggregate is titled UNREACHED, never a reachable `depth N`.
+    let label = if unreached {
+        "UNREACHED".to_string()
+    } else {
+        format_depth(aggregate.depth)
+    };
     let title = format!(
         "{} · {} aggregated files · {} calls in",
-        format_depth(aggregate.depth),
+        label,
         format_count(aggregate.count as u64),
         format_count(aggregate.incoming_calls as u64)
     );
@@ -1205,6 +1216,7 @@ fn render_nodes(
             out.push_str(&render_aggregate(
                 aggregate,
                 aggregate_rect(column_layout, layout, column, aggregate_index),
+                column.unreached,
             ));
         }
         // The chip reports the same global unreached totals as the footer,
@@ -2020,6 +2032,25 @@ mod tests {
         assert!(html.contains("+1 more"));
         assert!(html.contains("calls in"));
         assert!(html.contains("reachable files shown"));
+    }
+
+    #[test]
+    fn canvas_unreached_cap_chip_and_height() {
+        // D-pf-297: 12 selected unreached -> 8 drawn + "+4 more" aggregate,
+        // global totals chip/footer unchanged.
+        let view = build_atlas_view(&unreached_cap_fixture());
+        let html = render_canvas_html(&view);
+        assert!(html.contains("+4 more"), "hidden-count chip: {html}");
+        assert!(html.contains("UNREACHED · 4 aggregated files · 1 calls in"));
+        assert!(html.contains("production unreached: 12"));
+        assert!(html.contains("non-production unreached: 1"));
+        assert!(html.contains("data-prod-unreached=\"12\""));
+        assert!(html.contains("data-node=\"src/u7.c\""));
+        assert!(!html.contains("data-node=\"src/u8.c\""));
+        assert!(!html.contains("data-node=\"src/u11.c\""));
+        // 10 rows in the tallest (unreached) column: 8 nodes + aggregate +
+        // global chip at row_h 63 -> 72 + 10*63 + 16 = 718.
+        assert!(html.contains("viewBox=\"0 0 868 718\""), "height: {html}");
     }
 
     #[test]
