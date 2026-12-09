@@ -20,4 +20,4 @@
 3. Named-trigger residuals only: A1b inline recall, F3, F5, founder A2 eye-test (fresh holdout), F8/A2 story read.
 
 ## Blockers
-- Founder post-implementation approval for R2 (gates R3). R-pf-110 (low) open; R-pf-109 closed by R2.
+- None. Founder approved R2 2026-12-09 (D-pf-307); R3 starts fresh. R-pf-110 (low) open; R-pf-109 closed by R2.

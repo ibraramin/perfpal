@@ -59,7 +59,7 @@ R2 per plan §3 + `report-format.md` §10/§11: (1) style contract first (banned
 
 ## Blockers
 
-- Founder approval of the R2 implementation/audit/panel record — gates R3 start, not R2's panel pass. Push/tag gated on separate founder go. Otherwise n/a.
+- None for R3 start: **founder APPROVED R2 on 2026-12-09** ("R2 approved", recorded as D-pf-307 in the state commit after this handoff). Push/tag still gated on separate founder go.
 
 ## Next actions
 
