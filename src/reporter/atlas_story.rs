@@ -197,6 +197,14 @@ fn payload_value(doc: &MetricsDocument, layout: &Value, layout_json: &str) -> Va
         })
         .collect();
 
+    // R4 plain projections (§13.2): display strings only; field names/shapes
+    // and the technical `atlas-layout.json` are unchanged.
+    let plain_caps = plain_string_value(field(&meta, "caps_text"), plain_caps_text);
+    let plain_entry = plain_string_value(field(&meta, "entry_text"), plain_entry_text);
+    let plain_hottest = plain_string_value(field(&meta, "hottest_text"), plain_hottest_text);
+    let plain_path = plain_string_value(field(&meta, "path_text"), plain_path_text);
+    let plain_footer = plain_string_value(field(&meta, "footer_text"), plain_footer_text);
+
     let scene_omitted = scene_meta.get("omitted").cloned().unwrap_or(Value::Null);
     let scene_omitted_scenes = field(&scene_omitted, "scenes");
     // The complete drawn-slice count, not the per-file top-3 projection
@@ -211,7 +219,7 @@ fn payload_value(doc: &MetricsDocument, layout: &Value, layout_json: &str) -> Va
         })
         .count();
     let trust = json!({
-        "caps": field(&meta, "caps_text"),
+        "caps": plain_caps.clone(),
         "partialParse": field(&state, "partial_parse"),
         "nonProductionNodes": non_production_nodes,
         "drawnNodes": nodes.len(),
@@ -272,8 +280,8 @@ fn payload_value(doc: &MetricsDocument, layout: &Value, layout_json: &str) -> Va
                 "x": field(column, "x"),
                 "order": order,
                 "unreached": field(column, "unreached"),
-                "label": field(column, "label"),
-                "countText": field(column, "count_text"),
+                "label": plain_string_value(field(column, "label"), plain_column_label),
+                "countText": plain_string_value(field(column, "count_text"), plain_column_count_text),
             });
             // Nested aggregates (A-pf-138): geometry comes from the layout
             // emission (`atlas_layout` aggregates[]), never recomputed here.
@@ -340,11 +348,11 @@ fn payload_value(doc: &MetricsDocument, layout: &Value, layout_json: &str) -> Va
             "metricsContentFingerprint": metrics_content_fingerprint(doc),
         },
         "meta": {
-            "entry": field(&meta, "entry_text"),
-            "hottest": field(&meta, "hottest_text"),
-            "path": field(&meta, "path_text"),
-            "caps": field(&meta, "caps_text"),
-            "footer": field(&meta, "footer_text"),
+            "entry": plain_entry,
+            "hottest": plain_hottest,
+            "path": plain_path,
+            "caps": plain_caps,
+            "footer": plain_footer,
             "findingsIncluded": findings_included,
             "findingsTotal": findings_total,
             "actions": actions,
@@ -380,6 +388,315 @@ fn array_at<'a>(value: &'a Value, key: &str) -> &'a [Value] {
 
 fn field(value: &Value, key: &str) -> Value {
     value.get(key).cloned().unwrap_or(Value::Null)
+}
+
+// ---------------------------------------------------------------------------
+// R4 plain display transforms (§13.2)
+// ---------------------------------------------------------------------------
+//
+// Pure string projections of the technical layout-JSON strings. Numbers are
+// extracted and preserved verbatim (including thousands separators); shapes
+// that do not match fall through unchanged. The technical strings live only
+// in `atlas-layout.json` / `metrics.json` / the static full-composition SVG.
+
+fn is_number_token(token: &str) -> bool {
+    !token.is_empty() && token.bytes().all(|b| b.is_ascii_digit() || b == b',')
+}
+
+fn leading_number(text: &str) -> Option<&str> {
+    text.split_whitespace()
+        .next()
+        .filter(|t| is_number_token(t))
+}
+
+fn is_one(token: &str) -> bool {
+    token == "1"
+}
+
+fn plain_string_value(value: Value, map: fn(&str) -> String) -> Value {
+    match value {
+        Value::String(text) => Value::String(map(&text)),
+        other => other,
+    }
+}
+
+/// One anchor segment: cost (`{n} static cost units (v1|v2)`) or ratio
+/// (`{m}× median function`); anything else (incl. `top {p}% of files`) passes.
+fn plain_anchor_segment(segment: &str) -> String {
+    for suffix in [" static cost units (v1)", " static cost units (v2)"] {
+        if let Some(n) = segment.strip_suffix(suffix) {
+            return format!("{n} estimated cost units");
+        }
+    }
+    if let Some(multiple) = segment.strip_suffix(" median function") {
+        return format!("about {multiple} a typical function");
+    }
+    segment.to_string()
+}
+
+fn plain_anchor_text(text: &str) -> String {
+    text.split(" · ")
+        .map(plain_anchor_segment)
+        .collect::<Vec<_>>()
+        .join(" · ")
+}
+
+fn plain_badge_text(text: &str) -> String {
+    text.split(" · ")
+        .map(|segment| match segment {
+            "ENTRY" => "Start".to_string(),
+            "HOTTEST" => "Most costly".to_string(),
+            "unreached" => "not reached".to_string(),
+            "partial" => "partly read".to_string(),
+            _ => {
+                for (severity, word) in [("HOT", "high"), ("WARN", "medium"), ("INFO", "low")] {
+                    if let Some(rest) = segment
+                        .strip_prefix(severity)
+                        .and_then(|tail| tail.strip_prefix(" ×"))
+                    {
+                        return format!("{word} priority ×{rest}");
+                    }
+                }
+                segment.to_string()
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(" · ")
+}
+
+fn plain_entry_text(text: &str) -> String {
+    text.split(" · ")
+        .map(|segment| {
+            if segment == atlas::EntryPolicy::ProductionScript.label() {
+                "production script (file run directly)".to_string()
+            } else if segment == atlas::EntryPolicy::LibraryRoot.label() {
+                "library file (no main function)".to_string()
+            } else if segment == atlas::EntryPolicy::NoEntry.label() {
+                "no starting file found".to_string()
+            } else if segment == atlas::EntryPolicy::ProductionMain.label() {
+                segment.to_string()
+            } else if let Some(confidence) = segment.strip_prefix("confidence ") {
+                match confidence {
+                    "HIGH" => "strong evidence".to_string(),
+                    "MEDIUM" => "moderate evidence".to_string(),
+                    "LOW" => "weak evidence".to_string(),
+                    _ => "unknown evidence".to_string(),
+                }
+            } else if let Some(n) = leading_number(segment) {
+                let rest = segment[n.len()..].trim_start();
+                if rest == "alternative" || rest == "alternatives" {
+                    format!(
+                        "{n} other possible start{}",
+                        if is_one(n) { "" } else { "s" }
+                    )
+                } else {
+                    segment.to_string()
+                }
+            } else {
+                segment.to_string()
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(" · ")
+}
+
+fn plain_hottest_text(text: &str) -> String {
+    if text == "no file" {
+        "no file drawn".to_string()
+    } else {
+        plain_anchor_text(text)
+    }
+}
+
+fn plain_path_text(text: &str) -> String {
+    let step = |n: &str| {
+        format!(
+            "{n} step{} along the likely path (inferred from calls between files, not run)",
+            if is_one(n) { "" } else { "s" }
+        )
+    };
+    for segment in text.split(" · ") {
+        if let Some(n) = leading_number(segment) {
+            let rest = segment[n.len()..].trim_start();
+            if rest == "step" || rest == "steps" {
+                return step(n);
+            }
+        }
+    }
+    match leading_number(text) {
+        Some(n) => step(n),
+        None => text.to_string(),
+    }
+}
+
+fn plain_caps_text(text: &str) -> String {
+    let segments: Vec<&str> = text.split(" · ").collect();
+    if segments.len() >= 2 && segments[1].trim_end().ends_with("aggregated") {
+        let head: Vec<&str> = segments[0].split_whitespace().collect();
+        if head.len() >= 3
+            && is_number_token(head[0])
+            && is_number_token(head[2])
+            && let Some(agg) = leading_number(segments[1])
+        {
+            return format!(
+                "{} of {} files reachable from the start are drawn · {agg} grouped into summary boxes",
+                head[0], head[2]
+            );
+        }
+    }
+    text.to_string()
+}
+
+fn plain_footer_part(part: &str) -> String {
+    use crate::reporter::atlas_metrics::{NO_INCLUDE_EDGES, NO_SOURCE_FUNCTIONS};
+    if part == NO_SOURCE_FUNCTIONS {
+        return "no source files recorded".to_string();
+    }
+    if part == NO_INCLUDE_EDGES {
+        return "no file references recorded".to_string();
+    }
+    if let Some(rest) = part.strip_prefix("unreached production: ") {
+        let mut pieces = rest.split(" · ");
+        let x = pieces.next().and_then(leading_number);
+        let y = pieces
+            .next()
+            .and_then(|segment| segment.strip_prefix("non-production: "))
+            .and_then(leading_number);
+        if let (Some(x), Some(y)) = (x, y) {
+            return format!("not reached from the start — production: {x} · test/other: {y}");
+        }
+        return part.to_string();
+    }
+    if part.ends_with(" file pairs drawn") {
+        return part.to_string();
+    }
+    if part.contains(" source files reachable (") {
+        let tokens: Vec<&str> = part.split_whitespace().collect();
+        if tokens.len() >= 3 && is_number_token(tokens[0]) && is_number_token(tokens[2]) {
+            let noun = if is_one(tokens[2]) {
+                "source file"
+            } else {
+                "source files"
+            };
+            if let Some(percent) = tokens.last() {
+                return format!(
+                    "{} of {} {noun} can be reached from the start {percent}",
+                    tokens[0], tokens[2]
+                );
+            }
+        }
+        return part.to_string();
+    }
+    if let Some(body) = part.strip_suffix(" structural edges") {
+        let chunks: Vec<&str> = body.split(" / ").collect();
+        let numbers: Vec<Option<&str>> = chunks.iter().map(|c| leading_number(c)).collect();
+        if numbers.len() >= 2 && numbers.iter().all(Option::is_some) {
+            let mut plain = format!(
+                "{} medium-confidence / {} low-confidence call links",
+                numbers[0].unwrap_or_default(),
+                numbers[1].unwrap_or_default()
+            );
+            if let Some(high) = numbers.get(2).copied().flatten() {
+                plain.push_str(&format!(" / {high} high-confidence"));
+            }
+            return plain;
+        }
+        return part.to_string();
+    }
+    if let Some(rest) = part.strip_prefix("parse ") {
+        let numbers: Vec<Option<&str>> = rest
+            .split(" / ")
+            .map(|chunk| leading_number(chunk.trim()))
+            .collect();
+        if numbers.len() == 3 && numbers.iter().all(Option::is_some) {
+            return format!(
+                "files read: {} fully · {} partly · {} not at all",
+                numbers[0].unwrap_or_default(),
+                numbers[1].unwrap_or_default(),
+                numbers[2].unwrap_or_default()
+            );
+        }
+        return part.to_string();
+    }
+    if part.ends_with(" unresolved includes") {
+        if let Some((u, after)) = part.split_once('/')
+            && let Some(t) = leading_number(after.trim())
+        {
+            return format!("{u} of {t} file references could not be resolved");
+        }
+        return part.to_string();
+    }
+    if part.ends_with(" demoted") {
+        if let Some(n) = leading_number(part) {
+            return format!(
+                "{n} test/bench {} ranked lower",
+                if is_one(n) { "file" } else { "files" }
+            );
+        }
+        return part.to_string();
+    }
+    part.to_string()
+}
+
+fn plain_footer_text(text: &str) -> String {
+    // Part 4 (`unreached production: X · non-production: Y`) itself contains
+    // the ` · ` joiner, so re-join that pair before mapping the 7 parts.
+    let mut parts: Vec<String> = Vec::new();
+    for segment in text.split(" · ") {
+        let merged = segment.starts_with("non-production: ")
+            && parts
+                .last()
+                .is_some_and(|last| last.starts_with("unreached production: "));
+        if merged {
+            if let Some(last) = parts.last_mut() {
+                last.push_str(" · ");
+                last.push_str(segment);
+            }
+        } else {
+            parts.push(segment.to_string());
+        }
+    }
+    parts
+        .iter()
+        .map(|part| plain_footer_part(part))
+        .collect::<Vec<_>>()
+        .join(" · ")
+}
+
+fn plain_column_label(text: &str) -> String {
+    if text == "depth 0 · ENTRY" {
+        return "Start file".to_string();
+    }
+    if text == "UNREACHED" {
+        return "Not reached from the start".to_string();
+    }
+    if let Some(rest) = text.strip_prefix("depth ") {
+        if let Some(cap) = rest.strip_suffix('+')
+            && is_number_token(cap)
+        {
+            return format!("Steps {cap} and beyond");
+        }
+        if is_number_token(rest) {
+            return format!(
+                "{rest} step{} from the start",
+                if is_one(rest) { "" } else { "s" }
+            );
+        }
+    }
+    text.to_string()
+}
+
+fn plain_column_count_text(text: &str) -> String {
+    if text == "no forward path" {
+        return "no path from the start file".to_string();
+    }
+    if let Some((head, tail)) = text.rsplit_once(" · ")
+        && let Some(n) = tail.strip_suffix(" aggregated")
+        && is_number_token(n)
+    {
+        return format!("{head} · {n} grouped into summary boxes");
+    }
+    text.to_string()
 }
 
 /// `path:line` → `path`; locations always render with a numeric tail.
@@ -668,7 +985,7 @@ fn profile_projection(layout: &Value, doc: &MetricsDocument) -> (Vec<Value>, Val
                     .map_or(Value::Null, Value::from),
                 "production": field(row, "production"),
                 "rank": field(row, "rank"),
-                "costText": field(row, "cost_text"),
+                "costText": plain_string_value(field(row, "cost_text"), plain_anchor_text),
                 "pathClass": field(row, "path_class"),
                 "knownTripValue": field(row, "known_trip_value"),
                 "demotions": field(row, "demotions"),
@@ -1028,7 +1345,7 @@ fn unresolved_by_path(flow: &Value, drawn: &BTreeSet<String>) -> BTreeMap<String
 
 fn node_row(node: &Value, io: Option<Value>, unresolved: Option<&Value>) -> Value {
     let path = node.get("path").and_then(Value::as_str).unwrap_or("");
-    let cost_text = text(node, "cost_text").unwrap_or("");
+    let cost_text = plain_anchor_text(text(node, "cost_text").unwrap_or(""));
     let functions: Vec<Value> = array_at(node, "functions")
         .iter()
         .map(function_row)
@@ -1051,10 +1368,10 @@ fn node_row(node: &Value, io: Option<Value>, unresolved: Option<&Value>) -> Valu
         "stroke": field(node, "stroke"),
         "strokeWidth": field(node, "stroke_width"),
         "dash": field(node, "dash"),
-        "badge": field(node, "badge"),
+        "badge": plain_string_value(field(node, "badge"), plain_badge_text),
         "cost": field(node, "cost"),
-        "costText": field(node, "cost_text"),
-        "ratioText": field(node, "ratio_text"),
+        "costText": plain_string_value(field(node, "cost_text"), plain_anchor_text),
+        "ratioText": plain_string_value(field(node, "ratio_text"), plain_anchor_text),
         "topText": field(node, "top_text"),
         "title": format!("{path} · {cost_text}"),
         "findings": field(node, "findings"),
@@ -1291,8 +1608,8 @@ mod tests {
             "canvas": {"w": 1400, "h": 718},
             "columns": [
                 {"depth": 0, "x": 100, "label": "depth 0 · ENTRY", "count_text": "1 file", "unreached": false},
-                {"depth": 1, "x": 300, "label": "depth 1", "count_text": "2 files", "unreached": false},
-                {"depth": 2, "x": 500, "label": "UNREACHED", "count_text": "9 files", "unreached": true},
+                {"depth": 1, "x": 300, "label": "depth 1", "count_text": "2 files · 3 aggregated", "unreached": false},
+                {"depth": 2, "x": 500, "label": "UNREACHED", "count_text": "no forward path", "unreached": true},
             ],
             "aggregates": [
                 {"column": 0, "x": 10, "y": 20, "w": 180, "h": 44, "count": 3, "incoming_calls": 0},
@@ -1325,6 +1642,227 @@ mod tests {
         // Top-level key set is unchanged by the nested addition.
         let object = payload.as_object().expect("payload object");
         assert!(!object.contains_key("aggregates"));
+        // R4: column labels/counts are plain (§13.2).
+        assert_eq!(columns[0]["label"], "Start file");
+        assert_eq!(columns[0]["countText"], "1 file");
+        assert_eq!(columns[1]["label"], "1 step from the start");
+        assert_eq!(
+            columns[1]["countText"],
+            "2 files · 3 grouped into summary boxes"
+        );
+        assert_eq!(columns[2]["label"], "Not reached from the start");
+        assert_eq!(columns[2]["countText"], "no path from the start file");
+    }
+
+    #[test]
+    fn plain_anchor_and_badge_transforms_are_exact() {
+        assert_eq!(
+            plain_anchor_text("47 static cost units (v2)"),
+            "47 estimated cost units"
+        );
+        assert_eq!(
+            plain_anchor_text("6,030 static cost units (v1)"),
+            "6,030 estimated cost units"
+        );
+        assert_eq!(
+            plain_anchor_text("12× median function"),
+            "about 12× a typical function"
+        );
+        assert_eq!(
+            plain_anchor_text("2.6× median function"),
+            "about 2.6× a typical function"
+        );
+        assert_eq!(plain_anchor_text("top 4% of files"), "top 4% of files");
+        assert_eq!(
+            plain_badge_text("ENTRY · INFO ×4"),
+            "Start · low priority ×4"
+        );
+        assert_eq!(
+            plain_badge_text("HOTTEST · WARN ×1 · unreached"),
+            "Most costly · medium priority ×1 · not reached"
+        );
+        assert_eq!(
+            plain_badge_text("HOT ×4 · partial · test"),
+            "high priority ×4 · partly read · test"
+        );
+        assert_eq!(plain_badge_text(""), "");
+    }
+
+    #[test]
+    fn plain_meta_transforms_are_exact() {
+        assert_eq!(
+            plain_entry_text(
+                "production main · src/main.c:12 main · confidence HIGH · 5 alternatives"
+            ),
+            "production main · src/main.c:12 main · strong evidence · 5 other possible starts"
+        );
+        assert_eq!(
+            plain_entry_text(
+                "production script (Python __main__) · confidence MEDIUM · 1 alternative"
+            ),
+            "production script (file run directly) · moderate evidence · 1 other possible start"
+        );
+        assert_eq!(
+            plain_entry_text("library root (no production main) · confidence LOW · 0 alternatives"),
+            "library file (no main function) · weak evidence · 0 other possible starts"
+        );
+        assert_eq!(
+            plain_entry_text("no entry · confidence UNKNOWN · 2 alternatives"),
+            "no starting file found · unknown evidence · 2 other possible starts"
+        );
+        assert_eq!(
+            plain_hottest_text("src/big.c · 611 static cost units (v2) · 87× median function"),
+            "src/big.c · 611 estimated cost units · about 87× a typical function"
+        );
+        assert_eq!(
+            plain_hottest_text("src/big.c · 611 static cost units (v1)"),
+            "src/big.c · 611 estimated cost units"
+        );
+        assert_eq!(plain_hottest_text("no file"), "no file drawn");
+        assert_eq!(
+            plain_path_text("PATH · 4 steps · representative path (static, BFS-derived)"),
+            "4 steps along the likely path (inferred from calls between files, not run)"
+        );
+        assert_eq!(
+            plain_path_text("PATH · 1 steps · representative path (static, BFS-derived)"),
+            "1 step along the likely path (inferred from calls between files, not run)"
+        );
+        assert_eq!(
+            plain_caps_text("20 of 106 reachable files shown · 86 aggregated"),
+            "20 of 106 files reachable from the start are drawn · 86 grouped into summary boxes"
+        );
+    }
+
+    #[test]
+    fn plain_footer_transform_is_exact() {
+        let technical = "19 of 53 source files reachable (36%) · 22 of 145 file pairs drawn · \
+            57 MEDIUM / 88 LOW / 3 HIGH structural edges · \
+            unreached production: 9 · non-production: 5 · \
+            parse 100 ok / 11 partial / 2 failed · 7/234 unresolved includes · 42 files demoted";
+        // The line-continued literal above has single spaces at the joins;
+        // normalise the continuation whitespace the same way.
+        let technical: String = technical.split_whitespace().collect::<Vec<_>>().join(" ");
+        // Rebuild the exact technical footer (continuations above removed
+        // every ` · ` spacing distinction whitespace-splitting would lose is
+        // not present: separators are standalone tokens, so this is exact).
+        assert_eq!(
+            plain_footer_text(&technical),
+            "19 of 53 source files can be reached from the start (36%) · \
+             22 of 145 file pairs drawn · \
+             57 medium-confidence / 88 low-confidence call links / 3 high-confidence · \
+             not reached from the start — production: 9 · test/other: 5 · \
+             files read: 100 fully · 11 partly · 2 not at all · \
+             7 of 234 file references could not be resolved · \
+             42 test/bench files ranked lower"
+        );
+        assert_eq!(
+            plain_footer_part("no source functions recorded"),
+            "no source files recorded"
+        );
+        assert_eq!(
+            plain_footer_part("no include edges recorded"),
+            "no file references recorded"
+        );
+        assert_eq!(
+            plain_footer_part("1 file demoted"),
+            "1 test/bench file ranked lower"
+        );
+        assert_eq!(plain_column_label("depth 8+"), "Steps 8 and beyond");
+        assert_eq!(plain_column_label("depth 3"), "3 steps from the start");
+        assert_eq!(plain_column_label("depth 0"), "0 steps from the start");
+    }
+
+    #[test]
+    fn payload_projection_carries_plain_meta_and_node_strings() {
+        let doc = fixture();
+        let layout = json!({
+            "layout_version": 1,
+            "canvas": {"w": 1400, "h": 718},
+            "meta": {
+                "entry_text": "library root (no production main) · src/lib.c:3 start · confidence MEDIUM · 1 alternative",
+                "hottest_text": "src/big.c · 611 static cost units (v2) · 87× median function",
+                "path_text": "PATH · 1 steps · representative path (static, BFS-derived)",
+                "caps_text": "4 of 9 reachable files shown · 5 aggregated",
+                "footer_text": "no source functions recorded · 0 of 0 file pairs drawn · 0 MEDIUM / 0 LOW structural edges · unreached production: 0 · non-production: 0 · parse 0 ok / 0 partial / 0 failed · no include edges recorded · 0 files demoted",
+                "findings_included": 0,
+                "findings_total": 0,
+            },
+            "state": {},
+            "columns": [],
+            "nodes": [{
+                "path": "src/main.c", "name": "main.c", "x": 0, "y": 0, "w": 180, "h": 44,
+                "column": 0, "entry": true, "hottest": true, "unreached": false,
+                "production": true, "partial_parse": false, "fill": "", "stroke": "",
+                "stroke_width": 1, "dash": null,
+                "badge": "ENTRY · HOTTEST · HOT ×4 · unreached · partial",
+                "cost": 47, "cost_text": "47 static cost units (v2)",
+                "ratio_text": "12× median function", "top_text": "top 65% of files",
+                "findings": {"hot": 4, "warn": 0, "info": 0}, "functions": [],
+            }],
+            "edges": [], "hulls": [], "actions": [], "stages": [],
+        });
+        let payload = payload_value(&doc, &layout, "{}");
+        assert_eq!(
+            payload["meta"]["entry"],
+            "library file (no main function) · src/lib.c:3 start · moderate evidence · 1 other possible start"
+        );
+        assert_eq!(
+            payload["meta"]["hottest"],
+            "src/big.c · 611 estimated cost units · about 87× a typical function"
+        );
+        assert_eq!(
+            payload["meta"]["path"],
+            "1 step along the likely path (inferred from calls between files, not run)"
+        );
+        assert_eq!(
+            payload["meta"]["caps"],
+            "4 of 9 files reachable from the start are drawn · 5 grouped into summary boxes"
+        );
+        assert_eq!(payload["trust"]["caps"], payload["meta"]["caps"]);
+        assert_eq!(
+            payload["meta"]["footer"],
+            "no source files recorded · 0 of 0 file pairs drawn · 0 medium-confidence / 0 low-confidence call links · not reached from the start — production: 0 · test/other: 0 · files read: 0 fully · 0 partly · 0 not at all · no file references recorded · 0 test/bench files ranked lower"
+        );
+        let node = &payload["nodes"][0];
+        assert_eq!(node["costText"], "47 estimated cost units");
+        assert_eq!(node["ratioText"], "about 12× a typical function");
+        assert_eq!(node["topText"], "top 65% of files");
+        assert_eq!(
+            node["badge"],
+            "Start · Most costly · high priority ×4 · not reached · partly read"
+        );
+        assert_eq!(node["title"], "src/main.c · 47 estimated cost units");
+        for banned in [
+            "static cost units",
+            "median function",
+            "BFS-derived",
+            "ENTRY",
+            "HOTTEST",
+            "UNREACHED",
+            "depth 0",
+        ] {
+            assert!(
+                !payload["meta"]["entry"].as_str().unwrap().contains(banned)
+                    && !payload["meta"]["footer"].as_str().unwrap().contains(banned)
+                    && !node["costText"].as_str().unwrap().contains(banned)
+                    && !node["badge"].as_str().unwrap().contains(banned),
+                "banned token {banned:?} in plain payload strings"
+            );
+        }
+        // The raw `confidence HIGH` token is gone from the entry line (the
+        // footer's plain `medium-confidence` wording is §13.2 verbatim).
+        assert!(
+            !payload["meta"]["entry"]
+                .as_str()
+                .unwrap()
+                .contains("confidence")
+        );
+        assert!(
+            !payload["meta"]["footer"]
+                .as_str()
+                .unwrap()
+                .contains("structural edges")
+        );
     }
 
     #[test]

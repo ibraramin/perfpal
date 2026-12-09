@@ -256,39 +256,69 @@ fn narrative(payload: &Value, doc: &MetricsDocument) -> String {
         .filter(|text| !text.is_empty() && *text != "—")
         .map(str::to_string)
         .unwrap_or_else(|| fallback_entry(doc));
-    let path = payload
-        .pointer("/meta/path")
+    let hottest = payload
+        .pointer("/meta/hottest")
         .and_then(Value::as_str)
         .filter(|text| !text.is_empty())
-        .unwrap_or("not drawn");
-    let stages = payload
+        .unwrap_or("no file drawn");
+    let caps = payload
+        .pointer("/meta/caps")
+        .and_then(Value::as_str)
+        .filter(|text| !text.is_empty());
+    let caps_sentence = match caps {
+        Some(text) => format!("{}. ", escape_html(text)),
+        None => String::new(),
+    };
+    // §13.5: steps is the leading number of the plain `meta.path`, falling
+    // back to the trace length when it does not parse.
+    let trace_len = payload
         .get("trace")
         .and_then(Value::as_array)
-        .map_or(0, Vec::len);
-    let stage_phrase = format!("{stages} stage{}", if stages == 1 { "" } else { "s" });
+        .map_or(0, Vec::len) as u64;
+    let steps = payload
+        .pointer("/meta/path")
+        .and_then(Value::as_str)
+        .and_then(leading_count)
+        .unwrap_or(trace_len);
     let stop = stop_state(payload.get("state").unwrap_or(&Value::Null));
     let (loops, io) = summary_counts(payload);
-    let loop_phrase = format!(
-        "{loops} loop-bearing function{}",
-        if loops == 1 { "" } else { "s" }
-    );
-    let io_phrase = format!("{io} I/O site{}", if io == 1 { "" } else { "s" });
-    let action = payload
-        .pointer("/meta/actions/0/anchor")
-        .and_then(Value::as_str)
-        .filter(|text| !text.is_empty())
-        .unwrap_or("no ranked action on the drawn slice");
+    let first = match (
+        payload
+            .pointer("/meta/actions/0/anchor")
+            .and_then(Value::as_str)
+            .filter(|text| !text.is_empty()),
+        payload
+            .pointer("/meta/actions/0/title")
+            .and_then(Value::as_str)
+            .filter(|text| !text.is_empty()),
+    ) {
+        (Some(anchor), Some(title)) => {
+            format!("{} — {}", escape_html(anchor), escape_html(title))
+        }
+        (Some(anchor), None) => escape_html(anchor),
+        _ => "no ranked action on the drawn slice".to_string(),
+    };
 
     format!(
-        "<noscript>\n<p class=\"atlas-story-noscript\">The interactive run story needs JavaScript. Inferred run: entry <strong>{entry}</strong>, {stage_phrase} along <code>{path}</code>; {loop_phrase}; {io_phrase}; stop reason: {stop}; first action: <code>{action}</code>. Continue in <a href=\"atlas-weight.html\">the weight drill</a>, <a href=\"atlas-q2.html\">the Q2 reverse drill</a>, <a href=\"findings-detail.html#ranked-actions\">ranked actions</a>, or <a href=\"profile-queue.html\">the profile queue</a>.</p>\n</noscript>\n",
+        "<noscript>\n<p class=\"atlas-story-noscript\">The map needs JavaScript, so here is the story in words. Start file: {entry}. Most costly file: {hottest}. The likely path has {steps} {step_word} through files that call each other (inferred from calls between files; the program was not run). {loops} {function_word} {contain_word} loops; {io} {site_word} {pass_word} data in or out. Why the story stops there: {stop}. {caps_sentence}First thing to check: {first}. See also <a href=\"atlas-weight.html\">files by estimated cost</a>, <a href=\"atlas-q2.html\">the reverse drill</a>, <a href=\"findings-detail.html#ranked-actions\">ranked findings</a>, or <a href=\"profile-queue.html\">the profile queue</a>.</p>\n</noscript>\n",
         entry = escape_html(&entry),
-        stage_phrase = escape_html(&stage_phrase),
-        path = escape_html(path),
-        loop_phrase = escape_html(&loop_phrase),
-        io_phrase = escape_html(&io_phrase),
+        hottest = escape_html(hottest),
+        step_word = if steps == 1 { "step" } else { "steps" },
+        function_word = if loops == 1 { "function" } else { "functions" },
+        contain_word = if loops == 1 { "contains" } else { "contain" },
+        site_word = if io == 1 { "call site" } else { "call sites" },
+        pass_word = if io == 1 { "passes" } else { "pass" },
         stop = escape_html(&stop),
-        action = escape_html(action),
     )
+}
+
+/// Leading grouped-decimal count of `text` (`"4 steps along …"` → `Some(4)`).
+fn leading_count(text: &str) -> Option<u64> {
+    let token = text.split_whitespace().next()?;
+    if token.is_empty() || !token.bytes().all(|b| b.is_ascii_digit() || b == b',') {
+        return None;
+    }
+    token.replace(',', "").parse().ok()
 }
 
 /// Counts used by the JS-off narrative: every node function with a loop
@@ -314,25 +344,25 @@ fn summary_counts(payload: &Value) -> (u64, u64) {
 fn stop_state(state: &Value) -> String {
     let on = |key: &str| state.get(key).and_then(Value::as_bool) == Some(true);
     let primary = if on("empty") {
-        "empty scan (no source files)"
+        "the scan found no source files"
     } else if on("noEntry") {
-        "no production entry"
+        "no production starting file was found"
     } else if on("library") {
-        "no forward path: the elected entry is a library root"
+        "the starting file is a library (it has no main function), so there is no forward path to follow"
     } else if on("capped") {
-        "capped at the render budget"
+        "the map reached its drawing limit (too many files to draw at once)"
     } else {
-        "static leaf (the representative path ends at a static leaf)"
+        "the likely path ends at a file that calls nothing further we could resolve"
     };
     let mut parts = vec![primary.to_string()];
     if on("partialParse") {
-        parts.push("partial parse".to_string());
+        parts.push("some files could only be partly read".to_string());
     }
     if on("allTest") {
-        parts.push("all-test scan".to_string());
+        parts.push("all scanned files are test or bench code".to_string());
     }
     if on("singleFile") {
-        parts.push("single-file scan".to_string());
+        parts.push("the scan was a single file".to_string());
     }
     parts.join("; ")
 }
@@ -399,7 +429,7 @@ const STORY_SHELL: &str = r##"<div class="page">
         <span id="key-path" class="key-value mono">0 steps</span>
       </div>
       <div class="key key-caps-key">
-        <span class="key-label">CAPS</span>
+        <span class="key-label">Files drawn</span>
         <span id="key-caps" class="key-caps"></span>
       </div>
     </div>
@@ -409,24 +439,20 @@ const STORY_SHELL: &str = r##"<div class="page">
         <span id="start-actions" class="start-actions"></span>
       </div>
       <div class="legend" id="legend" aria-label="Map legend">
-        <span class="legend-item"><span class="sw sw-prod" aria-hidden="true"></span>production</span>
-        <span class="legend-item"><span class="sw sw-nonprod" aria-hidden="true"></span>test/bench</span>
-        <span class="legend-item"><span class="sw sw-unreached" aria-hidden="true"></span>unreached</span>
-        <span class="legend-item"><span class="sw sw-forward" aria-hidden="true"></span>forward</span>
-        <span class="legend-item"><span class="sw sw-back" aria-hidden="true"></span>back</span>
-        <span class="legend-item"><span class="sw sw-path" aria-hidden="true"></span>path</span>
-        <span class="legend-item legend-labels" title="edge label classes">
-          <span class="legend-sub">label</span>
-          <span class="lg lg-type">type-only</span>
-          <span class="lg lg-literal">literal-observed</span>
-          <span class="lg lg-unresolved">unresolved</span>
-        </span>
+        <span class="legend-item"><span class="sw sw-prod" aria-hidden="true"></span>production code</span>
+        <span class="legend-item"><span class="sw sw-nonprod" aria-hidden="true"></span>test or bench code</span>
+        <span class="legend-item"><span class="sw sw-unreached" aria-hidden="true"></span>not reached from the start</span>
+        <span class="legend-item"><span class="sw sw-forward" aria-hidden="true"></span>calls forward</span>
+        <span class="legend-item"><span class="sw sw-back" aria-hidden="true"></span>calls back (a cycle)</span>
+        <span class="legend-item"><span class="sw sw-path" aria-hidden="true"></span>the likely path</span>
+        <span class="legend-item legend-labels" title="what the labels on lines mean">labels on lines name the argument passed between files when it can be found in the code (for example a type such as int, or a literal value); unknown target means the called function could not be identified.</span>
       </div>
     </div>
     <div class="key-row key-bottom">
       <div class="key-defs">
-        <span class="definition" id="median-def">ratio × = file cost ÷ repo-wide median function cost</span>
-        <span class="definition" id="badge-def">badge ×N = dominant rule annotation, not a file total</span>
+        <span class="definition" id="median-def">about N× a typical function = this file's estimated cost divided by the median function's cost</span>
+        <span class="definition" id="badge-def">badge = the file's most common finding type and how many times it occurs, not a file total</span>
+        <span class="definition" id="top-def">top N% = among the N% of files with the highest estimated cost</span>
         <span class="caveat" id="structural-caveat">Edges, costs and loop counts are inferred from the code, not measured.</span>
       </div>
     </div>
@@ -465,7 +491,7 @@ const STORY_SHELL: &str = r##"<div class="page">
 <details id="s4-detail" class="s4-detail" aria-label="Whole-repo detail" hidden>
   <summary class="s4-summary">Whole-repo detail — scenes, profile queue and trust accounting (open to expand)</summary>
   <div class="s4-panel" id="s4-scenes-panel">
-    <h2>SCENES</h2>
+    <h2>File groups</h2>
     <p class="s4-caps" id="s4-scenes-caps"></p>
     <div class="s4-scene-grid" id="s4-scene-grid"></div>
   </div>
@@ -475,7 +501,7 @@ const STORY_SHELL: &str = r##"<div class="page">
     <ol class="s4-queue" id="s4-queue"></ol>
   </div>
   <div class="s4-panel" id="s4-trust-panel">
-    <h2>TRUST ACCOUNTING</h2>
+    <h2>How much to trust these figures</h2>
     <dl class="s4-trust" id="s4-trust-list"></dl>
     <p class="s4-caveat">Static inference only — costs, scenes and call edges are candidates, not a runtime measurement. Validate with a profiler.</p>
   </div>
@@ -559,27 +585,159 @@ mod tests {
     fn stop_state_names_the_reason() {
         assert_eq!(
             stop_state(&serde_json::json!({})),
-            "static leaf (the representative path ends at a static leaf)"
+            "the likely path ends at a file that calls nothing further we could resolve"
+        );
+        assert_eq!(
+            stop_state(&serde_json::json!({"empty": true})),
+            "the scan found no source files"
+        );
+        assert_eq!(
+            stop_state(&serde_json::json!({"noEntry": true})),
+            "no production starting file was found"
         );
         assert_eq!(
             stop_state(&serde_json::json!({"capped": true})),
-            "capped at the render budget"
+            "the map reached its drawing limit (too many files to draw at once)"
         );
         assert_eq!(
             stop_state(&serde_json::json!({"library": true})),
-            "no forward path: the elected entry is a library root"
+            "the starting file is a library (it has no main function), so there is no forward path to follow"
         );
         assert_eq!(
             stop_state(&serde_json::json!({"partialParse": true})),
-            "static leaf (the representative path ends at a static leaf); partial parse"
+            "the likely path ends at a file that calls nothing further we could resolve; some files could only be partly read"
         );
         assert_eq!(
             stop_state(&serde_json::json!({"allTest": true})),
-            "static leaf (the representative path ends at a static leaf); all-test scan"
+            "the likely path ends at a file that calls nothing further we could resolve; all scanned files are test or bench code"
         );
         assert_eq!(
             stop_state(&serde_json::json!({"singleFile": true})),
-            "static leaf (the representative path ends at a static leaf); single-file scan"
+            "the likely path ends at a file that calls nothing further we could resolve; the scan was a single file"
+        );
+        assert_eq!(
+            stop_state(
+                &serde_json::json!({"capped": true, "partialParse": true, "singleFile": true})
+            ),
+            "the map reached its drawing limit (too many files to draw at once); some files could only be partly read; the scan was a single file"
+        );
+    }
+
+    #[test]
+    fn story_shell_carries_plain_legend_key_and_headings() {
+        for expected in [
+            "<span class=\"key-label\">Files drawn</span>",
+            "production code",
+            "test or bench code",
+            "not reached from the start",
+            "calls forward",
+            "calls back (a cycle)",
+            "the likely path",
+            "title=\"what the labels on lines mean\"",
+            "labels on lines name the argument passed between files when it can be found in the code (for example a type such as int, or a literal value); unknown target means the called function could not be identified.",
+            "about N× a typical function = this file's estimated cost divided by the median function's cost",
+            "badge = the file's most common finding type and how many times it occurs, not a file total",
+            "top N% = among the N% of files with the highest estimated cost",
+            "Edges, costs and loop counts are inferred from the code, not measured.",
+            "<h2>File groups</h2>",
+            "<h2>How much to trust these figures</h2>",
+            // ids/classes/data hooks unchanged.
+            "id=\"key-caps\"",
+            "id=\"median-def\"",
+            "id=\"badge-def\"",
+            "id=\"structural-caveat\"",
+            "id=\"legend\"",
+            "id=\"s4-detail\"",
+            "id=\"s4-scenes-panel\"",
+            "id=\"s4-trust-panel\"",
+            "sw sw-prod",
+            "sw sw-unreached",
+            "legend-labels",
+        ] {
+            assert!(STORY_SHELL.contains(expected), "shell missing {expected:?}");
+        }
+        for banned in [
+            "BFS-derived",
+            "scene (root)",
+            "UNREACHED",
+            "static cost units",
+            "× median",
+            "type-only",
+            "literal-observed",
+            "edge label classes",
+            "ratio × =",
+            "dominant rule annotation",
+            ">CAPS<",
+            ">SCENES<",
+            "TRUST ACCOUNTING",
+            "depth 0",
+            "no forward path",
+        ] {
+            assert!(
+                !STORY_SHELL.contains(banned),
+                "banned token {banned:?} in STORY_SHELL"
+            );
+        }
+    }
+
+    #[test]
+    fn narrative_is_the_plain_story_in_words() {
+        let doc = crate::reporter::atlas::test_support::application_fixture();
+        let payload = serde_json::json!({
+            "meta": {
+                "entry": "production main · src/main.c:1 main · strong evidence · 0 other possible starts",
+                "hottest": "src/big.c · 611 estimated cost units · about 87× a typical function",
+                "path": "3 steps along the likely path (inferred from calls between files, not run)",
+                "caps": "4 of 9 files reachable from the start are drawn · 5 grouped into summary boxes",
+                "actions": [{"anchor": "src/main.c:1", "title": "Expensive call"}],
+            },
+            "state": {"allTest": true},
+            "trace": [{"path": "src/main.c", "step": 1}],
+            "trust": {"io": {"rows": 1}, "loopBearingFunctions": 2},
+        });
+        let text = narrative(&payload, &doc);
+        assert_eq!(
+            text,
+            "<noscript>\n<p class=\"atlas-story-noscript\">The map needs JavaScript, so here is the story in words. Start file: production main · src/main.c:1 main · strong evidence · 0 other possible starts. Most costly file: src/big.c · 611 estimated cost units · about 87× a typical function. The likely path has 3 steps through files that call each other (inferred from calls between files; the program was not run). 2 functions contain loops; 1 call site passes data in or out. Why the story stops there: the likely path ends at a file that calls nothing further we could resolve; all scanned files are test or bench code. 4 of 9 files reachable from the start are drawn · 5 grouped into summary boxes. First thing to check: src/main.c:1 — Expensive call. See also <a href=\"atlas-weight.html\">files by estimated cost</a>, <a href=\"atlas-q2.html\">the reverse drill</a>, <a href=\"findings-detail.html#ranked-actions\">ranked findings</a>, or <a href=\"profile-queue.html\">the profile queue</a>.</p>\n</noscript>\n"
+        );
+        for banned in [
+            "BFS-derived",
+            "scene (root)",
+            "structural",
+            "UNREACHED",
+            "depth",
+            "static cost units",
+            "× median",
+            "confidence",
+        ] {
+            assert!(
+                !text.contains(banned),
+                "banned token {banned:?} in narrative"
+            );
+        }
+        assert_eq!(leading_count("3 steps along"), Some(3));
+        assert_eq!(leading_count("1,234 steps"), Some(1234));
+        assert_eq!(leading_count("steps along"), None);
+    }
+
+    #[test]
+    fn narrative_falls_back_to_trace_length_for_steps() {
+        let doc = crate::reporter::atlas::test_support::application_fixture();
+        let payload = serde_json::json!({
+            "meta": {"entry": "x", "hottest": "no file drawn", "path": "not drawn", "actions": []},
+            "state": {},
+            "trace": [{"path": "a", "step": 1}, {"path": "b", "step": 2}],
+            "trust": {"io": {"rows": 0}, "loopBearingFunctions": 1},
+        });
+        let text = narrative(&payload, &doc);
+        assert!(
+            text.contains("The likely path has 2 steps through files"),
+            "trace-len fallback missing: {text}"
+        );
+        assert!(text.contains("1 function contains loops; 0 call sites pass data in or out."));
+        assert!(
+            text.contains("First thing to check: no ranked action on the drawn slice."),
+            "{text}"
         );
     }
 

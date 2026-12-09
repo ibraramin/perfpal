@@ -26,6 +26,8 @@ from pathlib import Path
 CASES = (("hyperfine", "out-hyperfine"), ("cjson", "out-cjson"))
 
 # S2 edge classification is computed by Perfpal core; the sim only projects it.
+# R4 (§13.2): payload label classes and scene ids stay raw; only the display
+# strings below (cost/ratio/badge/meta/column text) are mapped to plain words.
 EDGE_LABELS = ("type-only", "literal-observed", "unresolved")
 # S3 I/O effects are core-classified too (fixed call-name table v1).
 IO_OPS = ("read", "write")
@@ -60,6 +62,219 @@ NEGATION = re.compile(
     r"\b(?:not|no|nothing|never|without|none|isn't|aren't|doesn't|don't|cannot|can't)\b",
     re.I,
 )
+
+# --- R4 (§13.2) plain display transforms over the raw layout strings --------
+_NUM = r"([\d,]+(?:\.\d+)?)"
+
+
+def plain_cost_text(value):
+    """`{n} static cost units (v1|v2)` -> estimated; ratio -> typical function."""
+    if not isinstance(value, str):
+        return value
+    out = re.sub(r" static cost units \(v[12](?:/v[12])?\)", " estimated cost units", value)
+    out = re.sub(rf"{_NUM}× median function", r"about \1× a typical function", out)
+    out = re.sub(rf"{_NUM}× median\b", r"about \1× a typical function", out)
+    return out
+
+
+_BADGE_TOKENS = {
+    "ENTRY": "Start",
+    "HOTTEST": "Most costly",
+    "unreached": "not reached",
+    "partial": "partly read",
+}
+_BADGE_SEVERITY = {"HOT": "high", "WARN": "medium", "INFO": "low"}
+
+
+def plain_badge(value):
+    """Badge token map (§13.2), token by token over the ` · `-joined badge."""
+    if not isinstance(value, str) or not value:
+        return value
+    tokens = []
+    for token in value.split(" · "):
+        if token in _BADGE_TOKENS:
+            tokens.append(_BADGE_TOKENS[token])
+            continue
+        match = re.match(r"^(HOT|WARN|INFO) ×(.+)$", token)
+        if match:
+            tokens.append(f"{_BADGE_SEVERITY[match.group(1)]} priority ×{match.group(2)}")
+        else:
+            tokens.append(token)
+    return " · ".join(tokens)
+
+
+_ENTRY_POLICIES = {
+    "production main": "production main",
+    "production script (Python __main__)": "production script (file run directly)",
+    "library root (no production main)": "library file (no main function)",
+    "no entry": "no starting file found",
+}
+_ENTRY_CONFIDENCE = {
+    "HIGH": "strong evidence",
+    "MEDIUM": "moderate evidence",
+    "LOW": "weak evidence",
+    "UNKNOWN": "unknown evidence",
+}
+
+
+def plain_entry(value):
+    """Entry policy/confidence/alternatives map (§13.2); other segments raw."""
+    if not isinstance(value, str):
+        return value
+    parts = []
+    for segment in value.split(" · "):
+        if segment in _ENTRY_POLICIES:
+            parts.append(_ENTRY_POLICIES[segment])
+            continue
+        match = re.match(r"^confidence (HIGH|MEDIUM|LOW|UNKNOWN)$", segment)
+        if match:
+            parts.append(_ENTRY_CONFIDENCE[match.group(1)])
+            continue
+        match = re.match(r"^([\d,]+) alternatives?$", segment)
+        if match:
+            noun = "start" if match.group(1) == "1" else "starts"
+            parts.append(f"{match.group(1)} other possible {noun}")
+            continue
+        parts.append(segment)
+    return " · ".join(parts)
+
+
+def plain_hottest(value):
+    if value == "no file":
+        return "no file drawn"
+    return plain_cost_text(value)
+
+
+def plain_path(value):
+    if not isinstance(value, str):
+        return value
+    match = re.search(r"([\d,]+)\s+steps?\b", value)
+    if not match:
+        return value
+    count = match.group(1)
+    noun = "step" if count == "1" else "steps"
+    return f"{count} {noun} along the likely path (inferred from calls between files, not run)"
+
+
+def plain_caps(value):
+    if not isinstance(value, str):
+        return value
+    match = re.match(
+        r"^([\d,]+) of ([\d,]+) reachable files shown · ([\d,]+) aggregated$", value
+    )
+    if not match:
+        return plain_cost_text(value)
+    return (
+        f"{match.group(1)} of {match.group(2)} files reachable from the start are drawn"
+        f" · {match.group(3)} grouped into summary boxes"
+    )
+
+
+def plain_footer(value):
+    """Footer parts in §13.2 order (the unreached part spans two raw segments)."""
+    if not isinstance(value, str):
+        return value
+    segments = value.split(" · ")
+    parts: list[str] = []
+    index = 0
+    while index < len(segments):
+        segment = segments[index]
+        match = re.match(
+            r"^([\d,]+) of ([\d,]+) source files reachable \(([^)]*)\)$", segment
+        )
+        if match:
+            parts.append(
+                f"{match.group(1)} of {match.group(2)} source files can be reached"
+                f" from the start ({match.group(3)})"
+            )
+        elif segment == "no source functions recorded":
+            parts.append("no source files recorded")
+        elif re.match(r"^([\d,]+) of ([\d,]+) file pairs drawn$", segment):
+            parts.append(segment)
+        else:
+            mix = re.match(
+                r"^([\d,]+) MEDIUM / ([\d,]+) LOW(?: / ([\d,]+) HIGH)? structural edges$",
+                segment,
+            )
+            unreached = re.match(r"^unreached production: ([\d,]+)$", segment)
+            parse = re.match(
+                r"^parse ([\d,]+) ok / ([\d,]+) partial / ([\d,]+) failed$", segment
+            )
+            unresolved = re.match(r"^([\d,]+)/([\d,]+) unresolved includes$", segment)
+            demoted = re.match(r"^([\d,]+) files? demoted$", segment)
+            if mix:
+                part = (
+                    f"{mix.group(1)} medium-confidence / {mix.group(2)} low-confidence"
+                    " call links"
+                )
+                if mix.group(3):
+                    part += f" / {mix.group(3)} high-confidence"
+                parts.append(part)
+            elif unreached and index + 1 < len(segments):
+                other = re.match(r"^non-production: ([\d,]+)$", segments[index + 1])
+                if other:
+                    parts.append(
+                        "not reached from the start — production:"
+                        f" {unreached.group(1)} · test/other: {other.group(1)}"
+                    )
+                    index += 1
+                else:
+                    parts.append(segment)
+            elif parse:
+                parts.append(
+                    f"files read: {parse.group(1)} fully · {parse.group(2)} partly"
+                    f" · {parse.group(3)} not at all"
+                )
+            elif unresolved:
+                parts.append(
+                    f"{unresolved.group(1)} of {unresolved.group(2)} file references"
+                    " could not be resolved"
+                )
+            elif segment == "no include edges recorded":
+                parts.append("no file references recorded")
+            elif demoted:
+                count = demoted.group(1)
+                noun = "file" if count == "1" else "files"
+                parts.append(f"{count} test/bench {noun} ranked lower")
+            else:
+                parts.append(plain_cost_text(segment))
+        index += 1
+    return " · ".join(parts)
+
+
+def plain_column_label(value):
+    if not isinstance(value, str):
+        return value
+    suffix = re.match(r"^(.*?) · ([\d,]+) aggregated$", value)
+    if suffix:
+        return (
+            f"{plain_column_label(suffix.group(1))}"
+            f" · {suffix.group(2)} grouped into summary boxes"
+        )
+    if value == "depth 0 · ENTRY":
+        return "Start file"
+    if value == "UNREACHED":
+        return "Not reached from the start"
+    match = re.match(r"^depth (\d+)\+$", value)
+    if match:
+        return f"Steps {match.group(1)} and beyond"
+    match = re.match(r"^depth (\d+)$", value)
+    if match:
+        noun = "step" if match.group(1) == "1" else "steps"
+        return f"{match.group(1)} {noun} from the start"
+    return plain_cost_text(value)
+
+
+def plain_count_text(value):
+    if not isinstance(value, str):
+        return value
+    if value == "no forward path":
+        return "no path from the start file"
+    return re.sub(
+        r"·\s*([\d,]+) aggregated$",
+        r"· \1 grouped into summary boxes",
+        plain_cost_text(value),
+    )
 
 
 def content_sha256(value: object) -> str:
@@ -227,7 +442,7 @@ def profile_projection(layout: dict, metrics: dict) -> tuple[list[dict], dict]:
                 "recursive": function.get("is_recursive"),
                 "production": row["production"],
                 "rank": rank,
-                "costText": row["cost_text"],
+                "costText": plain_cost_text(row["cost_text"]),
                 "pathClass": row["path_class"],
                 "knownTripValue": row["known_trip_value"],
                 "demotions": row["demotions"],
@@ -451,6 +666,7 @@ def unresolved_by_path(rows: list[dict], drawn: set[str]) -> dict[str, dict]:
 
 
 def node_row(node: dict, io: dict | None = None, unresolved: dict | None = None) -> dict:
+    cost_text = plain_cost_text(node["cost_text"])
     row = {
         "id": node["path"],
         "name": node["name"],
@@ -469,12 +685,12 @@ def node_row(node: dict, io: dict | None = None, unresolved: dict | None = None)
         "stroke": node["stroke"],
         "strokeWidth": node["stroke_width"],
         "dash": node["dash"],
-        "badge": node["badge"],
+        "badge": plain_badge(node["badge"]),
         "cost": node["cost"],
-        "costText": node["cost_text"],
-        "ratioText": node["ratio_text"],
+        "costText": cost_text,
+        "ratioText": plain_cost_text(node["ratio_text"]),
         "topText": node["top_text"],
-        "title": f"{node['path']} · {node['cost_text']}",
+        "title": f"{node['path']} · {cost_text}",
         "findings": node["findings"],
         "scene": node["scene"],
         "functions": [function_row(function) for function in node["functions"]],
@@ -832,8 +1048,8 @@ def build(case: str, layout_path: Path, metrics_path: Path) -> dict:
             "x": column["x"],
             "order": index,
             "unreached": column["unreached"],
-            "label": column["label"],
-            "countText": column["count_text"],
+            "label": plain_column_label(column["label"]),
+            "countText": plain_count_text(column["count_text"]),
         }
         column_aggregates = aggregates_by_column.get(index)
         if column_aggregates:
@@ -851,17 +1067,17 @@ def build(case: str, layout_path: Path, metrics_path: Path) -> dict:
             "metricsContentSha256": content_sha256(metrics),
         },
         "meta": {
-            "entry": meta["entry_text"],
-            "hottest": meta["hottest_text"],
-            "path": meta["path_text"],
-            "caps": meta["caps_text"],
-            "footer": meta["footer_text"],
+            "entry": plain_entry(meta["entry_text"]),
+            "hottest": plain_hottest(meta["hottest_text"]),
+            "path": plain_path(meta["path_text"]),
+            "caps": plain_caps(meta["caps_text"]),
+            "footer": plain_footer(meta["footer_text"]),
             "findingsIncluded": meta["findings_included"],
             "findingsTotal": meta["findings_total"],
             "actions": actions,
         },
         "trust": {
-            "caps": meta["caps_text"],
+            "caps": plain_caps(meta["caps_text"]),
             "partialParse": state["partial_parse"],
             "nonProductionNodes": sum(1 for node in layout["nodes"] if not node["production"]),
             "drawnNodes": len(layout["nodes"]),

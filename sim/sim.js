@@ -99,6 +99,12 @@
   const fmt = (value) => Number(value).toLocaleString('en-US');
   const base = (path) => String(path).split('/').pop();
 
+  function sceneLabel(scene) {
+    return scene === '(root)' ? 'top-level directory' : scene;
+  }
+
+  const SEVERITY_PLAIN = { hot: 'high', warn: 'medium', info: 'low' };
+
   function compact(value) {
     const number = Number(value);
     if (!Number.isFinite(number)) return String(value);
@@ -111,6 +117,17 @@
   function fitted(text, perChar, max = 138) {
     const width = String(text).length * perChar;
     return width > max ? { textLength: max, lengthAdjust: 'spacingAndGlyphs' } : {};
+  }
+
+  function setFitted(el, text, perChar = 5.4, max = 138) {
+    const attrs = fitted(text, perChar, max);
+    if (attrs.textLength) {
+      el.setAttribute('textLength', String(attrs.textLength));
+      el.setAttribute('lengthAdjust', attrs.lengthAdjust);
+    } else {
+      el.removeAttribute('textLength');
+      el.removeAttribute('lengthAdjust');
+    }
   }
 
   function midEllipsis(value, max = 30) {
@@ -154,16 +171,19 @@
   function stopText(data) {
     const parts = [];
     if (data.state.library) {
-      parts.push('no forward path: the elected entry is a library root, so callers are reverse context, not a run');
-    } else if (data.state.empty || data.state.noEntry) {
-      parts.push('no graph to walk: this is a named stub state');
+      parts.push('the starting file is a library (it has no main function), so there is no forward path to follow');
+    } else if (data.state.empty) {
+      parts.push('the scan found no source files');
+    } else if (data.state.noEntry) {
+      parts.push('no production starting file was found');
     } else if (data.state.capped) {
-      parts.push('the story stops at the canvas cap, not at a leaf; the real page draws top-cost files per depth plus aggregated boxes');
+      parts.push('the map reached its drawing limit (too many files to draw at once)');
     } else {
-      parts.push('the representative path ends at a static leaf (an inferred end, not a runtime return)');
+      parts.push('the likely path ends at a file that calls nothing further we could resolve');
     }
-    if (data.state.partialParse) parts.push('the scan is partially parsed, so some structure may be missing');
-    if (data.state.allTest) parts.push('the scan is test/bench-dominated');
+    if (data.state.partialParse) parts.push('some files could only be partly read');
+    if (data.state.allTest) parts.push('all scanned files are test or bench code');
+    if (data.state.singleFile) parts.push('the scan was a single file');
     return `${parts.join('; ')}.`;
   }
 
@@ -177,7 +197,7 @@
         : `${fmt(total)} findings in the scan`;
     const action = (data.meta.actions || [])[0];
     const start = action ? ` Start: ${action.anchor} — ${action.title}.` : '';
-    return `${data.meta.path} · ${data.meta.caps} · ${findings}.${start} Static cost units, not time; profile to confirm.`;
+    return `${data.meta.path} · ${data.meta.caps} · ${findings}.${start} Estimated cost units, not measured time; profile to confirm.`;
   }
 
   function profileText(data) {
@@ -192,7 +212,7 @@
     const queue = rows
       .map((fn) => `${fn.name} (${base(fn.path)} L${fn.line}) · ${fmt(fn.cost)} units`)
       .join(' · ');
-    return `Whole-repo queue: ${fmt(rows.length)} of ${fmt(shown)} carried · ${fmt(productionRanked)} production rows ranked · ${fmt(candidate)} production candidates · ${fmt(totalRanked)} functions ranked · ${fmt(demoted)} production rows demoted (startup/no-loop). Static candidates, verify: ${queue}.`;
+    return `Whole-repo queue: ${fmt(rows.length)} of ${fmt(shown)} carried · ${fmt(productionRanked)} production rows ranked · ${fmt(candidate)} production candidates · ${fmt(totalRanked)} functions ranked · ${fmt(demoted)} production rows ranked lower (start-up code or no loops). Static candidates, verify: ${queue}.`;
   }
 
   function anchorPath(anchor) {
@@ -205,7 +225,7 @@
     return `${actions
       .map((action) => {
         const fn = action.function ? ` · ${action.function}` : '';
-        const scene = action.scene ? ` · scene ${action.scene}` : '';
+        const scene = action.scene ? ` · group ${sceneLabel(action.scene)}` : '';
         return `${action.anchor} — ${action.title}${fn}${scene} (${action.onCanvas ? 'on-canvas' : 'off-canvas'})`;
       })
       .join(' · ')}.`;
@@ -213,17 +233,17 @@
 
   function trustText(data) {
     const trust = data.trust;
-    if (!trust) return 'Trust: cap, parse and coverage accounting is not present in this data slice.';
+    if (!trust) return 'Trust: drawing-limit, parse and coverage accounting is not present in this data slice.';
     const scenes = trust.scenes;
     const profile = trust.profile;
     const scale = scenes && profile
-      ? `scenes ${fmt(scenes.shown)}/${fmt(scenes.total)} · profile ${fmt(profile.shown)}/${fmt(profile.candidateTotal)} · unresolved calls ${fmt(trust.unresolvedCalls ?? 0)}`
+      ? `groups ${fmt(scenes.shown)}/${fmt(scenes.total)} · profile ${fmt(profile.shown)}/${fmt(profile.candidateTotal)} · unresolved calls ${fmt(trust.unresolvedCalls ?? 0)}`
       : '';
     return [
-      `caps: ${trust.caps}`,
-      `partial: ${trust.partialParse ? 'yes' : 'no'}`,
-      `non-production: ${fmt(trust.nonProductionNodes)}/${fmt(trust.drawnNodes)} drawn (test/bench)`,
-      `unknown-trip: ${fmt(trust.unknownTripFunctions)} (incomplete)`,
+      `drawing limits: ${trust.caps}`,
+      `any file only partly read: ${trust.partialParse ? 'yes' : 'no'}`,
+      `non-production: ${fmt(trust.nonProductionNodes)}/${fmt(trust.drawnNodes)} drawn (test or bench code)`,
+      `functions with unknown loop counts: ${fmt(trust.unknownTripFunctions)} (incomplete)`,
       `findings: ${fmt(trust.findingsIncluded)}/${fmt(trust.findingsTotal)}`,
       scale,
       ioTrustText(trust.io),
@@ -306,7 +326,7 @@
     beats.push({
       kind: 'boot',
       title: `Boot · ${base(entry.name)}`,
-      narration: `${data.meta.entry}. The story follows the representative path (static, BFS-derived); nothing is executed.`,
+      narration: `${data.meta.entry}. The story follows the likely path through the code, worked out from calls between files; nothing is run.`,
       chips: ['inferred', 'entry'],
       step: 0,
       focus: { node: entry.id },
@@ -320,15 +340,15 @@
       const scene = node.scene ? scenesById.get(node.scene) : null;
       const sceneText = node.scene
         ? scene
-          ? ` Scene ${node.scene} · ${fmt(scene.files)} files · ${fmt(scene.productionFiles)} production.`
-          : ` Scene ${node.scene}.`
+          ? ` Group: ${sceneLabel(node.scene)} — ${fmt(scene.files)} files, ${fmt(scene.productionFiles)} of them production code.`
+          : ` Group: ${sceneLabel(node.scene)}.`
         : '';
       const chips = [`step ${step.step}/${trace.length}`, 'inferred'];
-      if (node.scene) chips.push(`scene ${node.scene}`);
+      if (node.scene) chips.push(`group ${sceneLabel(node.scene)}`);
       beats.push({
         kind: 'enter',
         title: `Step ${step.step}/${trace.length} · ${base(node.name)}`,
-        narration: `${node.costText}${from}${node.ratioText ? ` · ${node.ratioText}` : ''}${node.topText ? ` · ${node.topText}` : ''}.${node.badge ? ` Annotation ${node.badge}.` : ''}${sceneText}${storesText(node)}`,
+        narration: `${node.costText}${from}${node.ratioText ? ` · ${node.ratioText}` : ''}${node.topText ? ` · ${node.topText}` : ''}.${node.badge ? ` Map badge: ${node.badge}.` : ''}${sceneText}${storesText(node)}`,
         chips,
         step: step.step,
         focus: { node: node.id, edge: previous ? `${previous}->${node.id}` : null },
@@ -339,8 +359,8 @@
         beats.push({
           kind: 'loop',
           title: `Loop moment · ${loop.name}`,
-          narration: `${loop.name} (line ${loop.line}) carries ${fmt(loop.cost)} static cost units · max loop depth ${loop.maxLoopDepth} · ${loop.unknownTripLoops} unknown-trip loop${loop.unknownTripLoops === 1 ? '' : 's'} · trip provenance ${loop.tripSource || 'unknown'}. Inferred trip weight, not measured iterations.`,
-          chips: ['inferred', `trip ${loop.tripSource || 'unknown'}`],
+          narration: `${loop.name} (line ${loop.line}) has an estimated cost of ${fmt(loop.cost)} units · loops nest ${loop.maxLoopDepth} deep · ${loop.unknownTripLoops} loop${loop.unknownTripLoops === 1 ? ' has' : 's have'} an unknown count · counts are inferred from the code, not measured runs.${loop.tripSource ? ` The loop count basis is ${loop.tripSource === 'literal' ? 'a literal count written in the code' : loop.tripSource === 'partial' ? 'partly a literal count written in the code' : 'unknown'}.` : ''}`,
+          chips: ['inferred', `count basis ${loop.tripSource || 'unknown'}`],
           step: step.step,
           focus: { node: node.id, fn: loop.id },
         });
@@ -355,7 +375,7 @@
         beats.push({
           kind: 'branch',
           title: `Branch point · ${branches.length} off-path edge${branches.length === 1 ? '' : 's'}`,
-          narration: `${branches.length} structural call edge${branches.length === 1 ? ' leaves' : 's leave'} ${base(node.name)} away from the representative path${detail ? ` (largest: ${detail})` : ''}. The story does not follow them; they are not measured.`,
+          narration: `${branches.length} call link${branches.length === 1 ? '' : 's'} ${branches.length === 1 ? 'leaves' : 'leave'} ${base(node.name)} away from the likely path${detail ? ` (largest: ${detail})` : ''}. The story does not follow them; they are inferred, not measured.`,
           chips: ['inferred', 'not taken'],
           step: step.step,
           focus: { node: node.id },
@@ -371,15 +391,15 @@
       const fileParts = [hottest.costText || 'cost unavailable'];
       if (hottest.ratioText) fileParts.push(hottest.ratioText);
       if (hottest.topText) fileParts.push(hottest.topText);
-      const narration = [`Hottest file: ${base(hottest.name)} · ${fileParts.join(' · ')}.`];
+      const narration = [`Most costly file: ${base(hottest.name)} · ${fileParts.join(' · ')}.`];
       if (hottestFunction) {
         narration.push(
-          `Hottest function: ${hottestFunction.name} (L${hottestFunction.line}, ${hottestFunction.path}) · ${fmt(hottestFunction.cost)} units.`,
+          `Most costly function: ${hottestFunction.name} (line ${hottestFunction.line}, ${hottestFunction.path}) · ${fmt(hottestFunction.cost)} units.`,
         );
       }
       if (finding) {
         narration.push(
-          `Top annotation: ${finding.severity.toUpperCase()} ${finding.ruleId} — ${finding.title} (line ${finding.line}).`,
+          `Top finding in this file: ${finding.title} — ${SEVERITY_PLAIN[finding.severity] || String(finding.severity).toLowerCase()} priority (${finding.ruleId}), line ${finding.line}.`,
         );
       }
       beats.push({
@@ -435,7 +455,7 @@
       kind: 'trust',
       title: 'Trust · what this slice covers',
       narration: trustText(data),
-      chips: ['caps', 'coverage'],
+      chips: ['drawing limits', 'coverage'],
       step: trace.length,
       focus: {},
     });
@@ -443,7 +463,7 @@
       kind: 'summary',
       title: 'Summary',
       narration: summaryText(data),
-      chips: ['inferred', 'static cost units (v2)'],
+      chips: ['inferred', 'estimated cost units'],
       step: trace.length,
       focus: {},
     });
@@ -501,8 +521,8 @@
 
   const LABEL_TS = [0.5, 0.38, 0.62, 0.28, 0.72];
   const LABEL_OFFSETS = [0, -8, 8, -14, 14];
-  const LABEL_CHAR_W = 4.4;
-  const LABEL_MAX_W = 150;
+  const LABEL_CHAR_W = 5.4;
+  const LABEL_MAX_W = 175;
 
   const rect = (x1, y1, x2, y2) => ({ x1, y1, x2, y2 });
   const inflateRect = (box, pad) =>
@@ -700,17 +720,29 @@
     };
   }
 
+  const EDGE_LABEL_PLAIN = {
+    'type-only': 'argument type known',
+    'literal-observed': 'literal argument',
+    unresolved: 'unknown target',
+  };
+
+  function edgeLabelDisplay(edge, label) {
+    if (edge.payload) return edge.payload;
+    return EDGE_LABEL_PLAIN[label] || label;
+  }
+
   function placeEdgeLabel(edge, label, context, placed) {
     const values = pathValues(edge.d);
     const origin = cubicAt(values, 0.5);
-    const fullText = edge.payload ? `${edge.payload} · ${label}` : label;
+    const fullText = edgeLabelDisplay(edge, label);
+    const classText = EDGE_LABEL_PLAIN[label] || label;
     const attempts = [
       { text: fullText, dropped: false, list: pathLabelCandidates(values) },
-      { text: label, dropped: Boolean(edge.payload), list: pathLabelCandidates(values) },
+      { text: classText, dropped: Boolean(edge.payload), list: pathLabelCandidates(values) },
       { text: fullText, dropped: false, list: gridLabelCandidates(origin) },
-      { text: label, dropped: Boolean(edge.payload), list: gridLabelCandidates(origin) },
+      { text: classText, dropped: Boolean(edge.payload), list: gridLabelCandidates(origin) },
       { text: fullText, dropped: false, list: marginLabelCandidates(origin, fullText, context.stage) },
-      { text: label, dropped: Boolean(edge.payload), list: marginLabelCandidates(origin, label, context.stage) },
+      { text: classText, dropped: Boolean(edge.payload), list: marginLabelCandidates(origin, classText, context.stage) },
     ];
     const scored = [];
     for (const attempt of attempts) {
@@ -732,7 +764,7 @@
     const safe = scored.filter(
       (candidate) => !candidate.hard && candidate.nodeOverlap === 0,
     ).sort(byScore)[0];
-    if (safe) return { ...safe, text: label, dropped: Boolean(edge.payload) };
+    if (safe) return { ...safe, text: classText, dropped: Boolean(edge.payload) };
     return scored.filter((candidate) => candidate.dropped).sort(byScore)[0] || scored[0];
   }
 
@@ -742,13 +774,13 @@
     if (data.synthetic || !purpose) return 'entry-flow map';
     if (purpose.kind === 'withheld') {
       return purpose.source
-        ? 'PURPOSE · Purpose withheld (README claim).'
-        : 'PURPOSE · Purpose withheld (claim filter).';
+        ? 'A stated purpose was found but is left out.'
+        : 'No purpose stated in the README.';
     }
     if (purpose.kind === 'readme') {
-      return `PURPOSE · ${purpose.text} · from ${purpose.source || 'README'}`;
+      return `${purpose.text} · from ${purpose.source || 'README'}`;
     }
-    return `PURPOSE · ${purpose.text} · structural fallback`;
+    return `${purpose.text} · guessed from the file structure`;
   }
 
   function renderMeta() {
@@ -760,20 +792,19 @@
     setText('#key-caps', meta.caps);
     const hottest = (state.data.nodes || []).find((node) => node.hottest);
     if (hottest) {
-      const ratioText = hottest.ratioText || '';
-      const ratio = ratioText.match(/^([\d,]+(?:\.\d+)?)/);
+      const ratio = String(hottest.ratioText || '').match(/([\d,]+(?:\.\d+)?)\s*×/);
       const ratioValue = ratio
-        ? `${compact(Number(ratio[1].replace(/,/g, '')))}× median`
-        : (ratioText || 'ratio unavailable');
+        ? `about ${compact(Number(ratio[1].replace(/,/g, '')))}× a typical function`
+        : null;
       setText('#key-hottest-path', midEllipsis(hottest.name, 30));
-      setText('#key-hottest-meta', `· ${compact(hottest.cost)} cost · ${ratioValue}`);
+      setText('#key-hottest-meta', `· ${compact(hottest.cost)} estimated cost${ratioValue ? ` · ${ratioValue}` : ''}`);
       $('#key-hottest').title = meta.hottest;
     } else {
       setText('#key-hottest-path', meta.hottest);
       setText('#key-hottest-meta', '');
     }
     const pathText = String(meta.path ?? '');
-    setText('#key-path', pathText.replace(/^\s*PATH\s*·\s*/i, ''));
+    setText('#key-path', pathText);
     const pathNode = $('#key-path');
     if (pathNode) pathNode.title = pathText;
     setText('#canvas-footer', meta.footer);
@@ -786,6 +817,7 @@
     } else {
       for (const action of meta.actions) {
         const scene = action.scene ? ` · scene ${action.scene}` : '';
+        const plainScene = action.scene ? ` · group ${sceneLabel(action.scene)}` : '';
         const fn = action.function ? ` · ${action.function}` : '';
         const span = html('span', {
           class: 'start',
@@ -793,7 +825,7 @@
         });
         const anchor = html('span', { class: 'start-anchor', title: action.anchor }, action.anchor);
         span.append(anchor);
-        span.append(document.createTextNode(` — ${action.title}${scene}`));
+        span.append(document.createTextNode(` — ${action.title}${plainScene}`));
         starts.append(span);
       }
       const first = meta.actions[0];
@@ -891,7 +923,7 @@
         'data-node': node.id,
         role: 'button',
         tabindex: '0',
-        'aria-label': `${node.id} · ${fmt(node.cost)} static cost units (v2) · ${node.ratioText}`,
+        'aria-label': [node.id, `${fmt(node.cost)} estimated cost units`, ...(node.ratioText ? [node.ratioText] : [])].join(' · '),
       });
       group.append(svg('rect', {
         class: 'node-halo',
@@ -931,7 +963,7 @@
       const name = midEllipsis(node.name, 24);
       group.append(svg('text', {
         class: 'node-name', x: node.x + node.w / 2, y: node.y + 26, 'text-anchor': 'middle',
-        ...fitted(name, 6.2),
+        ...fitted(name, 6.2, node.badge ? Math.max(node.w - 84, 60) : 138),
       }, name));
       group.append(svg('text', {
         class: 'node-cost', x: node.x + node.w / 2, y: node.y + 41, 'text-anchor': 'middle',
@@ -943,6 +975,7 @@
       }, node.ratioText));
       const top = svg('text', {
         class: 'node-top', x: node.x + node.w / 2, y: node.y + 71, 'text-anchor': 'middle',
+        ...fitted(node.topText, 5.4),
       }, node.topText);
       group.append(top);
       dom.nodeTop.set(node.id, { el: top, text: node.topText });
@@ -991,7 +1024,9 @@
           'stroke-dasharray': '5 4',
         }));
         const moreText = `+${fmt(aggregate.count)} more`;
-        const callsText = `${fmt(aggregate.incomingCalls ?? 0)} calls in`;
+        const callsText = (aggregate.incomingCalls ?? 0) === 0
+          ? 'no calls into these files found'
+          : `${fmt(aggregate.incomingCalls ?? 0)} calls into these files`;
         group.append(svg('text', {
           class: 'node-name', x: aggregate.x + aggregate.w / 2, y: aggregate.y + aggregate.h / 2 - 1,
           'text-anchor': 'middle',
@@ -1074,30 +1109,29 @@
     const nonProductionFiles = sceneMeta.nonProductionFiles
       ?? trust.scenes?.nonProductionFiles ?? 0;
     setText('#s4-scenes-caps',
-      `${fmt(sceneMeta.shownScenes ?? scenes.length)} of ${fmt(sceneMeta.totalScenes ?? scenes.length)} scenes · `
-      + `top ${fmt(sceneMeta.fileCap ?? 5)} files each · ${fmt(sceneMeta.totalFiles ?? 0)} source files · `
-      + `${fmt(omitted.scenes ?? 0)} scenes / ${fmt(omitted.files ?? 0)} files omitted · `
-      + `${fmt(nonProductionFiles)} test/bench files`);
+      `${fmt(sceneMeta.shownScenes ?? scenes.length)} of ${fmt(sceneMeta.totalScenes ?? scenes.length)} groups · `
+      + `up to ${fmt(sceneMeta.fileCap ?? 5)} files shown per group · ${fmt(sceneMeta.totalFiles ?? 0)} source files · `
+      + `${fmt(omitted.scenes ?? 0)} groups / ${fmt(omitted.files ?? 0)} files left out · `
+      + `${fmt(nonProductionFiles)} test or bench files`);
 
     const grid = $('#s4-scene-grid');
     grid.replaceChildren();
     for (const scene of scenes) {
       const card = html('article', { class: 's4-scene', 'data-scene': scene.path });
       const head = html('div', { class: 's4-scene-head' });
-      head.append(html('span', { class: 's4-scene-path', title: scene.path }, scene.path));
-      if (scene.entry) head.append(html('span', { class: 's4-badge entry' }, 'ENTRY'));
-      if (scene.hottest) head.append(html('span', { class: 's4-badge hottest' }, 'HOTTEST'));
+      head.append(html('span', { class: 's4-scene-path', title: scene.path }, sceneLabel(scene.path)));
+      if (scene.entry) head.append(html('span', { class: 's4-badge entry' }, 'Start'));
+      if (scene.hottest) head.append(html('span', { class: 's4-badge hottest' }, 'Most costly'));
       card.append(head);
-      const units = scene.scale || 'v2';
       card.append(html('p', { class: 's4-scene-meta' },
         `${fmt(scene.files)} files · ${fmt(scene.productionFiles)} production · `
-        + `${fmt(scene.cost)} static cost units (${units}) · ${fmt(scene.findings)} findings`));
+        + `${fmt(scene.cost)} estimated cost units · ${fmt(scene.findings)} findings`));
       const files = html('ul', { class: 's4-files' });
       for (const file of scene.topFiles || []) {
         const item = html('li', { title: file.path });
         item.append(html('span', { class: 's4-file-name' }, file.name));
         item.append(html('span', { class: 's4-file-meta' },
-          `${fmt(file.cost)} · ${file.production ? 'production' : 'test/bench'} · ${fmt(file.findings)} findings`));
+          `${fmt(file.cost)} · ${file.production ? 'production' : 'test or bench code'} · ${fmt(file.findings)} findings`));
         files.append(item);
       }
       card.append(files);
@@ -1111,7 +1145,7 @@
     setText('#s4-profile-caps',
       `top ${fmt(profileMeta.shown ?? profile.length)} of ${fmt(profileMeta.candidateTotal ?? profile.length)} production candidates · `
       + `${fmt(profileMeta.totalRanked ?? 0)} functions ranked · `
-      + `${fmt(profileMeta.demotedProduction ?? 0)} production rows demoted (startup/no-loop)`);
+      + `${fmt(profileMeta.demotedProduction ?? 0)} production rows ranked lower (start-up code or no loops)`);
     const queue = $('#s4-queue');
     queue.replaceChildren();
     for (const row of profile) {
@@ -1122,7 +1156,7 @@
       item.append(html('span', { class: 's4-cost' }, row.costText || `${fmt(row.cost)} units`));
       if (row.unknownTripLoops > 0) {
         item.append(html('span', { class: 's4-note' },
-          `${fmt(row.unknownTripLoops)} unknown-trip loop${row.unknownTripLoops === 1 ? '' : 's'}`));
+          `${fmt(row.unknownTripLoops)} loop${row.unknownTripLoops === 1 ? '' : 's'} with unknown count`));
       }
       item.append(html('span', { class: 's4-pathclass' }, row.pathClass));
       queue.append(item);
@@ -1134,22 +1168,22 @@
       dl.append(html('dt', {}, term));
       dl.append(html('dd', {}, value));
     };
-    add('caps', trust.caps ?? 'not present');
-    add('partial parse', trust.partialParse ? 'yes' : 'no');
+    add('drawing limits', trust.caps ?? 'not present');
+    add('any file only partly read', trust.partialParse ? 'yes' : 'no');
     add('non-production share',
-      `${fmt(trust.nonProductionNodes ?? 0)}/${fmt(trust.drawnNodes ?? 0)} drawn files (test/bench)`);
-    add('unknown-trip functions',
+      `${fmt(trust.nonProductionNodes ?? 0)}/${fmt(trust.drawnNodes ?? 0)} drawn files (test or bench code)`);
+    add('functions with unknown loop counts',
       `${fmt(trust.unknownTripFunctions ?? 0)} (estimate incomplete)`);
     add('findings included', `${fmt(trust.findingsIncluded ?? 0)}/${fmt(trust.findingsTotal ?? 0)}`);
     add('I/O coverage', trust.io ? ioTrustText(trust.io) : 'no fixed-table call-name match');
-    add('scenes', `${fmt(sceneMeta.shownScenes ?? 0)} of ${fmt(sceneMeta.totalScenes ?? 0)} shown · `
-      + `${fmt(sceneMeta.totalFiles ?? 0)} source files · ${fmt(omitted.scenes ?? 0)} scenes / `
-      + `${fmt(omitted.files ?? 0)} files omitted · ${fmt(sceneMeta.shownFiles ?? 0)} shown files`);
+    add('groups', `${fmt(sceneMeta.shownScenes ?? 0)} of ${fmt(sceneMeta.totalScenes ?? 0)} shown · `
+      + `${fmt(sceneMeta.totalFiles ?? 0)} source files · ${fmt(omitted.scenes ?? 0)} groups / `
+      + `${fmt(omitted.files ?? 0)} files left out · ${fmt(sceneMeta.shownFiles ?? 0)} shown files`);
     add('non-production files',
-      `${fmt(nonProductionFiles)} of ${fmt(sceneMeta.totalFiles ?? 0)} source files (test/bench)`);
+      `${fmt(nonProductionFiles)} of ${fmt(sceneMeta.totalFiles ?? 0)} source files (test or bench code)`);
     add('profile', `${fmt(profileMeta.shown ?? 0)} shown of ${fmt(profileMeta.candidateTotal ?? 0)} candidates · `
       + `${fmt(profileMeta.totalRanked ?? 0)} ranked · `
-      + `${fmt(profileMeta.demotedProduction ?? 0)} production rows demoted`);
+      + `${fmt(profileMeta.demotedProduction ?? 0)} production rows ranked lower`);
     add('unresolved calls',
       `${fmt(trust.unresolvedCalls ?? 0)} on ${fmt(trust.unresolvedFiles ?? 0)} files`);
     add('purpose', `${data.purpose?.kind || 'not present'} · ${data.purpose?.source || 'no source'}`);
@@ -1199,7 +1233,7 @@
       const pendingPath = edge.onPath && !reached;
       entry.el.classList.toggle('is-current', edge.onPath && entry.step === step && beat.kind === 'enter');
       entry.el.classList.toggle('is-dim', !full && !edge.onPath && !incident);
-      entry.el.style.opacity = pendingPath ? '0.22' : '';
+      entry.el.style.opacity = pendingPath ? '0.35' : '';
     }
 
     for (const entry of dom.edgeLabels) {
@@ -1208,7 +1242,7 @@
       const reached = edge.onPath && entry.step <= step;
       const pendingPath = edge.onPath && !reached;
       entry.el.classList.toggle('is-dim', !full && !edge.onPath && !incident);
-      entry.el.style.opacity = pendingPath ? '0.22' : '';
+      entry.el.style.opacity = pendingPath ? '0.35' : '';
     }
 
     const focusFunction = focus.fn
@@ -1222,6 +1256,7 @@
         ? `▶ ${midEllipsis(focusFunction.name, 18)} · L${focusFunction.line}`
         : meta.text;
       if (meta.el.textContent !== label) meta.el.textContent = label;
+      setFitted(meta.el, label, 5.4);
       meta.el.classList.toggle('is-fn', active);
     }
 
@@ -1232,8 +1267,8 @@
     for (const chip of beat.chips || []) {
       let variant = '';
       if (chip === 'inferred' || chip === 'synthetic') variant = ' inferred';
-      else if (chip.startsWith('trip ')) variant = ' trip';
-      else if (chip.startsWith('scene ')) variant = ' scene';
+      else if (chip.startsWith('count basis')) variant = ' trip';
+      else if (chip.startsWith('group ')) variant = ' scene';
       chips.append(html('span', { class: `chip${variant}` }, chip));
     }
 
@@ -1318,7 +1353,7 @@
     const findings = [...state.data.findings]
       .filter((finding) => finding.path === node.id)
       .sort((a, b) => (SEVERITY[a.severity] ?? 9) - (SEVERITY[b.severity] ?? 9) || a.line - b.line);
-    const ratioMatch = String(node.ratioText || '').match(/^([\d,]+(?:\.\d+)?)/);
+    const ratioMatch = String(node.ratioText || '').match(/([\d,]+(?:\.\d+)?)\s*×/);
     const ratioDisplay = ratioMatch
       ? compact(Number(ratioMatch[1].replace(/,/g, '')))
       : null;

@@ -45,7 +45,15 @@ PINNED_CHROME = Path(
 )
 PAGE_BUDGET = 5_000_000
 FIRST_FRAME_BUDGET_MS = 2_000
-EDGE_LABELS = {"type-only", "literal-observed", "unresolved"}
+# R4 (§13.2): payload `label` classes stay raw in the data; the DOM shows the
+# payload alone, or one of these plain class-only fallback texts.
+RAW_EDGE_LABELS = {"type-only", "literal-observed", "unresolved"}
+EDGE_LABELS = {"argument type known", "literal argument", "unknown target"}
+PLAIN_EDGE_FALLBACK = {
+    "type-only": "argument type known",
+    "literal-observed": "literal argument",
+    "unresolved": "unknown target",
+}
 REAL_CASE = {"file": "data-3k.json", "id": "3k",
              "label": "3k synthetic · C + Rust · scale", "synthetic": False}
 
@@ -420,7 +428,7 @@ def main() -> int:
             unresolved_layout = [edge for edge in layout_edges
                                  if edge.get("label") == "unresolved"]
             check("F2_edge_labels",
-                  all(edge.get("label") in EDGE_LABELS for edge in data_edges),
+                  all(edge.get("label") in RAW_EDGE_LABELS for edge in data_edges),
                   f"{len(data_edges)} edges")
             check("F2_layout_edges_represented",
                   layout_pairs == data_pairs and len(layout_edges) == len(data_edges),
@@ -441,6 +449,12 @@ def main() -> int:
                             '#stage path.edge.edge-unresolved').length,
                         unresolvedLabels: labels.filter(
                             (el) => el.getAttribute('data-label') === 'unresolved').length,
+                        labelDetails: labels.map((el) => ({
+                            edge: el.getAttribute('data-edge'),
+                            label: el.getAttribute('data-label'),
+                            text: el.textContent,
+                            dropped: el.getAttribute('data-dropped'),
+                        })),
                     };
                 }"""
             )
@@ -450,7 +464,36 @@ def main() -> int:
                   and dom_edges["bad"] == 0
                   and dom_edges["unresolvedPaths"] == len(unresolved_data)
                   and dom_edges["unresolvedLabels"] == len(unresolved_data),
-                  str(dom_edges))
+                  str({k: v for k, v in dom_edges.items() if k != "labelDetails"}))
+            scale_edges_by_pair = {
+                f"{edge['from']}->{edge['to']}": edge for edge in data_edges
+            }
+            plain_labels_ok = True
+            plain_labels_detail = ""
+            for label_detail in dom_edges["labelDetails"]:
+                payload_edge = scale_edges_by_pair.get(label_detail["edge"])
+                fallback = PLAIN_EDGE_FALLBACK.get(label_detail["label"])
+                if payload_edge is None or fallback is None:
+                    plain_labels_ok = False
+                    plain_labels_detail = f"unmapped label {label_detail}"
+                    break
+                allowed = {fallback}
+                if payload_edge.get("payload"):
+                    allowed.add(payload_edge["payload"])
+                if label_detail["text"] not in allowed:
+                    plain_labels_ok = False
+                    plain_labels_detail = f"{label_detail} not in {sorted(allowed)}"
+                    break
+                if (
+                    label_detail["dropped"] == "payload"
+                    and label_detail["text"] != fallback
+                ):
+                    plain_labels_ok = False
+                    plain_labels_detail = (
+                        f"dropped payload shows non-fallback {label_detail}"
+                    )
+                    break
+            check("F2_dom_plain_label_texts", plain_labels_ok, plain_labels_detail)
 
             # F3: engineered indirection in the inspector.
             c_path = manifest["engineered"]["c_function_pointer"]

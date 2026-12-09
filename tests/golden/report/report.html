@@ -126,6 +126,7 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
   flex:0 0 auto;
   display:flex;
   align-items:center;
+  flex-wrap:wrap;
   gap:14px;
   min-width:0;}
 #atlas-story .brand{width:320px;flex:0 0 320px;min-width:0}
@@ -154,6 +155,7 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
 #atlas-story .transport{margin-left:auto;
   display:flex;
   align-items:center;
+  flex-wrap:wrap;
   gap:6px;
   min-width:0;}
 #atlas-story .transport-btn{height:28px;
@@ -176,6 +178,8 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
   color:#fff;}
 #atlas-story #play-pause:hover{background:#2c3c4b}
 #atlas-story #scrub{width:clamp(96px,13vw,210px);
+  min-width:0;
+  flex:1 1 96px;
   accent-color:var(--hot);
   cursor:pointer;}
 #atlas-story #beat-label{min-width:64px;
@@ -356,7 +360,7 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
 #atlas-story .sw-forward{width:14px;height:0;border:0;border-top:2px solid #8d8577;border-radius:0}
 #atlas-story .sw-back{width:14px;height:0;border:0;border-top:2px dashed #8d8577;border-radius:0}
 #atlas-story .sw-path{width:14px;height:0;border:0;border-top:2.6px solid var(--hot);border-radius:0}
-#atlas-story .legend-labels{gap:5px}
+#atlas-story .legend-labels{gap:5px;white-space:normal;min-width:0}
 #atlas-story .legend-sub{font-size:7.2px;font-weight:800;letter-spacing:.05em;color:var(--muted)}
 #atlas-story .lg{font-family:var(--mono);font-size:7.4px;font-weight:700;letter-spacing:0}
 #atlas-story .lg-type,#atlas-story .lg-literal{color:#8a4a20}
@@ -407,7 +411,7 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
   fill:var(--muted);}
 #atlas-story .edge{fill:none;
   stroke:#8d8577;
-  stroke-opacity:.34;
+  stroke-opacity:.5;
   stroke-width:2;
   transition:opacity .22s ease;}
 #atlas-story .edge.back{stroke-opacity:.45;
@@ -423,9 +427,9 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
   stroke-width:2.6;
   stroke-dasharray:6 3;}
 #atlas-story .edge.is-current{stroke-width:3.1}
-#atlas-story .edge.is-dim{opacity:.18}
+#atlas-story .edge.is-dim{opacity:.3}
 #atlas-story .edge-label{font-family:var(--mono);
-  font-size:7.5px;
+  font-size:9px;
   font-weight:650;
   fill:#8a4a20;
   paint-order:stroke;
@@ -438,7 +442,7 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
   font-weight:650;}
 #atlas-story .edge-label.edge-label-unresolved.is-onpath{fill:#595959;
   font-weight:750;}
-#atlas-story .edge-label.is-dim{opacity:.18}
+#atlas-story .edge-label.is-dim{opacity:.3}
 #atlas-story .edge-note{font-family:var(--mono);
   font-size:8.5px;
   font-weight:600;
@@ -457,7 +461,7 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
 #atlas-story .node{cursor:pointer;
   transition:opacity .22s ease;
   outline:none;}
-#atlas-story .node.is-dim{opacity:.45}
+#atlas-story .node.is-dim{opacity:.6}
 #atlas-story .node-box{stroke-width:1.1}
 #atlas-story .node-halo{fill:none;
   stroke:var(--hot);
@@ -486,7 +490,7 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
   fill:#3f4952;
   pointer-events:none;}
 #atlas-story .node-ratio{fill:#4f5a64}
-#atlas-story .node-top{fill:#5c665f}
+#atlas-story .node-top{fill:#46524b}
 #atlas-story .node-badge{font-family:var(--sans);
   font-size:8.5px;
   font-weight:750;
@@ -676,8 +680,8 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
 #atlas-story .insp-empty{font-family:var(--sans);
   font-size:9px;
   color:var(--muted);}
-#atlas-story .narration{height:44px;
-  flex:0 0 44px;
+#atlas-story .narration{height:59px;
+  flex:0 0 59px;
   display:flex;
   align-items:center;
   gap:12px;
@@ -696,7 +700,7 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
 #atlas-story .narration-body{flex:1 1 auto;
   min-width:0;
   display:-webkit-box;
-  -webkit-line-clamp:2;
+  -webkit-line-clamp:3;
   -webkit-box-orient:vertical;
   overflow:hidden;
   font-family:var(--mono);
@@ -931,6 +935,12 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
 #atlas-story .s4-scene-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 #atlas-story .s4-trust{grid-template-columns:1fr}
 }
+@media (max-width:640px){
+#atlas-story .brand{width:auto;flex:1 1 160px}
+#atlas-story .transport{flex:1 1 100%;margin-left:0}
+#atlas-story #scrub{flex:1 1 80px;width:auto;min-width:0}
+#atlas-story #beat-label{min-width:0}
+}
 @media (prefers-reduced-motion: reduce){
 #atlas-story *,#atlas-story *::before,#atlas-story *::after{animation:none !important;
     transition:none !important;
@@ -1087,7 +1097,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
         <span id="key-path" class="key-value mono">0 steps</span>
       </div>
       <div class="key key-caps-key">
-        <span class="key-label">CAPS</span>
+        <span class="key-label">Files drawn</span>
         <span id="key-caps" class="key-caps"></span>
       </div>
     </div>
@@ -1097,24 +1107,20 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
         <span id="start-actions" class="start-actions"></span>
       </div>
       <div class="legend" id="legend" aria-label="Map legend">
-        <span class="legend-item"><span class="sw sw-prod" aria-hidden="true"></span>production</span>
-        <span class="legend-item"><span class="sw sw-nonprod" aria-hidden="true"></span>test/bench</span>
-        <span class="legend-item"><span class="sw sw-unreached" aria-hidden="true"></span>unreached</span>
-        <span class="legend-item"><span class="sw sw-forward" aria-hidden="true"></span>forward</span>
-        <span class="legend-item"><span class="sw sw-back" aria-hidden="true"></span>back</span>
-        <span class="legend-item"><span class="sw sw-path" aria-hidden="true"></span>path</span>
-        <span class="legend-item legend-labels" title="edge label classes">
-          <span class="legend-sub">label</span>
-          <span class="lg lg-type">type-only</span>
-          <span class="lg lg-literal">literal-observed</span>
-          <span class="lg lg-unresolved">unresolved</span>
-        </span>
+        <span class="legend-item"><span class="sw sw-prod" aria-hidden="true"></span>production code</span>
+        <span class="legend-item"><span class="sw sw-nonprod" aria-hidden="true"></span>test or bench code</span>
+        <span class="legend-item"><span class="sw sw-unreached" aria-hidden="true"></span>not reached from the start</span>
+        <span class="legend-item"><span class="sw sw-forward" aria-hidden="true"></span>calls forward</span>
+        <span class="legend-item"><span class="sw sw-back" aria-hidden="true"></span>calls back (a cycle)</span>
+        <span class="legend-item"><span class="sw sw-path" aria-hidden="true"></span>the likely path</span>
+        <span class="legend-item legend-labels" title="what the labels on lines mean">labels on lines name the argument passed between files when it can be found in the code (for example a type such as int, or a literal value); unknown target means the called function could not be identified.</span>
       </div>
     </div>
     <div class="key-row key-bottom">
       <div class="key-defs">
-        <span class="definition" id="median-def">ratio × = file cost ÷ repo-wide median function cost</span>
-        <span class="definition" id="badge-def">badge ×N = dominant rule annotation, not a file total</span>
+        <span class="definition" id="median-def">about N× a typical function = this file's estimated cost divided by the median function's cost</span>
+        <span class="definition" id="badge-def">badge = the file's most common finding type and how many times it occurs, not a file total</span>
+        <span class="definition" id="top-def">top N% = among the N% of files with the highest estimated cost</span>
         <span class="caveat" id="structural-caveat">Edges, costs and loop counts are inferred from the code, not measured.</span>
       </div>
     </div>
@@ -1153,7 +1159,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
 <details id="s4-detail" class="s4-detail" aria-label="Whole-repo detail" hidden>
   <summary class="s4-summary">Whole-repo detail — scenes, profile queue and trust accounting (open to expand)</summary>
   <div class="s4-panel" id="s4-scenes-panel">
-    <h2>SCENES</h2>
+    <h2>File groups</h2>
     <p class="s4-caps" id="s4-scenes-caps"></p>
     <div class="s4-scene-grid" id="s4-scene-grid"></div>
   </div>
@@ -1163,15 +1169,15 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
     <ol class="s4-queue" id="s4-queue"></ol>
   </div>
   <div class="s4-panel" id="s4-trust-panel">
-    <h2>TRUST ACCOUNTING</h2>
+    <h2>How much to trust these figures</h2>
     <dl class="s4-trust" id="s4-trust-list"></dl>
     <p class="s4-caveat">Static inference only — costs, scenes and call edges are candidates, not a runtime measurement. Validate with a profiler.</p>
   </div>
 </details>
 <noscript>
-<p class="atlas-story-noscript">The interactive run story needs JavaScript. Inferred run: entry <strong>production main · src/main.c:121 main · confidence HIGH · 0 alternatives</strong>, 2 stages along <code>PATH · 2 steps · representative path (static, BFS-derived)</code>; 7 loop-bearing functions; 5 I/O sites; stop reason: static leaf (the representative path ends at a static leaf); first action: <code>src/main.c:34</code>. Continue in <a href="atlas-weight.html">the weight drill</a>, <a href="atlas-q2.html">the Q2 reverse drill</a>, <a href="findings-detail.html#ranked-actions">ranked actions</a>, or <a href="profile-queue.html">the profile queue</a>.</p>
+<p class="atlas-story-noscript">The map needs JavaScript, so here is the story in words. Start file: production main · src/main.c:121 main · strong evidence · 0 other possible starts. Most costly file: src/main.c · 155 estimated cost units · about 22× a typical function. The likely path has 2 steps through files that call each other (inferred from calls between files; the program was not run). 7 functions contain loops; 5 call sites pass data in or out. Why the story stops there: the likely path ends at a file that calls nothing further we could resolve. 2 of 2 files reachable from the start are drawn · 0 grouped into summary boxes. First thing to check: src/main.c:34 — Heap allocation inside loop. See also <a href="atlas-weight.html">files by estimated cost</a>, <a href="atlas-q2.html">the reverse drill</a>, <a href="findings-detail.html#ranked-actions">ranked findings</a>, or <a href="profile-queue.html">the profile queue</a>.</p>
 </noscript>
-<script type="application/json" id="perfpal-atlas-story-data">{"index":{"cases":[{"id":"scan","label":"this scan","file":"inline"}]},"cases":{"scan":{"case":"scan","columns":[{"countText":"1 file","depth":0,"label":"depth 0 · ENTRY","order":0,"unreached":false,"x":610},{"countText":"1 file","depth":1,"label":"depth 1","order":1,"unreached":false,"x":790}],"edges":[{"back":false,"className":"forward","count":1,"d":"M 685 112 C 705 112 695 112 715 112","from":"src/main.c","label":"type-only","labelClass":"resolved","onPath":true,"order":0,"payload":"int","to":"src/util.c","topCalls":[{"arg":{"dir":"in","expr":"21","literal":false,"named":null,"type":"int"},"callee":"util_init","caller":"src/main.c#main#121:1","line":127}]}],"findings":[{"line":34,"path":"src/main.c","ruleId":"PERF-C-ALLOC-001","severity":"hot","symbol":"process","title":"Heap allocation inside loop"},{"line":37,"path":"src/main.c","ruleId":"PERF-C-ALLOC-002","severity":"hot","symbol":"process","title":"Deallocation inside loop"},{"line":44,"path":"src/main.c","ruleId":"PERF-C-ALLOC-002","severity":"warn","symbol":"drain","title":"Deallocation inside loop"},{"line":52,"path":"src/main.c","ruleId":"PERF-C-STR-001","severity":"hot","symbol":"join","title":"String accumulation in loop"},{"line":52,"path":"src/main.c","ruleId":"PERF-C-STR-003","severity":"warn","symbol":"join","title":"Unbounded string operation"},{"line":61,"path":"src/main.c","ruleId":"PERF-C-LOOP-001","severity":"warn","symbol":"deep_sum","title":"Deeply nested loops"},{"line":62,"path":"src/main.c","ruleId":"PERF-C-LOOP-004","severity":"info","symbol":"deep_sum","title":"Variable-divisor division in innermost loop"},{"line":73,"path":"src/main.c","ruleId":"PERF-C-ALLOC-001","severity":"hot","symbol":"grow","title":"Heap allocation inside loop"},{"line":73,"path":"src/main.c","ruleId":"PERF-C-ALLOC-003","severity":"hot","symbol":"grow","title":"Realloc linear growth in loop"},{"line":80,"path":"src/main.c","ruleId":"PERF-C-LOOP-002","severity":"hot","symbol":"report","title":"Expensive setup or I/O call inside loop"},{"line":84,"path":"src/main.c","ruleId":"PERF-C-ARCH-002","severity":"hot","symbol":"dispatch","title":"Hot component"},{"line":84,"path":"src/main.c","ruleId":"PERF-C-CALL-002","severity":"warn","symbol":"dispatch","title":"High cyclomatic complexity"},{"line":113,"path":"src/main.c","ruleId":"PERF-C-TYPE-001","severity":"warn","symbol":"weigh","title":"Large struct passed by value"},{"line":118,"path":"src/main.c","ruleId":"PERF-C-MEM-001","severity":"warn","symbol":"clone_row","title":"sizeof misuse in allocation argument"},{"line":127,"path":"src/main.c","ruleId":"PERF-C-ARCH-003","severity":"info","symbol":"main","title":"Cross-file call coupling"}],"hottestFunction":{"cost":57,"fanIn":1,"fanOut":0,"id":"src/main.c#dispatch#84:1","line":84,"loopDepth":1,"name":"dispatch","path":"src/main.c","production":true,"recursive":false,"tripSource":"unknown","unknownTripLoops":2},"hulls":[{"h":116,"label":"src · 2","w":346,"x":527,"y":44}],"meta":{"actions":[{"anchor":"src/main.c:34","function":"process","onCanvas":true,"scene":"src","title":"Heap allocation inside loop"},{"anchor":"src/main.c:37","function":"process","onCanvas":true,"scene":"src","title":"Deallocation inside loop"},{"anchor":"src/main.c:73","function":"grow","onCanvas":true,"scene":"src","title":"Heap allocation inside loop"}],"caps":"2 of 2 reachable files shown · 0 aggregated","entry":"production main · src/main.c:121 main · confidence HIGH · 0 alternatives","findingsIncluded":15,"findingsTotal":15,"footer":"2 of 2 source files reachable (100%) · 1 of 1 file pairs drawn · 0 MEDIUM / 1 LOW structural edges · unreached production: 0 · non-production: 0 · parse 3 ok / 0 partial / 0 failed · 0/2 unresolved includes · 0 files demoted","hottest":"src/main.c · 155 static cost units (v2) · 22× median function","path":"PATH · 2 steps · representative path (static, BFS-derived)"},"nodes":[{"badge":"ENTRY · HOTTEST · HOT ×2","column":0,"cost":155,"costText":"155 static cost units (v2)","dash":null,"entry":true,"fill":"#1f2d3a","findings":{"hot":7,"info":2,"warn":6},"functions":[{"cost":57,"fanIn":1,"fanOut":0,"id":"src/main.c#dispatch#84:1","line":84,"maxLoopDepth":1,"name":"dispatch","recursive":false,"tripSource":"unknown","unknownTripLoops":2},{"cost":27,"fanIn":1,"fanOut":0,"id":"src/main.c#deep_sum#57:1","line":57,"maxLoopDepth":3,"name":"deep_sum","recursive":false,"tripSource":"unknown","unknownTripLoops":3},{"cost":14,"fanIn":1,"fanOut":1,"id":"src/main.c#process#31:1","line":31,"maxLoopDepth":1,"name":"process","recursive":false,"tripSource":"unknown","unknownTripLoops":1}],"h":80,"hottest":true,"id":"src/main.c","io":{"env":0,"file":0,"literal":0,"net":0,"read":0,"rows":[{"callee":"printf","line":80,"literal":null,"op":"write","target":"stdio"},{"callee":"printf","line":122,"literal":null,"op":"write","target":"stdio"},{"callee":"printf","line":124,"literal":null,"op":"write","target":"stdio"},{"callee":"printf","line":126,"literal":null,"op":"write","target":"stdio"},{"callee":"printf","line":127,"literal":null,"op":"write","target":"stdio"}],"stdio":5,"total":5,"unknownTarget":0,"write":5},"name":"main.c","nonproduction":false,"partialParse":false,"pathStep":1,"ratioText":"22× median function","scene":"src","stroke":"#c2410c","strokeWidth":2,"title":"src/main.c · 155 static cost units (v2)","topText":"top 50% of files","unreached":false,"unresolvedCalls":{"count":13,"rows":[{"callee":"malloc","caller":"src/main.c#process#31:1","line":34},{"callee":"free","caller":"src/main.c#process#31:1","line":37},{"callee":"free","caller":"src/main.c#drain#42:1","line":44},{"callee":"strcat","caller":"src/main.c#join#48:1","line":52},{"callee":"realloc","caller":"src/main.c#grow#69:1","line":73},{"callee":"printf","caller":"src/main.c#report#78:1","line":80}]},"w":150,"x":535,"y":72},{"badge":"","column":1,"cost":3,"costText":"3 static cost units (v2)","dash":null,"entry":false,"fill":"#fdfbf6","findings":{"hot":0,"info":0,"warn":0},"functions":[{"cost":3,"fanIn":1,"fanOut":0,"id":"src/util.c#util_init#8:1","line":8,"maxLoopDepth":0,"name":"util_init","recursive":false,"tripSource":"","unknownTripLoops":0}],"h":80,"hottest":false,"id":"src/util.c","name":"util.c","nonproduction":false,"partialParse":false,"pathStep":2,"ratioText":"0.4× median function","scene":"src","stroke":"#8b8173","strokeWidth":1,"title":"src/util.c · 3 static cost units (v2)","topText":"top 100% of files","unreached":false,"w":150,"x":715,"y":72}],"profile":[{"cost":57.0,"costText":"57 static cost units (v2) · 8.1× median · top 8%","demotions":[],"fanIn":1,"fanOut":0,"id":"src/main.c#dispatch#84:1","knownTripValue":null,"line":84,"loopDepth":1,"name":"dispatch","path":"src/main.c","pathClass":"production","production":true,"rank":1,"recursive":false,"tripSource":"unknown","unknownTripLoops":2},{"cost":27.0,"costText":"27 static cost units (v2) · 3.9× median · top 17%","demotions":[],"fanIn":1,"fanOut":0,"id":"src/main.c#deep_sum#57:1","knownTripValue":null,"line":57,"loopDepth":3,"name":"deep_sum","path":"src/main.c","pathClass":"production","production":true,"rank":2,"recursive":false,"tripSource":"unknown","unknownTripLoops":3},{"cost":14.0,"costText":"14 static cost units (v2) · 2.0× median · top 25%","demotions":[],"fanIn":1,"fanOut":1,"id":"src/main.c#process#31:1","knownTripValue":null,"line":31,"loopDepth":1,"name":"process","path":"src/main.c","pathClass":"production","production":true,"rank":3,"recursive":false,"tripSource":"unknown","unknownTripLoops":1},{"cost":13.0,"costText":"13 static cost units (v2) · 1.9× median · top 33%","demotions":[],"fanIn":1,"fanOut":0,"id":"src/main.c#grow#69:1","knownTripValue":null,"line":69,"loopDepth":1,"name":"grow","path":"src/main.c","pathClass":"production","production":true,"rank":4,"recursive":false,"tripSource":"unknown","unknownTripLoops":1},{"cost":9.0,"costText":"9 static cost units (v2) · 1.3× median · top 50%","demotions":[],"fanIn":1,"fanOut":0,"id":"src/main.c#report#78:1","knownTripValue":null,"line":78,"loopDepth":1,"name":"report","path":"src/main.c","pathClass":"production","production":true,"rank":5,"recursive":false,"tripSource":"unknown","unknownTripLoops":1},{"cost":7.0,"costText":"7 static cost units (v2) · 1.0× median · top 58%","demotions":[],"fanIn":0,"fanOut":0,"id":"src/main.c#drain#42:1","knownTripValue":null,"line":42,"loopDepth":1,"name":"drain","path":"src/main.c","pathClass":"production","production":true,"rank":6,"recursive":false,"tripSource":"unknown","unknownTripLoops":1},{"cost":7.0,"costText":"7 static cost units (v2) · 1.0× median · top 67%","demotions":[],"fanIn":0,"fanOut":0,"id":"src/main.c#join#48:1","knownTripValue":null,"line":48,"loopDepth":1,"name":"join","path":"src/main.c","pathClass":"production","production":true,"rank":7,"recursive":false,"tripSource":"unknown","unknownTripLoops":1}],"profileMeta":{"candidateTotal":7,"demotedProduction":5,"productionRanked":12,"queueVersion":1,"shown":7,"totalRanked":12},"purpose":{"kind":"structural","source":null,"text":"No README at the scan root; inferred entry: production main · src/main.c:121 main · confidence HIGH · 0 alternatives.","version":1},"sceneMeta":{"fileCap":5,"nonProductionFiles":0,"omitted":{"cost":0,"files":0,"findings":0,"productionCost":0,"scenes":0},"productionFiles":2,"sceneCap":24,"sceneVersion":1,"shownFiles":2,"shownScenes":1,"totalFiles":2,"totalScenes":1},"scenes":[{"cost":158,"depth":1,"entry":true,"files":2,"findings":15,"hottest":true,"path":"src","productionCost":158,"productionFiles":2,"scale":"v2","topFiles":[{"cost":155,"entry":true,"findings":15,"functionCount":11,"hottest":true,"name":"main.c","path":"src/main.c","production":true,"scale":"v2"},{"cost":3,"entry":false,"findings":0,"functionCount":1,"hottest":false,"name":"util.c","path":"src/util.c","production":true,"scale":"v2"}]}],"source":{"artifact":"inline","layoutFingerprint":"aca9e851e3cf33c1","layoutVersion":1,"metricsContentFingerprint":"3d7264cd9edbf84b"},"stage":{"h":720,"w":1400},"state":{"allTest":false,"capped":false,"empty":false,"library":false,"noEntry":false,"partialParse":false,"singleFile":false},"synthetic":false,"trace":[{"path":"src/main.c","step":1},{"path":"src/util.c","step":2}],"trust":{"caps":"2 of 2 reachable files shown · 0 aggregated","drawnNodes":2,"findingsIncluded":15,"findingsTotal":15,"io":{"files":1,"literal":0,"literals":[],"read":0,"rows":5,"stdio":5,"unknownTarget":0,"write":5},"loopBearingFunctions":7,"nonProductionNodes":0,"partialParse":false,"profile":{"candidateTotal":7,"demotedProduction":5,"productionRanked":12,"shown":7,"totalRanked":12},"purpose":{"kind":"structural","source":null},"scenes":{"files":2,"nonProductionFiles":0,"omitted":0,"productionFiles":2,"shown":1,"shownFiles":2,"total":1},"unknownTripFunctions":3,"unresolvedCalls":13,"unresolvedFiles":1}}}}</script>
+<script type="application/json" id="perfpal-atlas-story-data">{"index":{"cases":[{"id":"scan","label":"this scan","file":"inline"}]},"cases":{"scan":{"case":"scan","columns":[{"countText":"1 file","depth":0,"label":"Start file","order":0,"unreached":false,"x":610},{"countText":"1 file","depth":1,"label":"1 step from the start","order":1,"unreached":false,"x":790}],"edges":[{"back":false,"className":"forward","count":1,"d":"M 685 112 C 705 112 695 112 715 112","from":"src/main.c","label":"type-only","labelClass":"resolved","onPath":true,"order":0,"payload":"int","to":"src/util.c","topCalls":[{"arg":{"dir":"in","expr":"21","literal":false,"named":null,"type":"int"},"callee":"util_init","caller":"src/main.c#main#121:1","line":127}]}],"findings":[{"line":34,"path":"src/main.c","ruleId":"PERF-C-ALLOC-001","severity":"hot","symbol":"process","title":"Heap allocation inside loop"},{"line":37,"path":"src/main.c","ruleId":"PERF-C-ALLOC-002","severity":"hot","symbol":"process","title":"Deallocation inside loop"},{"line":44,"path":"src/main.c","ruleId":"PERF-C-ALLOC-002","severity":"warn","symbol":"drain","title":"Deallocation inside loop"},{"line":52,"path":"src/main.c","ruleId":"PERF-C-STR-001","severity":"hot","symbol":"join","title":"String accumulation in loop"},{"line":52,"path":"src/main.c","ruleId":"PERF-C-STR-003","severity":"warn","symbol":"join","title":"Unbounded string operation"},{"line":61,"path":"src/main.c","ruleId":"PERF-C-LOOP-001","severity":"warn","symbol":"deep_sum","title":"Deeply nested loops"},{"line":62,"path":"src/main.c","ruleId":"PERF-C-LOOP-004","severity":"info","symbol":"deep_sum","title":"Variable-divisor division in innermost loop"},{"line":73,"path":"src/main.c","ruleId":"PERF-C-ALLOC-001","severity":"hot","symbol":"grow","title":"Heap allocation inside loop"},{"line":73,"path":"src/main.c","ruleId":"PERF-C-ALLOC-003","severity":"hot","symbol":"grow","title":"Realloc linear growth in loop"},{"line":80,"path":"src/main.c","ruleId":"PERF-C-LOOP-002","severity":"hot","symbol":"report","title":"Expensive setup or I/O call inside loop"},{"line":84,"path":"src/main.c","ruleId":"PERF-C-ARCH-002","severity":"hot","symbol":"dispatch","title":"Hot component"},{"line":84,"path":"src/main.c","ruleId":"PERF-C-CALL-002","severity":"warn","symbol":"dispatch","title":"High cyclomatic complexity"},{"line":113,"path":"src/main.c","ruleId":"PERF-C-TYPE-001","severity":"warn","symbol":"weigh","title":"Large struct passed by value"},{"line":118,"path":"src/main.c","ruleId":"PERF-C-MEM-001","severity":"warn","symbol":"clone_row","title":"sizeof misuse in allocation argument"},{"line":127,"path":"src/main.c","ruleId":"PERF-C-ARCH-003","severity":"info","symbol":"main","title":"Cross-file call coupling"}],"hottestFunction":{"cost":57,"fanIn":1,"fanOut":0,"id":"src/main.c#dispatch#84:1","line":84,"loopDepth":1,"name":"dispatch","path":"src/main.c","production":true,"recursive":false,"tripSource":"unknown","unknownTripLoops":2},"hulls":[{"h":116,"label":"src · 2","w":346,"x":527,"y":44}],"meta":{"actions":[{"anchor":"src/main.c:34","function":"process","onCanvas":true,"scene":"src","title":"Heap allocation inside loop"},{"anchor":"src/main.c:37","function":"process","onCanvas":true,"scene":"src","title":"Deallocation inside loop"},{"anchor":"src/main.c:73","function":"grow","onCanvas":true,"scene":"src","title":"Heap allocation inside loop"}],"caps":"2 of 2 files reachable from the start are drawn · 0 grouped into summary boxes","entry":"production main · src/main.c:121 main · strong evidence · 0 other possible starts","findingsIncluded":15,"findingsTotal":15,"footer":"2 of 2 source files can be reached from the start (100%) · 1 of 1 file pairs drawn · 0 medium-confidence / 1 low-confidence call links · not reached from the start — production: 0 · test/other: 0 · files read: 3 fully · 0 partly · 0 not at all · 0 of 2 file references could not be resolved · 0 test/bench files ranked lower","hottest":"src/main.c · 155 estimated cost units · about 22× a typical function","path":"2 steps along the likely path (inferred from calls between files, not run)"},"nodes":[{"badge":"Start · Most costly · high priority ×2","column":0,"cost":155,"costText":"155 estimated cost units","dash":null,"entry":true,"fill":"#1f2d3a","findings":{"hot":7,"info":2,"warn":6},"functions":[{"cost":57,"fanIn":1,"fanOut":0,"id":"src/main.c#dispatch#84:1","line":84,"maxLoopDepth":1,"name":"dispatch","recursive":false,"tripSource":"unknown","unknownTripLoops":2},{"cost":27,"fanIn":1,"fanOut":0,"id":"src/main.c#deep_sum#57:1","line":57,"maxLoopDepth":3,"name":"deep_sum","recursive":false,"tripSource":"unknown","unknownTripLoops":3},{"cost":14,"fanIn":1,"fanOut":1,"id":"src/main.c#process#31:1","line":31,"maxLoopDepth":1,"name":"process","recursive":false,"tripSource":"unknown","unknownTripLoops":1}],"h":80,"hottest":true,"id":"src/main.c","io":{"env":0,"file":0,"literal":0,"net":0,"read":0,"rows":[{"callee":"printf","line":80,"literal":null,"op":"write","target":"stdio"},{"callee":"printf","line":122,"literal":null,"op":"write","target":"stdio"},{"callee":"printf","line":124,"literal":null,"op":"write","target":"stdio"},{"callee":"printf","line":126,"literal":null,"op":"write","target":"stdio"},{"callee":"printf","line":127,"literal":null,"op":"write","target":"stdio"}],"stdio":5,"total":5,"unknownTarget":0,"write":5},"name":"main.c","nonproduction":false,"partialParse":false,"pathStep":1,"ratioText":"about 22× a typical function","scene":"src","stroke":"#c2410c","strokeWidth":2,"title":"src/main.c · 155 estimated cost units","topText":"top 50% of files","unreached":false,"unresolvedCalls":{"count":13,"rows":[{"callee":"malloc","caller":"src/main.c#process#31:1","line":34},{"callee":"free","caller":"src/main.c#process#31:1","line":37},{"callee":"free","caller":"src/main.c#drain#42:1","line":44},{"callee":"strcat","caller":"src/main.c#join#48:1","line":52},{"callee":"realloc","caller":"src/main.c#grow#69:1","line":73},{"callee":"printf","caller":"src/main.c#report#78:1","line":80}]},"w":150,"x":535,"y":72},{"badge":"","column":1,"cost":3,"costText":"3 estimated cost units","dash":null,"entry":false,"fill":"#fdfbf6","findings":{"hot":0,"info":0,"warn":0},"functions":[{"cost":3,"fanIn":1,"fanOut":0,"id":"src/util.c#util_init#8:1","line":8,"maxLoopDepth":0,"name":"util_init","recursive":false,"tripSource":"","unknownTripLoops":0}],"h":80,"hottest":false,"id":"src/util.c","name":"util.c","nonproduction":false,"partialParse":false,"pathStep":2,"ratioText":"about 0.4× a typical function","scene":"src","stroke":"#8b8173","strokeWidth":1,"title":"src/util.c · 3 estimated cost units","topText":"top 100% of files","unreached":false,"w":150,"x":715,"y":72}],"profile":[{"cost":57.0,"costText":"57 estimated cost units · 8.1× median · top 8%","demotions":[],"fanIn":1,"fanOut":0,"id":"src/main.c#dispatch#84:1","knownTripValue":null,"line":84,"loopDepth":1,"name":"dispatch","path":"src/main.c","pathClass":"production","production":true,"rank":1,"recursive":false,"tripSource":"unknown","unknownTripLoops":2},{"cost":27.0,"costText":"27 estimated cost units · 3.9× median · top 17%","demotions":[],"fanIn":1,"fanOut":0,"id":"src/main.c#deep_sum#57:1","knownTripValue":null,"line":57,"loopDepth":3,"name":"deep_sum","path":"src/main.c","pathClass":"production","production":true,"rank":2,"recursive":false,"tripSource":"unknown","unknownTripLoops":3},{"cost":14.0,"costText":"14 estimated cost units · 2.0× median · top 25%","demotions":[],"fanIn":1,"fanOut":1,"id":"src/main.c#process#31:1","knownTripValue":null,"line":31,"loopDepth":1,"name":"process","path":"src/main.c","pathClass":"production","production":true,"rank":3,"recursive":false,"tripSource":"unknown","unknownTripLoops":1},{"cost":13.0,"costText":"13 estimated cost units · 1.9× median · top 33%","demotions":[],"fanIn":1,"fanOut":0,"id":"src/main.c#grow#69:1","knownTripValue":null,"line":69,"loopDepth":1,"name":"grow","path":"src/main.c","pathClass":"production","production":true,"rank":4,"recursive":false,"tripSource":"unknown","unknownTripLoops":1},{"cost":9.0,"costText":"9 estimated cost units · 1.3× median · top 50%","demotions":[],"fanIn":1,"fanOut":0,"id":"src/main.c#report#78:1","knownTripValue":null,"line":78,"loopDepth":1,"name":"report","path":"src/main.c","pathClass":"production","production":true,"rank":5,"recursive":false,"tripSource":"unknown","unknownTripLoops":1},{"cost":7.0,"costText":"7 estimated cost units · 1.0× median · top 58%","demotions":[],"fanIn":0,"fanOut":0,"id":"src/main.c#drain#42:1","knownTripValue":null,"line":42,"loopDepth":1,"name":"drain","path":"src/main.c","pathClass":"production","production":true,"rank":6,"recursive":false,"tripSource":"unknown","unknownTripLoops":1},{"cost":7.0,"costText":"7 estimated cost units · 1.0× median · top 67%","demotions":[],"fanIn":0,"fanOut":0,"id":"src/main.c#join#48:1","knownTripValue":null,"line":48,"loopDepth":1,"name":"join","path":"src/main.c","pathClass":"production","production":true,"rank":7,"recursive":false,"tripSource":"unknown","unknownTripLoops":1}],"profileMeta":{"candidateTotal":7,"demotedProduction":5,"productionRanked":12,"queueVersion":1,"shown":7,"totalRanked":12},"purpose":{"kind":"structural","source":null,"text":"No README at the scan root; inferred entry: production main · src/main.c:121 main · confidence HIGH · 0 alternatives.","version":1},"sceneMeta":{"fileCap":5,"nonProductionFiles":0,"omitted":{"cost":0,"files":0,"findings":0,"productionCost":0,"scenes":0},"productionFiles":2,"sceneCap":24,"sceneVersion":1,"shownFiles":2,"shownScenes":1,"totalFiles":2,"totalScenes":1},"scenes":[{"cost":158,"depth":1,"entry":true,"files":2,"findings":15,"hottest":true,"path":"src","productionCost":158,"productionFiles":2,"scale":"v2","topFiles":[{"cost":155,"entry":true,"findings":15,"functionCount":11,"hottest":true,"name":"main.c","path":"src/main.c","production":true,"scale":"v2"},{"cost":3,"entry":false,"findings":0,"functionCount":1,"hottest":false,"name":"util.c","path":"src/util.c","production":true,"scale":"v2"}]}],"source":{"artifact":"inline","layoutFingerprint":"aca9e851e3cf33c1","layoutVersion":1,"metricsContentFingerprint":"3d7264cd9edbf84b"},"stage":{"h":720,"w":1400},"state":{"allTest":false,"capped":false,"empty":false,"library":false,"noEntry":false,"partialParse":false,"singleFile":false},"synthetic":false,"trace":[{"path":"src/main.c","step":1},{"path":"src/util.c","step":2}],"trust":{"caps":"2 of 2 files reachable from the start are drawn · 0 grouped into summary boxes","drawnNodes":2,"findingsIncluded":15,"findingsTotal":15,"io":{"files":1,"literal":0,"literals":[],"read":0,"rows":5,"stdio":5,"unknownTarget":0,"write":5},"loopBearingFunctions":7,"nonProductionNodes":0,"partialParse":false,"profile":{"candidateTotal":7,"demotedProduction":5,"productionRanked":12,"shown":7,"totalRanked":12},"purpose":{"kind":"structural","source":null},"scenes":{"files":2,"nonProductionFiles":0,"omitted":0,"productionFiles":2,"shown":1,"shownFiles":2,"total":1},"unknownTripFunctions":3,"unresolvedCalls":13,"unresolvedFiles":1}}}}</script>
 <script id="atlas-story-script">
 /* Atlas run-story prototype (Track D, Session D1).
  *
@@ -1274,6 +1280,12 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
   const fmt = (value) => Number(value).toLocaleString('en-US');
   const base = (path) => String(path).split('/').pop();
 
+  function sceneLabel(scene) {
+    return scene === '(root)' ? 'top-level directory' : scene;
+  }
+
+  const SEVERITY_PLAIN = { hot: 'high', warn: 'medium', info: 'low' };
+
   function compact(value) {
     const number = Number(value);
     if (!Number.isFinite(number)) return String(value);
@@ -1286,6 +1298,17 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
   function fitted(text, perChar, max = 138) {
     const width = String(text).length * perChar;
     return width > max ? { textLength: max, lengthAdjust: 'spacingAndGlyphs' } : {};
+  }
+
+  function setFitted(el, text, perChar = 5.4, max = 138) {
+    const attrs = fitted(text, perChar, max);
+    if (attrs.textLength) {
+      el.setAttribute('textLength', String(attrs.textLength));
+      el.setAttribute('lengthAdjust', attrs.lengthAdjust);
+    } else {
+      el.removeAttribute('textLength');
+      el.removeAttribute('lengthAdjust');
+    }
   }
 
   function midEllipsis(value, max = 30) {
@@ -1329,16 +1352,19 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
   function stopText(data) {
     const parts = [];
     if (data.state.library) {
-      parts.push('no forward path: the elected entry is a library root, so callers are reverse context, not a run');
-    } else if (data.state.empty || data.state.noEntry) {
-      parts.push('no graph to walk: this is a named stub state');
+      parts.push('the starting file is a library (it has no main function), so there is no forward path to follow');
+    } else if (data.state.empty) {
+      parts.push('the scan found no source files');
+    } else if (data.state.noEntry) {
+      parts.push('no production starting file was found');
     } else if (data.state.capped) {
-      parts.push('the story stops at the canvas cap, not at a leaf; the real page draws top-cost files per depth plus aggregated boxes');
+      parts.push('the map reached its drawing limit (too many files to draw at once)');
     } else {
-      parts.push('the representative path ends at a static leaf (an inferred end, not a runtime return)');
+      parts.push('the likely path ends at a file that calls nothing further we could resolve');
     }
-    if (data.state.partialParse) parts.push('the scan is partially parsed, so some structure may be missing');
-    if (data.state.allTest) parts.push('the scan is test/bench-dominated');
+    if (data.state.partialParse) parts.push('some files could only be partly read');
+    if (data.state.allTest) parts.push('all scanned files are test or bench code');
+    if (data.state.singleFile) parts.push('the scan was a single file');
     return `${parts.join('; ')}.`;
   }
 
@@ -1352,7 +1378,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
         : `${fmt(total)} findings in the scan`;
     const action = (data.meta.actions || [])[0];
     const start = action ? ` Start: ${action.anchor} — ${action.title}.` : '';
-    return `${data.meta.path} · ${data.meta.caps} · ${findings}.${start} Static cost units, not time; profile to confirm.`;
+    return `${data.meta.path} · ${data.meta.caps} · ${findings}.${start} Estimated cost units, not measured time; profile to confirm.`;
   }
 
   function profileText(data) {
@@ -1367,7 +1393,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
     const queue = rows
       .map((fn) => `${fn.name} (${base(fn.path)} L${fn.line}) · ${fmt(fn.cost)} units`)
       .join(' · ');
-    return `Whole-repo queue: ${fmt(rows.length)} of ${fmt(shown)} carried · ${fmt(productionRanked)} production rows ranked · ${fmt(candidate)} production candidates · ${fmt(totalRanked)} functions ranked · ${fmt(demoted)} production rows demoted (startup/no-loop). Static candidates, verify: ${queue}.`;
+    return `Whole-repo queue: ${fmt(rows.length)} of ${fmt(shown)} carried · ${fmt(productionRanked)} production rows ranked · ${fmt(candidate)} production candidates · ${fmt(totalRanked)} functions ranked · ${fmt(demoted)} production rows ranked lower (start-up code or no loops). Static candidates, verify: ${queue}.`;
   }
 
   function anchorPath(anchor) {
@@ -1380,7 +1406,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
     return `${actions
       .map((action) => {
         const fn = action.function ? ` · ${action.function}` : '';
-        const scene = action.scene ? ` · scene ${action.scene}` : '';
+        const scene = action.scene ? ` · group ${sceneLabel(action.scene)}` : '';
         return `${action.anchor} — ${action.title}${fn}${scene} (${action.onCanvas ? 'on-canvas' : 'off-canvas'})`;
       })
       .join(' · ')}.`;
@@ -1388,17 +1414,17 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
 
   function trustText(data) {
     const trust = data.trust;
-    if (!trust) return 'Trust: cap, parse and coverage accounting is not present in this data slice.';
+    if (!trust) return 'Trust: drawing-limit, parse and coverage accounting is not present in this data slice.';
     const scenes = trust.scenes;
     const profile = trust.profile;
     const scale = scenes && profile
-      ? `scenes ${fmt(scenes.shown)}/${fmt(scenes.total)} · profile ${fmt(profile.shown)}/${fmt(profile.candidateTotal)} · unresolved calls ${fmt(trust.unresolvedCalls ?? 0)}`
+      ? `groups ${fmt(scenes.shown)}/${fmt(scenes.total)} · profile ${fmt(profile.shown)}/${fmt(profile.candidateTotal)} · unresolved calls ${fmt(trust.unresolvedCalls ?? 0)}`
       : '';
     return [
-      `caps: ${trust.caps}`,
-      `partial: ${trust.partialParse ? 'yes' : 'no'}`,
-      `non-production: ${fmt(trust.nonProductionNodes)}/${fmt(trust.drawnNodes)} drawn (test/bench)`,
-      `unknown-trip: ${fmt(trust.unknownTripFunctions)} (incomplete)`,
+      `drawing limits: ${trust.caps}`,
+      `any file only partly read: ${trust.partialParse ? 'yes' : 'no'}`,
+      `non-production: ${fmt(trust.nonProductionNodes)}/${fmt(trust.drawnNodes)} drawn (test or bench code)`,
+      `functions with unknown loop counts: ${fmt(trust.unknownTripFunctions)} (incomplete)`,
       `findings: ${fmt(trust.findingsIncluded)}/${fmt(trust.findingsTotal)}`,
       scale,
       ioTrustText(trust.io),
@@ -1481,7 +1507,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
     beats.push({
       kind: 'boot',
       title: `Boot · ${base(entry.name)}`,
-      narration: `${data.meta.entry}. The story follows the representative path (static, BFS-derived); nothing is executed.`,
+      narration: `${data.meta.entry}. The story follows the likely path through the code, worked out from calls between files; nothing is run.`,
       chips: ['inferred', 'entry'],
       step: 0,
       focus: { node: entry.id },
@@ -1495,15 +1521,15 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
       const scene = node.scene ? scenesById.get(node.scene) : null;
       const sceneText = node.scene
         ? scene
-          ? ` Scene ${node.scene} · ${fmt(scene.files)} files · ${fmt(scene.productionFiles)} production.`
-          : ` Scene ${node.scene}.`
+          ? ` Group: ${sceneLabel(node.scene)} — ${fmt(scene.files)} files, ${fmt(scene.productionFiles)} of them production code.`
+          : ` Group: ${sceneLabel(node.scene)}.`
         : '';
       const chips = [`step ${step.step}/${trace.length}`, 'inferred'];
-      if (node.scene) chips.push(`scene ${node.scene}`);
+      if (node.scene) chips.push(`group ${sceneLabel(node.scene)}`);
       beats.push({
         kind: 'enter',
         title: `Step ${step.step}/${trace.length} · ${base(node.name)}`,
-        narration: `${node.costText}${from}${node.ratioText ? ` · ${node.ratioText}` : ''}${node.topText ? ` · ${node.topText}` : ''}.${node.badge ? ` Annotation ${node.badge}.` : ''}${sceneText}${storesText(node)}`,
+        narration: `${node.costText}${from}${node.ratioText ? ` · ${node.ratioText}` : ''}${node.topText ? ` · ${node.topText}` : ''}.${node.badge ? ` Map badge: ${node.badge}.` : ''}${sceneText}${storesText(node)}`,
         chips,
         step: step.step,
         focus: { node: node.id, edge: previous ? `${previous}->${node.id}` : null },
@@ -1514,8 +1540,8 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
         beats.push({
           kind: 'loop',
           title: `Loop moment · ${loop.name}`,
-          narration: `${loop.name} (line ${loop.line}) carries ${fmt(loop.cost)} static cost units · max loop depth ${loop.maxLoopDepth} · ${loop.unknownTripLoops} unknown-trip loop${loop.unknownTripLoops === 1 ? '' : 's'} · trip provenance ${loop.tripSource || 'unknown'}. Inferred trip weight, not measured iterations.`,
-          chips: ['inferred', `trip ${loop.tripSource || 'unknown'}`],
+          narration: `${loop.name} (line ${loop.line}) has an estimated cost of ${fmt(loop.cost)} units · loops nest ${loop.maxLoopDepth} deep · ${loop.unknownTripLoops} loop${loop.unknownTripLoops === 1 ? ' has' : 's have'} an unknown count · counts are inferred from the code, not measured runs.${loop.tripSource ? ` The loop count basis is ${loop.tripSource === 'literal' ? 'a literal count written in the code' : loop.tripSource === 'partial' ? 'partly a literal count written in the code' : 'unknown'}.` : ''}`,
+          chips: ['inferred', `count basis ${loop.tripSource || 'unknown'}`],
           step: step.step,
           focus: { node: node.id, fn: loop.id },
         });
@@ -1530,7 +1556,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
         beats.push({
           kind: 'branch',
           title: `Branch point · ${branches.length} off-path edge${branches.length === 1 ? '' : 's'}`,
-          narration: `${branches.length} structural call edge${branches.length === 1 ? ' leaves' : 's leave'} ${base(node.name)} away from the representative path${detail ? ` (largest: ${detail})` : ''}. The story does not follow them; they are not measured.`,
+          narration: `${branches.length} call link${branches.length === 1 ? '' : 's'} ${branches.length === 1 ? 'leaves' : 'leave'} ${base(node.name)} away from the likely path${detail ? ` (largest: ${detail})` : ''}. The story does not follow them; they are inferred, not measured.`,
           chips: ['inferred', 'not taken'],
           step: step.step,
           focus: { node: node.id },
@@ -1546,15 +1572,15 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
       const fileParts = [hottest.costText || 'cost unavailable'];
       if (hottest.ratioText) fileParts.push(hottest.ratioText);
       if (hottest.topText) fileParts.push(hottest.topText);
-      const narration = [`Hottest file: ${base(hottest.name)} · ${fileParts.join(' · ')}.`];
+      const narration = [`Most costly file: ${base(hottest.name)} · ${fileParts.join(' · ')}.`];
       if (hottestFunction) {
         narration.push(
-          `Hottest function: ${hottestFunction.name} (L${hottestFunction.line}, ${hottestFunction.path}) · ${fmt(hottestFunction.cost)} units.`,
+          `Most costly function: ${hottestFunction.name} (line ${hottestFunction.line}, ${hottestFunction.path}) · ${fmt(hottestFunction.cost)} units.`,
         );
       }
       if (finding) {
         narration.push(
-          `Top annotation: ${finding.severity.toUpperCase()} ${finding.ruleId} — ${finding.title} (line ${finding.line}).`,
+          `Top finding in this file: ${finding.title} — ${SEVERITY_PLAIN[finding.severity] || String(finding.severity).toLowerCase()} priority (${finding.ruleId}), line ${finding.line}.`,
         );
       }
       beats.push({
@@ -1610,7 +1636,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
       kind: 'trust',
       title: 'Trust · what this slice covers',
       narration: trustText(data),
-      chips: ['caps', 'coverage'],
+      chips: ['drawing limits', 'coverage'],
       step: trace.length,
       focus: {},
     });
@@ -1618,7 +1644,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
       kind: 'summary',
       title: 'Summary',
       narration: summaryText(data),
-      chips: ['inferred', 'static cost units (v2)'],
+      chips: ['inferred', 'estimated cost units'],
       step: trace.length,
       focus: {},
     });
@@ -1676,8 +1702,8 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
 
   const LABEL_TS = [0.5, 0.38, 0.62, 0.28, 0.72];
   const LABEL_OFFSETS = [0, -8, 8, -14, 14];
-  const LABEL_CHAR_W = 4.4;
-  const LABEL_MAX_W = 150;
+  const LABEL_CHAR_W = 5.4;
+  const LABEL_MAX_W = 175;
 
   const rect = (x1, y1, x2, y2) => ({ x1, y1, x2, y2 });
   const inflateRect = (box, pad) =>
@@ -1875,17 +1901,29 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
     };
   }
 
+  const EDGE_LABEL_PLAIN = {
+    'type-only': 'argument type known',
+    'literal-observed': 'literal argument',
+    unresolved: 'unknown target',
+  };
+
+  function edgeLabelDisplay(edge, label) {
+    if (edge.payload) return edge.payload;
+    return EDGE_LABEL_PLAIN[label] || label;
+  }
+
   function placeEdgeLabel(edge, label, context, placed) {
     const values = pathValues(edge.d);
     const origin = cubicAt(values, 0.5);
-    const fullText = edge.payload ? `${edge.payload} · ${label}` : label;
+    const fullText = edgeLabelDisplay(edge, label);
+    const classText = EDGE_LABEL_PLAIN[label] || label;
     const attempts = [
       { text: fullText, dropped: false, list: pathLabelCandidates(values) },
-      { text: label, dropped: Boolean(edge.payload), list: pathLabelCandidates(values) },
+      { text: classText, dropped: Boolean(edge.payload), list: pathLabelCandidates(values) },
       { text: fullText, dropped: false, list: gridLabelCandidates(origin) },
-      { text: label, dropped: Boolean(edge.payload), list: gridLabelCandidates(origin) },
+      { text: classText, dropped: Boolean(edge.payload), list: gridLabelCandidates(origin) },
       { text: fullText, dropped: false, list: marginLabelCandidates(origin, fullText, context.stage) },
-      { text: label, dropped: Boolean(edge.payload), list: marginLabelCandidates(origin, label, context.stage) },
+      { text: classText, dropped: Boolean(edge.payload), list: marginLabelCandidates(origin, classText, context.stage) },
     ];
     const scored = [];
     for (const attempt of attempts) {
@@ -1907,7 +1945,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
     const safe = scored.filter(
       (candidate) => !candidate.hard && candidate.nodeOverlap === 0,
     ).sort(byScore)[0];
-    if (safe) return { ...safe, text: label, dropped: Boolean(edge.payload) };
+    if (safe) return { ...safe, text: classText, dropped: Boolean(edge.payload) };
     return scored.filter((candidate) => candidate.dropped).sort(byScore)[0] || scored[0];
   }
 
@@ -1917,13 +1955,13 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
     if (data.synthetic || !purpose) return 'entry-flow map';
     if (purpose.kind === 'withheld') {
       return purpose.source
-        ? 'PURPOSE · Purpose withheld (README claim).'
-        : 'PURPOSE · Purpose withheld (claim filter).';
+        ? 'A stated purpose was found but is left out.'
+        : 'No purpose stated in the README.';
     }
     if (purpose.kind === 'readme') {
-      return `PURPOSE · ${purpose.text} · from ${purpose.source || 'README'}`;
+      return `${purpose.text} · from ${purpose.source || 'README'}`;
     }
-    return `PURPOSE · ${purpose.text} · structural fallback`;
+    return `${purpose.text} · guessed from the file structure`;
   }
 
   function renderMeta() {
@@ -1935,20 +1973,19 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
     setText('#key-caps', meta.caps);
     const hottest = (state.data.nodes || []).find((node) => node.hottest);
     if (hottest) {
-      const ratioText = hottest.ratioText || '';
-      const ratio = ratioText.match(/^([\d,]+(?:\.\d+)?)/);
+      const ratio = String(hottest.ratioText || '').match(/([\d,]+(?:\.\d+)?)\s*×/);
       const ratioValue = ratio
-        ? `${compact(Number(ratio[1].replace(/,/g, '')))}× median`
-        : (ratioText || 'ratio unavailable');
+        ? `about ${compact(Number(ratio[1].replace(/,/g, '')))}× a typical function`
+        : null;
       setText('#key-hottest-path', midEllipsis(hottest.name, 30));
-      setText('#key-hottest-meta', `· ${compact(hottest.cost)} cost · ${ratioValue}`);
+      setText('#key-hottest-meta', `· ${compact(hottest.cost)} estimated cost${ratioValue ? ` · ${ratioValue}` : ''}`);
       $('#key-hottest').title = meta.hottest;
     } else {
       setText('#key-hottest-path', meta.hottest);
       setText('#key-hottest-meta', '');
     }
     const pathText = String(meta.path ?? '');
-    setText('#key-path', pathText.replace(/^\s*PATH\s*·\s*/i, ''));
+    setText('#key-path', pathText);
     const pathNode = $('#key-path');
     if (pathNode) pathNode.title = pathText;
     setText('#canvas-footer', meta.footer);
@@ -1961,6 +1998,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
     } else {
       for (const action of meta.actions) {
         const scene = action.scene ? ` · scene ${action.scene}` : '';
+        const plainScene = action.scene ? ` · group ${sceneLabel(action.scene)}` : '';
         const fn = action.function ? ` · ${action.function}` : '';
         const span = html('span', {
           class: 'start',
@@ -1968,7 +2006,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
         });
         const anchor = html('span', { class: 'start-anchor', title: action.anchor }, action.anchor);
         span.append(anchor);
-        span.append(document.createTextNode(` — ${action.title}${scene}`));
+        span.append(document.createTextNode(` — ${action.title}${plainScene}`));
         starts.append(span);
       }
       const first = meta.actions[0];
@@ -2066,7 +2104,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
         'data-node': node.id,
         role: 'button',
         tabindex: '0',
-        'aria-label': `${node.id} · ${fmt(node.cost)} static cost units (v2) · ${node.ratioText}`,
+        'aria-label': [node.id, `${fmt(node.cost)} estimated cost units`, ...(node.ratioText ? [node.ratioText] : [])].join(' · '),
       });
       group.append(svg('rect', {
         class: 'node-halo',
@@ -2106,7 +2144,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
       const name = midEllipsis(node.name, 24);
       group.append(svg('text', {
         class: 'node-name', x: node.x + node.w / 2, y: node.y + 26, 'text-anchor': 'middle',
-        ...fitted(name, 6.2),
+        ...fitted(name, 6.2, node.badge ? Math.max(node.w - 84, 60) : 138),
       }, name));
       group.append(svg('text', {
         class: 'node-cost', x: node.x + node.w / 2, y: node.y + 41, 'text-anchor': 'middle',
@@ -2118,6 +2156,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
       }, node.ratioText));
       const top = svg('text', {
         class: 'node-top', x: node.x + node.w / 2, y: node.y + 71, 'text-anchor': 'middle',
+        ...fitted(node.topText, 5.4),
       }, node.topText);
       group.append(top);
       dom.nodeTop.set(node.id, { el: top, text: node.topText });
@@ -2166,7 +2205,9 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
           'stroke-dasharray': '5 4',
         }));
         const moreText = `+${fmt(aggregate.count)} more`;
-        const callsText = `${fmt(aggregate.incomingCalls ?? 0)} calls in`;
+        const callsText = (aggregate.incomingCalls ?? 0) === 0
+          ? 'no calls into these files found'
+          : `${fmt(aggregate.incomingCalls ?? 0)} calls into these files`;
         group.append(svg('text', {
           class: 'node-name', x: aggregate.x + aggregate.w / 2, y: aggregate.y + aggregate.h / 2 - 1,
           'text-anchor': 'middle',
@@ -2249,30 +2290,29 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
     const nonProductionFiles = sceneMeta.nonProductionFiles
       ?? trust.scenes?.nonProductionFiles ?? 0;
     setText('#s4-scenes-caps',
-      `${fmt(sceneMeta.shownScenes ?? scenes.length)} of ${fmt(sceneMeta.totalScenes ?? scenes.length)} scenes · `
-      + `top ${fmt(sceneMeta.fileCap ?? 5)} files each · ${fmt(sceneMeta.totalFiles ?? 0)} source files · `
-      + `${fmt(omitted.scenes ?? 0)} scenes / ${fmt(omitted.files ?? 0)} files omitted · `
-      + `${fmt(nonProductionFiles)} test/bench files`);
+      `${fmt(sceneMeta.shownScenes ?? scenes.length)} of ${fmt(sceneMeta.totalScenes ?? scenes.length)} groups · `
+      + `up to ${fmt(sceneMeta.fileCap ?? 5)} files shown per group · ${fmt(sceneMeta.totalFiles ?? 0)} source files · `
+      + `${fmt(omitted.scenes ?? 0)} groups / ${fmt(omitted.files ?? 0)} files left out · `
+      + `${fmt(nonProductionFiles)} test or bench files`);
 
     const grid = $('#s4-scene-grid');
     grid.replaceChildren();
     for (const scene of scenes) {
       const card = html('article', { class: 's4-scene', 'data-scene': scene.path });
       const head = html('div', { class: 's4-scene-head' });
-      head.append(html('span', { class: 's4-scene-path', title: scene.path }, scene.path));
-      if (scene.entry) head.append(html('span', { class: 's4-badge entry' }, 'ENTRY'));
-      if (scene.hottest) head.append(html('span', { class: 's4-badge hottest' }, 'HOTTEST'));
+      head.append(html('span', { class: 's4-scene-path', title: scene.path }, sceneLabel(scene.path)));
+      if (scene.entry) head.append(html('span', { class: 's4-badge entry' }, 'Start'));
+      if (scene.hottest) head.append(html('span', { class: 's4-badge hottest' }, 'Most costly'));
       card.append(head);
-      const units = scene.scale || 'v2';
       card.append(html('p', { class: 's4-scene-meta' },
         `${fmt(scene.files)} files · ${fmt(scene.productionFiles)} production · `
-        + `${fmt(scene.cost)} static cost units (${units}) · ${fmt(scene.findings)} findings`));
+        + `${fmt(scene.cost)} estimated cost units · ${fmt(scene.findings)} findings`));
       const files = html('ul', { class: 's4-files' });
       for (const file of scene.topFiles || []) {
         const item = html('li', { title: file.path });
         item.append(html('span', { class: 's4-file-name' }, file.name));
         item.append(html('span', { class: 's4-file-meta' },
-          `${fmt(file.cost)} · ${file.production ? 'production' : 'test/bench'} · ${fmt(file.findings)} findings`));
+          `${fmt(file.cost)} · ${file.production ? 'production' : 'test or bench code'} · ${fmt(file.findings)} findings`));
         files.append(item);
       }
       card.append(files);
@@ -2286,7 +2326,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
     setText('#s4-profile-caps',
       `top ${fmt(profileMeta.shown ?? profile.length)} of ${fmt(profileMeta.candidateTotal ?? profile.length)} production candidates · `
       + `${fmt(profileMeta.totalRanked ?? 0)} functions ranked · `
-      + `${fmt(profileMeta.demotedProduction ?? 0)} production rows demoted (startup/no-loop)`);
+      + `${fmt(profileMeta.demotedProduction ?? 0)} production rows ranked lower (start-up code or no loops)`);
     const queue = $('#s4-queue');
     queue.replaceChildren();
     for (const row of profile) {
@@ -2297,7 +2337,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
       item.append(html('span', { class: 's4-cost' }, row.costText || `${fmt(row.cost)} units`));
       if (row.unknownTripLoops > 0) {
         item.append(html('span', { class: 's4-note' },
-          `${fmt(row.unknownTripLoops)} unknown-trip loop${row.unknownTripLoops === 1 ? '' : 's'}`));
+          `${fmt(row.unknownTripLoops)} loop${row.unknownTripLoops === 1 ? '' : 's'} with unknown count`));
       }
       item.append(html('span', { class: 's4-pathclass' }, row.pathClass));
       queue.append(item);
@@ -2309,22 +2349,22 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
       dl.append(html('dt', {}, term));
       dl.append(html('dd', {}, value));
     };
-    add('caps', trust.caps ?? 'not present');
-    add('partial parse', trust.partialParse ? 'yes' : 'no');
+    add('drawing limits', trust.caps ?? 'not present');
+    add('any file only partly read', trust.partialParse ? 'yes' : 'no');
     add('non-production share',
-      `${fmt(trust.nonProductionNodes ?? 0)}/${fmt(trust.drawnNodes ?? 0)} drawn files (test/bench)`);
-    add('unknown-trip functions',
+      `${fmt(trust.nonProductionNodes ?? 0)}/${fmt(trust.drawnNodes ?? 0)} drawn files (test or bench code)`);
+    add('functions with unknown loop counts',
       `${fmt(trust.unknownTripFunctions ?? 0)} (estimate incomplete)`);
     add('findings included', `${fmt(trust.findingsIncluded ?? 0)}/${fmt(trust.findingsTotal ?? 0)}`);
     add('I/O coverage', trust.io ? ioTrustText(trust.io) : 'no fixed-table call-name match');
-    add('scenes', `${fmt(sceneMeta.shownScenes ?? 0)} of ${fmt(sceneMeta.totalScenes ?? 0)} shown · `
-      + `${fmt(sceneMeta.totalFiles ?? 0)} source files · ${fmt(omitted.scenes ?? 0)} scenes / `
-      + `${fmt(omitted.files ?? 0)} files omitted · ${fmt(sceneMeta.shownFiles ?? 0)} shown files`);
+    add('groups', `${fmt(sceneMeta.shownScenes ?? 0)} of ${fmt(sceneMeta.totalScenes ?? 0)} shown · `
+      + `${fmt(sceneMeta.totalFiles ?? 0)} source files · ${fmt(omitted.scenes ?? 0)} groups / `
+      + `${fmt(omitted.files ?? 0)} files left out · ${fmt(sceneMeta.shownFiles ?? 0)} shown files`);
     add('non-production files',
-      `${fmt(nonProductionFiles)} of ${fmt(sceneMeta.totalFiles ?? 0)} source files (test/bench)`);
+      `${fmt(nonProductionFiles)} of ${fmt(sceneMeta.totalFiles ?? 0)} source files (test or bench code)`);
     add('profile', `${fmt(profileMeta.shown ?? 0)} shown of ${fmt(profileMeta.candidateTotal ?? 0)} candidates · `
       + `${fmt(profileMeta.totalRanked ?? 0)} ranked · `
-      + `${fmt(profileMeta.demotedProduction ?? 0)} production rows demoted`);
+      + `${fmt(profileMeta.demotedProduction ?? 0)} production rows ranked lower`);
     add('unresolved calls',
       `${fmt(trust.unresolvedCalls ?? 0)} on ${fmt(trust.unresolvedFiles ?? 0)} files`);
     add('purpose', `${data.purpose?.kind || 'not present'} · ${data.purpose?.source || 'no source'}`);
@@ -2374,7 +2414,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
       const pendingPath = edge.onPath && !reached;
       entry.el.classList.toggle('is-current', edge.onPath && entry.step === step && beat.kind === 'enter');
       entry.el.classList.toggle('is-dim', !full && !edge.onPath && !incident);
-      entry.el.style.opacity = pendingPath ? '0.22' : '';
+      entry.el.style.opacity = pendingPath ? '0.35' : '';
     }
 
     for (const entry of dom.edgeLabels) {
@@ -2383,7 +2423,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
       const reached = edge.onPath && entry.step <= step;
       const pendingPath = edge.onPath && !reached;
       entry.el.classList.toggle('is-dim', !full && !edge.onPath && !incident);
-      entry.el.style.opacity = pendingPath ? '0.22' : '';
+      entry.el.style.opacity = pendingPath ? '0.35' : '';
     }
 
     const focusFunction = focus.fn
@@ -2397,6 +2437,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
         ? `▶ ${midEllipsis(focusFunction.name, 18)} · L${focusFunction.line}`
         : meta.text;
       if (meta.el.textContent !== label) meta.el.textContent = label;
+      setFitted(meta.el, label, 5.4);
       meta.el.classList.toggle('is-fn', active);
     }
 
@@ -2407,8 +2448,8 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
     for (const chip of beat.chips || []) {
       let variant = '';
       if (chip === 'inferred' || chip === 'synthetic') variant = ' inferred';
-      else if (chip.startsWith('trip ')) variant = ' trip';
-      else if (chip.startsWith('scene ')) variant = ' scene';
+      else if (chip.startsWith('count basis')) variant = ' trip';
+      else if (chip.startsWith('group ')) variant = ' scene';
       chips.append(html('span', { class: `chip${variant}` }, chip));
     }
 
@@ -2493,7 +2534,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
     const findings = [...state.data.findings]
       .filter((finding) => finding.path === node.id)
       .sort((a, b) => (SEVERITY[a.severity] ?? 9) - (SEVERITY[b.severity] ?? 9) || a.line - b.line);
-    const ratioMatch = String(node.ratioText || '').match(/^([\d,]+(?:\.\d+)?)/);
+    const ratioMatch = String(node.ratioText || '').match(/([\d,]+(?:\.\d+)?)\s*×/);
     const ratioDisplay = ratioMatch
       ? compact(Number(ratioMatch[1].replace(/,/g, '')))
       : null;

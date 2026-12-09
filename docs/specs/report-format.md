@@ -722,8 +722,9 @@ payload meta/node display fields, `stop_state` plain strings, and unchanged `atl
 (golden/determinism tests untouched); `sim/verify.py` DOM checks (key strip shows `Files drawn`
 and the plain hottest/path strings, legend sentences present, narration + canvas labels free of
 banned tokens, edge-label plain set, inspector Why still derives the ratio from plain
-`ratioText`); goldens regenerated for the six trees scoped to `report.html`/`story.html`;
-`cargo fmt --check`, `clippy -D warnings`, `cargo test --locked`, `node --check sim/sim.js`,
+`ratioText`); goldens regenerated for the six trees scoped to `report.html` (no golden tree carries a
+standalone `story.html`; that page is covered by `tests/atlas_story.rs` and the sim verify/scale
+gates); `cargo fmt --check`, `clippy -D warnings`, `cargo test --locked`, `node --check sim/sim.js`,
 `sim/verify.py`, the full sim gate, and the 3k budget test; screenshots (py+C report tops, story
 tops, JS-off, narrow, inspector open, print emulation) + `@vision` audit of every touched
 surface/state; parallel review panel (≥2 reviewer + ≥2 requirements lanes); founder approval

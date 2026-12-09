@@ -4,7 +4,7 @@
   {
    "countText": "1 file",
    "depth": 0,
-   "label": "depth 0 \u00b7 ENTRY",
+   "label": "Start file",
    "order": 0,
    "unreached": false,
    "x": 520
@@ -12,15 +12,15 @@
   {
    "countText": "1 file",
    "depth": 1,
-   "label": "depth 1",
+   "label": "1 step from the start",
    "order": 1,
    "unreached": false,
    "x": 700
   },
   {
-   "countText": "no forward path",
+   "countText": "no path from the start file",
    "depth": 2,
-   "label": "UNREACHED",
+   "label": "Not reached from the start",
    "order": 2,
    "unreached": true,
    "x": 880
@@ -1478,20 +1478,20 @@
     "title": "High cyclomatic complexity"
    }
   ],
-  "caps": "2 of 2 reachable files shown \u00b7 0 aggregated",
-  "entry": "production main \u00b7 fuzzing/afl.c:85 main \u00b7 confidence HIGH \u00b7 1 alternative",
+  "caps": "2 of 2 files reachable from the start are drawn \u00b7 0 grouped into summary boxes",
+  "entry": "production main \u00b7 fuzzing/afl.c:85 main \u00b7 strong evidence \u00b7 1 other possible start",
   "findingsIncluded": 153,
   "findingsTotal": 837,
-  "footer": "2 of 81 source files reachable (2.5%) \u00b7 5 of 5 file pairs drawn \u00b7 0 MEDIUM / 587 LOW structural edges \u00b7 unreached production: 4 \u00b7 non-production: 75 \u00b7 parse 63 ok / 38 partial / 0 failed \u00b7 133/229 unresolved includes \u00b7 75 files demoted",
-  "hottest": "tests/unity/test/tests/testunity.c \u00b7 2,000,468 static cost units (v2) \u00b7 1,000,234\u00d7 median function",
-  "path": "PATH \u00b7 2 steps \u00b7 representative path (static, BFS-derived)"
+  "footer": "2 of 81 source files can be reached from the start (2.5%) \u00b7 5 of 5 file pairs drawn \u00b7 0 medium-confidence / 587 low-confidence call links \u00b7 not reached from the start \u2014 production: 4 \u00b7 test/other: 75 \u00b7 files read: 63 fully \u00b7 38 partly \u00b7 0 not at all \u00b7 133 of 229 file references could not be resolved \u00b7 75 test/bench files ranked lower",
+  "hottest": "tests/unity/test/tests/testunity.c \u00b7 2,000,468 estimated cost units \u00b7 about 1,000,234\u00d7 a typical function",
+  "path": "2 steps along the likely path (inferred from calls between files, not run)"
  },
  "nodes": [
   {
-   "badge": "ENTRY \u00b7 INFO \u00d75 \u00b7 partial",
+   "badge": "Start \u00b7 low priority \u00d75 \u00b7 partly read",
    "column": 0,
    "cost": 81,
-   "costText": "81 static cost units (v2)",
+   "costText": "81 estimated cost units",
    "dash": null,
    "entry": true,
    "fill": "#1f2d3a",
@@ -1588,11 +1588,11 @@
    "nonproduction": false,
    "partialParse": true,
    "pathStep": 1,
-   "ratioText": "41\u00d7 median function",
+   "ratioText": "about 41\u00d7 a typical function",
    "scene": "fuzzing",
    "stroke": "#1f2d3a",
    "strokeWidth": 2,
-   "title": "fuzzing/afl.c \u00b7 81 static cost units (v2)",
+   "title": "fuzzing/afl.c \u00b7 81 estimated cost units",
    "topText": "top 17% of files",
    "unreached": false,
    "unresolvedCalls": {
@@ -1635,10 +1635,10 @@
    "y": 72
   },
   {
-   "badge": "WARN \u00d711 \u00b7 partial",
+   "badge": "medium priority \u00d711 \u00b7 partly read",
    "column": 1,
    "cost": 2605,
-   "costText": "2,605 static cost units (v2)",
+   "costText": "2,605 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#fdfbf6",
@@ -1692,11 +1692,11 @@
    "nonproduction": false,
    "partialParse": true,
    "pathStep": 2,
-   "ratioText": "1,303\u00d7 median function",
+   "ratioText": "about 1,303\u00d7 a typical function",
    "scene": "(root)",
    "stroke": "#8b8173",
    "strokeWidth": 1,
-   "title": "cJSON.c \u00b7 2,605 static cost units (v2)",
+   "title": "cJSON.c \u00b7 2,605 estimated cost units",
    "topText": "top 4% of files",
    "unreached": false,
    "unresolvedCalls": {
@@ -1739,10 +1739,10 @@
    "y": 72
   },
   {
-   "badge": "HOTTEST \u00b7 WARN \u00d76 \u00b7 unreached \u00b7 partial \u00b7 test",
+   "badge": "Most costly \u00b7 medium priority \u00d76 \u00b7 not reached \u00b7 partly read \u00b7 test",
    "column": 2,
    "cost": 2000468,
-   "costText": "2,000,468 static cost units (v2)",
+   "costText": "2,000,468 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#e8e5df",
@@ -1816,11 +1816,11 @@
    "nonproduction": true,
    "partialParse": true,
    "pathStep": null,
-   "ratioText": "1,000,234\u00d7 median function",
+   "ratioText": "about 1,000,234\u00d7 a typical function",
    "scene": "tests",
    "stroke": "#c2410c",
    "strokeWidth": 2,
-   "title": "tests/unity/test/tests/testunity.c \u00b7 2,000,468 static cost units (v2)",
+   "title": "tests/unity/test/tests/testunity.c \u00b7 2,000,468 estimated cost units",
    "topText": "top 1% of files",
    "unreached": true,
    "unresolvedCalls": {
@@ -1863,10 +1863,10 @@
    "y": 72
   },
   {
-   "badge": "INFO \u00d756 \u00b7 unreached",
+   "badge": "low priority \u00d756 \u00b7 not reached",
    "column": 2,
    "cost": 1048,
-   "costText": "1,048 static cost units (v2)",
+   "costText": "1,048 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#e8e5df",
@@ -1920,11 +1920,11 @@
    "nonproduction": false,
    "partialParse": false,
    "pathStep": null,
-   "ratioText": "524\u00d7 median function",
+   "ratioText": "about 524\u00d7 a typical function",
    "scene": "(root)",
    "stroke": "#b8b2a7",
    "strokeWidth": 1,
-   "title": "cJSON_Utils.c \u00b7 1,048 static cost units (v2)",
+   "title": "cJSON_Utils.c \u00b7 1,048 estimated cost units",
    "topText": "top 6% of files",
    "unreached": true,
    "unresolvedCalls": {
@@ -1967,10 +1967,10 @@
    "y": 177
   },
   {
-   "badge": "INFO \u00d714 \u00b7 unreached \u00b7 partial",
+   "badge": "low priority \u00d714 \u00b7 not reached \u00b7 partly read",
    "column": 2,
    "cost": 71,
-   "costText": "71 static cost units (v2)",
+   "costText": "71 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#e8e5df",
@@ -2079,11 +2079,11 @@
    "nonproduction": false,
    "partialParse": true,
    "pathStep": null,
-   "ratioText": "36\u00d7 median function",
+   "ratioText": "about 36\u00d7 a typical function",
    "scene": "(root)",
    "stroke": "#b8b2a7",
    "strokeWidth": 1,
-   "title": "test.c \u00b7 71 static cost units (v2)",
+   "title": "test.c \u00b7 71 estimated cost units",
    "topText": "top 19% of files",
    "unreached": true,
    "unresolvedCalls": {
@@ -2126,10 +2126,10 @@
    "y": 282
   },
   {
-   "badge": "INFO \u00d76 \u00b7 unreached \u00b7 partial",
+   "badge": "low priority \u00d76 \u00b7 not reached \u00b7 partly read",
    "column": 2,
    "cost": 55,
-   "costText": "55 static cost units (v2)",
+   "costText": "55 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#e8e5df",
@@ -2159,11 +2159,11 @@
    "nonproduction": false,
    "partialParse": true,
    "pathStep": null,
-   "ratioText": "28\u00d7 median function",
+   "ratioText": "about 28\u00d7 a typical function",
    "scene": "fuzzing",
    "stroke": "#b8b2a7",
    "strokeWidth": 1,
-   "title": "fuzzing/cjson_read_fuzzer.c \u00b7 55 static cost units (v2)",
+   "title": "fuzzing/cjson_read_fuzzer.c \u00b7 55 estimated cost units",
    "topText": "top 22% of files",
    "unreached": true,
    "unresolvedCalls": {
@@ -2201,10 +2201,10 @@
    "y": 387
   },
   {
-   "badge": "INFO \u00d71 \u00b7 unreached",
+   "badge": "low priority \u00d71 \u00b7 not reached",
    "column": 2,
    "cost": 17,
-   "costText": "17 static cost units (v2)",
+   "costText": "17 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#e8e5df",
@@ -2289,11 +2289,11 @@
    "nonproduction": false,
    "partialParse": false,
    "pathStep": null,
-   "ratioText": "8.5\u00d7 median function",
+   "ratioText": "about 8.5\u00d7 a typical function",
    "scene": "fuzzing",
    "stroke": "#b8b2a7",
    "strokeWidth": 1,
-   "title": "fuzzing/fuzz_main.c \u00b7 17 static cost units (v2)",
+   "title": "fuzzing/fuzz_main.c \u00b7 17 estimated cost units",
    "topText": "top 44% of files",
    "unreached": true,
    "unresolvedCalls": {
@@ -2339,7 +2339,7 @@
  "profile": [
   {
    "cost": 137.0,
-   "costText": "137 static cost units (v2) \u00b7 69\u00d7 median \u00b7 top 1%",
+   "costText": "137 estimated cost units \u00b7 about 69\u00d7 a typical function \u00b7 top 1%",
    "demotions": [],
    "fanIn": 105,
    "fanOut": 1,
@@ -2358,7 +2358,7 @@
   },
   {
    "cost": 101.0,
-   "costText": "101 static cost units (v2) \u00b7 51\u00d7 median \u00b7 top 1%",
+   "costText": "101 estimated cost units \u00b7 about 51\u00d7 a typical function \u00b7 top 1%",
    "demotions": [],
    "fanIn": 10,
    "fanOut": 3,
@@ -2377,7 +2377,7 @@
   },
   {
    "cost": 94.0,
-   "costText": "94 static cost units (v2) \u00b7 47\u00d7 median \u00b7 top 1%",
+   "costText": "94 estimated cost units \u00b7 about 47\u00d7 a typical function \u00b7 top 1%",
    "demotions": [],
    "fanIn": 3,
    "fanOut": 9,
@@ -2396,7 +2396,7 @@
   },
   {
    "cost": 84.0,
-   "costText": "84 static cost units (v2) \u00b7 42\u00d7 median \u00b7 top 1%",
+   "costText": "84 estimated cost units \u00b7 about 42\u00d7 a typical function \u00b7 top 1%",
    "demotions": [],
    "fanIn": 2,
    "fanOut": 4,
@@ -2415,7 +2415,7 @@
   },
   {
    "cost": 76.0,
-   "costText": "76 static cost units (v2) \u00b7 38\u00d7 median \u00b7 top 1%",
+   "costText": "76 estimated cost units \u00b7 about 38\u00d7 a typical function \u00b7 top 1%",
    "demotions": [],
    "fanIn": 4,
    "fanOut": 1,
@@ -2434,7 +2434,7 @@
   },
   {
    "cost": 76.0,
-   "costText": "76 static cost units (v2) \u00b7 38\u00d7 median \u00b7 top 1%",
+   "costText": "76 estimated cost units \u00b7 about 38\u00d7 a typical function \u00b7 top 1%",
    "demotions": [],
    "fanIn": 3,
    "fanOut": 1,
@@ -2453,7 +2453,7 @@
   },
   {
    "cost": 76.0,
-   "costText": "76 static cost units (v2) \u00b7 38\u00d7 median \u00b7 top 1%",
+   "costText": "76 estimated cost units \u00b7 about 38\u00d7 a typical function \u00b7 top 1%",
    "demotions": [],
    "fanIn": 3,
    "fanOut": 4,
@@ -2472,7 +2472,7 @@
   },
   {
    "cost": 74.0,
-   "costText": "74 static cost units (v2) \u00b7 37\u00d7 median \u00b7 top 1%",
+   "costText": "74 estimated cost units \u00b7 about 37\u00d7 a typical function \u00b7 top 1%",
    "demotions": [],
    "fanIn": 3,
    "fanOut": 1,
@@ -2491,7 +2491,7 @@
   },
   {
    "cost": 67.0,
-   "costText": "67 static cost units (v2) \u00b7 34\u00d7 median \u00b7 top 2%",
+   "costText": "67 estimated cost units \u00b7 about 34\u00d7 a typical function \u00b7 top 2%",
    "demotions": [],
    "fanIn": 2,
    "fanOut": 2,
@@ -2510,7 +2510,7 @@
   },
   {
    "cost": 62.0,
-   "costText": "62 static cost units (v2) \u00b7 31\u00d7 median \u00b7 top 2%",
+   "costText": "62 estimated cost units \u00b7 about 31\u00d7 a typical function \u00b7 top 2%",
    "demotions": [],
    "fanIn": 4,
    "fanOut": 5,
@@ -2529,7 +2529,7 @@
   },
   {
    "cost": 56.0,
-   "costText": "56 static cost units (v2) \u00b7 28\u00d7 median \u00b7 top 2%",
+   "costText": "56 estimated cost units \u00b7 about 28\u00d7 a typical function \u00b7 top 2%",
    "demotions": [],
    "fanIn": 1,
    "fanOut": 1,
@@ -2548,7 +2548,7 @@
   },
   {
    "cost": 56.0,
-   "costText": "56 static cost units (v2) \u00b7 28\u00d7 median \u00b7 top 2%",
+   "costText": "56 estimated cost units \u00b7 about 28\u00d7 a typical function \u00b7 top 2%",
    "demotions": [],
    "fanIn": 4,
    "fanOut": 5,
@@ -2794,7 +2794,7 @@
   }
  ],
  "trust": {
-  "caps": "2 of 2 reachable files shown \u00b7 0 aggregated",
+  "caps": "2 of 2 files reachable from the start are drawn \u00b7 0 grouped into summary boxes",
   "drawnNodes": 7,
   "findingsIncluded": 153,
   "findingsTotal": 837,

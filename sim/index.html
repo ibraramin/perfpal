@@ -57,7 +57,7 @@
         <span id="key-path" class="key-value mono">0 steps</span>
       </div>
       <div class="key key-caps-key">
-        <span class="key-label">CAPS</span>
+        <span class="key-label">Files drawn</span>
         <span id="key-caps" class="key-caps"></span>
       </div>
     </div>
@@ -67,24 +67,20 @@
         <span id="start-actions" class="start-actions"></span>
       </div>
       <div class="legend" id="legend" aria-label="Map legend">
-        <span class="legend-item"><span class="sw sw-prod" aria-hidden="true"></span>production</span>
-        <span class="legend-item"><span class="sw sw-nonprod" aria-hidden="true"></span>test/bench</span>
-        <span class="legend-item"><span class="sw sw-unreached" aria-hidden="true"></span>unreached</span>
-        <span class="legend-item"><span class="sw sw-forward" aria-hidden="true"></span>forward</span>
-        <span class="legend-item"><span class="sw sw-back" aria-hidden="true"></span>back</span>
-        <span class="legend-item"><span class="sw sw-path" aria-hidden="true"></span>path</span>
-        <span class="legend-item legend-labels" title="edge label classes">
-          <span class="legend-sub">label</span>
-          <span class="lg lg-type">type-only</span>
-          <span class="lg lg-literal">literal-observed</span>
-          <span class="lg lg-unresolved">unresolved</span>
-        </span>
+        <span class="legend-item"><span class="sw sw-prod" aria-hidden="true"></span>production code</span>
+        <span class="legend-item"><span class="sw sw-nonprod" aria-hidden="true"></span>test or bench code</span>
+        <span class="legend-item"><span class="sw sw-unreached" aria-hidden="true"></span>not reached from the start</span>
+        <span class="legend-item"><span class="sw sw-forward" aria-hidden="true"></span>calls forward</span>
+        <span class="legend-item"><span class="sw sw-back" aria-hidden="true"></span>calls back (a cycle)</span>
+        <span class="legend-item"><span class="sw sw-path" aria-hidden="true"></span>the likely path</span>
+        <span class="legend-item legend-labels" title="what the labels on lines mean">labels on lines name the argument passed between files when it can be found in the code (for example a type such as int, or a literal value); unknown target means the called function could not be identified.</span>
       </div>
     </div>
     <div class="key-row key-bottom">
       <div class="key-defs">
-        <span class="definition" id="median-def">ratio × = file cost ÷ repo-wide median function cost</span>
-        <span class="definition" id="badge-def">badge ×N = dominant rule annotation, not a file total</span>
+        <span class="definition" id="median-def">about N× a typical function = this file's estimated cost divided by the median function's cost</span>
+        <span class="definition" id="badge-def">badge = the file's most common finding type and how many times it occurs, not a file total</span>
+        <span class="definition" id="top-def">top N% = among the N% of files with the highest estimated cost</span>
         <span class="caveat" id="structural-caveat">Edges, costs and loop counts are inferred from the code, not measured.</span>
       </div>
     </div>
@@ -122,7 +118,7 @@
 
 <section id="s4-detail" class="s4-detail" aria-label="Whole-repo detail" hidden>
   <div class="s4-panel" id="s4-scenes-panel">
-    <h2>SCENES</h2>
+    <h2>File groups</h2>
     <p class="s4-caps" id="s4-scenes-caps"></p>
     <div class="s4-scene-grid" id="s4-scene-grid"></div>
   </div>
@@ -132,9 +128,9 @@
     <ol class="s4-queue" id="s4-queue"></ol>
   </div>
   <div class="s4-panel" id="s4-trust-panel">
-    <h2>TRUST ACCOUNTING</h2>
+    <h2>How much to trust these figures</h2>
     <dl class="s4-trust" id="s4-trust-list"></dl>
-    <p class="s4-caveat">Static inference only — costs, scenes and call edges are candidates, not a runtime measurement. Validate with a profiler.</p>
+    <p class="s4-caveat">Static inference only — costs, groups and call edges are candidates, not a runtime measurement. Validate with a profiler.</p>
   </div>
 </section>
 

@@ -4,7 +4,7 @@
   {
    "countText": "1 file",
    "depth": 0,
-   "label": "depth 0 \u00b7 ENTRY",
+   "label": "Start file",
    "order": 0,
    "unreached": false,
    "x": 250
@@ -12,7 +12,7 @@
   {
    "countText": "5 files",
    "depth": 1,
-   "label": "depth 1",
+   "label": "1 step from the start",
    "order": 1,
    "unreached": false,
    "x": 430
@@ -20,7 +20,7 @@
   {
    "countText": "6 files",
    "depth": 2,
-   "label": "depth 2",
+   "label": "2 steps from the start",
    "order": 2,
    "unreached": false,
    "x": 610
@@ -28,7 +28,7 @@
   {
    "countText": "5 files",
    "depth": 3,
-   "label": "depth 3",
+   "label": "3 steps from the start",
    "order": 3,
    "unreached": false,
    "x": 790
@@ -36,15 +36,15 @@
   {
    "countText": "2 files",
    "depth": 4,
-   "label": "depth 4",
+   "label": "4 steps from the start",
    "order": 4,
    "unreached": false,
    "x": 970
   },
   {
-   "countText": "no forward path",
+   "countText": "no path from the start file",
    "depth": 5,
-   "label": "UNREACHED",
+   "label": "Not reached from the start",
    "order": 5,
    "unreached": true,
    "x": 1150
@@ -2071,20 +2071,20 @@
     "title": "Heap allocation inside loop (Rust)"
    }
   ],
-  "caps": "19 of 19 reachable files shown \u00b7 0 aggregated",
-  "entry": "production main \u00b7 src/main.rs:88 main \u00b7 confidence HIGH \u00b7 0 alternatives",
+  "caps": "19 of 19 files reachable from the start are drawn \u00b7 0 grouped into summary boxes",
+  "entry": "production main \u00b7 src/main.rs:88 main \u00b7 strong evidence \u00b7 0 other possible starts",
   "findingsIncluded": 148,
   "findingsTotal": 348,
-  "footer": "19 of 51 source files reachable (37%) \u00b7 49 of 49 file pairs drawn \u00b7 0 MEDIUM / 297 LOW structural edges \u00b7 unreached production: 23 \u00b7 non-production: 9 \u00b7 parse 53 ok / 0 partial / 0 failed \u00b7 33/238 unresolved includes \u00b7 11 files demoted",
-  "hottest": "src/command.rs \u00b7 611 static cost units (v2) \u00b7 87\u00d7 median function",
-  "path": "PATH \u00b7 3 steps \u00b7 representative path (static, BFS-derived)"
+  "footer": "19 of 51 source files can be reached from the start (37%) \u00b7 49 of 49 file pairs drawn \u00b7 0 medium-confidence / 297 low-confidence call links \u00b7 not reached from the start \u2014 production: 23 \u00b7 test/other: 9 \u00b7 files read: 53 fully \u00b7 0 partly \u00b7 0 not at all \u00b7 33 of 238 file references could not be resolved \u00b7 11 test/bench files ranked lower",
+  "hottest": "src/command.rs \u00b7 611 estimated cost units \u00b7 about 87\u00d7 a typical function",
+  "path": "3 steps along the likely path (inferred from calls between files, not run)"
  },
  "nodes": [
   {
-   "badge": "ENTRY \u00b7 INFO \u00d78",
+   "badge": "Start \u00b7 low priority \u00d78",
    "column": 0,
    "cost": 58,
-   "costText": "58 static cost units (v2)",
+   "costText": "58 estimated cost units",
    "dash": null,
    "entry": true,
    "fill": "#1f2d3a",
@@ -2158,11 +2158,11 @@
    "nonproduction": false,
    "partialParse": false,
    "pathStep": 1,
-   "ratioText": "8.3\u00d7 median function",
+   "ratioText": "about 8.3\u00d7 a typical function",
    "scene": "src",
    "stroke": "#1f2d3a",
    "strokeWidth": 2,
-   "title": "src/main.rs \u00b7 58 static cost units (v2)",
+   "title": "src/main.rs \u00b7 58 estimated cost units",
    "topText": "top 39% of files",
    "unreached": false,
    "unresolvedCalls": {
@@ -2205,10 +2205,10 @@
    "y": 72
   },
   {
-   "badge": "HOTTEST \u00b7 INFO \u00d722",
+   "badge": "Most costly \u00b7 low priority \u00d722",
    "column": 1,
    "cost": 611,
-   "costText": "611 static cost units (v2)",
+   "costText": "611 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#fdfbf6",
@@ -2262,11 +2262,11 @@
    "nonproduction": false,
    "partialParse": false,
    "pathStep": 2,
-   "ratioText": "87\u00d7 median function",
+   "ratioText": "about 87\u00d7 a typical function",
    "scene": "src",
    "stroke": "#c2410c",
    "strokeWidth": 2,
-   "title": "src/command.rs \u00b7 611 static cost units (v2)",
+   "title": "src/command.rs \u00b7 611 estimated cost units",
    "topText": "top 2% of files",
    "unreached": false,
    "unresolvedCalls": {
@@ -2309,10 +2309,10 @@
    "y": 72
   },
   {
-   "badge": "INFO \u00d713",
+   "badge": "low priority \u00d713",
    "column": 1,
    "cost": 276,
-   "costText": "276 static cost units (v2)",
+   "costText": "276 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#fdfbf6",
@@ -2407,11 +2407,11 @@
    "nonproduction": false,
    "partialParse": false,
    "pathStep": null,
-   "ratioText": "39\u00d7 median function",
+   "ratioText": "about 39\u00d7 a typical function",
    "scene": "src",
    "stroke": "#8b8173",
    "strokeWidth": 1,
-   "title": "src/options.rs \u00b7 276 static cost units (v2)",
+   "title": "src/options.rs \u00b7 276 estimated cost units",
    "topText": "top 10% of files",
    "unreached": false,
    "unresolvedCalls": {
@@ -2454,10 +2454,10 @@
    "y": 177
   },
   {
-   "badge": "INFO \u00d72",
+   "badge": "low priority \u00d72",
    "column": 1,
    "cost": 210,
-   "costText": "210 static cost units (v2)",
+   "costText": "210 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#fdfbf6",
@@ -2511,11 +2511,11 @@
    "nonproduction": false,
    "partialParse": false,
    "pathStep": null,
-   "ratioText": "30\u00d7 median function",
+   "ratioText": "about 30\u00d7 a typical function",
    "scene": "src",
    "stroke": "#8b8173",
    "strokeWidth": 1,
-   "title": "src/shell_syntax.rs \u00b7 210 static cost units (v2)",
+   "title": "src/shell_syntax.rs \u00b7 210 estimated cost units",
    "topText": "top 16% of files",
    "unreached": false,
    "unresolvedCalls": {
@@ -2558,10 +2558,10 @@
    "y": 282
   },
   {
-   "badge": "INFO \u00d78",
+   "badge": "low priority \u00d78",
    "column": 1,
    "cost": 74,
-   "costText": "74 static cost units (v2)",
+   "costText": "74 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#fdfbf6",
@@ -2615,11 +2615,11 @@
    "nonproduction": false,
    "partialParse": false,
    "pathStep": null,
-   "ratioText": "11\u00d7 median function",
+   "ratioText": "about 11\u00d7 a typical function",
    "scene": "src/benchmark",
    "stroke": "#8b8173",
    "strokeWidth": 1,
-   "title": "src/benchmark/scheduler.rs \u00b7 74 static cost units (v2)",
+   "title": "src/benchmark/scheduler.rs \u00b7 74 estimated cost units",
    "topText": "top 29% of files",
    "unreached": false,
    "unresolvedCalls": {
@@ -2662,10 +2662,10 @@
    "y": 387
   },
   {
-   "badge": "INFO \u00d71",
+   "badge": "low priority \u00d71",
    "column": 1,
    "cost": 21,
-   "costText": "21 static cost units (v2)",
+   "costText": "21 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#fdfbf6",
@@ -2719,11 +2719,11 @@
    "nonproduction": false,
    "partialParse": false,
    "pathStep": null,
-   "ratioText": "3.0\u00d7 median function",
+   "ratioText": "about 3.0\u00d7 a typical function",
    "scene": "src",
    "stroke": "#8b8173",
    "strokeWidth": 1,
-   "title": "src/cli.rs \u00b7 21 static cost units (v2)",
+   "title": "src/cli.rs \u00b7 21 estimated cost units",
    "topText": "top 76% of files",
    "unreached": false,
    "unresolvedCalls": {
@@ -2766,10 +2766,10 @@
    "y": 492
   },
   {
-   "badge": "INFO \u00d713",
+   "badge": "low priority \u00d713",
    "column": 2,
    "cost": 431,
-   "costText": "431 static cost units (v2)",
+   "costText": "431 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#fdfbf6",
@@ -2823,11 +2823,11 @@
    "nonproduction": false,
    "partialParse": false,
    "pathStep": 3,
-   "ratioText": "62\u00d7 median function",
+   "ratioText": "about 62\u00d7 a typical function",
    "scene": "src",
    "stroke": "#8b8173",
    "strokeWidth": 1,
-   "title": "src/metric.rs \u00b7 431 static cost units (v2)",
+   "title": "src/metric.rs \u00b7 431 estimated cost units",
    "topText": "top 4% of files",
    "unreached": false,
    "unresolvedCalls": {
@@ -2870,10 +2870,10 @@
    "y": 72
   },
   {
-   "badge": "INFO \u00d73 \u00b7 test",
+   "badge": "low priority \u00d73 \u00b7 test",
    "column": 2,
    "cost": 373,
-   "costText": "373 static cost units (v2)",
+   "costText": "373 estimated cost units",
    "dash": "3 2",
    "entry": false,
    "fill": "#eef2f7",
@@ -2947,11 +2947,11 @@
    "nonproduction": true,
    "partialParse": false,
    "pathStep": null,
-   "ratioText": "53\u00d7 median function",
+   "ratioText": "about 53\u00d7 a typical function",
    "scene": "tests",
    "stroke": "#7f93aa",
    "strokeWidth": 1,
-   "title": "tests/execution_order_tests.rs \u00b7 373 static cost units (v2)",
+   "title": "tests/execution_order_tests.rs \u00b7 373 estimated cost units",
    "topText": "top 6% of files",
    "unreached": false,
    "unresolvedCalls": {
@@ -2994,10 +2994,10 @@
    "y": 177
   },
   {
-   "badge": "INFO \u00d718",
+   "badge": "low priority \u00d718",
    "column": 2,
    "cost": 170,
-   "costText": "170 static cost units (v2)",
+   "costText": "170 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#fdfbf6",
@@ -3051,11 +3051,11 @@
    "nonproduction": false,
    "partialParse": false,
    "pathStep": null,
-   "ratioText": "24\u00d7 median function",
+   "ratioText": "about 24\u00d7 a typical function",
    "scene": "src/benchmark",
    "stroke": "#8b8173",
    "strokeWidth": 1,
-   "title": "src/benchmark/executor.rs \u00b7 170 static cost units (v2)",
+   "title": "src/benchmark/executor.rs \u00b7 170 estimated cost units",
    "topText": "top 18% of files",
    "unreached": false,
    "unresolvedCalls": {
@@ -3098,10 +3098,10 @@
    "y": 282
   },
   {
-   "badge": "INFO \u00d711",
+   "badge": "low priority \u00d711",
    "column": 2,
    "cost": 120,
-   "costText": "120 static cost units (v2)",
+   "costText": "120 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#fdfbf6",
@@ -3155,11 +3155,11 @@
    "nonproduction": false,
    "partialParse": false,
    "pathStep": null,
-   "ratioText": "17\u00d7 median function",
+   "ratioText": "about 17\u00d7 a typical function",
    "scene": "src/benchmark",
    "stroke": "#8b8173",
    "strokeWidth": 1,
-   "title": "src/benchmark/measurement.rs \u00b7 120 static cost units (v2)",
+   "title": "src/benchmark/measurement.rs \u00b7 120 estimated cost units",
    "topText": "top 20% of files",
    "unreached": false,
    "unresolvedCalls": {
@@ -3202,10 +3202,10 @@
    "y": 387
   },
   {
-   "badge": "INFO \u00d73",
+   "badge": "low priority \u00d73",
    "column": 2,
    "cost": 110,
-   "costText": "110 static cost units (v2)",
+   "costText": "110 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#fdfbf6",
@@ -3259,11 +3259,11 @@
    "nonproduction": false,
    "partialParse": false,
    "pathStep": null,
-   "ratioText": "16\u00d7 median function",
+   "ratioText": "about 16\u00d7 a typical function",
    "scene": "src/quantity",
    "stroke": "#8b8173",
    "strokeWidth": 1,
-   "title": "src/quantity/statistics.rs \u00b7 110 static cost units (v2)",
+   "title": "src/quantity/statistics.rs \u00b7 110 estimated cost units",
    "topText": "top 22% of files",
    "unreached": false,
    "unresolvedCalls": {
@@ -3306,10 +3306,10 @@
    "y": 492
   },
   {
-   "badge": "WARN \u00d75",
+   "badge": "medium priority \u00d75",
    "column": 2,
    "cost": 108,
-   "costText": "108 static cost units (v2)",
+   "costText": "108 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#fdfbf6",
@@ -3383,11 +3383,11 @@
    "nonproduction": false,
    "partialParse": false,
    "pathStep": null,
-   "ratioText": "15\u00d7 median function",
+   "ratioText": "about 15\u00d7 a typical function",
    "scene": "src/export",
    "stroke": "#8b8173",
    "strokeWidth": 1,
-   "title": "src/export/mod.rs \u00b7 108 static cost units (v2)",
+   "title": "src/export/mod.rs \u00b7 108 estimated cost units",
    "topText": "top 24% of files",
    "unreached": false,
    "unresolvedCalls": {
@@ -3433,7 +3433,7 @@
    "badge": "test",
    "column": 3,
    "cost": 53,
-   "costText": "53 static cost units (v2)",
+   "costText": "53 estimated cost units",
    "dash": "3 2",
    "entry": false,
    "fill": "#eef2f7",
@@ -3475,11 +3475,11 @@
    "nonproduction": true,
    "partialParse": false,
    "pathStep": null,
-   "ratioText": "7.6\u00d7 median function",
+   "ratioText": "about 7.6\u00d7 a typical function",
    "scene": "tests",
    "stroke": "#7f93aa",
    "strokeWidth": 1,
-   "title": "tests/common.rs \u00b7 53 static cost units (v2)",
+   "title": "tests/common.rs \u00b7 53 estimated cost units",
    "topText": "top 41% of files",
    "unreached": false,
    "unresolvedCalls": {
@@ -3512,10 +3512,10 @@
    "y": 72
   },
   {
-   "badge": "INFO \u00d72",
+   "badge": "low priority \u00d72",
    "column": 3,
    "cost": 45,
-   "costText": "45 static cost units (v2)",
+   "costText": "45 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#fdfbf6",
@@ -3569,11 +3569,11 @@
    "nonproduction": false,
    "partialParse": false,
    "pathStep": null,
-   "ratioText": "6.4\u00d7 median function",
+   "ratioText": "about 6.4\u00d7 a typical function",
    "scene": "src/output",
    "stroke": "#8b8173",
    "strokeWidth": 1,
-   "title": "src/output/progress_bar.rs \u00b7 45 static cost units (v2)",
+   "title": "src/output/progress_bar.rs \u00b7 45 estimated cost units",
    "topText": "top 49% of files",
    "unreached": false,
    "unresolvedCalls": {
@@ -3616,10 +3616,10 @@
    "y": 177
   },
   {
-   "badge": "INFO \u00d72",
+   "badge": "low priority \u00d72",
    "column": 3,
    "cost": 43,
-   "costText": "43 static cost units (v2)",
+   "costText": "43 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#fdfbf6",
@@ -3681,11 +3681,11 @@
    "nonproduction": false,
    "partialParse": false,
    "pathStep": null,
-   "ratioText": "6.1\u00d7 median function",
+   "ratioText": "about 6.1\u00d7 a typical function",
    "scene": "src/timer",
    "stroke": "#8b8173",
    "strokeWidth": 1,
-   "title": "src/timer/mod.rs \u00b7 43 static cost units (v2)",
+   "title": "src/timer/mod.rs \u00b7 43 estimated cost units",
    "topText": "top 55% of files",
    "unreached": false,
    "unresolvedCalls": {
@@ -3731,7 +3731,7 @@
    "badge": "",
    "column": 3,
    "cost": 21,
-   "costText": "21 static cost units (v2)",
+   "costText": "21 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#fdfbf6",
@@ -3785,11 +3785,11 @@
    "nonproduction": false,
    "partialParse": false,
    "pathStep": null,
-   "ratioText": "3.0\u00d7 median function",
+   "ratioText": "about 3.0\u00d7 a typical function",
    "scene": "src/quantity",
    "stroke": "#8b8173",
    "strokeWidth": 1,
-   "title": "src/quantity/mod.rs \u00b7 21 static cost units (v2)",
+   "title": "src/quantity/mod.rs \u00b7 21 estimated cost units",
    "topText": "top 78% of files",
    "unreached": false,
    "unresolvedCalls": {
@@ -3835,7 +3835,7 @@
    "badge": "",
    "column": 3,
    "cost": 2,
-   "costText": "2 static cost units (v2)",
+   "costText": "2 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#fdfbf6",
@@ -3877,11 +3877,11 @@
    "nonproduction": false,
    "partialParse": false,
    "pathStep": null,
-   "ratioText": "0.3\u00d7 median function",
+   "ratioText": "about 0.3\u00d7 a typical function",
    "scene": "src/util",
    "stroke": "#8b8173",
    "strokeWidth": 1,
-   "title": "src/util/exit_code.rs \u00b7 2 static cost units (v2)",
+   "title": "src/util/exit_code.rs \u00b7 2 estimated cost units",
    "topText": "top 92% of files",
    "unreached": false,
    "unresolvedCalls": {
@@ -3919,10 +3919,10 @@
    "y": 492
   },
   {
-   "badge": "WARN \u00d71",
+   "badge": "medium priority \u00d71",
    "column": 4,
    "cost": 23,
-   "costText": "23 static cost units (v2)",
+   "costText": "23 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#fdfbf6",
@@ -3964,11 +3964,11 @@
    "nonproduction": false,
    "partialParse": false,
    "pathStep": null,
-   "ratioText": "3.3\u00d7 median function",
+   "ratioText": "about 3.3\u00d7 a typical function",
    "scene": "src/timer",
    "stroke": "#8b8173",
    "strokeWidth": 1,
-   "title": "src/timer/macos_counters.rs \u00b7 23 static cost units (v2)",
+   "title": "src/timer/macos_counters.rs \u00b7 23 estimated cost units",
    "topText": "top 75% of files",
    "unreached": false,
    "unresolvedCalls": {
@@ -4011,10 +4011,10 @@
    "y": 72
   },
   {
-   "badge": "INFO \u00d71",
+   "badge": "low priority \u00d71",
    "column": 4,
    "cost": 20,
-   "costText": "20 static cost units (v2)",
+   "costText": "20 estimated cost units",
    "dash": null,
    "entry": false,
    "fill": "#fdfbf6",
@@ -4068,11 +4068,11 @@
    "nonproduction": false,
    "partialParse": false,
    "pathStep": null,
-   "ratioText": "2.9\u00d7 median function",
+   "ratioText": "about 2.9\u00d7 a typical function",
    "scene": "src/timer",
    "stroke": "#8b8173",
    "strokeWidth": 1,
-   "title": "src/timer/windows_timer.rs \u00b7 20 static cost units (v2)",
+   "title": "src/timer/windows_timer.rs \u00b7 20 estimated cost units",
    "topText": "top 80% of files",
    "unreached": false,
    "unresolvedCalls": {
@@ -4118,7 +4118,7 @@
  "profile": [
   {
    "cost": 213.0,
-   "costText": "213 static cost units (v2) \u00b7 30\u00d7 median \u00b7 top 1%",
+   "costText": "213 estimated cost units \u00b7 about 30\u00d7 a typical function \u00b7 top 1%",
    "demotions": [],
    "fanIn": 1,
    "fanOut": 12,
@@ -4137,7 +4137,7 @@
   },
   {
    "cost": 178.0,
-   "costText": "178 static cost units (v2) \u00b7 25\u00d7 median \u00b7 top 1%",
+   "costText": "178 estimated cost units \u00b7 about 25\u00d7 a typical function \u00b7 top 1%",
    "demotions": [],
    "fanIn": 0,
    "fanOut": 25,
@@ -4156,7 +4156,7 @@
   },
   {
    "cost": 165.0,
-   "costText": "165 static cost units (v2) \u00b7 24\u00d7 median \u00b7 top 1%",
+   "costText": "165 estimated cost units \u00b7 about 24\u00d7 a typical function \u00b7 top 1%",
    "demotions": [],
    "fanIn": 0,
    "fanOut": 8,
@@ -4175,7 +4175,7 @@
   },
   {
    "cost": 109.0,
-   "costText": "109 static cost units (v2) \u00b7 16\u00d7 median \u00b7 top 1%",
+   "costText": "109 estimated cost units \u00b7 about 16\u00d7 a typical function \u00b7 top 1%",
    "demotions": [],
    "fanIn": 1,
    "fanOut": 8,
@@ -4194,7 +4194,7 @@
   },
   {
    "cost": 61.0,
-   "costText": "61 static cost units (v2) \u00b7 8.7\u00d7 median \u00b7 top 2%",
+   "costText": "61 estimated cost units \u00b7 about 8.7\u00d7 a typical function \u00b7 top 2%",
    "demotions": [],
    "fanIn": 1,
    "fanOut": 5,
@@ -4213,7 +4213,7 @@
   },
   {
    "cost": 57.0,
-   "costText": "57 static cost units (v2) \u00b7 8.1\u00d7 median \u00b7 top 3%",
+   "costText": "57 estimated cost units \u00b7 about 8.1\u00d7 a typical function \u00b7 top 3%",
    "demotions": [],
    "fanIn": 2,
    "fanOut": 1,
@@ -4232,7 +4232,7 @@
   },
   {
    "cost": 45.0,
-   "costText": "45 static cost units (v2) \u00b7 6.4\u00d7 median \u00b7 top 4%",
+   "costText": "45 estimated cost units \u00b7 about 6.4\u00d7 a typical function \u00b7 top 4%",
    "demotions": [],
    "fanIn": 1,
    "fanOut": 8,
@@ -4251,7 +4251,7 @@
   },
   {
    "cost": 44.0,
-   "costText": "44 static cost units (v2) \u00b7 6.3\u00d7 median \u00b7 top 4%",
+   "costText": "44 estimated cost units \u00b7 about 6.3\u00d7 a typical function \u00b7 top 4%",
    "demotions": [],
    "fanIn": 5,
    "fanOut": 5,
@@ -4270,7 +4270,7 @@
   },
   {
    "cost": 43.0,
-   "costText": "43 static cost units (v2) \u00b7 6.1\u00d7 median \u00b7 top 5%",
+   "costText": "43 estimated cost units \u00b7 about 6.1\u00d7 a typical function \u00b7 top 5%",
    "demotions": [],
    "fanIn": 6,
    "fanOut": 4,
@@ -4289,7 +4289,7 @@
   },
   {
    "cost": 43.0,
-   "costText": "43 static cost units (v2) \u00b7 6.1\u00d7 median \u00b7 top 5%",
+   "costText": "43 estimated cost units \u00b7 about 6.1\u00d7 a typical function \u00b7 top 5%",
    "demotions": [],
    "fanIn": 3,
    "fanOut": 4,
@@ -4308,7 +4308,7 @@
   },
   {
    "cost": 41.0,
-   "costText": "41 static cost units (v2) \u00b7 5.9\u00d7 median \u00b7 top 6%",
+   "costText": "41 estimated cost units \u00b7 about 5.9\u00d7 a typical function \u00b7 top 6%",
    "demotions": [],
    "fanIn": 1,
    "fanOut": 7,
@@ -4327,7 +4327,7 @@
   },
   {
    "cost": 41.0,
-   "costText": "41 static cost units (v2) \u00b7 5.9\u00d7 median \u00b7 top 6%",
+   "costText": "41 estimated cost units \u00b7 about 5.9\u00d7 a typical function \u00b7 top 6%",
    "demotions": [],
    "fanIn": 2,
    "fanOut": 1,
@@ -5008,7 +5008,7 @@
   }
  ],
  "trust": {
-  "caps": "19 of 19 reachable files shown \u00b7 0 aggregated",
+  "caps": "19 of 19 files reachable from the start are drawn \u00b7 0 grouped into summary boxes",
   "drawnNodes": 19,
   "findingsIncluded": 148,
   "findingsTotal": 348,

@@ -31,8 +31,16 @@ PORT = int(os.environ.get("SIM_PORT", "8768"))
 BASE = f"http://127.0.0.1:{PORT}/"
 PINNED_CHROME = Path("/home/shafin/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome")
 REAL_CASES = ["hyperfine", "cjson"]
-EDGE_LABELS = {"type-only", "literal-observed", "unresolved"}
+# R4 (§13.2): payload label classes stay raw in the data (`label`/`payload`
+# unchanged); the DOM shows the payload alone, or a plain class-only fallback.
+RAW_EDGE_LABELS = {"type-only", "literal-observed", "unresolved"}
 PAYLOAD_LABELS = {"type-only", "literal-observed"}
+EDGE_LABELS = {"argument type known", "literal argument", "unknown target"}
+PLAIN_EDGE_FALLBACK = {
+    "type-only": "argument type known",
+    "literal-observed": "literal argument",
+    "unresolved": "unknown target",
+}
 # S3: P2 I/O effects are core-classified; the sim only projects and renders.
 IO_OPS = {"read", "write"}
 IO_TARGETS = {"file", "env", "net", "stdio"}
@@ -53,6 +61,13 @@ NEGATION = re.compile(
     r"\b(?:not|no|nothing|never|without|none|isn't|aren't|doesn't|don't|cannot|can't)\b",
     re.I,
 )
+
+
+def aggregate_calls_text(incoming: int) -> str:
+    """R4 L6: aggregate-box second line ('0 calls in' is gone)."""
+    if incoming == 0:
+        return "no calls into these files found"
+    return f"{incoming:,} calls into these files"
 
 
 def unnegated_hits(text: str, patterns: list[str]) -> list[str]:
@@ -461,8 +476,8 @@ def main() -> int:
     for case_id, payload in payloads.items():
         edges = payload["edges"]
         check(f"{case_id}: F2 every edge has an allowed label",
-              all(edge.get("label") in EDGE_LABELS for edge in edges),
-              str(sorted({edge.get("label") for edge in edges if edge.get("label") not in EDGE_LABELS})))
+              all(edge.get("label") in RAW_EDGE_LABELS for edge in edges),
+              str(sorted({edge.get("label") for edge in edges if edge.get("label") not in RAW_EDGE_LABELS})))
         check(f"{case_id}: F2 typed/literal labels carry a payload",
               all(edge.get("payload") for edge in edges if edge.get("label") in PAYLOAD_LABELS))
         unresolved_ok = all(
@@ -649,14 +664,14 @@ def main() -> int:
                 purpose = expected.get("purpose") or {}
                 if purpose.get("kind") == "withheld":
                     purpose_line = (
-                        "PURPOSE · Purpose withheld (README claim)."
+                        "A stated purpose was found but is left out."
                         if purpose.get("source")
-                        else "PURPOSE · Purpose withheld (claim filter)."
+                        else "No purpose stated in the README."
                     )
                 elif purpose.get("kind") == "readme":
-                    purpose_line = f'PURPOSE · {purpose["text"]} · from {purpose.get("source") or "README"}'
+                    purpose_line = f'{purpose["text"]} · from {purpose.get("source") or "README"}'
                 elif purpose.get("kind") == "structural":
-                    purpose_line = f'PURPOSE · {purpose["text"]} · structural fallback'
+                    purpose_line = f'{purpose["text"]} · guessed from the file structure'
                 else:
                     purpose_line = "entry-flow map"
                 subline = page.inner_text("#brand-subline").strip()
@@ -694,8 +709,8 @@ def main() -> int:
                 check(f"{case_id}: S4 scene caps disclose shown/total",
                       f'{scene_meta["shownScenes"]} of {scene_meta["totalScenes"]}' in detail["scenesCaps"],
                       detail["scenesCaps"][:160])
-                check(f"{case_id}: S4 scene caps disclose test/bench files",
-                      f'{scene_meta["nonProductionFiles"]} test/bench files' in detail["scenesCaps"],
+                check(f"{case_id}: S4 scene caps disclose test or bench files",
+                      f'{scene_meta["nonProductionFiles"]} test or bench files' in detail["scenesCaps"],
                       detail["scenesCaps"][:200])
                 check(f"{case_id}: S4 scene top files stay capped",
                       detail["topFilesMax"] <= 5, str(detail["topFilesMax"]))
@@ -705,7 +720,7 @@ def main() -> int:
                       f'{detail["queue"]}/{profile_meta["shown"]} · {detail["queueFirst"][:90]}')
                 check(f"{case_id}: S4 profile caps disclose the candidate set",
                       f'{profile_meta["shown"]} of {profile_meta["candidateTotal"]}' in detail["profileCaps"]
-                      and f'{profile_meta["demotedProduction"]:,} production rows demoted' in detail["profileCaps"],
+                      and f'{profile_meta["demotedProduction"]:,} production rows ranked lower (start-up code or no loops)' in detail["profileCaps"],
                       detail["profileCaps"][:160])
                 trust_panel = detail["trust"]
                 check(f"{case_id}: S4 trust panel carries scenes, profile and unresolved totals",
@@ -714,8 +729,8 @@ def main() -> int:
                       and f'{trust_data["unresolvedCalls"]:,} on {trust_data["unresolvedFiles"]:,} files' in trust_panel
                       and f'{purpose.get("kind", "not present")} · {purpose.get("source") or "no source"}' in trust_panel,
                       trust_panel[:200])
-                check(f"{case_id}: S4 trust panel carries the scan-wide test/bench split",
-                      f'{scene_meta["nonProductionFiles"]} of {scene_meta["totalFiles"]} source files (test/bench)'
+                check(f"{case_id}: S4 trust panel carries the scan-wide test or bench split",
+                      f'{scene_meta["nonProductionFiles"]} of {scene_meta["totalFiles"]} source files (test or bench code)'
                       in trust_panel,
                       trust_panel[:260])
 
@@ -746,7 +761,7 @@ def main() -> int:
                 )
                 check(f"{case_id}: A-pf-138 aggregate boxes match the payload",
                       [d["texts"] for d in dom_aggs]
-                      == [[f'+{a["count"]:,} more', f'{a["incomingCalls"]:,} calls in']
+                      == [[f'+{a["count"]:,} more', aggregate_calls_text(a["incomingCalls"])]
                           for a in expected_aggs]
                       and all(d["role"] is None and d["ariaHidden"] == "true"
                               and d["pointerEvents"] == "none" for d in dom_aggs),
@@ -782,17 +797,53 @@ def main() -> int:
                                 el => !['type-only', 'literal-observed', 'unresolved']
                                     .includes(el.getAttribute('data-label'))).length,
                             badEdge: labels.filter(el => !el.getAttribute('data-edge')).length,
+                            labelDetails: labels.map((el) => ({
+                                edge: el.getAttribute('data-edge'),
+                                label: el.getAttribute('data-label'),
+                                text: el.textContent,
+                                dropped: el.getAttribute('data-dropped'),
+                            })),
                         };
                     }"""
                 )
+                edges_by_pair = {
+                    f"{edge['from']}->{edge['to']}": edge for edge in expected["edges"]
+                }
+                plain_labels_ok = True
+                plain_labels_detail = ""
+                for label_detail in dom_counts["labelDetails"]:
+                    payload_edge = edges_by_pair.get(label_detail["edge"])
+                    fallback = PLAIN_EDGE_FALLBACK.get(label_detail["label"])
+                    if payload_edge is None or fallback is None:
+                        plain_labels_ok = False
+                        plain_labels_detail = f"unmapped label {label_detail}"
+                        break
+                    allowed = {fallback}
+                    if payload_edge.get("payload"):
+                        allowed.add(payload_edge["payload"])
+                    if label_detail["text"] not in allowed:
+                        plain_labels_ok = False
+                        plain_labels_detail = (
+                            f"{label_detail} not in {sorted(allowed)}"
+                        )
+                        break
+                    if (
+                        label_detail["dropped"] == "payload"
+                        and label_detail["text"] != fallback
+                    ):
+                        plain_labels_ok = False
+                        plain_labels_detail = f"dropped payload shows non-fallback {label_detail}"
+                        break
                 edge_total = len(expected["edges"])
                 unresolved_total = sum(1 for edge in expected["edges"] if edge["label"] == "unresolved")
                 check(f"{case_id}: F2 DOM labels every drawn edge",
                       dom_counts["paths"] == edge_total and dom_counts["labels"] == edge_total,
                       str(dom_counts))
-                check(f"{case_id}: F2 DOM labels use the allowed set",
-                      dom_counts["badLabel"] == 0 and dom_counts["badEdge"] == 0,
-                      str(dom_counts))
+                check(f"{case_id}: F2 DOM labels show the plain display set",
+                      dom_counts["badLabel"] == 0 and dom_counts["badEdge"] == 0
+                      and plain_labels_ok,
+                      plain_labels_detail or str({k: v for k, v in dom_counts.items()
+                                                  if k != "labelDetails"}))
                 check(f"{case_id}: F2 unresolved edges stay visibly distinct",
                       dom_counts["unresolved"] == unresolved_total
                       and dom_counts["unresolvedLabels"] == unresolved_total,
@@ -802,10 +853,38 @@ def main() -> int:
                 check(f"{case_id}: footer matches the render", footer.strip() == expected["meta"]["footer"].strip())
                 path_text = page.inner_text("#key-path").strip()
                 path_title = page.get_attribute("#key-path", "title") or ""
-                check(f"{case_id}: key strip strips the duplicate PATH label",
-                      not re.match(r"^PATH\b", path_text, re.I)
+                check(f"{case_id}: key strip shows the plain path verbatim (no PATH strip)",
+                      path_text == expected["meta"]["path"].strip()
                       and path_title == expected["meta"]["path"],
                       f"{path_text[:80]!r} · title={path_title[:80]!r}")
+
+                check(f"{case_id}: R4 key label is Files drawn",
+                      page.inner_text(".key-caps-key .key-label").strip() == "Files drawn")
+                legend_text = page.inner_text("#legend")
+                legend_title = page.get_attribute("#legend .legend-labels", "title") or ""
+                check(f"{case_id}: R4 legend sentences present",
+                      all(phrase in legend_text for phrase in (
+                          "production code", "test or bench code",
+                          "not reached from the start", "calls forward",
+                          "calls back (a cycle)", "the likely path",
+                          "labels on lines name the argument passed between files"
+                          " when it can be found in the code (for example a type"
+                          " such as int, or a literal value); unknown target means"
+                          " the called function could not be identified."))
+                      and legend_title == "what the labels on lines mean"
+                      and "type-only" not in legend_text
+                      and "literal-observed" not in legend_text,
+                      f"{legend_title!r} · {legend_text[:160]}")
+                check(f"{case_id}: R4 key definitions present",
+                      all(phrase in page.inner_text(".key-defs") for phrase in (
+                          "about N× a typical function = this file's estimated cost"
+                          " divided by the median function's cost",
+                          "badge = the file's most common finding type and how many"
+                          " times it occurs, not a file total",
+                          "top N% = among the N% of files with the highest estimated cost",
+                          "Edges, costs and loop counts are inferred from the code,"
+                          " not measured.")),
+                      page.inner_text(".key-defs")[:240])
 
                 honesty = page.inner_text("#honesty").lower()
                 check(f"{case_id}: honesty label present",
@@ -814,14 +893,18 @@ def main() -> int:
                 hottest_node = next(
                     (node for node in expected["nodes"] if node["hottest"]), None)
                 if hottest_node:
-                    ratio_match = re.match(
-                        r"^([\d,]+(?:\.\d+)?)", hottest_node.get("ratioText") or "")
+                    ratio_match = re.search(
+                        r"([\d,]+(?:\.\d+)?)\s*×", hottest_node.get("ratioText") or "")
                     if ratio_match:
                         expected_ratio = (
-                            f'{compact_number(float(ratio_match.group(1).replace(",", "")))}× median')
+                            f'about {compact_number(float(ratio_match.group(1).replace(",", "")))}'
+                            "× a typical function")
                         key_meta = page.inner_text("#key-hottest-meta")
-                        check(f"{case_id}: hottest ratio keeps its precision",
-                              expected_ratio in key_meta, f"{expected_ratio} · {key_meta}")
+                        check(f"{case_id}: hottest ratio keeps its precision (plain phrase)",
+                              expected_ratio in key_meta
+                              and "estimated cost" in key_meta
+                              and "× median" not in key_meta,
+                              f"{expected_ratio} · {key_meta}")
 
                 text = page.inner_text("body")
                 time_claim = re.search(r"\b\d+(?:\.\d+)?\s?(?:ms|µs|μs|milliseconds?|seconds?)\b", text, re.I)
@@ -848,8 +931,8 @@ def main() -> int:
                 page.evaluate("(i) => window.__sim.seekIndex(i)", enter_index)
                 page.wait_for_timeout(50)
                 enter_text = page.inner_text("#narration-body")
-                check(f"{case_id}: enter beat carries scene context",
-                      "Scene " in enter_text,
+                check(f"{case_id}: enter beat carries group context in plain words",
+                      " Group: " in enter_text and "Scene " not in enter_text,
                       enter_text[-140:])
 
                 # ---- S3: stores on the scene + trust line ---------------
@@ -881,6 +964,24 @@ def main() -> int:
                 )
                 check(f"{case_id}: S3 every trace node with io has a stores beat",
                       len(stores) == trace_io, f"{len(stores)} stores / {trace_io} trace nodes with io")
+                narration_texts = []
+                for index in range(beat_count):
+                    page.evaluate("(i) => window.__sim.seekIndex(i)", index)
+                    page.wait_for_timeout(10)
+                    narration_texts.append(page.inner_text(".narration"))
+                narration_joined = "\n".join(narration_texts)
+                banned_hits = [
+                    token for token in (
+                        "BFS-derived", "scene (root)", "structural", "UNREACHED",
+                        "depth", "static cost units", "× median",
+                        "type-only", "literal-observed")
+                    if token.lower() in narration_joined.lower()
+                ]
+                confidence_hit = re.search(
+                    r"\bconfidence\s+(HIGH|MEDIUM|LOW|UNKNOWN)\b", narration_joined)
+                check(f"{case_id}: R4 narration free of banned tokens",
+                      not banned_hits and confidence_hit is None,
+                      f"hits={banned_hits} confidence={confidence_hit.group(0) if confidence_hit else None}")
                 literal = None
                 if literal_node:
                     literal = next(
@@ -1042,13 +1143,13 @@ def main() -> int:
                 check(f"{case_id}: hottest beat names the global function",
                       bool(hot_fn)
                       and hot_fn.get("name", "") in hot_text
-                      and f'(L{hot_fn.get("line")}, {hot_fn.get("path")})' in hot_text
+                      and f'(line {hot_fn.get("line")}, {hot_fn.get("path")})' in hot_text
                       and hot_fn.get("cost") is not None
                       and f'{hot_fn.get("cost"):,} units' in hot_text,
                       hot_text[:180])
                 check(f"{case_id}: hottest beat keeps the file separate",
                       hot_node is not None
-                      and f'Hottest file: {hot_node["name"]}' in hot_text,
+                      and f'Most costly file: {hot_node["name"]}' in hot_text,
                       hot_text[:90])
                 old_fn = ((hot_node or {}).get("functions") or [{}])[0].get("name")
                 if old_fn and old_fn != hot_fn.get("name"):
@@ -1078,17 +1179,20 @@ def main() -> int:
                       and all(action["anchor"] in start_text for action in actions)
                       and ("on-canvas" in start_text or "off-canvas" in start_text),
                       start_text[:140])
-                check(f"{case_id}: start-here carries scene and the first full anchor",
+                scene_plain = ("top-level directory" if first_action["scene"] == "(root)"
+                               else first_action["scene"])
+                check(f"{case_id}: start-here carries group and the first full anchor",
                       first_action["anchor"] in start_text
-                      and first_action["scene"] in start_text
+                      and scene_plain in start_text
                       and first_action["anchor"] in start_title,
-                      f'{first_action["anchor"]} · {first_action["scene"]} · title={start_title[:90]}')
+                      f'{first_action["anchor"]} · {scene_plain} · title={start_title[:90]}')
                 loop_index = kinds.index("loop")
                 page.evaluate("(i) => window.__sim.seekIndex(i)", loop_index)
                 page.wait_for_timeout(80)
                 loop_text = page.inner_text("#narration-body")
                 check(f"{case_id}: loop honesty caveat",
-                      "inferred trip weight" in loop_text.lower(), loop_text[:90])
+                      "counts are inferred from the code, not measured runs"
+                      in loop_text.lower(), loop_text[:90])
                 focus = page.evaluate("() => window.__sim.state().focus")
                 fn_label = page.evaluate(
                     "(sel) => { const el = document.querySelector(sel); return el ? el.textContent : ''; }",
@@ -1397,7 +1501,7 @@ def main() -> int:
                     )
                     check(f"{case_id}: A-pf-138 aggregate boxes match the payload",
                           [d["texts"] for d in dom_demo_aggs]
-                          == [[f'+{a["count"]:,} more', f'{a["incomingCalls"]:,} calls in']
+                          == [[f'+{a["count"]:,} more', aggregate_calls_text(a["incomingCalls"])]
                               for a in demo_aggs]
                           and all(d["role"] is None and d["ariaHidden"] == "true"
                                   and d["pointerEvents"] == "none"
@@ -1426,8 +1530,8 @@ def main() -> int:
                         """() => [...document.querySelectorAll('#stage text.col-label')]
                             .map((t) => t.textContent)"""
                     )
-                    check(f"{case_id}: A-pf-138 UNREACHED header shows for an aggregates-only lane",
-                          "UNREACHED" in col_labels, str(col_labels))
+                    check(f"{case_id}: A-pf-138 plain not-reached header shows for an aggregates-only lane",
+                          "Not reached from the start" in col_labels, str(col_labels))
                 page.evaluate("() => window.__sim.seekIndex(window.__sim.state().beats - 2)")
                 page.evaluate("() => document.activeElement && document.activeElement.blur()")
                 page.wait_for_timeout(200)
@@ -1470,8 +1574,8 @@ def main() -> int:
             check("no horizontal scroll at 1440", fit["scrollWidth"] <= fit["clientWidth"] + 1, str(fit))
             check("no horizontal overflow (body at 1440)",
                   fit["bodyScrollWidth"] <= fit["innerWidth"] + 1, str(fit))
-            check("dominant-badge definition present",
-                  "dominant rule annotation" in page.inner_text("#badge-def"))
+            check("R4 badge definition present",
+                  "badge = the file's most common finding type" in page.inner_text("#badge-def"))
             page.set_viewport_size({"width": 1280, "height": 800})
             page.wait_for_timeout(200)
             narrow = page.evaluate(

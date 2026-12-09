@@ -119,12 +119,41 @@ fn report_carries_one_complete_story_embed() {
         );
     }
 
-    // JS-off fallback narrative.
+    // JS-off fallback narrative (§13.5 plain paragraph).
     assert!(story.contains("<noscript>"), "missing noscript narrative");
     assert!(
-        story.contains("The interactive run story needs JavaScript"),
-        "noscript must explain the JS requirement"
+        story.contains("here is the story in words"),
+        "noscript must tell the story in words"
     );
+    let narrative_start = story
+        .find("class=\"atlas-story-noscript\"")
+        .expect("noscript narrative paragraph");
+    let narrative_end = story[narrative_start..]
+        .find("</noscript>")
+        .map(|offset| narrative_start + offset)
+        .expect("noscript narrative closes");
+    let narrative = &story[narrative_start..narrative_end];
+    assert!(
+        narrative.contains("The map needs JavaScript, so here is the story in words."),
+        "noscript must open with the §13.5 wording: {narrative}"
+    );
+    for banned in [
+        "BFS-derived",
+        "scene (root)",
+        "structural",
+        "UNREACHED",
+        "depth",
+        "static cost units",
+        "× median",
+        "confidence HIGH",
+        "confidence MEDIUM",
+        "confidence LOW",
+    ] {
+        assert!(
+            !narrative.contains(banned),
+            "banned token {banned:?} in noscript narrative: {narrative}"
+        );
+    }
     for href in [
         "atlas-weight.html",
         "atlas-q2.html",
