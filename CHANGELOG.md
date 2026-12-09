@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Standalone `story.html` entry point via `--story-html` (A-pf-133; D-pf-298).**
+  New opt-in flag (implies `--story`): the scan additionally writes a self-contained `story.html` —
+  Atlas Story player with inline data and the unscoped sim stylesheet, openable from `file://` with no
+  server. Shared artifacts are byte-identical with the flag on/off (F6a locked by test), the shipped
+  `report.html` script contract is unchanged, and `sim/` is untouched. The literal `perfpal story`
+  subcommand was considered and not taken (positional-PATH collision, help byte-locks); ADR-0012 D5
+  permits the flag form. Local commit, no push/tag.
 - **F treemap decided (keep W1); memchr UNREACHED-column cap landed (A-pf-125; D-pf-297).**
   Founder decision 2026-12-09: the F weight treemap will not be built — W1 bars stay permanent, the
   prototype is archived as evidence, and `map-f-treemap` is closed (reopening needs a new founder

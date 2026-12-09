@@ -1,84 +1,75 @@
-# Handoff — A-pf-125 closeout: F decided + memchr cap (D-pf-297) (2026-12-09)
+# Handoff — A-pf-133 --story-html entry point (D-pf-298) + burst stack (2026-12-09)
 
 **Updated:** 2026-12-09
-**Repo:** `Perfpal` (root; `main` — local unpushed stack above `4e97e3b`: A-pf-103 `4719bc9`+closeout, A-pf-125 `14d7a1a`+this closeout; no tag)
-**Session:** founder: continue deferred sequentially (context low) → A-pf-103 done → A-pf-125 decision gate (F=keep W1, memchr=approve cap) → implement → vision → panel → local commits
-**Verdicts:** A-pf-125 panel R1/R2/Q1 APPROVED round 1; Q2 CHANGES_REQUESTED → path (b) honest-scoping docs → R2 delta + Q2 recheck + fresh confirmation APPROVED.
+**Repo:** `Perfpal` (root; `main` — local unpushed stack above `4e97e3b`: A-pf-103, A-pf-125, A-pf-133 + closeouts; no tag)
+**Session:** founder: continue deferred sequentially (context low) → A-pf-103 → A-pf-125 (decision gate) → A-pf-133 (decision gate: flag form)
+**Verdicts:** all three items panel APPROVED (≥1 APPROVE/family each; Q2 path-b doc amendments on A-pf-125 rechecked APPROVED; fresh confirmations APPROVED).
 
-## Objective
+## Objective (this segment)
 
-Close A-pf-125's executable parts: F treemap decision (D-pf-251 shorthand), memchr fold trigger (D-pf-256),
-map-build/A1b follow-ups + plan hygiene. Founder-gated items decided at gate 2026-12-09; data-blocked
-residuals keep named triggers. No push/tag without founder go.
-
-## Phase / plan
-
-- North-star: maintainer birdseye map core; bounded Atlas canvas + decided treemap slot serve legibility. No drift.
-- Starting HEAD: `4e97e3b` (+ A-pf-103 local stack `4719bc9`/`26b718d` from earlier burst).
+A-pf-133: "add a perfpal story <repo> entry point if pursued; keep standalone sim as reference player;
+F8/A2 deferred; no A12 reversal." Founder chose `--story-html` flag form at decision gate (literal
+subcommand rejected: positional-PATH collision + help byte-locks, zero rendering benefit; ADR-0012 D5
+permits flag form). No push/tag without founder go.
 
 ## Verification (claim → evidence)
 
 | Claim | Command | Observed result | Exit |
 |---|---|---|---|
-| Cap logic correct (8 drawn, hidden aggregated, totals kept, tie swap) | unit tests `unreached_column_cap_*`, `unreached_cap_keeps_mandatory_hottest_*` in full suite (fixer) + R1 static trace | 1151 passed / 0 failed / 2 ignored | 0 |
-| Canvas bounded ≤718px | render test `viewBox="0 0 868 718"` (`atlas_render.rs`) | Exact assertion passes in suite | 0 |
-| Goldens cap-only churn | `PERFPAL_REGEN_GOLDEN=1 cargo test --test p6_hardening regenerate_goldens` (fixer) | 4 trees changed single-line story JSON (rust −4, js −4, python −11, ts −6 nodes); footer totals unchanged in all | 0 |
-| Lint/format | `cargo fmt --all -- --check`; clippy default + `--features semantic-clang` (fixer; fmt+atlas lib 164 re-run by orchestrator post-amendment) | All exit 0 | 0 |
-| Vision gate (shipped surfaces) | `@vision` on hyperfine + python shots `/var/tmp/opencode/shots/perfpal-a125-{hyperfine,python}-{top,full}.png` (Playwright/Chromium captures) | Full-page ACCEPTABLE-WITH-NOTE both (8 drawn on python; footer discloses totals; no story chip); tops NOT FIXED (story chrome fold, pre-existing) | 0 |
-| Page-fit claim scoped honestly | docs amendments §8/§D/cap comment (Q2 path b) | Discharge = bounded canvas height only; page-fit NOT vision-verified; residual A-pf-138 | 0 |
-| Screenshot gate | python/hyperfine top+full shots above + vision reads | Done; claim→evidence this table | 0 |
+| Flag emits story.html + layout, implies --story | pipeline/artifact tests (fixer) + R1 trace `cli/mod.rs:328-333` | exact set +2; both-flags layout exactly once | 0 |
+| F6a purity (shared artifacts byte-identical) | `story_html_flag_emits_standalone_story_and_changes_no_shared_artifact` (pipeline_e2e) | verbatim bytes incl. report.html; only metrics/report.md provenance-masked (pre-existing pattern) | 0 |
+| Artifact matrix accounting | `story_html_is_opt_in_and_implies_atlas_layout_only` | opt-in row; default set unchanged | 0 |
+| Full suite | `cargo test --locked` (fixer) | 1155 passed / 0 failed / 2 ignored (1151+4) | 0 |
+| Lint/format/help/version | fmt check; clippy `-D warnings`; `--help`/`--version` runs (fixer) | All exit 0; version bytes unchanged; help names flag | 0 |
+| Standalone renders from file:// | Playwright/Chromium on hyperfine scan `perfpal-a133-hyp1/story.html` (orchestrator) | 2 scripts, beat 1/16 transport, 0 pageerrors, scrollH 1244 | 0 |
+| Vision gate | `@vision` on `/var/tmp/opencode/shots/perfpal-a133-story-{top,full}.png` | ACCEPTABLE-WITH-NOTE both (inherited density quirks; whole-repo expander carried verbatim) | 0 |
+| sim/ untouched | `git diff -- sim/` (orchestrator) | 0 lines | 0 |
 
-## Deliverables
+## Deliverables (A-pf-133)
 
-- `src/reporter/atlas.rs` — `UNREACHED_COLUMN_CAP=8`, cap+aggregate logic, hottest-tie swap, 3 tests.
-- `src/reporter/atlas_render.rs` — UNREACHED aggregate title, chip/height test.
-- 4 golden `report.html` (rust/js/python/ts) regenerated.
-- `docs/specs/atlas-layout.md` §8 + `docs/evidence/accepted-limitations.md` §D scoped discharge.
-- `docs/evidence/atlas-visual/v2/step12/F-CANDIDATE.md` decision addendum (keep W1 permanently) +
-  plan statuses (map-f-treemap done, map-build superseded, map-intelligibility done).
-- State closeout: session-state (D-pf-297, A-pf-138 filed), this handoff, activeContext, CHANGELOG.
+- `src/cli/mod.rs` — `--story-html` flag; emission (layout when story||story_html, then story.html).
+- `src/reporter/atlas_story_render.rs` — `render_standalone_story_html` (unscoped sim.css, verbatim section, inline payload with `<` neutralizer, generic title).
+- `tests/artifact_matrix.rs`, `tests/pipeline_e2e.rs` — opt-in row + F6a-extension test (+ cli/CSS unit tests).
+- `docs/report/output-contract.md` registry row; `README.md` flag row.
+- Burst below: A-pf-103 (4719bc9), A-pf-125 (14d7a1a) as in prior handoffs / D-pf-296/297.
 
 ## Decisions (live)
 
-- `D-pf-297` — A-pf-125 CLOSEOUT 2026-12-09 (F=keep W1; memchr cap; local `14d7a1a`; panel APPROVED).
+- `D-pf-298` — STORY-HTML ENTRY POINT 2026-12-09 (A-pf-133 complete; local `549f7df`).
 
 ## Observations (non-blocking)
 
-1. Story surface draws no aggregate box (pre-existing for reached aggregates too) — filed A-pf-138.
-2. Shipped-page first-screen fold: story chrome ≫ older ~120px assumption; canvas-bottom ≤900px
-   page claim not made — part of A-pf-138. Edge-label spill on story surface persists (pre-existing, D-pf-292 residue).
-3. `state.capped` remains reachable-only semantics (unchanged, test-locked) — unreached aggregate alone
-   does not set it; flagged by R1/R2, accepted as intended.
-4. Exact-tie hottest swap may break within-tie path order (documented in §8); cost order holds.
-5. M-17/M-02 doc reconciliation not done (historical DONE bullet, unclear scope) — carried in Next.
+1. Standalone carries the whole-repo `<details>` expander verbatim (vision noted; accepted reuse, not forked).
+2. Test-hardening suggestions (panel): add story.html to link-resolution page list; pin `url(` in CSS banned list; double-run byte-equality for story.html; combined-flags set assert. All non-blocking, none applied this burst.
+3. Vision evidence for story.html is single-corpus (hyperfine), initial frame only (Q2-noted gap).
+4. Inherited entry-fallback embeds scan-root basename in noscript narrative (pre-existing in report.html too).
 
 ## Risks (open)
 
-- `R-pf-109` (low) H3 visual nits; `R-pf-110` (low) 3k budget 511,459 B — unchanged by this burst
-  (golden report.html sizes may shift slightly; budget test in suite green).
-- D-pf-256 discharged for column height only (see §D); page-fit residual under A-pf-138.
+- `R-pf-109`/`R-pf-110` (low) unchanged. Page-fit/story-aggregate residual = A-pf-138.
 
 ## Blockers
 
-- n/a (local commits; push awaits founder go)
+- n/a (local stack; push awaits founder go)
 
 ## Next actions
 
-1. `A-pf-133` — Atlas Story `perfpal story <repo>` entry point (standalone sim stays reference player).
-2. `A-pf-138` — story aggregate projection + first-screen fold (vision-gated).
-3. Blocked residuals with triggers: A1b inline recall, F3 density minimum, F5 edge honesty, founder A2 (fresh holdout), M-17/M-02 docs.
+1. Push stack `4e97e3b..HEAD` on founder go (main only, no tag unless directed).
+2. `A-pf-138` — story aggregate projection + shipped-page first-screen fold (vision-gated).
+3. Named-trigger residuals: A1b, F3, F5, founder A2 (fresh holdout), M-17/M-02, F8/A2 story read.
 
-## Panel trail
+## Panel trail (A-pf-133)
 
-- Round 1: R1 APPROVED (cap logic, tie swap, totals) · R2 APPROVED (contract; tie-clause + F-marker suggestions) ·
-  Q1 APPROVED (F faithful; story chip = follow-up; blocked items none dropped) ·
-  Q2 CHANGES_REQUESTED (vision insufficient for ≤900px page-fit claim as worded; option (b) docs path).
-- Amendments (path b + suggestions) → R2 delta APPROVED · Q2 recheck APPROVED · fresh confirmation APPROVED.
+- R1 APPROVED (implication exact, shared-section reuse, neutralizer inherited, tests non-vacuous) ·
+  R2 APPROVED (A12 intact, F6a order/matrix, offline, CLI contract, no hijack) ·
+  Q1 APPROVED (flag form faithful per ADR-0012 D5; sim preserved; F8/A2 correctly not done) ·
+  Q2 APPROVED (1151→1155 reconciled; F6a chain strong; vision gaps noted non-blocking).
 
-## Commits (this session)
+## Commits (this session, all unpushed)
 
-- `4719bc9` test(semantic) A-pf-103 + `26b718d` state closeout (prior burst segment) — unpushed.
-- `14d7a1a` feat(atlas): cap UNREACHED column at 8 + close F treemap (A-pf-125) — unpushed.
-- This state closeout commit — local only.
+- `4719bc9` A-pf-103 · `26b718d` closeout (D-pf-296)
+- `14d7a1a` A-pf-125 · `b134bc8` closeout (D-pf-297)
+- `549f7df` A-pf-133 (--story-html) · this closeout (D-pf-298)
 
-**Resume:** push stack `4e97e3b..HEAD` on founder go; then A-pf-133, then A-pf-138.
+**Resume:** push on founder go; fresh session for A-pf-138 with signposts (`main` local @closeout, D-pf-296/297/298 local).
+Deferred queue otherwise clear.

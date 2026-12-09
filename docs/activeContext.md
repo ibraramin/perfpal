@@ -1,14 +1,15 @@
 # Active Context
 
 ## Current Task
-**A-pf-103 + A-pf-125 complete locally, unpushed (2026-12-09, D-pf-296/297; `4719bc9`, `14d7a1a` + closeouts).**
-A-pf-125: F treemap DECIDED keep-W1 permanently (prototype archived, plan done); memchr fold cap landed —
-UNREACHED column top-8 + `+N more` aggregate (canvas ≤718px nominal, totals preserved, D-pf-256 discharged
-for column height only); page-fit NOT claimed (shipped story chrome residual → A-pf-138). Plan hygiene:
-map-build superseded, map-intelligibility done. Blocked residuals keep named triggers (A1b/F3/F5/founder-A2).
-Gates: 1151/0/2, fmt/clippy ×2; vision ACCEPTABLE-WITH-NOTE full-page both surfaces. Panel all APPROVED (Q2 path-b).
+**A-pf-103 + A-pf-125 + A-pf-133 complete locally, unpushed (2026-12-09, D-pf-296/297/298).**
+Local stack above pushed `4e97e3b`: `4719bc9` (semantic topology lock), `14d7a1a` (F=keep-W1 decided +
+memchr UNREACHED cap N=8), `549f7df` (`--story-html` flag → standalone self-contained `story.html`,
+implies `--story`; F6a byte-purity + A12 intact, `sim/` untouched; literal `perfpal story` subcommand
+deliberately not taken). Gates: 1155/0/2, fmt/clippy ×2. Vision ACCEPTABLE-WITH-NOTE on new surface.
+Panel all APPROVED per item. Deferred list now clear except A-pf-138 + named triggers.
 
 ## Recent Decisions
+- **D-pf-298 (live, 2026-12-09):** A-pf-133 `--story-html` entry point; local `549f7df`, no push/tag.
 - **D-pf-297 (live, 2026-12-09):** A-pf-125 closeout — F=keep W1 permanently; memchr cap N=8; plans reconciled; local `14d7a1a`.
 - **D-pf-296 (live, 2026-12-09):** A-pf-103 semantic topology lock (projection over byte goldens); local `4719bc9`.
 - **D-pf-295 (live, 2026-12-09):** founder-approved push of D-pf-294 (FF `5c31b90..2c0026e`, main only, no tag).
@@ -26,12 +27,12 @@ Gates: 1151/0/2, fmt/clippy ×2; vision ACCEPTABLE-WITH-NOTE full-page both surf
 - Earlier decisions are in `state/archive/ledger.jsonl`.
 
 ## In Progress
-- Nothing in flight. A-pf-103+A-pf-125 committed locally, **not pushed** (4+ commits above `4e97e3b`) — awaits founder go. A-pf-133 next sequentially.
+- Nothing in flight. Local unpushed stack: `4e97e3b..HEAD` (A-pf-103/125/133 + closeouts) — awaits founder push go.
 
 ## Next
-1. A-pf-133 (Atlas Story `perfpal story <repo>` entry point).
-2. A-pf-138 (story aggregate projection + shipped-page first-screen fold; vision-gated).
-3. Deferred triggers: A1b inline recall, F3, F5, founder A2 eye-test (fresh holdout), M-17/M-02 doc reconciliation.
+1. Push local stack on founder go.
+2. A-pf-138 (story aggregate projection + shipped-page first-screen fold; vision-gated sim change).
+3. Named-trigger residuals: A1b inline recall, F3, F5, founder A2 eye-test (fresh holdout), M-17/M-02 docs, F8/A2 story read.
 
 ## Blockers
-- None. R-pf-109/R-pf-110 (low) open. R-pf-103 closed (D-pf-296); D-pf-256 discharged for column height (D-pf-297).
+- None. R-pf-109/R-pf-110 (low) open.
