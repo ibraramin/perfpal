@@ -109,9 +109,9 @@
   flex-wrap:wrap;
   align-items:center;
   gap:6px;
-  min-width:0;}
+  min-width:0;
+  font-size:13px;}
 #atlas-story .view-toggle legend{padding:0;
-  font-size:9.5px;
   font-weight:650;
   color:#3c4650;}
 #atlas-story .view-toggle label{display:inline-block;
@@ -120,7 +120,6 @@
   border-radius:999px;
   background:var(--card-2);
   color:#3c4650;
-  font-size:9.5px;
   font-weight:650;
   line-height:1;
   white-space:nowrap;

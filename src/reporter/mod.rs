@@ -2399,7 +2399,8 @@ fn html_detail_findings(out: &mut String, doc: &MetricsDocument) {
     out.push_str("<div class=\"t\" id=\"technical-appendix\">\n");
     out.push_str(
         "<h2>Technical appendix</h2>\n\
-         <p>The sentences above are the complete list of function-level findings. The tables below repeat the same findings with rule codes and recorded values, for readers who want them.</p>\n",
+         <p class=\"w\">The sentences above are the complete list of function-level findings. The tables below repeat the same findings with rule codes and recorded values, for readers who want them.</p>\n\
+         <p class=\"t\">These tables are the complete list of function-level findings, with rule codes and recorded values.</p>\n",
     );
     let groups = group_findings_by_rule(doc);
     let (hot_count, warn_count, info_count) = severity_counts(doc);
@@ -2445,7 +2446,9 @@ const DETAIL_PAGE_CSS: &str = "\
 .t{display:none}\n\
 #findings .t:has(:target){display:block}\n\
 body:has(#perfpal-view-technical:checked) .t{display:block}\n\
+body:has(#perfpal-view-technical:checked) .w{display:none}\n\
 body:has(#perfpal-view-technical:checked) #ranked-actions{display:none}\n\
+#findings tr:target{background:#fdf3e3}\n\
 .view-toggle{border:0;margin:0 0 1rem;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}\n\
 .view-toggle legend{font-weight:700;padding:0}\n\
 .view-toggle label{display:inline-block;border:1px solid #d6d0c4;background:#fffdf8;color:#202b35;padding:.35rem .8rem;border-radius:999px;cursor:pointer}\n\

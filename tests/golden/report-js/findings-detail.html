@@ -42,7 +42,9 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 .t{display:none}
 #findings .t:has(:target){display:block}
 body:has(#perfpal-view-technical:checked) .t{display:block}
+body:has(#perfpal-view-technical:checked) .w{display:none}
 body:has(#perfpal-view-technical:checked) #ranked-actions{display:none}
+#findings tr:target{background:#fdf3e3}
 .view-toggle{border:0;margin:0 0 1rem;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
 .view-toggle legend{font-weight:700;padding:0}
 .view-toggle label{display:inline-block;border:1px solid #d6d0c4;background:#fffdf8;color:#202b35;padding:.35rem .8rem;border-radius:999px;cursor:pointer}
@@ -135,7 +137,8 @@ body:has(#perfpal-view-technical:checked) #ranked-actions{display:none}
 </section>
 <div class="t" id="technical-appendix">
 <h2>Technical appendix</h2>
-<p>The sentences above are the complete list of function-level findings. The tables below repeat the same findings with rule codes and recorded values, for readers who want them.</p>
+<p class="w">The sentences above are the complete list of function-level findings. The tables below repeat the same findings with rule codes and recorded values, for readers who want them.</p>
+<p class="t">These tables are the complete list of function-level findings, with rule codes and recorded values.</p>
 <p>11 rules cover 11 findings (0 high-priority, 5 medium-priority, 6 low-priority).</p>
 <p><a href="report.html">Back to report.html</a>.</p>
 <section id="rule-PERF-JS-ASYNC-001">
