@@ -478,9 +478,9 @@ button,select,input{font:inherit;color:inherit}
 }
 .edge-label.is-dim{opacity:.3}
 .edge-leader{
-  stroke:#8a8378;
-  stroke-width:1.2;
-  opacity:.75;
+  stroke:#6f675c;
+  stroke-width:2;
+  opacity:.95;
   pointer-events:none;
 }
 .edge-leader.is-dim{opacity:.3}

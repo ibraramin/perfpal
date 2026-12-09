@@ -677,7 +677,12 @@ Key definitions (ids unchanged):
 ### 13.4 Legibility fixes (canvas internals; fixed-scale artboard exemption stands)
 
 - **L1 node-top fitted:** the third node line gets the same `fitted()` width guard as lines 1–2,
-  at creation and on the loop-beat text swap.
+  at creation and on the loop-beat text swap. Amended at the `@vision` round-1 audit: fixed
+  baselines (+41/+56/+71) spill below the box at the drawn heights these corpora use (`h=51`;
+  layout range 46–80), so baselines now adapt to `node.h` — three stat lines only when `h ≥ 64`;
+  shorter boxes draw cost + ratio inside the card and keep `top%` in the node title (the inspector
+  `Rank` row still shows it). Off-path edge labels (grid/margin placements) additionally draw a
+  thin leader line back to their edge midpoint so they never float detached.
 - **L2 badge/name crowding:** shorter badge tokens (§13.2) plus the node name fitted to
   `node.badge ? max(node.w − 84, 60) : 138`.
 - **L3 edge visibility:** `.edge` stroke-opacity `.34` → `.5`; `.edge.is-dim`/`.edge-label.is-dim`
