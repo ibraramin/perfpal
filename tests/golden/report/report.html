@@ -1629,6 +1629,9 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
     rect(box.x1 - pad, box.y1 - pad, box.x2 + pad, box.y2 + pad);
   const nodeRect = (node, pad = 0) =>
     rect(node.x - pad, node.y - pad, node.x + node.w + pad, node.y + node.h + pad);
+  const aggregateRect = (aggregate, pad = 0) =>
+    rect(aggregate.x - pad, aggregate.y - pad,
+      aggregate.x + aggregate.w + pad, aggregate.y + aggregate.h + pad);
 
   function overlapArea(a, b) {
     const w = Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1);
@@ -1672,7 +1675,7 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
   // Effective bounds for edge labels: the union bbox of hulls+nodes expanded
   // by 8px, intersected with the stage rect when that intersection is
   // non-empty (else the expanded content bbox, else the stage alone).
-  function labelBounds(hulls, nodes, stage) {
+  function labelBounds(hulls, nodes, stage, aggregates = []) {
     let bounds = null;
     const grow = (box) => {
       bounds = bounds
@@ -1682,6 +1685,7 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
     };
     for (const hull of hulls) grow(hullRect(hull));
     for (const node of nodes) grow(nodeRect(node));
+    for (const aggregate of aggregates) grow(aggregateRect(aggregate));
     if (bounds) bounds = inflateRect(bounds, 8);
     const stageBox = stage && stage.w > 0 && stage.h > 0 ? rect(0, 0, stage.w, stage.h) : null;
     if (bounds && stageBox) {
@@ -1767,12 +1771,13 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
     return candidates;
   }
 
-  function scoreLabel(candidate, text, nodes, hullLabels, placed, hullRects, bounds) {
+  function scoreLabel(candidate, text, nodes, hullLabels, placed, hullRects, bounds, aggregateRects = []) {
     const box = labelRect(candidate.x, candidate.y, text, candidate.anchor);
     let nodeOverlap = 0;
     let textOverlap = 0;
     let hullOverlap = 0;
     let labelOverlap = 0;
+    let aggregateOverlap = 0;
     const hullSpill = hullSpillArea(box, hullRects || [], bounds || null);
     let anchorInside = false;
     let darkOverlap = false;
@@ -1789,21 +1794,27 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
     }
     for (const hull of hullLabels) hullOverlap += overlapArea(box, hull);
     for (const other of placed) labelOverlap += overlapArea(box, other);
+    // Aggregated boxes are obstacles like node cards: a label painted over
+    // the "+N more" text would hide the cap accounting.
+    for (const aggregateBox of aggregateRects) aggregateOverlap += overlapArea(box, aggregateBox);
     return {
       // Hull spill is weighted heaviest (*16): a label crossing a hull
       // border or leaving the content bounds loses to any in-bounds label
       // that is otherwise comparably clear.
-      score: nodeOverlap + textOverlap * 8 + hullOverlap * 8 + labelOverlap * 12 + hullSpill * 16,
+      score: nodeOverlap + textOverlap * 8 + hullOverlap * 8 + labelOverlap * 12 + hullSpill * 16
+        + aggregateOverlap * 8,
       nodeOverlap,
       textOverlap,
       hullOverlap,
       labelOverlap,
+      aggregateOverlap,
       hullSpill,
       // Margin candidates are not categorically unclean: bottom-row
       // placements fail via hullSpill (outside content bounds), while
       // top-row placements may legitimately be clean when all metrics are 0.
       clean: !anchorInside && !darkOverlap && nodeOverlap === 0
-        && textOverlap === 0 && hullOverlap === 0 && labelOverlap === 0 && hullSpill === 0,
+        && textOverlap === 0 && hullOverlap === 0 && labelOverlap === 0
+        && aggregateOverlap === 0 && hullSpill === 0,
       hard: anchorInside || darkOverlap,
       box,
     };
@@ -1825,7 +1836,7 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
     for (const attempt of attempts) {
       for (const candidate of attempt.list) {
         const result = scoreLabel(candidate, attempt.text, context.nodes, context.hullLabels, placed,
-          context.hullRects, context.bounds);
+          context.hullRects, context.bounds, context.aggregateRects || []);
         scored.push({ ...candidate, text: attempt.text, dropped: attempt.dropped, ...result });
       }
     }
@@ -1918,7 +1929,8 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
     dom.edges = [];
     dom.edgeLabels = [];
     dom.nodeTop.clear();
-    if (data.nodes.length === 0) return;
+    const aggregates = (data.columns || []).flatMap((column) => column.aggregates || []);
+    if (data.nodes.length === 0 && aggregates.length === 0) return;
 
     stage.setAttribute('viewBox', `0 0 ${data.stage.w} ${data.stage.h}`);
     const defs = svg('defs');
@@ -1940,9 +1952,10 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
 
     // The renderer emits an UNREACHED lane even when no unreached file is drawn
     // (hyperfine's unreached production files are capped out). Draw the header only
-    // when nodes actually sit in that lane.
+    // when nodes — or, A-pf-138, aggregated boxes — actually sit in that lane.
     const hasNodes = (index, column) =>
-      !column.unreached || data.nodes.some((node) => node.column === index);
+      !column.unreached || data.nodes.some((node) => node.column === index)
+        || (column.aggregates || []).length > 0;
     for (const [index, column] of data.columns.entries()) {
       if (!hasNodes(index, column)) continue;
       const group = svg('g', { class: 'column' });
@@ -2074,6 +2087,45 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
       dom.nodes.set(node.id, group);
     }
 
+    // Aggregated boxes (A-pf-138): dashed stand-ins for capped-out files,
+    // mirroring atlas_render's render_aggregate (same fill/stroke/dash and
+    // both text lines, unconditional). Drawn with the nodes layer, before
+    // edge labels. Decorative only: not buttons, no inspector, aria-hidden.
+    for (const [index, column] of data.columns.entries()) {
+      for (const aggregate of column.aggregates || []) {
+        const group = svg('g', {
+          class: 'aggregate',
+          'data-aggregate': `column-${index}`,
+          'aria-hidden': 'true',
+          'pointer-events': 'none',
+        });
+        group.append(svg('rect', {
+          class: 'aggregate-box',
+          x: aggregate.x,
+          y: aggregate.y,
+          width: aggregate.w,
+          height: aggregate.h,
+          rx: 6,
+          fill: '#f0ede6',
+          stroke: '#b8b2a7',
+          'stroke-dasharray': '5 4',
+        }));
+        const moreText = `+${fmt(aggregate.count)} more`;
+        const callsText = `${fmt(aggregate.incomingCalls ?? 0)} calls in`;
+        group.append(svg('text', {
+          class: 'node-name', x: aggregate.x + aggregate.w / 2, y: aggregate.y + aggregate.h / 2 - 1,
+          'text-anchor': 'middle',
+          ...fitted(moreText, 6.2, Math.max(aggregate.w - 16, 1)),
+        }, moreText));
+        group.append(svg('text', {
+          class: 'node-cost', x: aggregate.x + aggregate.w / 2, y: aggregate.y + aggregate.h / 2 + 8,
+          'text-anchor': 'middle',
+          ...fitted(callsText, 5.4, Math.max(aggregate.w - 16, 1)),
+        }, callsText));
+        stage.append(group);
+      }
+    }
+
     // Every drawn edge carries its inferred payload class. Labels are painted
     // last (above nodes) and placed by deterministic candidate scoring:
     // midpoints at t=0.5/0.38/0.62/0.28/0.72 with perpendicular offsets
@@ -2085,7 +2137,8 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
       nodes: data.nodes,
       hullLabels: data.hulls.map(hullLabelRect),
       hullRects: data.hulls.map(hullRect),
-      bounds: labelBounds(data.hulls, data.nodes, data.stage),
+      aggregateRects: aggregates.map((aggregate) => aggregateRect(aggregate)),
+      bounds: labelBounds(data.hulls, data.nodes, data.stage, aggregates),
       stage: data.stage,
     };
     const placed = [];

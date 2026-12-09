@@ -262,18 +262,45 @@ fn payload_value(doc: &MetricsDocument, layout: &Value, layout_json: &str) -> Va
         .map(|(order, edge)| edge_row(edge, order, &calls))
         .collect();
 
+    let layout_aggregates = array_at(layout, "aggregates");
     let columns: Vec<Value> = array_at(layout, "columns")
         .iter()
         .enumerate()
         .map(|(order, column)| {
-            json!({
+            let mut value = json!({
                 "depth": field(column, "depth"),
                 "x": field(column, "x"),
                 "order": order,
                 "unreached": field(column, "unreached"),
                 "label": field(column, "label"),
                 "countText": field(column, "count_text"),
-            })
+            });
+            // Nested aggregates (A-pf-138): geometry comes from the layout
+            // emission (`atlas_layout` aggregates[]), never recomputed here.
+            // The key is omitted entirely when the column has none, so
+            // aggregate-free payloads stay byte-identical.
+            let aggregates: Vec<Value> = layout_aggregates
+                .iter()
+                .filter(|aggregate| {
+                    aggregate.get("column").and_then(Value::as_u64) == Some(order as u64)
+                })
+                .map(|aggregate| {
+                    json!({
+                        "x": field(aggregate, "x"),
+                        "y": field(aggregate, "y"),
+                        "w": field(aggregate, "w"),
+                        "h": field(aggregate, "h"),
+                        "count": field(aggregate, "count"),
+                        "incomingCalls": field(aggregate, "incoming_calls"),
+                    })
+                })
+                .collect();
+            if !aggregates.is_empty()
+                && let Some(object) = value.as_object_mut()
+            {
+                object.insert("aggregates".to_string(), Value::Array(aggregates));
+            }
+            value
         })
         .collect();
 
@@ -1251,6 +1278,86 @@ mod tests {
         assert!(payload["stage"]["w"].is_number());
         assert!(payload["source"]["layoutFingerprint"].is_string());
         assert!(payload["source"]["metricsContentFingerprint"].is_string());
+    }
+
+    #[test]
+    fn payload_columns_carry_nested_aggregates_when_layout_has_them() {
+        // A-pf-138: layout aggregates[] (atlas_layout emission shape) project
+        // nested under their column, camelCased, in layout order; a column
+        // with none omits the key so aggregate-free payloads stay identical.
+        let doc = fixture();
+        let layout = json!({
+            "layout_version": 1,
+            "canvas": {"w": 1400, "h": 718},
+            "columns": [
+                {"depth": 0, "x": 100, "label": "depth 0 · ENTRY", "count_text": "1 file", "unreached": false},
+                {"depth": 1, "x": 300, "label": "depth 1", "count_text": "2 files", "unreached": false},
+                {"depth": 2, "x": 500, "label": "UNREACHED", "count_text": "9 files", "unreached": true},
+            ],
+            "aggregates": [
+                {"column": 0, "x": 10, "y": 20, "w": 180, "h": 44, "count": 3, "incoming_calls": 0},
+                {"column": 2, "x": 410, "y": 30, "w": 180, "h": 44, "count": 4, "incoming_calls": 2},
+                {"column": 2, "x": 410, "y": 90, "w": 180, "h": 44, "count": 1, "incoming_calls": 5},
+            ],
+            "nodes": [],
+            "edges": [],
+            "hulls": [],
+            "actions": [],
+            "stages": [],
+        });
+        let payload = payload_value(&doc, &layout, "{}");
+        let columns = payload["columns"].as_array().expect("columns array");
+        assert_eq!(
+            columns[0]["aggregates"],
+            json!([{"x": 10, "y": 20, "w": 180, "h": 44, "count": 3, "incomingCalls": 0}])
+        );
+        assert!(
+            columns[1].get("aggregates").is_none(),
+            "aggregate-free column must omit the key: {columns:?}"
+        );
+        assert_eq!(
+            columns[2]["aggregates"],
+            json!([
+                {"x": 410, "y": 30, "w": 180, "h": 44, "count": 4, "incomingCalls": 2},
+                {"x": 410, "y": 90, "w": 180, "h": 44, "count": 1, "incomingCalls": 5},
+            ])
+        );
+        // Top-level key set is unchanged by the nested addition.
+        let object = payload.as_object().expect("payload object");
+        assert!(!object.contains_key("aggregates"));
+    }
+
+    #[test]
+    fn payload_aggregates_match_layout_for_built_bundles() {
+        // Whatever the fixture layout carries (possibly nothing), the payload
+        // mirrors it column by column — present iff the layout has rows there.
+        let bundle = build(&fixture(), None);
+        let layout: Value = serde_json::from_str(&bundle.layout_json).expect("layout parses");
+        let payload = parse(&bundle);
+        let layout_aggregates = layout["aggregates"].as_array().expect("layout aggregates");
+        for (order, column) in payload["columns"].as_array().unwrap().iter().enumerate() {
+            let expected: Vec<&Value> = layout_aggregates
+                .iter()
+                .filter(|agg| agg["column"].as_u64() == Some(order as u64))
+                .collect();
+            match column.get("aggregates") {
+                None => assert!(
+                    expected.is_empty(),
+                    "column {order} dropped layout aggregates"
+                ),
+                Some(aggregates) => {
+                    assert_eq!(aggregates.as_array().unwrap().len(), expected.len());
+                    for (got, want) in aggregates.as_array().unwrap().iter().zip(&expected) {
+                        assert_eq!(got["count"], want["count"]);
+                        assert_eq!(got["incomingCalls"], want["incoming_calls"]);
+                        assert_eq!(got["x"], want["x"]);
+                        assert_eq!(got["y"], want["y"]);
+                        assert_eq!(got["w"], want["w"]);
+                        assert_eq!(got["h"], want["h"]);
+                    }
+                }
+            }
+        }
     }
 
     #[test]

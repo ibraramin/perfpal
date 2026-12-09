@@ -177,6 +177,27 @@ def main() -> int:
         check(f"{case_id}: no absolute paths in data",
               "/home/" not in (SIM / cases[case_id]["file"]).read_text())
 
+    # ---- A-pf-138: nested aggregates (data level) -----------------------
+    # The real fixture layouts carry no aggregates (their columns stay under
+    # the per-depth cap), so the capped state demo carries two illustrative
+    # aggregated boxes — synthetic counts, clearly labelled in its stub body.
+    capped_payload = json.loads((SIM / cases["capped"]["file"]).read_text())
+    capped_aggregates = [agg for col in capped_payload.get("columns") or []
+                         for agg in col.get("aggregates") or []]
+    check("capped: A-pf-138 aggregates present in the payload",
+          [(a["count"], a["incomingCalls"]) for a in capped_aggregates] == [(3, 0), (4, 2)],
+          str([(a["count"], a["incomingCalls"]) for a in capped_aggregates]))
+    all_aggregates = [agg for entry in index["cases"]
+                      for col in json.loads((SIM / entry["file"]).read_text()).get("columns") or []
+                      for agg in col.get("aggregates") or []]
+    check("A-pf-138: every aggregate row is well formed",
+          all(set(agg) == {"x", "y", "w", "h", "count", "incomingCalls"}
+              and isinstance(agg["count"], int) and agg["count"] >= 1
+              and isinstance(agg["incomingCalls"], int) and agg["incomingCalls"] >= 0
+              and agg["w"] > 0 and agg["h"] > 0
+              for agg in all_aggregates),
+          f"{len(all_aggregates)} aggregate rows across all cases")
+
     # ---- S4: whole-repo projection (data-level, real cases only) -------
     for case_id, payload in payloads.items():
         case_dir = SIM / "source" / f"out-{case_id}"
@@ -420,6 +441,21 @@ def main() -> int:
               and trust.get("unresolvedFiles") == unresolved_files,
               f"{unresolved_total} rows on {unresolved_files} files")
         check(f"{case_id}: S4 unresolved-call rows are sorted", unresolved_sorted)
+
+        # A-pf-138: nested payload aggregates mirror the layout emission
+        # column by column (key omitted when a column aggregated nothing).
+        grouped = {}
+        for agg in layout.get("aggregates") or []:
+            grouped.setdefault(agg["column"], []).append(
+                {"x": agg["x"], "y": agg["y"], "w": agg["w"], "h": agg["h"],
+                 "count": agg["count"], "incomingCalls": agg["incoming_calls"]})
+        payload_grouped = {i: col["aggregates"]
+                           for i, col in enumerate(payload.get("columns") or [])
+                           if col.get("aggregates")}
+        check(f"{case_id}: A-pf-138 payload aggregates match the layout",
+              grouped == payload_grouped,
+              f"layout {sum(len(v) for v in grouped.values())} rows, "
+              f"payload {sum(len(v) for v in payload_grouped.values())} rows")
 
     # ---- F2: every drawn edge carries a core-classified label ----------
     for case_id, payload in payloads.items():
@@ -687,6 +723,23 @@ def main() -> int:
                     "() => document.querySelectorAll('#stage g[role=\"button\"]').length")
                 check(f"{case_id}: every node rendered", rendered == len(expected["nodes"]),
                       f"{rendered}/{len(expected['nodes'])}")
+
+                # ---- A-pf-138: aggregate boxes are decorative, not nodes -
+                expected_aggs = [agg for col in expected.get("columns") or []
+                                 for agg in col.get("aggregates") or []]
+                dom_aggs = page.evaluate(
+                    """() => [...document.querySelectorAll('#stage g.aggregate')].map((g) => ({
+                        texts: [...g.querySelectorAll('text')].map((t) => t.textContent),
+                        role: g.getAttribute('role'),
+                        ariaHidden: g.getAttribute('aria-hidden'),
+                    }))"""
+                )
+                check(f"{case_id}: A-pf-138 aggregate boxes match the payload",
+                      [d["texts"] for d in dom_aggs]
+                      == [[f'+{a["count"]:,} more', f'{a["incomingCalls"]:,} calls in']
+                          for a in expected_aggs]
+                      and all(d["role"] is None and d["ariaHidden"] == "true" for d in dom_aggs),
+                      f'{len(dom_aggs)}/{len(expected_aggs)} boxes')
 
                 # ---- F2: DOM label coverage -----------------------------
                 dom_counts = page.evaluate(
@@ -1196,6 +1249,37 @@ def main() -> int:
                 check(f"{case_id}: stub panel visible", page.is_visible("#stub"))
                 check(f"{case_id}: no fabricated nodes",
                       page.evaluate("() => document.querySelectorAll('#stage g[role=\"button\"]').length") == 0)
+                # A-pf-138: the capped demo's illustrative aggregates render
+                # as dashed boxes (never buttons); its unreached lane has an
+                # aggregate but no nodes, so the UNREACHED header must show.
+                demo_payload = json.loads((SIM / cases[case_id]["file"]).read_text())
+                demo_aggs = [agg for col in demo_payload.get("columns") or []
+                             for agg in col.get("aggregates") or []]
+                if demo_aggs:
+                    dom_demo_aggs = page.evaluate(
+                        """() => [...document.querySelectorAll('#stage g.aggregate')].map((g) => ({
+                            texts: [...g.querySelectorAll('text')].map((t) => t.textContent),
+                            role: g.getAttribute('role'),
+                            ariaHidden: g.getAttribute('aria-hidden'),
+                        }))"""
+                    )
+                    check(f"{case_id}: A-pf-138 aggregate boxes match the payload",
+                          [d["texts"] for d in dom_demo_aggs]
+                          == [[f'+{a["count"]:,} more', f'{a["incomingCalls"]:,} calls in']
+                              for a in demo_aggs]
+                          and all(d["role"] is None and d["ariaHidden"] == "true"
+                                  for d in dom_demo_aggs),
+                          f'{len(dom_demo_aggs)}/{len(demo_aggs)} boxes: {dom_demo_aggs}')
+                    check(f"{case_id}: A-pf-138 aggregates are not buttons",
+                          page.evaluate(
+                              "() => document.querySelectorAll('#stage g[role=\"button\"]').length")
+                          == len(demo_payload.get("nodes") or []))
+                    col_labels = page.evaluate(
+                        """() => [...document.querySelectorAll('#stage text.col-label')]
+                            .map((t) => t.textContent)"""
+                    )
+                    check(f"{case_id}: A-pf-138 UNREACHED header shows for an aggregates-only lane",
+                          "UNREACHED" in col_labels, str(col_labels))
                 page.evaluate("() => window.__sim.seekIndex(window.__sim.state().beats - 2)")
                 page.evaluate("() => document.activeElement && document.activeElement.blur()")
                 page.wait_for_timeout(200)
@@ -1208,6 +1292,13 @@ def main() -> int:
                 check(f"{case_id}: summary does not claim a scan",
                       "no findings in this state demo" in summary, summary[:90])
                 page.evaluate("() => window.__sim.seekIndex(window.__sim.state().beats - 2)")
+                if demo_aggs:
+                    # A-pf-138: the centred stub card occludes the UNREACHED
+                    # aggregate box in the keyframe. It has no close control,
+                    # so hide it for this capture only (the stub-visible check
+                    # already ran; loadCase re-shows it for the next case).
+                    page.evaluate("() => { document.querySelector('#stub').hidden = true; }")
+                    page.wait_for_timeout(50)
                 shot = EVIDENCE / f"{case_id}.png"
                 page.screenshot(path=str(shot), full_page=False)
                 check(f"{case_id}: state keyframe", shot.exists() and shot.stat().st_size > 10000,

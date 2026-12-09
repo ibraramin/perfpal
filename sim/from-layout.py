@@ -714,6 +714,28 @@ def findings_for(layout: dict, metrics: dict) -> list[dict]:
     return rows
 
 
+def aggregate_rows(layout: dict) -> dict[int, list[dict]]:
+    """Group layout ``aggregates[]`` by column index (A-pf-138).
+
+    Mirrors ``atlas_story.rs``: nested under the column, ``incoming_calls``
+    camelCased to ``incomingCalls``, layout order preserved, and columns
+    without aggregates carry no key at all (handled by the caller).
+    """
+    grouped: dict[int, list[dict]] = {}
+    for aggregate in layout.get("aggregates") or []:
+        grouped.setdefault(aggregate["column"], []).append(
+            {
+                "x": aggregate["x"],
+                "y": aggregate["y"],
+                "w": aggregate["w"],
+                "h": aggregate["h"],
+                "count": aggregate["count"],
+                "incomingCalls": aggregate["incoming_calls"],
+            }
+        )
+    return grouped
+
+
 def build(case: str, layout_path: Path, metrics_path: Path) -> dict:
     layout_bytes = layout_path.read_bytes()
     metrics_bytes = metrics_path.read_bytes()
@@ -802,6 +824,22 @@ def build(case: str, layout_path: Path, metrics_path: Path) -> dict:
             }
         )
 
+    aggregates_by_column = aggregate_rows(layout)
+    columns = []
+    for index, column in enumerate(layout["columns"]):
+        row = {
+            "depth": column["depth"],
+            "x": column["x"],
+            "order": index,
+            "unreached": column["unreached"],
+            "label": column["label"],
+            "countText": column["count_text"],
+        }
+        column_aggregates = aggregates_by_column.get(index)
+        if column_aggregates:
+            row["aggregates"] = column_aggregates
+        columns.append(row)
+
     return {
         "case": case,
         "synthetic": False,
@@ -866,17 +904,7 @@ def build(case: str, layout_path: Path, metrics_path: Path) -> dict:
             "partialParse": state["partial_parse"],
             "singleFile": state["single_file"],
         },
-        "columns": [
-            {
-                "depth": column["depth"],
-                "x": column["x"],
-                "order": index,
-                "unreached": column["unreached"],
-                "label": column["label"],
-                "countText": column["count_text"],
-            }
-            for index, column in enumerate(layout["columns"])
-        ],
+        "columns": columns,
         "hulls": [
             {"x": hull["x"], "y": hull["y"], "w": hull["w"], "h": hull["h"], "label": hull["label"]}
             for hull in layout["hulls"]

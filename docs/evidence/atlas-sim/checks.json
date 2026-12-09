@@ -81,6 +81,16 @@
       "ok": true
     },
     {
+      "check": "capped: A-pf-138 aggregates present in the payload",
+      "detail": "[(3, 0), (4, 2)]",
+      "ok": true
+    },
+    {
+      "check": "A-pf-138: every aggregate row is well formed",
+      "detail": "2 aggregate rows across all cases",
+      "ok": true
+    },
+    {
       "check": "hyperfine: S4 purpose envelope is well formed",
       "detail": "{'kind': 'readme', 'source': 'README.md', 'text': 'A command-line benchmarking tool.', 'version': 1}",
       "ok": true
@@ -201,6 +211,11 @@
       "ok": true
     },
     {
+      "check": "hyperfine: A-pf-138 payload aggregates match the layout",
+      "detail": "layout 0 rows, payload 0 rows",
+      "ok": true
+    },
+    {
       "check": "cjson: S4 purpose envelope is well formed",
       "detail": "{'kind': 'readme', 'source': 'README.md', 'text': 'Ultralightweight JSON parser in ANSI C.', 'version': 1}",
       "ok": true
@@ -318,6 +333,11 @@
     {
       "check": "cjson: S4 unresolved-call rows are sorted",
       "detail": "",
+      "ok": true
+    },
+    {
+      "check": "cjson: A-pf-138 payload aggregates match the layout",
+      "detail": "layout 0 rows, payload 0 rows",
       "ok": true
     },
     {
@@ -631,6 +651,11 @@
       "ok": true
     },
     {
+      "check": "hyperfine: A-pf-138 aggregate boxes match the payload",
+      "detail": "0/0 boxes",
+      "ok": true
+    },
+    {
       "check": "hyperfine: F2 DOM labels every drawn edge",
       "detail": "{'paths': 49, 'labels': 49, 'unresolved': 44, 'unresolvedLabels': 44, 'badLabel': 0, 'badEdge': 0}",
       "ok": true
@@ -757,7 +782,7 @@
     },
     {
       "check": "hyperfine: S3 stores keyframe",
-      "detail": "267314 bytes",
+      "detail": "266746 bytes",
       "ok": true
     },
     {
@@ -1011,6 +1036,11 @@
       "ok": true
     },
     {
+      "check": "cjson: A-pf-138 aggregate boxes match the payload",
+      "detail": "0/0 boxes",
+      "ok": true
+    },
+    {
       "check": "cjson: F2 DOM labels every drawn edge",
       "detail": "{'paths': 5, 'labels': 5, 'unresolved': 1, 'unresolvedLabels': 1, 'badLabel': 0, 'badEdge': 0}",
       "ok": true
@@ -1117,7 +1147,7 @@
     },
     {
       "check": "cjson: S3 trust keyframe",
-      "detail": "149152 bytes",
+      "detail": "149169 bytes",
       "ok": true
     },
     {
@@ -1132,7 +1162,7 @@
     },
     {
       "check": "cjson: S3 stores keyframe",
-      "detail": "143521 bytes",
+      "detail": "143537 bytes",
       "ok": true
     },
     {
@@ -1157,7 +1187,7 @@
     },
     {
       "check": "cjson: S3 inspector keyframe",
-      "detail": "218972 bytes",
+      "detail": "218982 bytes",
       "ok": true
     },
     {
@@ -1197,7 +1227,7 @@
     },
     {
       "check": "cjson: loop keyframe",
-      "detail": "136829 bytes",
+      "detail": "136833 bytes",
       "ok": true
     },
     {
@@ -1242,7 +1272,7 @@
     },
     {
       "check": "cjson: play advances the clock",
-      "detail": "349",
+      "detail": "353",
       "ok": true
     },
     {
@@ -1307,17 +1337,17 @@
     },
     {
       "check": "cjson: start keyframe",
-      "detail": "140014 bytes",
+      "detail": "140018 bytes",
       "ok": true
     },
     {
       "check": "cjson: mid keyframe",
-      "detail": "151354 bytes",
+      "detail": "151352 bytes",
       "ok": true
     },
     {
       "check": "cjson: end keyframe",
-      "detail": "146998 bytes",
+      "detail": "147038 bytes",
       "ok": true
     },
     {
@@ -1417,7 +1447,7 @@
     },
     {
       "check": "empty: state keyframe",
-      "detail": "65867 bytes",
+      "detail": "65869 bytes",
       "ok": true
     },
     {
@@ -1446,6 +1476,21 @@
       "ok": true
     },
     {
+      "check": "capped: A-pf-138 aggregate boxes match the payload",
+      "detail": "2/2 boxes: [{'texts': ['+3 more', '0 calls in'], 'role': None, 'ariaHidden': 'true'}, {'texts': ['+4 more', '2 calls in'], 'role': None, 'ariaHidden': 'true'}]",
+      "ok": true
+    },
+    {
+      "check": "capped: A-pf-138 aggregates are not buttons",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "capped: A-pf-138 UNREACHED header shows for an aggregates-only lane",
+      "detail": "['depth 0 \u00b7 ENTRY', 'UNREACHED']",
+      "ok": true
+    },
+    {
       "check": "capped: stop title names the state",
       "detail": "stop \u00b7 capped",
       "ok": true
@@ -1457,7 +1502,7 @@
     },
     {
       "check": "capped: state keyframe",
-      "detail": "73009 bytes",
+      "detail": "59682 bytes",
       "ok": true
     },
     {
@@ -1523,7 +1568,7 @@
   ],
   "date": "2026-12-09",
   "failed": 0,
-  "passed": 304,
-  "total": 304,
+  "passed": 313,
+  "total": 313,
   "viewport": "1440x900"
 }
