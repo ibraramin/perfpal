@@ -26,5 +26,8 @@ Goldens:
     report-python, report-rust, report-ts); no new golden drift in R5.
   Golden tests pass inside cargo test --locked (above). No re-cut needed.
 
-Invariants: no src/, schema, Cargo.toml/lock, or sim/ change in R5
-(git diff ecf6a3f..HEAD empty at gate time); Cargo.toml version still 0.5.1.
+Invariants: no src/, schema, Cargo.toml/lock, sim/, or tests/ change in R5.
+At gate time HEAD was ecf6a3f (the diff reads empty trivially there); the
+post-commit check recorded 2026-12-10 (panel Q2 G4): the full R5 diff
+ecf6a3f..HEAD is README.md + docs/evidence/v0.6-r5/** only.
+Cargo.toml version still 0.5.1. README links: links.txt (check_links.py exit 0).

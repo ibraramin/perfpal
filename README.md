@@ -27,7 +27,7 @@ AI-generated codebases are large, often non-compiling, and frequently missing he
 
 | Output | What it gives you |
 |---|---|
-| **Atlas** (`report.html`) | The core feature: a one-line answer strip, the ranked hot-spot map, ENTRY/HOTTEST keys and a scrubbable story of where a run plausibly goes. Plain-language by default, with an in-page Plain\|Technical toggle over the same data when you want the raw terms. Self-contained, offline, works from `file://`. |
+| **Atlas** (`report.html`) | The core feature: a one-line answer strip, the ranked hot-spot map, Start/Most costly keys and a scrubbable story of where a run plausibly goes. Plain-language by default, with an in-page Plain\|Technical toggle over the same data when you want the raw terms. Self-contained, offline, works from `file://`. |
 | **Quantified metrics** (`metrics.json`) | A versioned, LLM-consumable document: rule findings, call/include graphs, component ranks, per-function static cost, parse health, and explicit confidence/severity on every finding. |
 | **Human + agent reports** (`report.md`, `agent-report.md`, `agent-actions.json`) | Bounded, ranked actions for people and coding agents, plus complete drill-down pages for the cases that need depth. |
 
