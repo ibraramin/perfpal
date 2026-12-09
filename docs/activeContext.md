@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Task
-**v0.6 R1 COMPLETE locally (2026-12-09, D-pf-304, docs-only, founder-approved proposal, no push/tag): research-first viewer/format research + `@vision` baseline audit (6 screenshots, `docs/evidence/v0.6-r1/`) + presentation-schema freeze as `report-format.md` §10. No code/schema/golden change. Panel dispatched at closeout — all lanes quota-unavailable (documented in handoff; re-run required before R2/push).**
+**v0.6 R1 COMPLETE locally (2026-12-09, D-pf-304, docs-only, founder-approved proposal, no push/tag): research-first viewer/format research + `@vision` baseline audit (6 screenshots, `docs/evidence/v0.6-r1/`) + presentation-schema freeze as `report-format.md` §10. No code/schema/golden change. Panel rounds 2–4 complete after round-1 quota failure: R1/R2/fresh/Q2 APPROVED, Q1 scope verified (founder R2 go pending).**
 
 ## Recent Decisions
 - **D-pf-304 (live, 2026-12-09):** v0.6 R1 research-first baseline + freeze (report-format §10: answer-strip sole primary; findings-detail ranked sentences primary + technical appendix; inspector Why-first; plain Story labels; schema 1.9/KV/caps/determinism/budget unchanged).
