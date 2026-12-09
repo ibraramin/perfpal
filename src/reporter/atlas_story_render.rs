@@ -83,6 +83,10 @@ const STANDALONE_STORY_CSS: &str = include_str!("../../sim/sim.css");
 /// margin collapsing), lifts the relocated
 /// ENTRY caption line fully above the 900 px fold at the same canvas scale
 /// (standalone `story.html` never had that margin and is untouched).
+/// Print (H3): caption-below is deliberate in print too — canvas (order 3)
+/// then key-strip (order 4), matching standalone DOM print; the shipped-only
+/// duplicate story head stays hidden (masthead carries the title); the print
+/// block resets canvas width off the 100vh clamp to 100%.
 const STORY_FLUID_CSS: &str = r#"#atlas-story{--story-fs-8:clamp(13px,calc(4.4704px + .0024512*var(--report-max,100vw)),18px);--story-fs-8-5:clamp(13.5px,calc(4.7498px + .0026044*var(--report-max,100vw)),19.125px);--story-fs-9:clamp(14px,calc(5.0292px + .0027576*var(--report-max,100vw)),20.25px);--story-fs-9-5:clamp(14px,calc(5.3086px + .0029108*var(--report-max,100vw)),21.375px);--story-fs-12:clamp(15px,calc(6.7056px + .0036768*var(--report-max,100vw)),22.5px);--story-fs-16:clamp(16px,calc(8.9408px + .0049024*var(--report-max,100vw)),24px)}
 #atlas-story .page{max-width:min(100%,var(--report-max,100vw));height:auto;min-height:0}
 #atlas-story .canvas-shell{max-width:100%;flex:0 0 auto;aspect-ratio:1400/718;height:auto;min-height:0}
@@ -142,7 +146,8 @@ body[data-report-width] #atlas-story .masthead{margin-bottom:0}
 body[data-report-width] #atlas-story .story-head{padding:0}
 body[data-report-width] #atlas-story .story-kicker,body[data-report-width] #atlas-story .story-sub{display:none}
 body[data-report-width] #atlas-story .story-head h2{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh - 288px)*1400/718),100%)}"#;
+body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh - 288px)*1400/718),100%)}
+@media print{body[data-report-width] #atlas-story .canvas-shell{width:100%}#atlas-story .canvas-shell{order:3}#atlas-story .key-strip{order:4}body[data-report-width] #atlas-story .story-kicker,body[data-report-width] #atlas-story .story-sub{display:none}body[data-report-width] #atlas-story .story-head h2{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}"#;
 
 /// The inline data block's `id`.
 pub const STORY_DATA_TAG: &str = "perfpal-atlas-story-data";
@@ -601,6 +606,19 @@ mod tests {
             STORY_FLUID_CSS
                 .contains("body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%")
         );
+        // Print (H3): caption-below pinned (canvas 3, key-strip 4), canvas
+        // width reset off the viewport-height clamp, duplicate story head
+        // deliberately kept hidden in print.
+        assert!(STORY_FLUID_CSS.contains(
+            "@media print{body[data-report-width] #atlas-story .canvas-shell{width:100%}"
+        ));
+        assert!(
+            STORY_FLUID_CSS
+                .contains("#atlas-story .canvas-shell{order:3}#atlas-story .key-strip{order:4}")
+        );
+        assert!(STORY_FLUID_CSS.contains(
+            "body[data-report-width] #atlas-story .story-kicker,body[data-report-width] #atlas-story .story-sub{display:none}body[data-report-width] #atlas-story .story-head h2{position:absolute"
+        ));
         assert!(!STORY_FLUID_CSS.contains("<script"));
     }
 
