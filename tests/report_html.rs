@@ -1744,7 +1744,7 @@ fn all_content_present_without_javascript() {
     // without JavaScript (H4 removed the linked-figure Explorer section).
     assert!(html.contains("id=\"atlas-canvas\""));
     assert!(html.contains("<noscript>"));
-    assert!(html.contains("The interactive run story needs JavaScript."));
+    assert!(html.contains("The map needs JavaScript, so here is the story in words."));
     // Grouped order (severity-rank → count-desc → rule_id-asc): the hot
     // ALLOC group folds first, then warn STR, then info LOOP — in both pages.
     for (page_section, name) in [(&report_findings, "report"), (&table, "detail")] {

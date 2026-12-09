@@ -1522,11 +1522,11 @@ fn story_flow_io_effects_are_story_only_and_conservative() {
     // missing trust.io.total (the ADR-0014 Decision 5 honesty check).
     let report = fs::read_to_string(out.join("report.html")).expect("report.html");
     assert!(
-        report.contains("4 I/O sites"),
+        report.contains("4 call sites pass data in or out"),
         "JS-off narrative must report the four emitted I/O effects"
     );
     assert!(
-        !report.contains("0 I/O sites"),
+        !report.contains("0 call sites pass data in or out"),
         "JS-off narrative must not report an empty I/O count when rows exist"
     );
     for row in io {

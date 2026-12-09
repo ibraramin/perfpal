@@ -848,7 +848,7 @@ fn js_off_map_forces_the_final_frame_and_ranked_actions_are_sentences() {
         "sim-only report.html must carry a noscript fallback"
     );
     assert!(
-        report.contains("The interactive run story needs JavaScript."),
+        report.contains("The map needs JavaScript, so here is the story in words."),
         "sim-only report.html must carry the JS-off narrative"
     );
     assert!(

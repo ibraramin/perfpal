@@ -101,7 +101,7 @@ JS_OFF_STATE_JS = """() => {
     viewport: de.clientWidth,
     scrollWidth: de.scrollWidth,
     svgs: document.querySelectorAll('svg').length,
-    noscript_visible: text.includes('The interactive run story needs JavaScript'),
+    noscript_visible: text.includes('The map needs JavaScript, so here is the story in words'),
     static_canvas: !!document.querySelector('#atlas-canvas svg'),
     shell_display: shell ? getComputedStyle(shell).display : null,
     canvas_nodes: nodes.length,
