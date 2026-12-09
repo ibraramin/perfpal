@@ -145,9 +145,7 @@ fn report_carries_one_complete_story_embed() {
         "depth",
         "static cost units",
         "× median",
-        "confidence HIGH",
-        "confidence MEDIUM",
-        "confidence LOW",
+        "confidence",
     ] {
         assert!(
             !narrative.contains(banned),

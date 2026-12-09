@@ -682,7 +682,7 @@ Key definitions (ids unchanged):
   layout range 46–80), so baselines now adapt to `node.h` — three stat lines only when `h ≥ 64`;
   shorter boxes draw cost + ratio inside the card and keep `top%` in the node title (the inspector
   `Rank` row still shows it). Off-path edge labels (grid/margin placements) additionally draw a
-  thin leader line back to their edge midpoint so they never float detached.
+  2px solid leader line back to their edge midpoint so they never float detached.
 - **L2 badge/name crowding:** shorter badge tokens (§13.2) plus the node name fitted to
   `node.badge ? max(node.w − 84, 60) : 138`.
 - **L3 edge visibility:** `.edge` stroke-opacity `.34` → `.5`; `.edge.is-dim`/`.edge-label.is-dim`
@@ -696,6 +696,10 @@ Key definitions (ids unchanged):
 - **L7 narrow transport:** the scrub range shrinks (`min-width:0`, flexible basis) and the
   masthead may wrap, so at 390px no control overflows horizontally (outcome checked by screenshot;
   exact rules are the implementer's).
+- **L8 narration box height:** the narration bar grows 44px/clamp-2 → 59px/clamp-3. Recorded at
+  the panel gate (Q1): the plain trust-beat narration (longer plain caps/terms) needs three lines
+  and clipped at 44px (measured content 46px vs 31px client; `sim/verify.py` S3 clipping checks
+  guard it). The `@vision` audits judged the resulting layout in the round-2/3 screenshots.
 - Named fallbacks, recorded as §13 amendments if used at the `@vision` audit: (a) badge still
   unreadable → drop the `not reached`/`partly read` badge tokens (column/footer carry them);
   (b) the L4 font raise materially increases dropped edge payloads in `sim/verify.py` → revert
