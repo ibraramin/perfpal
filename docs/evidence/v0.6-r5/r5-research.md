@@ -36,6 +36,6 @@ technical nouns glossed where they first appear. No new claims beyond the frozen
   `timed-read-protocol.md`, provenance in `setup.txt`).
 - Adaptations for the v0.6 report vs A2: default Plain mode (wordsy) is the read surface;
   no `#map` anchor / Explorer (retired in H4); the answer strip is the sole primary.
-- A delegated read is **not** substituted: A2's proxy discipline is respected by recording
-  this as the founder's own read, with the founder's words recorded verbatim in
-  `timed-read-results.md` after the read.
+- Amendment 2026-12-10: the founder delegated this read to vision lanes instead of
+  reading personally ("use a vision model for it instead"). Recorded under A2 proxy
+  discipline in `timed-read-results.md` — explicitly **not** the founder's own eye-test.

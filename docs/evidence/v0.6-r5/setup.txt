@@ -14,6 +14,7 @@ report.html  296,069 B  sha256 d0232adc9d6dc6b86abcab2b3c1558ef5a933b0ab506fb8c1
 metrics.json 3,420,334 B  sha256 28472db5490af94c6d9771b48bea3e4a17a364dd0e5556005c5d74594db...
 
 Blindness: setup limited to build, scan, console summary, file sizes, hashes.
-No agent opened or read report.html (or any scan output content) before the founder's read.
-No screenshots taken before the founder's read. Protocol: timed-read-protocol.md.
-Founder answers recorded verbatim afterward in timed-read-results.md.
+No agent opened or read report.html (or any scan output content) during packet setup.
+AMENDMENT 2026-12-10: founder delegated the read to vision lanes (screenshots only);
+the lanes' answers are recorded in timed-read-results.md as a proxy, NOT the founder's
+own eye-test. Protocol: timed-read-protocol.md (delegation note at top).
