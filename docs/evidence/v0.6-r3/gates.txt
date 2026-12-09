@@ -30,7 +30,14 @@ Firsthand mode checks (Playwright, py scan): Plain appendix hidden + ranked show
 ranked hidden; print emulation with Technical checked forces Plain.
 Screenshots: 13 PNGs, SHA256SUMS verified (sha256sum -c OK); @vision round 1
 CHANGES_REQUESTED (inspector evidence clipped) -> fix round -> APPROVED
-(see r3-vision-audit.md).
+(see r3-vision-audit.md). Panel-fix shots (+3: report narrow/print, inspector
+narrow) vision-confirmed APPROVED; 16 PNGs total.
+Scale-sweep disposition: panel-suggested text_content at sim/scale.py F4 was
+tried and reverted (4c31729) — F4 judges the rendered Plain frame, and
+text_content false-positives on the closed inspector's own honesty line
+("runtime"); inner_text is correct there. Full gate on clean tree at 4c31729:
+bash sim/gate.sh exit 0, verdict PASS (scale 44/44, verify 338/338,
+worktree_dirty_zero pass); gate-generated atlas-sim churn restored after.
 
 Panel round 1 (2 reviewer + 2 requirements lanes): R2 APPROVED, Q1 APPROVED;
 R1/Q2 CHANGES_REQUESTED on §12.4 evidence completeness only (no runtime defect):
