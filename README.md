@@ -13,7 +13,7 @@
 
 ## The 24-second film
 
-A silent 24-second tour of one real scan: the terminal summary, the three outputs, the Atlas answer, and the machine layer. No audio track, no music, no voiceover — the film is deliberately mute.
+A silent 24-second tour of one real scan: the terminal summary, the three outputs, the Atlas answer, and the machine layer. No audio track, no music, no voiceover — the film is deliberately mute. The film was captured from the `0.5.1` report; the current report keeps the same three outputs with plainer wording (see [Atlas](#what-perfpal-does) below).
 
 https://github.com/user-attachments/assets/21b08792-54f8-48cd-9601-dee9512c9872
 
@@ -27,7 +27,7 @@ AI-generated codebases are large, often non-compiling, and frequently missing he
 
 | Output | What it gives you |
 |---|---|
-| **Atlas** (`report.html`) | The core feature: a one-line answer strip, the ranked hot-spot map, ENTRY/HOTTEST keys and a scrubbable story of where a run plausibly goes. Self-contained, offline, works from `file://`. |
+| **Atlas** (`report.html`) | The core feature: a one-line answer strip, the ranked hot-spot map, ENTRY/HOTTEST keys and a scrubbable story of where a run plausibly goes. Plain-language by default, with an in-page Plain\|Technical toggle over the same data when you want the raw terms. Self-contained, offline, works from `file://`. |
 | **Quantified metrics** (`metrics.json`) | A versioned, LLM-consumable document: rule findings, call/include graphs, component ranks, per-function static cost, parse health, and explicit confidence/severity on every finding. |
 | **Human + agent reports** (`report.md`, `agent-report.md`, `agent-actions.json`) | Bounded, ranked actions for people and coding agents, plus complete drill-down pages for the cases that need depth. |
 
@@ -77,7 +77,7 @@ perfpal-report/
 ├── metrics.schema.v1.9.json  # byte-copy of the exact schema for this schema_version
 ├── report.html               # Perfpal Atlas — main human page, self-contained and offline
 ├── report.md                 # human-readable report (answer-first key views)
-├── findings-detail.html      # complete ranked action list + full finding detail
+├── findings-detail.html      # complete ranked action list (plain sentences first) + technical detail appendix
 ├── profile-queue.md          # complete cost-ranked function list (KV3 drill)
 ├── profile-queue.html        # same list as an HTML table
 ├── atlas-weight.html         # weight drill (complete file/component share detail)
@@ -90,7 +90,7 @@ perfpal-report/
 
 **Open these first.** `report.html` for the one-line answer and the map; `metrics.json` for anything a tool consumes (validate against the bundled schema copy); `agent-report.md` (or `agent-actions.json`) to hand the ranked actions to a coding agent. Never parse data out of the SVGs — they are advisory.
 
-`report.html` is Perfpal Atlas and only the Atlas: a warm-paper shell, a one-line answer strip, the artifact nav, and the fixed player that replays the inferred run from an inline JSON payload — no `fetch`, no `eval`, no HTTP, fully offline from `file://`, with a `<noscript>` narrative when JavaScript is off. It is static inference, never a runtime trace.
+`report.html` is Perfpal Atlas and only the Atlas: a warm-paper shell, a one-line answer strip, the artifact nav, and the fixed player that replays the inferred run from an inline JSON payload — no `fetch`, no `eval`, no HTTP, fully offline from `file://`, with a `<noscript>` narrative when JavaScript is off. It is static inference, never a runtime trace. The default view is written in plain language — ranked findings are sentences first, graph labels say what they mean in words — and the shipped pages carry a Plain|Technical toggle (Plain checked by default; print shows Plain) that swaps in the raw severity, confidence and cost terms over exactly the same data.
 
 ### CLI
 
