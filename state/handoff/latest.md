@@ -1,74 +1,70 @@
-# Handoff — v0.6 R1 research-first + baseline + freeze (D-pf-304) (2026-12-09)
+# Handoff — v0.6 R2 wordsy default view (D-pf-306) (2026-12-09)
 
 **Updated:** 2026-12-09
-**Repo:** `Perfpal` (root; main @ `01d33e0` pushed, clean before this session; R1 local only, no push/tag)
-**Session:** founder signpost → execute `docs/plans/v0.6-report-finalize.md` **R1 only** (research-first + baseline audit → founder approval → freeze implementation), one commit, panel before done
-**Verdicts:** founder APPROVED proposal ("Approved", 2026-12-09, incl. findings-detail sentences-primary recommendation); `@vision` baseline audit complete (structural defects, template-level). Panel complete (rounds 2–4, after round-1 quota failure): reviewer family R1+R2+fresh all **APPROVED**; requirements family Q2 **APPROVED** (round 4), Q1 scope verified with its two recording items discharged by this amendment (round-4 verdicts now recorded below; founder post-implementation go is the remaining R2-start gate, to be recorded on founder's word — not self-recorded). Zero unresolved *substantive* blocking findings; Q1 final mini-recheck **APPROVED** (scope evidenced; founder go tracked as R2-start gate). **Panel PASSED: all lanes APPROVED, zero unresolved blocking findings.**
+**Repo:** `Perfpal` (root; main @ `53530b1` pushed base; R2 local commits only, no push/tag)
+**Session:** founder signpost → execute `docs/plans/v0.6-report-finalize.md` **R2 only** (style contract first → deterministic shipped templates → `@vision` audit → panel → founder gate before R3)
+**Verdicts:** `@vision` APPROVED (3 rounds: CHANGES_REQUESTED→fixes→APPROVED, panel-fix confirm, 13px-floor confirm). Panel PASSED: R1/R2 APPROVED round 1; Q1/Q2 CHANGES_REQUESTED on docs/evidence mechanics → both APPROVED on scoped rechecks; fresh confirmation APPROVED after the 13px-floor fix (`e8039a7`). Zero unresolved blocking findings. **Founder approval of this record is the remaining gate before R3 (not self-recorded).**
 
 ## Objective
 
-R1 per plan §3: audit current `report.html` / `findings-detail.html` / sim inspector / Atlas Story
-graph (jargon, clutter, graph defects) with screenshot evidence; research viewer types → questions →
-best formats first; freeze the final presentation structure as a `report-format` spec amendment.
-Deliverable: frozen structure + baseline evidence. No product code, schema, or golden change.
+R2 per plan §3 + `report-format.md` §10/§11: (1) style contract first (banned-jargon list, glossary, sentence-pattern catalogue; research-first per item for `report.html` + `findings-detail.html` + sim inspector); (2) deterministic shipped templates — plain sentences on `report.html` (answer-strip sole primary), `findings-detail.html` (ranked sentences primary + per-rule technical appendix), sim inspector (Why-first §10.3); (3) `metrics.json`/`agent-report.md` stay technical; schema 1.9/KV1-KV3/caps untouched. R-pf-109 + R-pf-110 bind.
 
 ## Verification (claim → evidence)
 
 | Claim | Command | Observed result | Exit |
 |---|---|---|---|
-| Research-first note + baseline audit recorded | `docs/evidence/v0.6-r1/r1-research.md` (this commit) | Viewer/format research (§1), method (§2), defects (§3), freeze summary (§4), evidence inventory (§5) | 0 |
-| Screenshot gate (baseline, pre-change surfaces) | Playwright 1440×1000 of fresh py+C scans; `@vision` reads of the 6 committed PNGs in `docs/evidence/v0.6-r1/` | Vision: competing primaries, unglossed jargon, border-crossing/tiny type, clipping, duplication — structural, identical py+C. No visual delta in R1 (docs-only), so no post-change shot applies | 0 |
-| Freeze is docs-only; tree scope | `git diff --stat` + `git status --porcelain` | Only `report-format.md` §10, plan status, CHANGELOG, state/handoff/activeContext, `docs/evidence/v0.6-r1/`; zero `src/`/`sim/`/schema/golden paths | 0 |
-| Invariants untouched | `git diff` inspected vs `report-format.md` §7 | Schema 1.9, KV1/KV3, caps, filenames, determinism, script bans, budget all restated unchanged in §10 | 0 |
-| Gates (code unchanged; run per plan §5) | `cargo fmt --all -- --check`; `cargo test --locked`; `cargo clippy --locked --all-targets -- -D warnings` | fmt 0, test 0, clippy 0 (sim-verify not run: no `sim/` surface touched) | 0 |
-| State JSON valid | `python3 -m json.tool state/session-state.json` | JSON_OK; D-pf-304 appended (append-only preserved) | 0 |
+| Research-first + style contract committed before code | `git log` order `06271f2` (docs) before `ea22f4b` (code); `docs/evidence/v0.6-r2/r2-research.md`, `report-format.md` §11 | Contract + per-surface research precede all template commits | 0 |
+| P1 strip sole primary; caveat once | `tests/report_html.rs` strip tests (exact sentence pinned); golden `report.html:97` ×6 trees | "Start here: … Medium priority, moderate evidence…" + single caveat span; §10.1 order header→strip→story→nav→footer pinned by `sim_page_orders_header_strip_story_nav_footer` | 0 |
+| P2 sentences primary, KV1/anchors unchanged | `cargo test --locked` (findings_detail_split, style_contract incl. visible-text banned-token absence) | Ranked `<li>` sentences in KV1 order; appendix `<tr id="finding-…">` + `#ranked-actions` contract intact; href-resolution green | 0 |
+| P3 inspector Why-first | `bash sim/gate.sh` | verify 326/326 incl. Why-position, honesty-last, `.insp-fn` checks (3/browser case) | 0 |
+| 13px floor (fresh-lane blocking) | `tests/style_contract.rs` fs-8 lock; golden CSS line | `.insp-fn-name/.insp-fn-meta/.insp-honesty` floored at `--story-fs-8` (≥13px) on shipped page; dead `.insp-table` gone | 0 |
+| Screenshot gate (all touched surfaces/states) | Playwright 1440×1000 + 390px narrow, fresh `--story --story-html` scans (py 20/29, C 13/83) at `ae43973`; `@vision` reads of 9 PNGs | Vision APPROVED ×3 rounds; defects/fixes in `r2-vision-audit.md`; `sha256sum -c SHA256SUMS` 9/9 OK | 0 |
+| Budget R-pf-110 | `cargo test --locked --test full_composition_budget -- --ignored --nocapture` | FULLCOMP_BYTES=516,398 ≤ 524,288 (headroom 7,890) | 0 |
+| Invariants untouched | `git diff --name-only 53530b1..HEAD` (see `gates.txt`) | No `src/schema/*`, `views.rs`, metrics/agent templates, Cargo files; goldens only `report.html`/`findings-detail.html` | 0 |
+| Full gates | `cargo fmt --all -- --check`; `cargo clippy --locked --all-targets -- -D warnings`; `cargo test --locked`; `node --check sim/sim.js` | fmt 0, clippy 0, test 1165/0/2, node 0 (orchestrator firsthand re-runs at `ae43973` recorded in `gates.txt`) | 0 |
+| State JSON valid | `python3 -m json.tool state/session-state.json` | JSON_OK; D-pf-306 appended (append-only preserved) | 0 |
 
-## Deliverables (one commit, local only)
+## Deliverables (local commits, no push/tag)
 
-- `docs/evidence/v0.6-r1/r1-research.md` — research (§1), baseline method (§2), evidence-backed defects (§3), freeze summary (§4), screenshot inventory with sha256 prefixes (§5).
-- `docs/evidence/v0.6-r1/r1-*.png` ×6 — py report top/full, py findings-detail top, py story top, py story inspector (open), C report top @1440. Generated from shipped `--story --story-html` scans of `examples-python` + `examples` at `01d33e0`.
-- `docs/specs/report-format.md` §10 — normative freeze (surface order, viewer/format contract, invariants restated).
-- `docs/plans/v0.6-report-finalize.md` status, `CHANGELOG.md` [Unreleased], `state/session-state.json` (D-pf-304), `docs/activeContext.md`, this handoff.
+- `06271f2` docs: R2 research-first note + `report-format.md` §11 style contract.
+- `ea22f4b` feat step2: P1 answer strip + story-shell trims/labels (report.html goldens ×6).
+- `9d404cf` feat step3: P2/P4/P5 findings-detail sentences + appendix; R-pf-109 fix (findings-detail goldens ×6).
+- `d8dfe42` feat step4: P3 inspector Why-first, plain headers/meta (report.html goldens ×6).
+- `f2fda8d` fix: vision fixes — stacked `.insp-fn` list, single numbering, plain header counts.
+- `ae43973` fix: panel fixes — §10.1 nav order, completeness wording, why-sentence robustness + unit tests, singulars, Rank fallback, §11/§4 amendments.
+- `e8039a7` fix: 13px floor restore for `.insp-fn*`/`.insp-honesty` (fresh-lane blocking).
+- Evidence commits: 9 screenshots + `gates.txt` + `SHA256SUMS` + `r2-vision-audit.md` in `docs/evidence/v0.6-r2/`; this closeout (D-pf-306, CHANGELOG, plan status).
 
 ## Decisions (live)
 
-- `D-pf-304` — v0.6 R1 complete 2026-12-09 (docs-only; founder-approved proposal incl. findings-detail ranked-sentences-primary + technical appendix). No schema/code/golden change; no push/tag.
+- `D-pf-306` — v0.6 R2 complete 2026-12-09 (panel PASSED, vision APPROVED; founder approval pending before R3). R-pf-109 closed; R-pf-110 updated to 516,398 B.
 
-## Observations (non-blocking, carried into R2–R4)
+## Observations (non-blocking, carried forward)
 
-1. Weakest-assumption guard recorded in §10: within-surface order may be revised only via the owning phase's `@vision` audit gate — the freeze locks top-level order + invariants, not every row layout.
-2. The unglossed-jargon quantification (py findings-detail: `PERF-` ×108 etc.) is from visible-text stripping of the generated HTML; template inventory lanes cite `file:line` in the research note.
-3. R-pf-109 (findings-detail trailing-column clip) and R-pf-110 (516,030/524,288 B) remain open and bind R2/R4 fixes; both are baseline defects §3 items 4–5 above, not worsened by R1.
+1. JS-off `<noscript>` narrative + canvas/key-values wording: named R4 deferrals in §11.5 (story surface owns them; judged at R4 audit). Q1 discharged on that basis.
+2. Some rule `message` why-clauses remain jargon-heavy for newcomers (vision nit, accepted: rule-authored data, verbatim in appendix too; rewording 78 messages is out of R2 scope).
+3. Cost-anchor ratio/top-% string no longer rendered in HTML (plain estimated-cost number rides in P2/P3; full anchor stays in `metrics.json`) — recorded disposition §11.5, revisit at R3 audit.
+4. Accepted pre-existing nits (R1 recheck): `is-fn` highlight render-time only; duplicated `#findings summary` CSS blocks. Fresh-lane suggestions: P1 with-function exact assertion and shell/inspector banned-token tests remain vision-checked only.
 
 ## Risks (open)
 
-- `R-pf-109` (low), `R-pf-110` (low) unchanged.
+- `R-pf-110` (low): 516,398/524,288 B (7,890 B headroom). `R-pf-109` closed by R2.
 
-## Panel trail (R1)
+## Panel trail (R2)
 
-- Round 1 (quota): R1/R2/Q1/Q2 all errored `Free usage limit reached`, no verdicts; documented, no approval claimed.
-- Round 2 (re-run on `25550dd`, founder-requested): **R2 APPROVED** (contract clean). **R1 CHANGES_REQUESTED** — sole blocker: §3.1 which-file overstatement (contradicted by the explicit answer strip; `mod.rs:745-750`) → corrected to competing-cues wording. **Q1 BLOCKED** — sole gap: panel-not-yet-passed at commit time (all scope items ✓); remedied by this re-run + affected-lane rechecks. **Q2 BLOCKED** — panel gate + two evidence gaps (abbreviated hashes only; no diff-name-list/transcript) → fixed via `SHA256SUMS` (full, `sha256sum -c` OK), `jargon-counts.txt` (reproducible extraction matching §3 counts), `gates.txt` (fmt/test/clippy exit 0 + `git diff --name-only 01d33e0 HEAD` = 13 docs/evidence/state paths only + JSON_OK + checksum OK); `report-format.md` EOF newline added (R2 note).
-- Round 3 (rechecks on `6c33a3b`): **fresh confirmation APPROVED** (non-blocking suggestion → §10 shipped-vs-full-composition clarifier added). R1 CHANGES_REQUESTED on two meta items only: the literal round-2 quote surviving in this handoff (now paraphrased — grep-clean) and its session lacking shell access to re-run `sha256sum -c` (recorded pass in `gates.txt`, verified independently by Q2/orchestrator). Q2 BLOCKED solely on fix-commit scope not recorded → now appended to `gates.txt` (`25550dd..6c33a3b` = 6 evidence/docs/handoff paths). Q1 BLOCKED-conditionally-satisfiable (scope/order/no-push ✓; awaiting rechecks + founder post-implementation go for R2).
-- Round 4: targeted rechecks R1/Q1/Q2 dispatched on this closeout commit (housekeeping precedent: closeout completes the record they verify).
-
-## Panel verdicts summary (this session)
-
-| Lane | Round 2 | Round 3 | Round 4 |
-|---|---|---|---|
-| R1 reviewer (correctness) | CHANGES_REQUESTED (wording) | CHANGES_REQUESTED (meta ×2) | **APPROVED** |
-| R2 reviewer (contract) | **APPROVED** | — (not re-run) | — |
-| Fresh reviewer (confirmation) | — | **APPROVED** | — |
-| Q1 requirements (scope) | BLOCKED (panel-gate) | BLOCKED-conditional | BLOCKED (recording) → **APPROVED** on final mini-recheck of amendment `f52a8f1` (founder go = R2-start gate) |
-| Q2 requirements (evidence) | BLOCKED (panel+evidence) | BLOCKED (fix-scope list) | **APPROVED** |
+- Round 1: R1 APPROVED (nits: singulars, completeness wording, why-sentence abbreviations, Rank null, test adequacy). R2 APPROVED (static; no shell). Q1 CHANGES_REQUESTED (sole gap: JS-off noscript unnamed deferral; CHANGELOG steps 2–4 → closeout). Q2 CHANGES_REQUESTED (verification-only: no shell in lane; orchestrator re-runs mandated).
+- Vision round 1 CHANGES_REQUESTED (1 blocking: inspector table clip) → `f2fda8d` → APPROVED; panel-fix confirmation APPROVED (nav order, heading, empty state).
+- Fixes `ae43973` (R1 nits + Q1 §11.5 deferral + completeness wording) → rechecks: R1 APPROVED, Q1 APPROVED (conditional on closeout CHANGELOG — discharged here), Q2 APPROVED (B1 discharged by firsthand re-runs in `gates.txt`).
+- Fresh confirmation lane CHANGES_REQUESTED (blocking: 13px floor regression on `.insp-fn*`) → `e8039a7` → fresh APPROVED + vision APPROVED. **Panel PASSED: all lanes APPROVED, zero unresolved blocking findings.**
 
 ## Blockers
 
-- Founder post-implementation go for R2 outstanding (requested at session summary; gates R2 start, not R1's panel pass). Push/tag gated on separate founder go. Otherwise n/a.
+- Founder approval of the R2 implementation/audit/panel record — gates R3 start, not R2's panel pass. Push/tag gated on separate founder go. Otherwise n/a.
 
 ## Next actions
 
-1. Panel (≥2 reviewer + ≥2 requirements lanes) on this diff; fix blockers; fresh confirmation lane.
-2. Next session: v0.6 R2 — style contract first (banned-jargon list, glossary, sentence-pattern catalogue), then wordsy default view on `report.html` + `findings-detail.html` + sim inspector.
+1. Founder: approve (or amend) R2 record → R3 developer mode (Plain|Technical toggle, wordsy default, no-JS mechanism preferred) in a fresh session.
+2. R4 inherits: canvas/legend/key-value plain wording, JS-off `<noscript>` narrative, graph legibility (all §11.5 deferrals).
 3. Named-trigger residuals only otherwise (A1b/F3/F5/A2-holdout/F8).
 
-**Resume:** R1 commit is the single phase commit; do not push/tag without founder go. R2 starts with its own research-first session on the §10 freeze seams.
+**Resume:** R2 commits are local on main (base `53530b1` pushed); do not push/tag without founder go. R3 starts only after founder approval, with its own research-first note.

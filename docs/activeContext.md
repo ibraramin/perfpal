@@ -1,9 +1,10 @@
 # Active Context
 
 ## Current Task
-**v0.6 R1 COMPLETE locally (2026-12-09, D-pf-304, docs-only, founder-approved proposal, no push/tag): research-first viewer/format research + `@vision` baseline audit (6 screenshots, `docs/evidence/v0.6-r1/`) + presentation-schema freeze as `report-format.md` §10. No code/schema/golden change. Panel rounds 2–4 complete after round-1 quota failure: R1/R2/fresh/Q2 APPROVED, Q1 scope verified (founder R2 go pending).**
+**v0.6 R2 COMPLETE locally (2026-12-09, D-pf-306, no push/tag): wordsy default view per `report-format.md` §11 — style contract first, P1 answer-strip sentences + shell trims, P2 findings sentences + technical appendix (R-pf-109 closed), P3 inspector Why-first; `@vision` APPROVED ×3, panel PASSED (R1/R2/Q1/Q2/fresh all APPROVED incl. 13px-floor fix). Evidence `docs/evidence/v0.6-r2/` (9 screenshots). Founder approval pending — gates R3.**
 
 ## Recent Decisions
+- **D-pf-306 (live, 2026-12-09):** v0.6 R2 wordsy default view implemented per §11 (P1/P2/P3 sentence templates, caveat-once, plain header counts/labels, §10.1 nav order; schema 1.9/KV/caps untouched, metrics/agent technical; 1165/0/2, verify 326/326, budget 516,398 B; R-pf-109 closed, R-pf-110 updated). Founder approval pending before R3.
 - **D-pf-304 (live, 2026-12-09):** v0.6 R1 research-first baseline + freeze (report-format §10: answer-strip sole primary; findings-detail ranked sentences primary + technical appendix; inspector Why-first; plain Story labels; schema 1.9/KV/caps/determinism/budget unchanged).
 - **D-pf-303 (live, 2026-12-09):** founder-approved push FF `e9fe45b..31054de` + closeout tip (main only, no tag); research-first gate codified in global AGENTS.md.
 - **D-pf-302 (live, 2026-12-09):** v0.6 roadmap (R1–R5 + post R6/R7) + long-term agenda reorder (C++ #1 deprioritized, cross-language #2, runtime #3, paper parallel, GA/website optional); visual hard rules in project AGENTS.md.
@@ -11,11 +12,12 @@
 - Earlier decisions are in `state/archive/ledger.jsonl`.
 
 ## In Progress
-- Nothing in flight after R1 closeout. R2 gated on R1 panel/founder close.
+- Nothing in flight after R2 closeout. R3 gated on founder approval of the R2 record.
 
 ## Next
-1. v0.6 R2 (fresh session): style contract first (banned-jargon list, glossary, sentence-pattern catalogue), then wordsy default view on `report.html` + `findings-detail.html` + sim inspector, per `report-format.md` §10 freeze seams.
-2. Named-trigger residuals only: A1b inline recall, F3, F5, founder A2 eye-test (fresh holdout), F8/A2 story read.
+1. Founder approval → v0.6 R3 developer mode (fresh session): Plain|Technical toggle, wordsy default, no-JS mechanism preferred, per §10/§11 seams.
+2. R4 inherits §11.5 deferrals: canvas/legend/key-value wording, JS-off `<noscript>` narrative, graph legibility.
+3. Named-trigger residuals only: A1b inline recall, F3, F5, founder A2 eye-test (fresh holdout), F8/A2 story read.
 
 ## Blockers
-- None. R-pf-109/R-pf-110 (low) open.
+- Founder post-implementation approval for R2 (gates R3). R-pf-110 (low) open; R-pf-109 closed by R2.

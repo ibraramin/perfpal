@@ -15,6 +15,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   as `report-format.md` §11. Cost-anchor disposition, caveat-once scope, R-pf-109 fix plan, and the
   R4-owned deferrals recorded there. No product code, schema, or golden change; template
   implementation follows in later R2 commits.
+- **v0.6 R2 steps 2–4 + fixes — wordsy default view implemented (D-pf-306; local, no push/tag;
+  panel PASSED, `@vision` APPROVED; founder approval pending before R3).** Shipped `report.html`:
+  P1 plain-sentence answer strip (sole primary, caveat once) + story-shell trims/plain key labels
+  + header counts in plain words + §10.1 nav order (header→strip→story→nav→footer).
+  `findings-detail.html`: P2 ranked plain sentences primary (KV1 order/anchors unchanged,
+  function-level completeness stated precisely incl. component-aggregate note) + P4 labelled
+  technical appendix + P5 "Words we use" glossary; wide primary table and the 72rem min-width
+  removed (R-pf-109 closed). Sim inspector: P3 Why-first sentence, plain meta/headings
+  (Calls out/Loop depth/Loop count glossed), stacked function list, honesty footer last, 13px
+  shipped floor restored for the new classes. `metrics.json`/`agent-report.md` stay technical;
+  schema 1.9/KV1-KV3/caps unchanged. Gates: 1165/0/2 tests, sim verify 326/326, 3k budget
+  516,398/524,288 B. Evidence: `docs/evidence/v0.6-r2/` (9 screenshots, gate transcript, audit record).
 - **v0.6 R1 — research-first baseline + presentation-schema freeze (D-pf-304; docs-only, local, no push/tag).**
   Viewer-type/format research and a `@vision`-audited baseline (jargon inventory, clutter, Story-graph and
   inspector defects, six committed screenshots) in `docs/evidence/v0.6-r1/r1-research.md`; frozen surface

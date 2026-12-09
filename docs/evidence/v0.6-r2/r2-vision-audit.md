@@ -60,3 +60,7 @@ findings heading/intro verified verbatim incl. "1 component-level finding ranks 
 rather than functions; it appears only in the technical appendix below."; new
 `r2-py-story-inspector-empty.png` shows the zero-findings inspector state (Why first, plain empty
 state, honesty footer visible). Verdict: APPROVED, no new blocking defect.
+Fresh confirmation lane caught one further blocking item post-panel: the stacked `.insp-fn*`
+classes missed the shipped 13px floor override (11px/10px in report.html). Fixed in `e8039a7`
+(floor list + dead `.insp-table` removal); vision confirmation APPROVED at floored sizes and
+the fresh lane APPROVED on recheck. Panel complete: R1/R2/Q1/Q2/fresh all APPROVED.

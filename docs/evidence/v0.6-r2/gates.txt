@@ -44,3 +44,9 @@ FULLCOMP_BYTES=516418 CEILING=524288 HEADROOM=7870; node --check 0; sha256sum -c
 re-shoot). sim gate (fixer, identical tree pre-commit): verify 326/326, scale 44/44.
 Screenshots re-taken at ae43973: same 8 + r2-py-story-inspector-empty.png (9 total);
 @vision confirmation APPROVED (see r2-vision-audit.md).
+
+Floor-fix round (e8039a7, fresh-lane blocking): .insp-fn-name/.insp-fn-meta/.insp-honesty added
+to shipped fs-8 (13px) floor list in atlas_story_render.rs; dead .insp-table rules removed;
+P1-exact + banned-token-absence test assertions; §11.4 wording aligned. Goldens report.html x6
+only. Gates: fmt/clippy 0; test 1165/0/2; FULLCOMP_BYTES=516398 HEADROOM=7890; node --check 0.
+@vision confirmation APPROVED (report-inspector re-shot at floored sizes); fresh lane APPROVED.
