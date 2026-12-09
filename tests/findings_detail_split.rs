@@ -176,7 +176,11 @@ fn detail_html_contains_every_finding_row() {
     assert!(ranked.contains("<h2>All findings, in the order to check them</h2>"));
     assert_eq!(ranked.matches("<li id=\"finding-").count(), 3);
     assert!(ranked.contains("-ranked\""));
-    assert!(ranked.contains("<strong>1."));
+    assert!(ranked.contains("<strong>"));
+    assert!(
+        !ranked.contains("<strong>1."),
+        "ranked list must not duplicate the <ol> numbering:\n{ranked}"
+    );
     assert!(ranked.contains("High priority, strong evidence."));
     assert_eq!(ranked.matches(">Technical details</a>").count(), 3);
     for f in &doc.findings {

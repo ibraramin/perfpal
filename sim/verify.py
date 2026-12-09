@@ -1227,6 +1227,36 @@ def main() -> int:
                       f'{why_info["whyIndex"]}/{why_info["findingsIndex"]} · {why_info["whyText"][:120]}')
                 check(f"{case_id}: inspector honesty footer is last",
                       why_info["lastIsHonesty"], str(why_info))
+                fn_info = page.evaluate(
+                    """() => {
+                        const items = [...document.querySelectorAll('#inspector .insp-fn')];
+                        return {
+                            count: items.length,
+                            text: items.map((item) => item.textContent).join('\\n'),
+                            metas: items.map((item) => {
+                                const meta = item.querySelector('.insp-fn-meta');
+                                return meta ? meta.textContent : '';
+                            }),
+                        };
+                    }"""
+                )
+                selected_node = next(
+                    (node for node in expected["nodes"] if node["id"] == selected), None)
+                selected_fns = (selected_node or {}).get("functions") or []
+                check(f"{case_id}: inspector renders one .insp-fn per function",
+                      fn_info["count"] == len(selected_fns),
+                      f'{fn_info["count"]}/{len(selected_fns)}')
+                if selected_fns:
+                    check(f"{case_id}: inspector .insp-fn shows a known function name",
+                          selected_fns[0]["name"] in fn_info["text"],
+                          selected_fns[0]["name"])
+                    unknown_expected = any(
+                        not fn.get("tripSource") or fn.get("tripSource") == "unknown"
+                        for fn in selected_fns)
+                    check(f"{case_id}: inspector .insp-fn meta shows loop count unknown",
+                          all("Loop count" in meta for meta in fn_info["metas"])
+                          and (not unknown_expected or "Loop count unknown" in fn_info["text"]),
+                          "Loop count unknown" in fn_info["text"])
                 page.keyboard.press("Escape")
                 check(f"{case_id}: Escape closes the inspector",
                       not page.evaluate("() => window.__sim.state().selected"))

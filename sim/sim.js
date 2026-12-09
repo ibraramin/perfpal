@@ -1362,7 +1362,7 @@
         list.append(item);
       }
       section.append(list);
-      section.append(html('p', { class: 'insp-note' }, 'Static annotations; the map shows the dominant rule only.'));
+      section.append(html('p', { class: 'insp-note' }, 'The badge on the map shows only the most common finding type in this file.'));
       body.append(section);
     } else {
       body.append(html('p', { class: 'insp-empty' }, 'No findings recorded for this file in the data slice.'));
@@ -1372,26 +1372,15 @@
       const section = html('div', { class: 'insp-section' });
       section.append(html('h3', {}, 'Most costly functions in this file'));
       section.append(html('p', { class: 'insp-note' }, 'Calls out = distinct functions this one calls. Loop depth = nesting depth of loops. Loop count = how loop repetitions were determined.'));
-      const table = html('table', { class: 'insp-table' });
-      const head = html('tr');
-      for (const label of ['Function', 'Line', 'Est. cost', 'Calls out', 'Loop depth', 'Loop count']) {
-        head.append(html('th', {}, label));
-      }
-      table.append(head);
       const focusFn = state.beats[state.index] && state.beats[state.index].focus
         ? state.beats[state.index].focus.fn
         : null;
       for (const fn of node.functions) {
-        const row = html('tr', fn.id === focusFn ? { class: 'is-fn' } : {});
-        row.append(html('td', {}, fn.module ? `${fn.name} · module` : fn.name));
-        row.append(html('td', {}, String(fn.line)));
-        row.append(html('td', {}, fmt(fn.cost)));
-        row.append(html('td', {}, String(fn.fanOut)));
-        row.append(html('td', {}, String(fn.maxLoopDepth)));
-        row.append(html('td', {}, fn.tripSource || 'unknown'));
-        table.append(row);
+        const item = html('div', { class: fn.id === focusFn ? 'insp-fn is-fn' : 'insp-fn' });
+        item.append(html('div', { class: 'insp-fn-name' }, fn.module ? `${fn.name} · module` : fn.name));
+        item.append(html('div', { class: 'insp-fn-meta' }, `Line ${fn.line} · Est. cost ${fmt(fn.cost)} · Calls out ${fn.fanOut} · Loop depth ${fn.maxLoopDepth} · Loop count ${fn.tripSource || 'unknown'}`));
+        section.append(item);
       }
-      section.append(table);
       body.append(section);
     }
 

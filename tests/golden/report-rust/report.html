@@ -80,7 +80,7 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
 <body data-report-width="auto">
 <header>
 <h1>Perfpal Atlas</h1>
-<p>schema_version 1.9 · perfpal 0.5.1 · 14 files · 40 functions · 32 findings (10 hot, 9 warn, 13 info) · languages: rust</p>
+<p>schema_version 1.9 · perfpal 0.5.1 · 14 files · 40 functions · 32 findings (10 high-priority, 9 medium-priority, 13 low-priority) · languages: rust</p>
 </header>
 <nav aria-label="Artifacts">
 <ul>
@@ -94,7 +94,7 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
 <li><a href="metrics.json">metrics.json</a></li>
 </ul>
 </nav>
-<p class="answer-strip" data-atlas-answer="sim">Start here: <a href="findings-detail.html#finding-PERF-RS-ALLOC-001-src-01-alloc-churn-rs-34-5"><code>src/01_alloc_churn.rs:34</code></a> — Heap allocation inside loop (Rust). high priority, strong evidence, in function <code>build_row_labels</code>. <span class="answer-caveat">Static inference — profile to confirm before changing code.</span></p>
+<p class="answer-strip" data-atlas-answer="sim">Start here: <a href="findings-detail.html#finding-PERF-RS-ALLOC-001-src-01-alloc-churn-rs-34-5"><code>src/01_alloc_churn.rs:34</code></a> — Heap allocation inside loop (Rust). High priority, strong evidence, in function <code>build_row_labels</code>. <span class="answer-caveat">Static inference — profile to confirm before changing code.</span></p>
 <section id="atlas-story" class="atlas-story" data-atlas-block="story" aria-labelledby="atlas-story-title">
 <div class="story-head"><div class="story-kicker">ATLAS STORY</div><h2 id="atlas-story-title">The inferred run, beat by beat</h2><p class="story-sub">entry → stages → loops → I/O → stop</p></div>
 <noscript><style>#atlas-story .page,#atlas-story #s4-detail{display:none!important}</style></noscript>
@@ -566,24 +566,9 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
   font-weight:800;
   letter-spacing:.13em;
   color:var(--muted);}
-#atlas-story .insp-table{width:100%;
-  border-collapse:collapse;
-  font-family:var(--mono);
-  font-size:10px;
-  line-height:1.3;}
-#atlas-story .insp-table th{padding:0 4px 3px 0;
-  text-align:left;
-  font-family:var(--sans);
-  font-size:7.5px;
-  font-weight:800;
-  letter-spacing:.06em;
-  color:var(--muted);
-  border-bottom:1px solid #e4ded2;}
-#atlas-story .insp-table td{padding:2px 4px 2px 0;
-  vertical-align:top;
-  color:#3f4952;}
-#atlas-story .insp-table td:first-child{color:var(--ink);font-weight:650;overflow-wrap:anywhere}
-#atlas-story .insp-table tr + tr td{border-top:1px solid #f0ece4}
+#atlas-story .insp-fn{margin:0 0 .5rem}
+#atlas-story .insp-fn-name{font:11px var(--mono);overflow-wrap:anywhere}
+#atlas-story .insp-fn-meta{font-size:10px;color:var(--muted)}
 #atlas-story .insp-note{margin:4px 0 0;
   font-family:var(--sans);
   font-size:8px;
@@ -938,7 +923,7 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
 #atlas-story #key-hottest-path{min-width:0;overflow:hidden;white-space:nowrap}
 #atlas-story #key-hottest-meta{flex:0 0 auto;color:var(--muted);white-space:nowrap}
 #atlas-story .node-top.is-fn{fill:var(--hot);font-weight:800}
-#atlas-story .insp-table tr.is-fn td{background:#fdf0e8}
+#atlas-story .insp-fn.is-fn{background:#fdf0e8}
 
 /* Embed overrides: the report section is not a full-viewport page. */
 #atlas-story .page{height:auto;min-height:0;max-width:1400px;padding-left:0;padding-right:0}
@@ -2513,7 +2498,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
         list.append(item);
       }
       section.append(list);
-      section.append(html('p', { class: 'insp-note' }, 'Static annotations; the map shows the dominant rule only.'));
+      section.append(html('p', { class: 'insp-note' }, 'The badge on the map shows only the most common finding type in this file.'));
       body.append(section);
     } else {
       body.append(html('p', { class: 'insp-empty' }, 'No findings recorded for this file in the data slice.'));
@@ -2523,26 +2508,15 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
       const section = html('div', { class: 'insp-section' });
       section.append(html('h3', {}, 'Most costly functions in this file'));
       section.append(html('p', { class: 'insp-note' }, 'Calls out = distinct functions this one calls. Loop depth = nesting depth of loops. Loop count = how loop repetitions were determined.'));
-      const table = html('table', { class: 'insp-table' });
-      const head = html('tr');
-      for (const label of ['Function', 'Line', 'Est. cost', 'Calls out', 'Loop depth', 'Loop count']) {
-        head.append(html('th', {}, label));
-      }
-      table.append(head);
       const focusFn = state.beats[state.index] && state.beats[state.index].focus
         ? state.beats[state.index].focus.fn
         : null;
       for (const fn of node.functions) {
-        const row = html('tr', fn.id === focusFn ? { class: 'is-fn' } : {});
-        row.append(html('td', {}, fn.module ? `${fn.name} · module` : fn.name));
-        row.append(html('td', {}, String(fn.line)));
-        row.append(html('td', {}, fmt(fn.cost)));
-        row.append(html('td', {}, String(fn.fanOut)));
-        row.append(html('td', {}, String(fn.maxLoopDepth)));
-        row.append(html('td', {}, fn.tripSource || 'unknown'));
-        table.append(row);
+        const item = html('div', { class: fn.id === focusFn ? 'insp-fn is-fn' : 'insp-fn' });
+        item.append(html('div', { class: 'insp-fn-name' }, fn.module ? `${fn.name} · module` : fn.name));
+        item.append(html('div', { class: 'insp-fn-meta' }, `Line ${fn.line} · Est. cost ${fmt(fn.cost)} · Calls out ${fn.fanOut} · Loop depth ${fn.maxLoopDepth} · Loop count ${fn.tripSource || 'unknown'}`));
+        section.append(item);
       }
-      section.append(table);
       body.append(section);
     }
 

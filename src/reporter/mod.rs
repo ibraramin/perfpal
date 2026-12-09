@@ -746,6 +746,16 @@ fn sim_answer_strip(doc: &MetricsDocument) -> String {
     out.push_str("<p class=\"answer-strip\" data-atlas-answer=\"sim\">");
     if let Some(action) = atlas_brief::start_actions(doc).first() {
         let (priority, evidence) = answer_words(&action.severity_confidence);
+        // The priority word starts a sentence in the strip ("…. {Priority}
+        // priority, …"), so capitalize its first letter here only; the
+        // evidence word stays lowercase mid-sentence.
+        let priority = {
+            let mut chars = priority.chars();
+            match chars.next() {
+                None => String::new(),
+                Some(first) => first.to_uppercase().collect::<String>() + chars.as_str(),
+            }
+        };
         let function_clause = match &action.function {
             Some(function) => format!(", in function <code>{}</code>", escape_html(function)),
             None => String::new(),
@@ -877,8 +887,7 @@ fn html_ranked_actions(out: &mut String, doc: &MetricsDocument, anchors: &[Strin
         let anchor = &anchors[row.finding_index];
         let location = format!("{}:{}", finding.path, finding.span.start_line);
         let mut sentences = vec![format!(
-            "<strong>{rank}. {title}</strong> — {location}{function_clause}{class_clause}.",
-            rank = row.rank,
+            "<strong>{title}</strong> — {location}{function_clause}{class_clause}.",
             title = escape_html(&finding.title),
             location = escape_html(&location),
             function_clause = match &row.function {
@@ -1829,7 +1838,7 @@ fn html_header(out: &mut String, doc: &MetricsDocument, breadcrumb: bool, title:
     }
     out.push_str("<p>");
     out.push_str(&format!(
-        "schema_version {} · {} {} · {} files · {} functions · {} findings ({} hot, {} warn, {} info)",
+        "schema_version {} · {} {} · {} files · {} functions · {} findings ({} high-priority, {} medium-priority, {} low-priority)",
         escape_html(&doc.schema_version),
         escape_html(&doc.tool.name),
         escape_html(&doc.tool.version),
