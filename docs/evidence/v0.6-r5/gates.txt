@@ -1,0 +1,30 @@
+v0.6 R5 gates transcript — 2026-12-09, HEAD ecf6a3f (no product change since R4)
+Owner: orchestrator (firsthand runs)
+
+Budget FIRST (R-pf-110 guard, before any growth):
+  cargo test --locked --test full_composition_budget -- --ignored --nocapture
+  FULLCOMP_BYTES=523471 CEILING=524288 HEADROOM=817   exit 0
+
+  cargo fmt --all -- --check                              exit 0
+  node --check sim/sim.js                                 exit 0
+  cargo clippy --locked --all-targets -- -D warnings      exit 0
+  cargo deny check licenses                               exit 0  ("licenses ok"; one pre-existing unmatched-allowance warning for ISC)
+  cargo test --locked                                     exit 0  (1176 passed / 0 failed / 2 ignored, 75 suites ok)
+
+Sim gate (bash sim/gate.sh), full transcript: sim-gate.txt
+  Run 1 (transcript redirected into the worktree): verdict=FAIL on
+  worktree_dirty_zero only — the untracked docs/evidence/v0.6-r5/ dir counted as
+  the 1 dirty path; substantive asserts passed (verify 348/348, scale 45/45,
+  src/schema/Cargo porcelain 0). Atlas-sim PNG/GATE churn restored.
+  Run 2 (same in-tree redirect): same dirty_zero artifact.
+  Run 3 (clean tree, GATE.txt copied out after): verdict=PASS, exit 0,
+  verify 348/348, scale 45/45, assert=pass worktree_dirty_zero. Committed as-is.
+
+Goldens:
+  git diff --name-only 228fd94..HEAD -- tests/golden
+  = exactly the six R4 report.html goldens (report, report-js, report-mixed,
+    report-python, report-rust, report-ts); no new golden drift in R5.
+  Golden tests pass inside cargo test --locked (above). No re-cut needed.
+
+Invariants: no src/, schema, Cargo.toml/lock, or sim/ change in R5
+(git diff ecf6a3f..HEAD empty at gate time); Cargo.toml version still 0.5.1.

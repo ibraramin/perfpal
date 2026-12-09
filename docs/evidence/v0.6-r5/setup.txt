@@ -1,0 +1,19 @@
+R5 timed-read packet setup — 2026-12-09 (blind discipline per A2 §1/§3)
+
+Build: cargo build --release --locked (exit 0)
+Binary: perfpal 0.5.1 (metrics schema 1.9)   [no version bump in R5]
+Binary sha256 (prefix): 6487bf8602fd478237935068e00a4ab07506c0057a338e0d29b56fcc9
+Perfpal HEAD: ecf6a3f
+
+Target repo: ~/Opencode/perfpal-test/bat @ 62b439da (git rev-parse --short HEAD)
+Command: ./target/release/perfpal ~/Opencode/perfpal-test/bat -o ~/Opencode/perfpal-test/out-r5-bat
+Scan exit: 0
+Console summary: scanned 84 files (74 ok, 10 partial, 0 failed) · 856 findings (18 hot, 87 warn, 751 info)
+
+report.html  296,069 B  sha256 d0232adc9d6dc6b86abcab2b3c1558ef5a933b0ab506fb8c17303fb5829a...
+metrics.json 3,420,334 B  sha256 28472db5490af94c6d9771b48bea3e4a17a364dd0e5556005c5d74594db...
+
+Blindness: setup limited to build, scan, console summary, file sizes, hashes.
+No agent opened or read report.html (or any scan output content) before the founder's read.
+No screenshots taken before the founder's read. Protocol: timed-read-protocol.md.
+Founder answers recorded verbatim afterward in timed-read-results.md.
