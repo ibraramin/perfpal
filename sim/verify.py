@@ -658,7 +658,7 @@ def main() -> int:
                 elif purpose.get("kind") == "structural":
                     purpose_line = f'PURPOSE · {purpose["text"]} · structural fallback'
                 else:
-                    purpose_line = "entry-flow map · static, profile to confirm"
+                    purpose_line = "entry-flow map"
                 subline = page.inner_text("#brand-subline").strip()
                 check(f"{case_id}: masthead purpose matches the projection",
                       subline == purpose_line, subline[:140])
@@ -809,8 +809,7 @@ def main() -> int:
 
                 honesty = page.inner_text("#honesty").lower()
                 check(f"{case_id}: honesty label present",
-                      "static, inferred" in honesty and "not a runtime trace" in honesty
-                      and "profile to confirm" in honesty)
+                      "static estimate, not measured time" in honesty)
 
                 hottest_node = next(
                     (node for node in expected["nodes"] if node["hottest"]), None)
@@ -959,7 +958,7 @@ def main() -> int:
                     page.wait_for_timeout(50)
                     insp = page.inner_text("#inspector")
                     check(f"{case_id}: S3 inspector renders data stores",
-                          "DATA STORES" in insp
+                          "Data this file touches" in insp
                           and f'L{inspector_node["io"]["rows"][0]["line"]}' in insp,
                           insp[:140])
                     io_rows_dom = page.evaluate(
@@ -1164,7 +1163,7 @@ def main() -> int:
                           selected_unresolved == unresolved_node["id"],
                           str(selected_unresolved))
                     check(f"{case_id}: S4 inspector renders unresolved-call rows",
-                          "UNRESOLVED CALLS" in insp_unresolved
+                          "Calls whose target we could not resolve" in insp_unresolved
                           and 0 < len(rows_dom) <= 6
                           and len(rows_dom) == len(expected_rows),
                           f"{len(rows_dom)}/{count} rows")
@@ -1200,6 +1199,34 @@ def main() -> int:
                 check(f"{case_id}: node select opens the inspector", bool(selected), str(selected))
                 check(f"{case_id}: inspector shows the path",
                       expected["trace"][0]["path"] in page.inner_text("#inspector"))
+                why_info = page.evaluate(
+                    """() => {
+                        const body = document.querySelector('#inspector-body');
+                        const children = body ? [...body.children] : [];
+                        const why = body ? body.querySelector('.insp-why') : null;
+                        let findingsBlock = body
+                            ? body.querySelector('.insp-findings, .insp-empty')
+                            : null;
+                        while (findingsBlock && findingsBlock.parentElement !== body) {
+                            findingsBlock = findingsBlock.parentElement;
+                        }
+                        return {
+                            whyText: why ? why.textContent.trim() : '',
+                            whyIndex: why ? children.indexOf(why) : -1,
+                            findingsIndex: findingsBlock
+                                ? children.indexOf(findingsBlock) : -1,
+                            lastIsHonesty: children.length > 0
+                                && children[children.length - 1].classList.contains('insp-honesty'),
+                        };
+                    }"""
+                )
+                check(f"{case_id}: inspector Why sentence leads the findings",
+                      why_info["whyText"].startswith("Why this file:")
+                      and "estimated cost" in why_info["whyText"]
+                      and 0 <= why_info["whyIndex"] < why_info["findingsIndex"],
+                      f'{why_info["whyIndex"]}/{why_info["findingsIndex"]} · {why_info["whyText"][:120]}')
+                check(f"{case_id}: inspector honesty footer is last",
+                      why_info["lastIsHonesty"], str(why_info))
                 page.keyboard.press("Escape")
                 check(f"{case_id}: Escape closes the inspector",
                       not page.evaluate("() => window.__sim.state().selected"))
@@ -1266,7 +1293,7 @@ def main() -> int:
                 check(f"{case_id}: labelled synthetic", demo["synthetic"] is True)
                 check(f"{case_id}: synthetic purpose fallback unchanged",
                       page.inner_text("#brand-subline").strip()
-                      == "entry-flow map · static, profile to confirm")
+                      == "entry-flow map")
                 check(f"{case_id}: S4 detail hidden for the state demo",
                       page.evaluate("""() => {
                           const section = document.querySelector('#s4-detail');

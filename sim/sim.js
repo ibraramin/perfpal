@@ -739,7 +739,7 @@
 
   function purposeText(data) {
     const purpose = data.purpose;
-    if (data.synthetic || !purpose) return 'entry-flow map · static, profile to confirm';
+    if (data.synthetic || !purpose) return 'entry-flow map';
     if (purpose.kind === 'withheld') {
       return purpose.source
         ? 'PURPOSE · Purpose withheld (README claim).'
@@ -1314,7 +1314,26 @@
   function renderInspector(node) {
     const body = $('#inspector-body');
     body.replaceChildren();
+
+    const findings = [...state.data.findings]
+      .filter((finding) => finding.path === node.id)
+      .sort((a, b) => (SEVERITY[a.severity] ?? 9) - (SEVERITY[b.severity] ?? 9) || a.line - b.line);
+    const ratioMatch = String(node.ratioText || '').match(/^([\d,]+(?:\.\d+)?)/);
+    const ratioDisplay = ratioMatch
+      ? compact(Number(ratioMatch[1].replace(/,/g, '')))
+      : null;
+    const ratioClause = ratioDisplay !== null
+      ? `, about ${ratioDisplay}× a typical function`
+      : '';
+    const findingCountText = findings.length === 1
+      ? '1 finding'
+      : `${findings.length} findings`;
+    const whyText = node.topText
+      ? `Why this file: it ranks in the ${node.topText} by estimated cost (${fmt(node.cost)} units${ratioClause}), with ${findingCountText} recorded here.`
+      : `Why this file: its estimated cost is ${fmt(node.cost)} units${ratioClause}, with ${findingCountText} recorded here.`;
+
     body.append(html('div', { class: 'insp-path' }, node.id));
+    body.append(html('p', { class: 'insp-why' }, whyText));
 
     const meta = html('div', { class: 'insp-meta' });
     const addRow = (label, value) => {
@@ -1323,27 +1342,23 @@
       row.append(document.createTextNode(value));
       meta.append(row);
     };
-    addRow('class', `${node.entry ? 'entry · ' : ''}${node.nonproduction ? 'test/bench' : 'production'}${node.hottest ? ' · hottest' : ''}`);
-    addRow('cost', `${node.costText} · ${node.ratioText}`);
-    addRow('rank', node.topText);
+    addRow('Kind', `${node.entry ? 'entry · ' : ''}${node.nonproduction ? 'test/bench' : 'production'}${node.hottest ? ' · hottest' : ''}`);
+    addRow('Estimated cost', `${fmt(node.cost)} units${ratioDisplay !== null ? ` · about ${ratioDisplay}× a typical function` : ''}`);
+    addRow('Rank', node.topText);
     const hull = hullFor(node);
-    if (hull) addRow('group', `${hull.label} (approximate prefix group)`);
-    addRow('annotation', node.badge || 'none recorded');
+    if (hull) addRow('Group', `${hull.label} (approximate prefix group)`);
+    addRow('Map badge', node.badge || 'none recorded');
     body.append(meta);
-
-    const findings = [...state.data.findings]
-      .filter((finding) => finding.path === node.id)
-      .sort((a, b) => (SEVERITY[a.severity] ?? 9) - (SEVERITY[b.severity] ?? 9) || a.line - b.line);
 
     if (findings.length > 0) {
       const section = html('div', { class: 'insp-section' });
-      section.append(html('h3', {}, `FINDINGS · ${findings.length}${findings.length > 8 ? ' (showing 8)' : ''}`));
+      section.append(html('h3', {}, `Findings in this file (${findings.length})${findings.length > 8 ? ` — Showing the first 8 of ${findings.length}.` : ''}`));
       const list = html('ul', { class: 'insp-findings' });
       for (const finding of findings.slice(0, 8)) {
         const item = html('li');
         item.append(html('span', { class: `sev ${finding.severity}` }, finding.severity));
-        item.append(document.createTextNode(` ${finding.ruleId} · line ${finding.line} · `));
-        item.append(html('span', { class: 'rule' }, finding.title));
+        item.append(document.createTextNode(` ${finding.title} · line ${finding.line} · `));
+        item.append(html('span', { class: 'insp-rule' }, finding.ruleId));
         list.append(item);
       }
       section.append(list);
@@ -1355,10 +1370,11 @@
 
     if (node.functions.length > 0) {
       const section = html('div', { class: 'insp-section' });
-      section.append(html('h3', {}, 'TOP FUNCTIONS'));
+      section.append(html('h3', {}, 'Most costly functions in this file'));
+      section.append(html('p', { class: 'insp-note' }, 'Calls out = distinct functions this one calls. Loop depth = nesting depth of loops. Loop count = how loop repetitions were determined.'));
       const table = html('table', { class: 'insp-table' });
       const head = html('tr');
-      for (const label of ['function', 'line', 'cost', 'fan-out', 'loop', 'trip']) {
+      for (const label of ['Function', 'Line', 'Est. cost', 'Calls out', 'Loop depth', 'Loop count']) {
         head.append(html('th', {}, label));
       }
       table.append(head);
@@ -1384,7 +1400,7 @@
       const capped = node.io.rows.length < node.io.total
         ? ` · showing ${node.io.rows.length} of ${fmt(node.io.total)}`
         : '';
-      section.append(html('h3', {}, `DATA STORES${capped}`));
+      section.append(html('h3', {}, `Data this file touches${capped}`));
       const list = html('ul', { class: 'insp-io' });
       for (const row of node.io.rows) {
         const item = html('li');
@@ -1421,7 +1437,7 @@
       const capped = rows.length < unresolved.count
         ? ` · showing ${rows.length} of ${fmt(unresolved.count)}`
         : '';
-      section.append(html('h3', {}, `UNRESOLVED CALLS · ${fmt(unresolved.count)}${capped}`));
+      section.append(html('h3', {}, `Calls whose target we could not resolve · ${fmt(unresolved.count)}${capped}`));
       const list = html('ul', { class: 'insp-unresolved' });
       for (const row of rows) {
         const item = html('li', {
@@ -1439,8 +1455,7 @@
       body.append(section);
     }
 
-    body.append(html('p', { class: 'insp-why' },
-      `Why: ${node.ratioText} and ${node.topText} by static cost. Cost and trip counts are inferred, not measured; profile to confirm.`));
+    body.append(html('div', { class: 'insp-honesty' }, 'These numbers are inferred from the code, not measured at runtime — profile the program to confirm.'));
   }
 
   function selectNode(id) {

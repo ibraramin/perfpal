@@ -239,7 +239,7 @@ def inspect_indirection(page, path: str, data_node: dict, label: str) -> None:
     count = int(data_node.get("unresolvedCalls", {}).get("count", 0))
     check(f"F3_{label}_selectable", selected == path, f"selected={selected}")
     check(f"F3_{label}_inspector_rows",
-          "UNRESOLVED CALLS" in inspector and 0 < len(rows) <= 6,
+          "Calls whose target we could not resolve" in inspector and 0 < len(rows) <= 6,
           f"{len(rows)}/{count} rows")
     check(f"F3_{label}_no_guess_note",
           "never guessed" in inspector and all("→" not in row["text"] for row in rows),
