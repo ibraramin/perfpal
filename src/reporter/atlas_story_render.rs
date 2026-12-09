@@ -358,6 +358,8 @@ const STORY_SHELL: &str = r##"<div class="page">
       <div class="subline" id="brand-subline">entry-flow map</div>
     </div>
 
+    <fieldset class="view-toggle"><legend>View</legend><input type="radio" name="perfpal-view" id="perfpal-view-plain" checked><label for="perfpal-view-plain">Plain</label><input type="radio" name="perfpal-view" id="perfpal-view-technical"><label for="perfpal-view-technical">Technical</label></fieldset>
+
     <div class="transport" role="group" aria-label="Run story transport">
       <button id="play-pause" class="transport-btn play" type="button" aria-label="Play story">▶ <span>Play</span></button>
       <button id="step-back" class="transport-btn" type="button" aria-label="Previous beat" title="Previous beat (←)">◀ step</button>

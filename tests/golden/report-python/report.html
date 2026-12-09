@@ -40,6 +40,10 @@ nav .nav-current{font-weight:800;color:var(--ink)}
 .answer-strip{margin:0 0 1.25rem;padding:.65rem .9rem;border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:.25rem;background:var(--card);font-size:1rem;line-height:1.45}
 .answer-strip code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9375rem}
 .answer-caveat{color:var(--muted)}
+.t{display:none}
+body:has(#perfpal-view-technical:checked) .t{display:block}
+body:has(#perfpal-view-technical:checked) .w{display:none}
+@media print{.t{display:none!important}body:has(#perfpal-view-technical:checked) .w{display:inline}}
 footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
 .kv h3{margin:.25rem 0 .35rem;font-size:1.05rem}
 .kv-action{margin:.15rem 0 .75rem;color:#444}
@@ -82,7 +86,7 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
 <h1>Perfpal Atlas</h1>
 <p>schema_version 1.9 · perfpal 0.5.1 · 20 files · 68 functions · 29 findings (0 high-priority, 12 medium-priority, 17 low-priority) · languages: python</p>
 </header>
-<p class="answer-strip" data-atlas-answer="sim">Start here: <a href="findings-detail.html#finding-PERF-PY-LOOP-002-04-stdio-churn-py-8-14"><code>04_stdio_churn.py:8</code></a> — Expensive I/O call inside loop. Medium priority, moderate evidence, in function <code>read_each</code>. <span class="answer-caveat">Static inference — profile to confirm before changing code.</span></p>
+<p class="answer-strip" data-atlas-answer="sim"><span class="w">Start here: <a href="findings-detail.html#finding-PERF-PY-LOOP-002-04-stdio-churn-py-8-14"><code>04_stdio_churn.py:8</code></a> — Expensive I/O call inside loop. Medium priority, moderate evidence, in function <code>read_each</code>.</span> <span class="t"><code>04_stdio_churn.py:8 — Expensive I/O call inside loop (WARN · MEDIUM · 11 static cost units (v2) · 2.8× median · top 10% · production)</code></span> <span class="answer-caveat">Static inference — profile to confirm before changing code.</span></p>
 <section id="atlas-story" class="atlas-story" data-atlas-block="story" aria-labelledby="atlas-story-title">
 <div class="story-head"><div class="story-kicker">ATLAS STORY</div><h2 id="atlas-story-title">The inferred run, beat by beat</h2><p class="story-sub">entry → stages → loops → I/O → stop</p></div>
 <noscript><style>#atlas-story .page,#atlas-story #s4-detail{display:none!important}</style></noscript>
@@ -191,6 +195,44 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
   font-size:9.5px;
   font-weight:650;
   cursor:pointer;}
+#atlas-story .view-toggle{border:0;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  min-width:0;}
+#atlas-story .view-toggle legend{padding:0;
+  font-size:9.5px;
+  font-weight:650;
+  color:#3c4650;}
+#atlas-story .view-toggle label{display:inline-block;
+  padding:4px 10px;
+  border:1px solid #b8b2a7;
+  border-radius:999px;
+  background:var(--card-2);
+  color:#3c4650;
+  font-size:9.5px;
+  font-weight:650;
+  line-height:1;
+  white-space:nowrap;
+  cursor:pointer;}
+#atlas-story .view-toggle label:hover{background:#f0ece3}
+#atlas-story .view-toggle input{position:absolute;
+  width:1px;
+  height:1px;
+  margin:-1px;
+  overflow:hidden;
+  opacity:0;}
+#atlas-story .view-toggle input:checked+label{background:var(--hot);
+  border-color:var(--hot);
+  color:#fff;}
+#atlas-story .view-toggle input:focus-visible+label{outline:2px solid var(--hot);
+  outline-offset:2px;}
+#atlas-story .t{display:none}
+#atlas-story .page:has(#perfpal-view-technical:checked) .t{display:block}
+#atlas-story .page:has(#perfpal-view-technical:checked) .w{display:none}
 #atlas-story .honesty{height:26px;
   flex:0 0 26px;
   display:flex;
@@ -555,6 +597,12 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
   letter-spacing:.13em;
   color:var(--muted);}
 #atlas-story .insp-fn{margin:0 0 .5rem}
+#atlas-story .insp-fn-head{margin:0 0 .35rem;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);}
 #atlas-story .insp-fn-name{font:11px var(--mono);overflow-wrap:anywhere}
 #atlas-story .insp-fn-meta{font-size:10px;color:var(--muted)}
 #atlas-story .insp-note{margin:4px 0 0;
@@ -893,6 +941,9 @@ footer{margin:1.5rem 0 .5rem}.kv{margin:1.25rem 0 1.75rem}
 #atlas-story{background:#fff}
 #atlas-story .page{height:auto;min-height:0;max-width:none}
 #atlas-story .transport,#atlas-story .inspector,#atlas-story .load-error{display:none !important}
+#atlas-story .view-toggle{display:none !important}
+#atlas-story .t{display:none !important}
+#atlas-story .w{display:block !important}
 #atlas-story .canvas-shell{height:auto;max-width:100%;overflow:visible}
 #atlas-story #stage{height:auto}
 #atlas-story .narration{border-bottom:1px solid var(--line)}
@@ -995,6 +1046,8 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
       <div class="wordmark" id="brand-wordmark">Atlas</div>
       <div class="subline" id="brand-subline">entry-flow map</div>
     </div>
+
+    <fieldset class="view-toggle"><legend>View</legend><input type="radio" name="perfpal-view" id="perfpal-view-plain" checked><label for="perfpal-view-plain">Plain</label><input type="radio" name="perfpal-view" id="perfpal-view-technical"><label for="perfpal-view-technical">Technical</label></fieldset>
 
     <div class="transport" role="group" aria-label="Run story transport">
       <button id="play-pause" class="transport-btn play" type="button" aria-label="Play story">▶ <span>Play</span></button>
@@ -2494,7 +2547,9 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
     if (node.functions.length > 0) {
       const section = html('div', { class: 'insp-section' });
       section.append(html('h3', {}, 'Most costly functions in this file'));
-      section.append(html('p', { class: 'insp-note' }, 'Calls out = distinct functions this one calls. Loop depth = nesting depth of loops. Loop count = how loop repetitions were determined.'));
+      section.append(html('p', { class: 'insp-note w' }, 'Calls out = distinct functions this one calls. Loop depth = nesting depth of loops. Loop count = how loop repetitions were determined.'));
+      section.append(html('div', { class: 'insp-fn-head w' }, 'Function · Line · Est. cost · Calls out · Loop depth · Loop count'));
+      section.append(html('div', { class: 'insp-fn-head t' }, 'Function · Line · Est. cost · fan-out · Loop depth · trip'));
       const focusFn = state.beats[state.index] && state.beats[state.index].focus
         ? state.beats[state.index].focus.fn
         : null;
@@ -2508,7 +2563,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
     }
 
     if (node.io) {
-      const section = html('div', { class: 'insp-section' });
+      const section = html('div', { class: 'insp-section t' });
       const capped = node.io.rows.length < node.io.total
         ? ` · showing ${node.io.rows.length} of ${fmt(node.io.total)}`
         : '';
@@ -2545,7 +2600,7 @@ body[data-report-width] #atlas-story .canvas-shell{width:clamp(85%,calc((100vh -
     if (node.unresolvedCalls) {
       const unresolved = node.unresolvedCalls;
       const rows = unresolved.rows || [];
-      const section = html('div', { class: 'insp-section insp-section-unresolved' });
+      const section = html('div', { class: 'insp-section insp-section-unresolved t' });
       const capped = rows.length < unresolved.count
         ? ` · showing ${rows.length} of ${fmt(unresolved.count)}`
         : '';

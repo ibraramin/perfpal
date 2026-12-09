@@ -781,6 +781,19 @@ fn shipped_atlas_surface_and_type_scale_contract() {
         "the answer strip must carry the static caveat"
     );
     assert!(
+        report.contains("<span class=\"w\">Start here:")
+            && report.contains("<span class=\"t\"><code>"),
+        "the answer strip must carry the .w plain sentence and .t technical twin",
+    );
+    for needle in [
+        ".t{display:none}",
+        "body:has(#perfpal-view-technical:checked) .t{display:block}",
+        "body:has(#perfpal-view-technical:checked) .w{display:none}",
+        "@media print{.t{display:none!important}body:has(#perfpal-view-technical:checked) .w{display:inline}}",
+    ] {
+        assert!(report.contains(needle), "mode CSS missing: {needle}");
+    }
+    assert!(
         !report.contains("href=\"#explorer\""),
         "H4 removed #explorer from the shipped page"
     );

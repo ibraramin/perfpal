@@ -133,6 +133,67 @@ button,select,input{font:inherit;color:inherit}
   cursor:pointer;
 }
 
+/* Developer-mode toggle (R3 §12): one no-JS radio group per page. Inputs are
+   visually hidden but focusable (never display:none); each input sits
+   immediately before its label so :checked/:focus-visible sibling rules
+   apply. Mode switching is pure CSS via :has() on the .page wrapper, which
+   contains both the toggle (masthead) and the inspector on the standalone
+   page and in the generator-scoped in-report embed alike, so one selector
+   form serves both. */
+.view-toggle{
+  border:0;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+}
+.view-toggle legend{
+  padding:0;
+  font-size:9.5px;
+  font-weight:650;
+  color:#3c4650;
+}
+.view-toggle label{
+  display:inline-block;
+  padding:4px 10px;
+  border:1px solid #b8b2a7;
+  border-radius:999px;
+  background:var(--card-2);
+  color:#3c4650;
+  font-size:9.5px;
+  font-weight:650;
+  line-height:1;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.view-toggle label:hover{background:#f0ece3}
+.view-toggle input{
+  position:absolute;
+  width:1px;
+  height:1px;
+  margin:-1px;
+  overflow:hidden;
+  opacity:0;
+}
+.view-toggle input:checked+label{
+  background:var(--hot);
+  border-color:var(--hot);
+  color:#fff;
+}
+.view-toggle input:focus-visible+label{
+  outline:2px solid var(--hot);
+  outline-offset:2px;
+}
+/* .t = technical-only (hidden in Plain), .w = plain-only (hidden in
+   Technical). Default rules are unconditional, so a browser without
+   :has() degrades to Plain with an inert control. */
+.t{display:none}
+.page:has(#perfpal-view-technical:checked) .t{display:block}
+.page:has(#perfpal-view-technical:checked) .w{display:none}
+
 /* Honesty strip ----------------------------------------------------------- */
 .honesty{
   height:26px;
@@ -631,6 +692,14 @@ button,select,input{font:inherit;color:inherit}
   color:var(--muted);
 }
 .insp-fn{margin:0 0 .5rem}
+.insp-fn-head{
+  margin:0 0 .35rem;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
 .insp-fn-name{font:11px var(--mono);overflow-wrap:anywhere}
 .insp-fn-meta{font-size:10px;color:var(--muted)}
 .insp-note{
@@ -1070,6 +1139,10 @@ button,select,input{font:inherit;color:inherit}
   html,body{background:#fff}
   .page{height:auto;min-height:0;max-width:none}
   .transport,.inspector,.load-error{display:none !important}
+  /* Print forces Plain (R3 §12.1) regardless of the checked radio. */
+  .view-toggle{display:none !important}
+  .t{display:none !important}
+  .w{display:block !important}
   .canvas-shell{height:auto;max-width:100%;overflow:visible}
   #stage{height:auto}
   .narration{border-bottom:1px solid var(--line)}

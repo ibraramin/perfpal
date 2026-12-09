@@ -235,6 +235,81 @@ fn detail_html_contains_every_finding_row() {
 }
 
 #[test]
+fn detail_page_carries_r3_view_toggle_and_technical_wrapper() {
+    // R3 developer mode (`docs/specs/report-format.md` §12): one Plain|
+    // Technical radio group at the top of `#findings`, Plain checked in
+    // markup (the no-CSS/no-JS default), and the appendix block wrapped
+    // as the single `.t` Technical container. Inputs sit immediately
+    // before their labels so `input:checked+label` and
+    // `input:focus-visible+label` apply; the inputs are visually hidden
+    // but focusable, never `display:none`.
+    let detail = render_findings_detail_html(&multi_doc());
+    assert_eq!(
+        detail.matches("name=\"perfpal-view\"").count(),
+        2,
+        "exactly one perfpal-view group (plain + technical radios):\n{detail}"
+    );
+    assert_eq!(detail.matches("id=\"perfpal-view-plain\"").count(), 1);
+    assert_eq!(detail.matches("id=\"perfpal-view-technical\"").count(), 1);
+    assert!(detail.contains(
+        "<input type=\"radio\" name=\"perfpal-view\" id=\"perfpal-view-plain\" checked><label for=\"perfpal-view-plain\">Plain</label>"
+    ));
+    assert!(detail.contains(
+        "<input type=\"radio\" name=\"perfpal-view\" id=\"perfpal-view-technical\"><label for=\"perfpal-view-technical\">Technical</label>"
+    ));
+    assert!(detail.contains("<fieldset class=\"view-toggle\"><legend>View</legend>"));
+    // The toggle sits at the top of #findings, before the glossary.
+    let findings_pos = detail.find("<section id=\"findings\">").expect("findings");
+    let toggle_pos = detail.find("class=\"view-toggle\"").expect("toggle");
+    let glossary_pos = detail.find("Words we use").expect("glossary");
+    assert!(findings_pos < toggle_pos && toggle_pos < glossary_pos);
+    // The appendix block is wrapped in the one Technical container,
+    // opened before its heading and closed before `#findings` closes.
+    let wrapper_pos = detail
+        .find("<div class=\"t\" id=\"technical-appendix\">")
+        .expect("technical-appendix wrapper");
+    assert_eq!(detail.matches("id=\"technical-appendix\"").count(), 1);
+    let appendix_pos = detail
+        .find("<h2>Technical appendix</h2>")
+        .expect("appendix");
+    assert!(wrapper_pos < appendix_pos);
+    assert!(detail.contains("</div>\n</section>"));
+    // Mode CSS: Plain hides `.t` unless it holds the `:target` row;
+    // Technical reveals it and hides the ranked sentences; print
+    // forces Plain regardless of the checked radio.
+    for needle in [
+        ".t{display:none}",
+        "#findings .t:has(:target){display:block}",
+        "body:has(#perfpal-view-technical:checked) .t{display:block}",
+        "body:has(#perfpal-view-technical:checked) #ranked-actions{display:none}",
+        ".view-toggle input{position:absolute;width:1px;height:1px;opacity:0}",
+        ".view-toggle input:checked+label",
+        ".view-toggle input:focus-visible+label",
+        "@media print{.t{display:none!important}#ranked-actions{display:block!important}.view-toggle{display:none}}",
+    ] {
+        assert!(detail.contains(needle), "detail CSS missing {needle}");
+    }
+    assert!(
+        !detail.contains(".view-toggle input{display:none"),
+        "view-toggle inputs must stay focusable (never display:none)"
+    );
+    // Empty-findings path: the toggle is still present, but there is no
+    // appendix wrapper (the early return emits no second close either).
+    let mut empty = multi_doc();
+    empty.findings = vec![];
+    let empty_detail = render_findings_detail_html(&empty);
+    assert_eq!(
+        empty_detail.matches("name=\"perfpal-view\"").count(),
+        2,
+        "empty detail page still carries the one perfpal-view group"
+    );
+    assert!(
+        !empty_detail.contains("technical-appendix"),
+        "empty scan must not emit the technical-appendix wrapper"
+    );
+}
+
+#[test]
 fn ranked_sentence_carries_flag_and_class_clauses() {
     let mut doc = multi_doc();
     doc.files

@@ -39,6 +39,17 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 #findings summary::before{content:"▸";display:inline-block;margin-right:.35em}
 #findings details[open]>summary::before{transform:rotate(90deg)}
 .ranked-sentences li{margin:0 0 .75rem}
+.t{display:none}
+#findings .t:has(:target){display:block}
+body:has(#perfpal-view-technical:checked) .t{display:block}
+body:has(#perfpal-view-technical:checked) #ranked-actions{display:none}
+.view-toggle{border:0;margin:0 0 1rem;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.view-toggle legend{font-weight:700;padding:0}
+.view-toggle label{display:inline-block;border:1px solid #d6d0c4;background:#fffdf8;color:#202b35;padding:.35rem .8rem;border-radius:999px;cursor:pointer}
+.view-toggle input{position:absolute;width:1px;height:1px;opacity:0}
+.view-toggle input:checked+label{background:#7c2d12;border-color:#7c2d12;color:#fffdf8}
+.view-toggle input:focus-visible+label{outline:2px solid #7c2d12;outline-offset:2px}
+@media print{.t{display:none!important}#ranked-actions{display:block!important}.view-toggle{display:none}}
 .kv{margin:1.25rem 0 1.75rem}
 .kv h3{margin:.25rem 0 .35rem;font-size:1.05rem}
 .kv-action{margin:.15rem 0 .75rem;color:#444}
@@ -89,6 +100,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </nav>
 <section id="findings">
 <h2>Findings detail</h2>
+<fieldset class="view-toggle"><legend>View</legend><input type="radio" name="perfpal-view" id="perfpal-view-plain" checked><label for="perfpal-view-plain">Plain</label><input type="radio" name="perfpal-view" id="perfpal-view-technical"><label for="perfpal-view-technical">Technical</label></fieldset>
 <details class="words-we-use">
 <summary>Words we use</summary>
 <dl>
@@ -124,6 +136,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 <li id="finding-PERF-C-ARCH-003-src-main-c-127-20-ranked"><strong>Cross-file call coupling</strong> — src/main.c:127 in function <code>main</code>. call to &#39;util_init&#39; matches a definition in &#39;src/util.c&#39; by name only — LOW-confidence hypothesis pending semantic resolution; confirming the match (or co-locating hot callees) is a candidate optimization. Low priority, weak evidence. Estimated cost of the containing function: 11 units. <a href="#finding-PERF-C-ARCH-003-src-main-c-127-20">Technical details</a></li>
 </ol>
 </section>
+<div class="t" id="technical-appendix">
 <h2>Technical appendix</h2>
 <p>The sentences above are the complete list of function-level findings. The tables below repeat the same findings with rule codes and recorded values, for readers who want them.</p>
 <p>13 rules cover 15 findings (7 high-priority, 6 medium-priority, 2 low-priority).</p>
@@ -273,6 +286,7 @@ body{max-width:72rem;margin:2rem auto;padding:0 1rem}
 </table>
 </div>
 </section>
+</div>
 </section>
 <footer>
 <p>Generated offline — no network access. Where this page and `metrics.json` ever disagree, `metrics.json` wins.</p>

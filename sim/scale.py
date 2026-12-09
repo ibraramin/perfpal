@@ -228,7 +228,8 @@ def inspect_indirection(page, path: str, data_node: dict, label: str) -> None:
     )
     page.wait_for_timeout(80)
     selected = page.evaluate("() => window.__sim.state().selected")
-    inspector = page.inner_text("#inspector")
+    # R3 (§12.2): the unresolved section is hidden in Plain — read DOM text.
+    inspector = page.text_content("#inspector") or ""
     rows = page.evaluate(
         """() => [...document.querySelectorAll('#inspector [data-unresolved]')]
             .map((li) => ({

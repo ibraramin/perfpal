@@ -956,7 +956,9 @@ def main() -> int:
                         inspector_node["id"],
                     )
                     page.wait_for_timeout(50)
-                    insp = page.inner_text("#inspector")
+                    # R3 (§12.2): the data-stores section is hidden in Plain,
+                    # so read DOM text rather than rendered (inner) text.
+                    insp = page.text_content("#inspector") or ""
                     check(f"{case_id}: S3 inspector renders data stores",
                           "Data this file touches" in insp
                           and f'L{inspector_node["io"]["rows"][0]["line"]}' in insp,
@@ -986,6 +988,42 @@ def main() -> int:
                         check(f"{case_id}: S3 inspector discloses the row cap",
                               f"showing {shown_rows} of {total_rows}" in insp,
                               f"{shown_rows}/{total_rows}")
+                    # ---- R3 developer mode (§12.2): Plain (default) hides the
+                    # technical inspector blocks and shows the gloss + plain
+                    # header row; Technical reveals the data/unresolved sections
+                    # and the raw (fan-out/trip) header row and hides the gloss
+                    # + plain header; Plain restores. The inspector is open on
+                    # a node carrying functions, io and unresolved rows here.
+                    check(f"{case_id}: R3 Plain is the default view",
+                          page.evaluate("() => document.querySelector('#perfpal-view-plain').checked"))
+                    check(f"{case_id}: R3 Plain shows the gloss and plain function header",
+                          page.is_visible("#inspector .insp-note.w")
+                          and page.is_visible("#inspector .insp-fn-head.w"))
+                    check(f"{case_id}: R3 Plain hides data/unresolved and the technical header",
+                          not page.is_visible("#inspector .insp-io")
+                          and not page.is_visible("#inspector .insp-unresolved")
+                          and not page.is_visible("#inspector .insp-fn-head.t"))
+                    page.click('label[for="perfpal-view-technical"]')
+                    page.wait_for_timeout(50)
+                    tech_head = page.text_content("#inspector .insp-fn-head.t") or ""
+                    check(f"{case_id}: R3 Technical reveals data sections and raw headers",
+                          page.evaluate("() => document.querySelector('#perfpal-view-technical').checked")
+                          and page.is_visible("#inspector .insp-io")
+                          and page.is_visible("#inspector .insp-unresolved")
+                          and page.is_visible("#inspector .insp-fn-head.t")
+                          and "fan-out" in tech_head and "trip" in tech_head,
+                          tech_head)
+                    check(f"{case_id}: R3 Technical hides the gloss and plain header",
+                          not page.is_visible("#inspector .insp-note.w")
+                          and not page.is_visible("#inspector .insp-fn-head.w"))
+                    page.click('label[for="perfpal-view-plain"]')
+                    page.wait_for_timeout(50)
+                    check(f"{case_id}: R3 Plain restores the wordsy inspector",
+                          page.evaluate("() => document.querySelector('#perfpal-view-plain').checked")
+                          and page.is_visible("#inspector .insp-note.w")
+                          and page.is_visible("#inspector .insp-fn-head.w")
+                          and not page.is_visible("#inspector .insp-io")
+                          and not page.is_visible("#inspector .insp-fn-head.t"))
                     page.evaluate("() => document.activeElement && document.activeElement.blur()")
                     page.wait_for_timeout(150)
                     shot = EVIDENCE / f"{case_id}-io-inspector.png"
@@ -1148,7 +1186,8 @@ def main() -> int:
                     )
                     page.wait_for_timeout(50)
                     selected_unresolved = page.evaluate("() => window.__sim.state().selected")
-                    insp_unresolved = page.inner_text("#inspector")
+                    # R3 (§12.2): hidden in Plain — read DOM text, not inner text.
+                    insp_unresolved = page.text_content("#inspector") or ""
                     rows_dom = page.evaluate(
                         """() => [...document.querySelectorAll('#inspector [data-unresolved]')]
                             .map((li) => ({

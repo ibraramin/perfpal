@@ -102,6 +102,44 @@
   font-size:9.5px;
   font-weight:650;
   cursor:pointer;}
+#atlas-story .view-toggle{border:0;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  min-width:0;}
+#atlas-story .view-toggle legend{padding:0;
+  font-size:9.5px;
+  font-weight:650;
+  color:#3c4650;}
+#atlas-story .view-toggle label{display:inline-block;
+  padding:4px 10px;
+  border:1px solid #b8b2a7;
+  border-radius:999px;
+  background:var(--card-2);
+  color:#3c4650;
+  font-size:9.5px;
+  font-weight:650;
+  line-height:1;
+  white-space:nowrap;
+  cursor:pointer;}
+#atlas-story .view-toggle label:hover{background:#f0ece3}
+#atlas-story .view-toggle input{position:absolute;
+  width:1px;
+  height:1px;
+  margin:-1px;
+  overflow:hidden;
+  opacity:0;}
+#atlas-story .view-toggle input:checked+label{background:var(--hot);
+  border-color:var(--hot);
+  color:#fff;}
+#atlas-story .view-toggle input:focus-visible+label{outline:2px solid var(--hot);
+  outline-offset:2px;}
+#atlas-story .t{display:none}
+#atlas-story .page:has(#perfpal-view-technical:checked) .t{display:block}
+#atlas-story .page:has(#perfpal-view-technical:checked) .w{display:none}
 #atlas-story .honesty{height:26px;
   flex:0 0 26px;
   display:flex;
@@ -466,6 +504,12 @@
   letter-spacing:.13em;
   color:var(--muted);}
 #atlas-story .insp-fn{margin:0 0 .5rem}
+#atlas-story .insp-fn-head{margin:0 0 .35rem;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);}
 #atlas-story .insp-fn-name{font:11px var(--mono);overflow-wrap:anywhere}
 #atlas-story .insp-fn-meta{font-size:10px;color:var(--muted)}
 #atlas-story .insp-note{margin:4px 0 0;
@@ -804,6 +848,9 @@
 #atlas-story{background:#fff}
 #atlas-story .page{height:auto;min-height:0;max-width:none}
 #atlas-story .transport,#atlas-story .inspector,#atlas-story .load-error{display:none !important}
+#atlas-story .view-toggle{display:none !important}
+#atlas-story .t{display:none !important}
+#atlas-story .w{display:block !important}
 #atlas-story .canvas-shell{height:auto;max-width:100%;overflow:visible}
 #atlas-story #stage{height:auto}
 #atlas-story .narration{border-bottom:1px solid var(--line)}

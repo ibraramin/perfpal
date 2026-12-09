@@ -269,7 +269,7 @@ fn sim_answer_strip_escapes_hostile_document_data() {
     // form applies — Hot/High map to High/strong.
     assert!(
         strip.contains(
-            "Start here: <a href=\"findings-detail.html#finding-PERF-C-STR-003-a---img-src-x-onerror-alert-1---c-7-9\"><code>a&quot;&gt;&lt;img src=x onerror=alert(1)&gt;.c:7</code></a> — &lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;. High priority, strong evidence."
+            "<span class=\"w\">Start here: <a href=\"findings-detail.html#finding-PERF-C-STR-003-a---img-src-x-onerror-alert-1---c-7-9\"><code>a&quot;&gt;&lt;img src=x onerror=alert(1)&gt;.c:7</code></a> — &lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;. High priority, strong evidence.</span>"
         ),
         "exact P1 answer-strip sentence missing:\n{strip}"
     );
@@ -318,6 +318,81 @@ fn sim_answer_strip_falls_back_without_ranked_actions() {
     assert!(
         html.contains("Static inference — profile to confirm before changing code."),
         "empty-scan fallback must carry the P1 caveat"
+    );
+    let strip = html
+        .split("data-atlas-answer=\"sim\"")
+        .nth(1)
+        .expect("answer strip present");
+    let strip = &strip[..strip.find("</p>").expect("answer strip close")];
+    assert!(
+        !strip.contains("class=\"t\"") && !strip.contains("class=\"w\""),
+        "empty-scan fallback must emit no .w/.t twin spans:\n{strip}"
+    );
+}
+
+#[test]
+fn sim_answer_strip_renders_technical_twin_and_mode_css() {
+    let mut doc = base_doc();
+    doc.files[0].path_class = Some("production".to_string());
+    let mut work = costly_fn("a.c");
+    work.span = Span {
+        start_line: 1,
+        start_col: 1,
+        end_line: 10,
+        end_col: 1,
+    };
+    doc.stats.functions = vec![work];
+    let story = atlas_story::build(&doc, None);
+    let html = render_sim_report_at_width(&doc, &story, ReportWidth::Auto);
+
+    // Page CSS mode rules (§12.1/12.2): .t hidden by default, shown in
+    // Technical; .w hidden in Technical; print forces Plain.
+    for needle in [
+        ".t{display:none}",
+        "body:has(#perfpal-view-technical:checked) .t{display:block}",
+        "body:has(#perfpal-view-technical:checked) .w{display:none}",
+        "@media print{.t{display:none!important}body:has(#perfpal-view-technical:checked) .w{display:inline}}",
+    ] {
+        assert!(html.contains(needle), "mode CSS missing: {needle}");
+    }
+
+    let strip = html
+        .split("data-atlas-answer=\"sim\"")
+        .nth(1)
+        .expect("answer strip present");
+    let strip = &strip[..strip.find("</p>").expect("answer strip close")];
+    assert!(
+        strip.contains("<span class=\"w\">Start here:"),
+        "plain sentence must be inside class=\"w\":\n{strip}"
+    );
+    let twin = strip
+        .split("<span class=\"t\">")
+        .nth(1)
+        .unwrap_or_else(|| panic!("technical twin missing:\n{strip}"))
+        .split("</span>")
+        .next()
+        .expect("technical twin close");
+    assert!(
+        twin.contains("HOT · HIGH"),
+        "twin must contain the raw severity_confidence token:\n{twin}"
+    );
+    assert!(
+        twin.contains("static cost units (v1)"),
+        "twin must contain the cost_anchor when present:\n{twin}"
+    );
+    assert!(
+        twin.contains("· production"),
+        "twin must carry the production part:\n{twin}"
+    );
+    assert!(
+        twin.starts_with("<code>a.c:7 — Title for PERF-C-ALLOC-001 (HOT · HIGH · "),
+        "twin shape mismatch:\n{twin}"
+    );
+    assert!(
+        strip.contains(
+            "</span> <span class=\"answer-caveat\">Static inference — profile to confirm before changing code.</span>"
+        ),
+        "caveat must stay outside both mode spans, after them:\n{strip}"
     );
 }
 

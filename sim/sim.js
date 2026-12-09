@@ -1371,7 +1371,9 @@
     if (node.functions.length > 0) {
       const section = html('div', { class: 'insp-section' });
       section.append(html('h3', {}, 'Most costly functions in this file'));
-      section.append(html('p', { class: 'insp-note' }, 'Calls out = distinct functions this one calls. Loop depth = nesting depth of loops. Loop count = how loop repetitions were determined.'));
+      section.append(html('p', { class: 'insp-note w' }, 'Calls out = distinct functions this one calls. Loop depth = nesting depth of loops. Loop count = how loop repetitions were determined.'));
+      section.append(html('div', { class: 'insp-fn-head w' }, 'Function · Line · Est. cost · Calls out · Loop depth · Loop count'));
+      section.append(html('div', { class: 'insp-fn-head t' }, 'Function · Line · Est. cost · fan-out · Loop depth · trip'));
       const focusFn = state.beats[state.index] && state.beats[state.index].focus
         ? state.beats[state.index].focus.fn
         : null;
@@ -1385,7 +1387,7 @@
     }
 
     if (node.io) {
-      const section = html('div', { class: 'insp-section' });
+      const section = html('div', { class: 'insp-section t' });
       const capped = node.io.rows.length < node.io.total
         ? ` · showing ${node.io.rows.length} of ${fmt(node.io.total)}`
         : '';
@@ -1422,7 +1424,7 @@
     if (node.unresolvedCalls) {
       const unresolved = node.unresolvedCalls;
       const rows = unresolved.rows || [];
-      const section = html('div', { class: 'insp-section insp-section-unresolved' });
+      const section = html('div', { class: 'insp-section insp-section-unresolved t' });
       const capped = rows.length < unresolved.count
         ? ` · showing ${rows.length} of ${fmt(unresolved.count)}`
         : '';

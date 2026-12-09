@@ -700,6 +700,10 @@ pub fn render_sim_report_at_width(
          .answer-strip{{margin:0 0 1.25rem;padding:.65rem .9rem;border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:.25rem;background:var(--card);font-size:1rem;line-height:1.45}}\n\
          .answer-strip code{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9375rem}}\n\
          .answer-caveat{{color:var(--muted)}}\n\
+         .t{{display:none}}\n\
+         body:has(#perfpal-view-technical:checked) .t{{display:block}}\n\
+         body:has(#perfpal-view-technical:checked) .w{{display:none}}\n\
+         @media print{{.t{{display:none!important}}body:has(#perfpal-view-technical:checked) .w{{display:inline}}}}\n\
          footer{{margin:1.5rem 0 .5rem}}",
         width.css_max_width(),
     );
@@ -760,9 +764,19 @@ fn sim_answer_strip(doc: &MetricsDocument) -> String {
             Some(function) => format!(", in function <code>{}</code>", escape_html(function)),
             None => String::new(),
         };
+        let anchor_part = match &action.cost_anchor {
+            Some(anchor) => format!(" · {}", escape_html(anchor)),
+            None => String::new(),
+        };
+        let prod_part = if action.production {
+            " · production".to_string()
+        } else {
+            format!(" · non-production ({})", escape_html(&action.path_class))
+        };
         out.push_str(&format!(
-            "Start here: <a href=\"{href}\"><code>{location}</code></a> — {title}. \
-             {priority} priority, {evidence} evidence{function_clause}. \
+            "<span class=\"w\">Start here: <a href=\"{href}\"><code>{location}</code></a> — {title}. \
+             {priority} priority, {evidence} evidence{function_clause}.</span> \
+             <span class=\"t\"><code>{location} — {title} ({severity_confidence}{anchor_part}{prod_part})</code></span> \
              <span class=\"answer-caveat\">Static inference — profile to confirm before changing code.</span>",
             href = escape_html(&action.href),
             location = escape_html(&action.location),
@@ -770,6 +784,9 @@ fn sim_answer_strip(doc: &MetricsDocument) -> String {
             priority = escape_html(&priority),
             evidence = escape_html(&evidence),
             function_clause = function_clause,
+            severity_confidence = escape_html(&action.severity_confidence),
+            anchor_part = anchor_part,
+            prod_part = prod_part,
         ));
     } else {
         out.push_str(
@@ -2355,6 +2372,16 @@ fn html_words_we_use(out: &mut String) {
 
 fn html_detail_findings(out: &mut String, doc: &MetricsDocument) {
     out.push_str("<section id=\"findings\">\n<h2>Findings detail</h2>\n");
+    // R3 developer mode (`docs/specs/report-format.md` §12): one no-JS
+    // Plain|Technical radio group at the top of the findings section.
+    // Each input sits immediately before its label so the
+    // `input:checked+label` / `input:focus-visible+label` rules apply.
+    out.push_str(
+        "<fieldset class=\"view-toggle\"><legend>View</legend>\
+         <input type=\"radio\" name=\"perfpal-view\" id=\"perfpal-view-plain\" checked><label for=\"perfpal-view-plain\">Plain</label>\
+         <input type=\"radio\" name=\"perfpal-view\" id=\"perfpal-view-technical\"><label for=\"perfpal-view-technical\">Technical</label>\
+         </fieldset>\n",
+    );
     html_words_we_use(out);
     // `#ranked-actions` is a cross-artifact link target from the Atlas
     // actions/links/charts/story, so it MUST exist on EVERY scan (including
@@ -2367,6 +2394,9 @@ fn html_detail_findings(out: &mut String, doc: &MetricsDocument) {
     }
     // Pattern P4 (`docs/specs/report-format.md` §11.4): label everything
     // below as the technical appendix repeating the sentences above.
+    // R3 (§12.2): the whole appendix block is one Technical container,
+    // hidden in Plain unless it holds the `:target` row.
+    out.push_str("<div class=\"t\" id=\"technical-appendix\">\n");
     out.push_str(
         "<h2>Technical appendix</h2>\n\
          <p>The sentences above are the complete list of function-level findings. The tables below repeat the same findings with rule codes and recorded values, for readers who want them.</p>\n",
@@ -2400,7 +2430,7 @@ fn html_detail_findings(out: &mut String, doc: &MetricsDocument) {
         html_findings_table(out, doc, &group.members, &anchors);
         out.push_str("</section>\n");
     }
-    out.push_str("</section>\n");
+    out.push_str("</div>\n</section>\n");
 }
 
 /// Detail-page head: the shared warm-paper shell at the fixed 72rem detail
@@ -2411,7 +2441,18 @@ const DETAIL_PAGE_CSS: &str = "\
 #findings summary::-webkit-details-marker{display:none}\n\
 #findings summary::before{content:\"▸\";display:inline-block;margin-right:.35em}\n\
 #findings details[open]>summary::before{transform:rotate(90deg)}\n\
-.ranked-sentences li{margin:0 0 .75rem}\n";
+.ranked-sentences li{margin:0 0 .75rem}\n\
+.t{display:none}\n\
+#findings .t:has(:target){display:block}\n\
+body:has(#perfpal-view-technical:checked) .t{display:block}\n\
+body:has(#perfpal-view-technical:checked) #ranked-actions{display:none}\n\
+.view-toggle{border:0;margin:0 0 1rem;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}\n\
+.view-toggle legend{font-weight:700;padding:0}\n\
+.view-toggle label{display:inline-block;border:1px solid #d6d0c4;background:#fffdf8;color:#202b35;padding:.35rem .8rem;border-radius:999px;cursor:pointer}\n\
+.view-toggle input{position:absolute;width:1px;height:1px;opacity:0}\n\
+.view-toggle input:checked+label{background:#7c2d12;border-color:#7c2d12;color:#fffdf8}\n\
+.view-toggle input:focus-visible+label{outline:2px solid #7c2d12;outline-offset:2px}\n\
+@media print{.t{display:none!important}#ranked-actions{display:block!important}.view-toggle{display:none}}\n";
 
 fn html_detail_head(out: &mut String, doc: &MetricsDocument) {
     let title = format!("Perfpal Findings Detail — schema {}", doc.schema_version);
