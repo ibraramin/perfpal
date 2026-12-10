@@ -1,0 +1,22 @@
+v0.6.0 release gates — 2026-12-10, HEAD bcabf20+ (pre-tag)
+
+== budget at release HEAD ==
+FULLCOMP_BYTES=523471 CEILING=524288 HEADROOM=817
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.73s
+
+== golden equivalence (32b362c vs 5cad355) ==
+golden files changed=24 non_equivalent=NONE (method: normalize version incl. escaped form + fingerprint/sha fields)
+
+== gates ==
+fmt=0 clippy=0 deny=0 (orchestrator runs 2026-12-10; logs /var/tmp/opencode/r6-*)
+cargo test: first run FAILED 1 (agent_report_sample_matches_committed_contract, sample still 0.5.0 vs generated 0.6.0) -> e0be212 re-baselined samples -> full PASS 1176/0/2 exit 0
+binary: perfpal 0.6.0 (metrics schema 1.9)
+links: check_links.py 38 targets 0 missing exit 0 (re-run post-bump)
+
+== sim gate disclosure ==
+run1 FAIL committed_data_unchanged: sim/data-{cjson,hyperfine}.json regenerated with new metricsContentSha256 (641ba0f re-baseline; JSON-walk verified only /source/metricsContentSha256 differs)
+run2 FAIL worktree_dirty_zero=1: stale untracked sim-gate-0.6.0.txt in evidence dir (same artifact as R5 runs 1-2)
+run3 PASS verdict=PASS 348/348 45/45 (sim-gate-0.6.0.txt committed)
+
+== vision ==
+@vision bump check APPROVED 2026-12-10: meta line 'perfpal 0.6.0', strip/toggle/story visible, no clipping/overlap (audit-0.6.0-report-top.png)
