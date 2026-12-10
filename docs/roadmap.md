@@ -228,7 +228,7 @@ come last so the demo shows the final surface and ranking.
 | Item | Value |
 |---|---|
 | Published | **`v0.5.1`** (tag `v0.5.1`, 2026-11-27) — sim-only Atlas report, schema 1.9, unsigned checksum-only assets; GitHub **Pre-release** by decision (`v0.1.0` keeps Latest until a non-prerelease ships). `v0.5.0` = frozen structural research instrument |
-| `Cargo.toml` version | `0.5.1` |
+| `Cargo.toml` version | `0.5.1` at snapshot date (superseded by `0.6.0` — see Versioning §) |
 | `metrics.json` schema | **1.9** |
 | Languages supported | **C** + **Rust** + **Python** + **JavaScript** + **TypeScript/TSX** (`.c`/`.h`/`.rs`/`.py`/`.pyi`/`.js`/`.jsx`/`.mjs`/`.cjs`/`.ts`/`.mts`/`.cts`/`.tsx`; `.ipynb` and declaration-only `.d.*` excluded) |
 | Specs | `perfpal-core-spec` · `evidence-beta-spec` · `report-format` · `maintainer-map` · `atlas-{feature,layout,metrics,story}` · `map-*` · `divergence-study` · `merge-train` |
@@ -378,9 +378,10 @@ ranking-quality items are **V7** in the revised roadmap above.
 - Optional: `examples/README.md`; corpus extension to fire the ARCH-001 hub-fanout sub-case.
 
 ## Versioning
-- `0.1.0` (initial) → … → **`0.5.1`** (current, 2026-11-27: sim-only Atlas report, schema 1.9,
-  unsigned pre-release) → **H4/H5** (report surface finalize) → **V7** (map/ranking) → later
-  betas/GA as scoped.
+- `0.1.0` (initial) → … → `0.5.1` (2026-11-27: sim-only Atlas report, schema 1.9,
+  unsigned pre-release) → **H4/H5** (report surface finalize) → **V7** (map/ranking) →
+  **`0.6.0`** (current, 2026-12-10: v0.6 report finalize R1–R5, schema 1.9, unsigned
+  Pre-release; `v0.1.0` keeps Latest) → later betas/GA as scoped.
 - `metrics.json` schema follows its own `MAJOR.MINOR` (currently **1.9** — the JS/TS track landed the
   additive 1.7 → 1.8 MINOR admitting `"js"`/`"ts"`/`"tsx"`, and the structural line landed 1.9 (the
   in-report story made no schema change); contract: `docs/schema/metrics.schema.v1.9.json`. `docs/schema/metrics-json-v1.md` carries

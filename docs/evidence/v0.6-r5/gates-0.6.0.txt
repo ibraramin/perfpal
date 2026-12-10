@@ -20,3 +20,70 @@ run3 PASS verdict=PASS 348/348 45/45 (sim-gate-0.6.0.txt committed)
 
 == vision ==
 @vision bump check APPROVED 2026-12-10: meta line 'perfpal 0.6.0', strip/toggle/story visible, no clipping/overlap (audit-0.6.0-report-top.png)
+
+== containment diff (fresh-lane G1) ==
+$ git diff --name-only 5cad355..HEAD (worktree, pre-fix-commit)
+CHANGELOG.md
+Cargo.lock
+Cargo.toml
+README.md
+docs/evidence/agent-report/sample/agent-actions.sample.json
+docs/evidence/agent-report/sample/agent-report.sample.md
+docs/evidence/v0.6-r5/audit-0.6.0-report-top.png
+docs/evidence/v0.6-r5/gates-0.6.0.txt
+docs/evidence/v0.6-r5/sim-gate-0.6.0.txt
+docs/release-notes-header.md
+docs/roadmap.md
+sim/data-cjson.json
+sim/data-hyperfine.json
+tests/golden/report-js/findings-detail.html
+tests/golden/report-js/metrics.json
+tests/golden/report-js/report.html
+tests/golden/report-js/report.md
+tests/golden/report-mixed/findings-detail.html
+tests/golden/report-mixed/metrics.json
+tests/golden/report-mixed/report.html
+tests/golden/report-mixed/report.md
+tests/golden/report-python/findings-detail.html
+tests/golden/report-python/metrics.json
+tests/golden/report-python/report.html
+tests/golden/report-python/report.md
+tests/golden/report-rust/findings-detail.html
+tests/golden/report-rust/metrics.json
+tests/golden/report-rust/report.html
+tests/golden/report-rust/report.md
+tests/golden/report-ts/findings-detail.html
+tests/golden/report-ts/metrics.json
+tests/golden/report-ts/report.html
+tests/golden/report-ts/report.md
+tests/golden/report/findings-detail.html
+tests/golden/report/metrics.json
+tests/golden/report/report.html
+tests/golden/report/report.md
+
+== golden equivalence per-file (fresh-lane G2) ==
+method: python3, normalize only (a) 0.5.1/0.6.0 incl. backslash-escaped form, (b) values of *Fingerprint and metricsContentSha256 keys; compare 5cad355 vs 32b362c blob per file
+tests/golden/report-js/findings-detail.html EQUIV
+tests/golden/report-js/metrics.json EQUIV
+tests/golden/report-js/report.html EQUIV
+tests/golden/report-js/report.md EQUIV
+tests/golden/report-mixed/findings-detail.html EQUIV
+tests/golden/report-mixed/metrics.json EQUIV
+tests/golden/report-mixed/report.html EQUIV
+tests/golden/report-mixed/report.md EQUIV
+tests/golden/report-python/findings-detail.html EQUIV
+tests/golden/report-python/metrics.json EQUIV
+tests/golden/report-python/report.html EQUIV
+tests/golden/report-python/report.md EQUIV
+tests/golden/report-rust/findings-detail.html EQUIV
+tests/golden/report-rust/metrics.json EQUIV
+tests/golden/report-rust/report.html EQUIV
+tests/golden/report-rust/report.md EQUIV
+tests/golden/report-ts/findings-detail.html EQUIV
+tests/golden/report-ts/metrics.json EQUIV
+tests/golden/report-ts/report.html EQUIV
+tests/golden/report-ts/report.md EQUIV
+tests/golden/report/findings-detail.html EQUIV
+tests/golden/report/metrics.json EQUIV
+tests/golden/report/report.html EQUIV
+tests/golden/report/report.md EQUIV
