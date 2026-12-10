@@ -1,6 +1,8 @@
-> **Pre-release evaluation build — `0.5.1`.** Perfpal scans C, Rust, Python, JavaScript and
+> **Pre-release evaluation build — `0.6.0`.** Perfpal scans C, Rust, Python, JavaScript and
 > TypeScript/TSX trees and writes a self-contained report whose main page is the **Atlas sim**: a
-> self-contained, offline player for the inferred run. Provided for **noncommercial evaluation
+> self-contained, offline player for the inferred run. The default view is written in plain
+> language (ranked findings as sentences first), with a per-page Plain|Technical toggle over the
+> same data. Provided for **noncommercial evaluation
 > only** — not for commercial or production use. Governed by the bundled **EULA** (`EULA.md`),
 > which supplements the PolyForm Strict `LICENSE`.
 >

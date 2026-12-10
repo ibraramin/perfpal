@@ -7,7 +7,7 @@
 [![License](https://img.shields.io/badge/license-PolyForm%20Strict%201.0.0-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/rust-1.92.0%2B-orange.svg)](rust-toolchain.toml)
 
-> **Pre-release `0.5.1`** · metrics schema `1.9` · noncommercial evaluation only. See [License & legal](#license--legal).
+> **Pre-release `0.6.0`** · metrics schema `1.9` · noncommercial evaluation only. See [License & legal](#license--legal).
 
 <a href="docs/assets/perfpal-launch.mp4"><img src="docs/assets/perfpal-launch-poster.jpg" alt="Perfpal Atlas answer strip: Open first src/output/report.rs:144 — watch the 24-second film" width="820"></a>
 
@@ -35,7 +35,7 @@ Every finding is an **optimization candidate to confirm with a profiler**, never
 
 ## Quickstart
 
-Perfpal is not on crates.io (`publish = false`); it ships as release assets from [`ibraramin/perfpal`](https://github.com/ibraramin/perfpal). Each `v0.5.1` release carries **18 assets**: six target binaries with per-file `.sha256` checksums, an aggregate `SHA256SUMS` manifest, an SPDX 2.3 SBOM, third-party notices, `EULA.md`, `PRIVACY.md` and `LICENSE`.
+Perfpal is not on crates.io (`publish = false`); it ships as release assets from [`ibraramin/perfpal`](https://github.com/ibraramin/perfpal). Each `v0.6.0` release carries **18 assets**: six target binaries with per-file `.sha256` checksums, an aggregate `SHA256SUMS` manifest, an SPDX 2.3 SBOM, third-party notices, `EULA.md`, `PRIVACY.md` and `LICENSE`.
 
 | Asset | Platform |
 |---|---|
@@ -47,13 +47,13 @@ Perfpal is not on crates.io (`publish = false`); it ships as release assets from
 | `perfpal-x86_64-pc-windows-msvc.exe` | Windows x86-64 (MSVC) |
 
 ```bash
-gh release download v0.5.1 --repo ibraramin/perfpal --pattern 'perfpal-x86_64-unknown-linux-musl*'
+gh release download v0.6.0 --repo ibraramin/perfpal --pattern 'perfpal-x86_64-unknown-linux-musl*'
 chmod +x perfpal-x86_64-unknown-linux-musl
 sha256sum -c perfpal-x86_64-unknown-linux-musl.sha256
 ./perfpal-x86_64-unknown-linux-musl path/to/your-project
 ```
 
-The `.sha256` embeds the shipped filename, so `sha256sum -c` works as-is; `SHA256SUMS` covers all six binaries. Nothing is signed at `v0.5.1` — no Authenticode, no notarization, no minisign. The gnu, darwin and Windows builds include the default-OFF `semantic-clang` feature and use libclang when installed (`LIBCLANG_PATH`); without it they degrade gracefully to the syntactic tier. The musl builds are syntactic-only by design.
+The `.sha256` embeds the shipped filename, so `sha256sum -c` works as-is; `SHA256SUMS` covers all six binaries. Nothing is signed at `v0.6.0` — no Authenticode, no notarization, no minisign. The gnu, darwin and Windows builds include the default-OFF `semantic-clang` feature and use libclang when installed (`LIBCLANG_PATH`); without it they degrade gracefully to the syntactic tier. The musl builds are syntactic-only by design.
 
 From source, with the toolchain pinned in `rust-toolchain.toml` (Rust 1.92.0):
 
@@ -161,7 +161,7 @@ Full contract: [`docs/report/output-contract.md`](docs/report/output-contract.md
 
 ## Status and known limits
 
-`0.5.1` is a non-GA pre-release evaluation build. It is **unsigned**: SmartScreen and Gatekeeper may warn, and there is no minisign signature on `SHA256SUMS` — verify downloads with `sha256sum -c`. It is **silent on the network**: no telemetry, no data collection ([`PRIVACY.md`](PRIVACY.md)). Accepted static-analysis limits, including the known beta limitations, are recorded in [`docs/evidence/accepted-limitations.md`](docs/evidence/accepted-limitations.md).
+`0.6.0` is a non-GA pre-release evaluation build. It is **unsigned**: SmartScreen and Gatekeeper may warn, and there is no minisign signature on `SHA256SUMS` — verify downloads with `sha256sum -c`. It is **silent on the network**: no telemetry, no data collection ([`PRIVACY.md`](PRIVACY.md)). Accepted static-analysis limits, including the known beta limitations, are recorded in [`docs/evidence/accepted-limitations.md`](docs/evidence/accepted-limitations.md).
 
 ## License & legal
 

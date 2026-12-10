@@ -277,6 +277,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Cross-platform verification:** run `scripts/verify-windows-compat.sh` after major/OS-facing
   changes and at milestones (not every session).
 
+## [0.6.0] - 2026-12-10
+
+### Changed
+- **Report presentation finalize (v0.6 R1–R5).** Wordsy default view: the answer strip is the
+  sole primary, findings are ranked plain sentences first with a labelled technical appendix
+  and glossary, and the sim inspector leads with its Why sentence. One global in-page
+  Plain|Technical toggle (wordsy checked by default, print shows Plain; pure CSS, no added JS).
+  Atlas Story graph revamp: plain canvas/legend/key/narration wording and legibility fixes.
+  `metrics.json` and `agent-report.md` stay technical; schema stays 1.9. Per-phase freezes as
+  `report-format.md` §10–§13; evidence `docs/evidence/v0.6-r1/` … `v0.6-r5/`.
+- **Version is 0.6.0** (metrics schema stays 1.9); goldens re-baselined (version strings and
+  derived content fingerprints only).
+
+### Known limitations (accepted at founder go/no-go, D-pf-313)
+- Screenshot-based timed read + surface audit on an 84-file repo found the story graph dense
+  at that scale, residual unglossed jargon in the primary view, and a truncated caveat line
+  at narrow widths. The answer-strip contract carried both timed-read lanes. Evidence:
+  `docs/evidence/v0.6-r5/`; a legibility follow-up phase remains available post-release.
+- Hero film/poster/GIF still depict the 0.5.1 report (flagged in the README).
+- Release assets are checksum-only and unsigned, as at `v0.5.1` (signing not configured).
+
 ## [0.5.1] - 2026-11-27
 
 ### Changed
