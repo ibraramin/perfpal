@@ -2766,7 +2766,7 @@
  "source": {
   "artifact": "atlas-layout.json",
   "layoutVersion": 1,
-  "metricsContentSha256": "60ecd3c1338ae5a6f367f544836d8ce11204c280ae8e092106d51abae84fcc2a",
+  "metricsContentSha256": "23c11b4ec8cd84b9aafe25ddccd5397676653789757b92c18c31a9e0a9b44b38",
   "sha256": "3951ccbe0450830695a29c5f2e67e9b220dec08f9ec576092ba8234e622d5da6"
  },
  "stage": {
