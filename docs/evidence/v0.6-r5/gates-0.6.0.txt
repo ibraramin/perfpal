@@ -1,4 +1,4 @@
-v0.6.0 release gates — 2026-12-10, HEAD bcabf20+ (pre-tag)
+v0.6.0 release gates — 2026-12-10, product HEAD bcabf20 (+ docs/evidence commits 14189ea and this header fix only; budget re-run recorded at 14189ea)
 
 == budget at release HEAD ==
 FULLCOMP_BYTES=523471 CEILING=524288 HEADROOM=817
