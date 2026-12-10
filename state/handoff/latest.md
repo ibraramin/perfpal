@@ -1,7 +1,7 @@
 # Handoff — v0.6 R5 finalize evidence complete (D-pf-312) (2026-12-10)
 
 **Updated:** 2026-12-10
-**Repo:** `Perfpal` (root; main @ `ecf6a3f` pushed base; R5 local commits only, no push/tag)
+**Repo:** `Perfpal` (root; **v0.6.0 released 2026-12-10** — tag `v0.6.0` @ `008bb11` pushed, GitHub Pre-release, 18/18 assets verified; this closeout follows as new main tip)
 **Session:** founder signpost → execute `docs/plans/v0.6-report-finalize.md` **R5 only**
 (finalize: goldens, full gates + sim transcript, 3k budget recheck, timed read on an
 unfamiliar repo, README refresh; research-first, `@vision` audit, panel, then founder
@@ -58,6 +58,10 @@ caps, CLI, version (0.5.1) untouched; zero product change.
 
 ## Decisions (live)
 
+- `D-pf-314` — v0.6.0 RELEASED 2026-12-10 (founder "okay go"; tag `v0.6.0` @ `008bb11`,
+  workflow `48511655023` exit 0, published Pre-release, Latest still `v0.1.0`, 18/18 assets
+  digest-verified, musl binary download-checked `0.6.0 (metrics schema 1.9)`; evidence
+  `docs/evidence/release/v0.6.0/VERIFY.md`). Panel: R1/R2/Q1 APPROVED, Q2 closed, fresh APPROVED.
 - `D-pf-313` — founder GO 2026-12-10: v0.6.0 Pre-release approved; proxy + audit
   dispositions accepted as known limitations. Bump/tag/push under separate next go.
 - `D-pf-312` — v0.6 R5 finalize evidence complete 2026-12-10 (gates PASS; delegated
@@ -109,16 +113,15 @@ caps, CLI, version (0.5.1) untouched; zero product change.
 
 ## Blockers
 
-- None. **Founder GO recorded (D-pf-313): v0.6.0 Pre-release.** Push/tag/bump still
-  gated on the next separate founder go — nothing executed.
+- None. **v0.6.0 released as Pre-release (D-pf-314)** under the founder's separate "okay go".
+  Latest remains `v0.1.0` by decision.
 
 ## Next actions
 
-1. DONE: founder GO for v0.6.0 Pre-release (D-pf-313); fresh confirmation APPROVED.
-2. Next session under separate go: version bump 0.5.1→0.6.0 (Cargo.toml/lock +
-   README status/quickstart + CHANGELOG release entry), re-run gates/goldens
-   (version strings in goldens!), tag `v0.6.0`, push, GitHub Pre-release assets.
-   None authorized by R5 itself.
+1. DONE: v0.6.0 released (D-pf-314). Post-v0.6 founder pick: R6 metrics rework
+   (schema decision later) vs legibility phase (R5 audit/timed-read dispositions:
+   bat-scale graph density, Plain jargon residuals, narrow caveat) vs named residuals.
+2. Named-trigger residuals only otherwise (A1b inline recall, F3, F5, A2-holdout/F8).
 
 **Resume:** R5 commits are local on main (base `ecf6a3f` pushed); do not push/tag
 without founder go. Evidence: `docs/evidence/v0.6-r5/`.

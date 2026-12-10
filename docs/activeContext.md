@@ -1,9 +1,10 @@
 # Active Context
 
 ## Current Task
-**v0.6 R5 COMPLETE + founder GO locally (2026-12-10, D-pf-312/D-pf-313, no push/tag): gates PASS (budget 523,471/524,288; test 1176/0/2; sim gate PASS), goldens scoped clean, README text-only refresh; delegated `@vision` timed-read proxy (strip PASS, diagram NO) + `@vision` audit CHANGES_REQUESTED accepted by founder as prerelease limitations. Panel PASSED incl. fresh confirmation APPROVED. Founder GO: v0.6.0 Pre-release (Latest stays v0.1.0); bump/tag/push need next separate go. Evidence `docs/evidence/v0.6-r5/`.**
+**v0.6.0 RELEASED 2026-12-10 (D-pf-312/313/314): GitHub Pre-release, tag `v0.6.0` @ `008bb11`, 18/18 assets verified, Latest stays `v0.1.0`.** R5 finalize gates PASS (budget 523,471/524,288; test 1176/0/2; sim gate PASS), version-only goldens/samples/sim-data re-baseline, panel PASSED incl. fresh APPROVED; delegated vision timed-read proxy + vision-audit limitations accepted at go/no-go. Evidence `docs/evidence/v0.6-r5/` + `docs/evidence/release/v0.6.0/`.**
 
 ## Recent Decisions
+- **D-pf-314 (live, 2026-12-10):** v0.6.0 released — annotated tag pushed, workflow exit 0, published Pre-release, 18/18 assets digest-verified, musl download-checked; Latest still v0.1.0.
 - **D-pf-313 (live, 2026-12-10):** founder GO — v0.6.0 Pre-release approved (proxy + audit dispositions accepted as known limitations; Latest stays v0.1.0). Bump/tag/push under next separate go.
 - **D-pf-312 (live, 2026-12-10):** v0.6 R5 finalize evidence complete (docs/evidence only; gates/budget/goldens PASS; delegated vision timed-read proxy + vision audit CHANGES_REQUESTED carried to go/no-go). Founder go/no-go on v0.6.0 form pending; no push/tag.
 - **D-pf-310 (live, 2026-12-09):** v0.6 R4 Atlas Story graph revamp implemented per §13 (payload-projection plain transforms; schema 1.9/KV/caps numbers/`atlas-layout.json`/static SVG untouched; 1176/0/2, verify 348/348, scale 45/45, full sim gate PASS, budget 523,471 B — R-pf-110 headroom 817 B). Founder approval pending before R5.
@@ -19,7 +20,7 @@
 - Nothing in flight after R5 closeout (D-pf-312); fresh confirmation on closeout tree to follow.
 
 ## Next
-1. v0.6.0 release execution under separate founder go: bump 0.5.1→0.6.0, re-gate (goldens carry version strings), tag v0.6.0 Pre-release, push. None executed in R5.
+1. Post-v0.6 founder pick: R6 metrics rework (schema decision) vs legibility phase (R5 audit dispositions) vs named residuals (A1b/F3/F5/F8).
 2. Named-trigger residuals only: A1b inline recall, F3, F5, founder A2 eye-test (fresh holdout), F8/A2 story read.
 
 ## Blockers
